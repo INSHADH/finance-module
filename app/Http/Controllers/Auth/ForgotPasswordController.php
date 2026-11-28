@@ -155,7 +155,7 @@ final class ForgotPasswordController extends Controller
             Log::error(sprintf('Host header is "%s", APP_URL is "%s".', $host, $configuredHost));
 
             throw new FireflyException(
-                'The Host-header does not match the host in the APP_URL environment variable. Please make sure these match. See also: https://bit.ly/FF3-host-header'
+                'The Host-header does not match the host in the APP_URL environment variable. Please make sure these match. See also: https://github.com/INSHADH/finance-module/tree/main/docs'
             );
         }
     }

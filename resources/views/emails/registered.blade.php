@@ -7,6 +7,6 @@
 
 * {{ trans('email.registered_firefly_iii_link')}} [{{$address }}]({{$address }})
 * {{ trans('email.registered_pw_reset_link')}} [{{ $address }}/password/reset]({{ $address }}/password/reset)
-* {{ trans('email.registered_doc_link')}} [https://docs.firefly-iii.org/](https://docs.firefly-iii.org/)
+* {{ trans('email.registered_doc_link')}} [https://github.com/INSHADH/finance-module/tree/main/docs](https://github.com/INSHADH/finance-module/tree/main/docs)
 
 @endcomponent

@@ -32,7 +32,7 @@ return [
     'table'           => 'sessions',
     'store'           => null,
     'lottery'         => [2, 100],
-    'cookie'          => env('COOKIE_NAME', 'firefly_iii_session'),
+    'cookie'          => env('COOKIE_NAME', 'finance_module_session'),
     'path'            => env('COOKIE_PATH', '/'),
     'domain'          => env('COOKIE_DOMAIN'),
     'secure'          => env('COOKIE_SECURE'),

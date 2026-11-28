@@ -38,8 +38,6 @@ use League\Fractal\Resource\Item;
 final class AboutController extends Controller
 {
     /**
-     * This endpoint is documented at:
-     * https://api-docs.firefly-iii.org/?urls.primaryName=2.0.0%20(v1)#/about/getAbout
      *
      * Returns system information.
      */
@@ -62,8 +60,6 @@ final class AboutController extends Controller
     }
 
     /**
-     * This endpoint is documented at:
-     * https://api-docs.firefly-iii.org/?urls.primaryName=2.0.0%20(v1)#/about/getCurrentUser
      *
      * Returns information about the user.
      */

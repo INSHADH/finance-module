@@ -50,8 +50,6 @@ final class PreferencesController extends Controller
     public const string RESOURCE_KEY = 'preferences';
 
     /**
-     * This endpoint is documented at:
-     * https://api-docs.firefly-iii.org/?urls.primaryName=2.0.0%20(v1)#/preferences/listPreference
      *
      * List all of them.
      */
@@ -78,8 +76,6 @@ final class PreferencesController extends Controller
     }
 
     /**
-     * This endpoint is documented at:
-     * https://api-docs.firefly-iii.org/?urls.primaryName=2.0.0%20(v1)#/preferences/getPreference
      *
      * Return a single preference by name.
      */
@@ -128,8 +124,6 @@ final class PreferencesController extends Controller
     }
 
     /**
-     * This endpoint is documented at:
-     * https://api-docs.firefly-iii.org/?urls.primaryName=2.0.0%20(v1)#/preferences/storePreference
      *
      * @throws FireflyException
      */
@@ -159,8 +153,6 @@ final class PreferencesController extends Controller
     }
 
     /**
-     * This endpoint is documented at:
-     * https://api-docs.firefly-iii.org/?urls.primaryName=2.0.0%20(v1)#/preferences/updatePreference
      *
      * @throws FireflyException
      */

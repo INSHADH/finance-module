@@ -120,7 +120,7 @@ class StandardWebhookSender implements WebhookSenderInterface
                 'Accept'          => 'application/json',
                 'Signature'       => $signature,
                 'connect_timeout' => 3.14,
-                'User-Agent'      => sprintf('FireflyIII/%s', config('firefly.version')),
+                'User-Agent'      => sprintf('FinanceModule/%s', config('firefly.version')),
                 'timeout'         => 10,
             ],
         ];

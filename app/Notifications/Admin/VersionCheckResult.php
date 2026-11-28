@@ -96,7 +96,7 @@ class VersionCheckResult extends Notification
         return new SlackMessage()
             ->content($this->message)
             ->attachment(static function ($attachment): void {
-                $attachment->title('Finance Module @ GitHub', 'https://github.com/firefly-iii/firefly-iii/releases');
+                $attachment->title('Finance Module @ GitHub', 'https://github.com/INSHADH/finance-module/releases');
             })
         ;
     }

@@ -23,7 +23,7 @@
 declare(strict_types=1);
 
 return [
-    'url'              => 'https://ff3exchangerates.z6.web.core.windows.net',
+    'url'              => env('CER_DOWNLOAD_URL', ''), // no default: set your own rate source
     'enabled'          => env('ENABLE_EXCHANGE_RATES', false), // no longer used, is the default.
     'download_enabled' => env('ENABLE_EXTERNAL_RATES', false), // no longer used, only for default.
 

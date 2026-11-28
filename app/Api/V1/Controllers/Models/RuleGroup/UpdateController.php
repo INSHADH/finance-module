@@ -58,8 +58,6 @@ final class UpdateController extends Controller
     }
 
     /**
-     * This is endpoint is documented at:
-     * https://api-docs.firefly-iii.org/?urls.primaryName=2.0.0%20(v1)#/rule_groups/updateRuleGroup
      *
      * Update a rule group.
      */

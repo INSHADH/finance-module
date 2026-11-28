@@ -34,7 +34,7 @@ $port              = '';
 
 if (false !== $databaseUrl) {
     $options  = parse_url($databaseUrl);
-    $host     = $options['host'] ?? 'firefly_iii_db';
+    $host     = $options['host'] ?? 'finance_module_db';
     $username = $options['user'] ?? 'firefly';
     $port     = $options['port'] ?? '5432';
     $password = $options['pass'] ?? 'secret_firefly_password';

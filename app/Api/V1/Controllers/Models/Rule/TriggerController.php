@@ -64,8 +64,6 @@ final class TriggerController extends Controller
     }
 
     /**
-     * This endpoint is documented at:
-     * https://api-docs.firefly-iii.org/?urls.primaryName=2.0.0%20(v1)#/rules/testRule
      */
     public function testRule(TestRequest $request, Rule $rule): JsonResponse
     {
@@ -115,8 +113,6 @@ final class TriggerController extends Controller
     }
 
     /**
-     * This endpoint is documented at:
-     * https://api-docs.firefly-iii.org/?urls.primaryName=2.0.0%20(v1)#/rules/fireRule
      *
      * Execute the given rule group on a set of existing transactions.
      */

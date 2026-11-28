@@ -81,6 +81,11 @@ class DownloadExchangeRates implements ShouldQueue
     public function handle(): void
     {
         Log::debug('Now in handle()');
+        if ('' === (string) config('cer.url')) {
+            Log::warning('No exchange-rate source configured (CER_DOWNLOAD_URL is empty), so no rates were downloaded.');
+
+            return;
+        }
         $currencies = $this->repository->get();
 
         /** @var TransactionCurrency $currency */

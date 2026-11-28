@@ -117,7 +117,7 @@ class ExportsData extends Command
         $exporter->setExportPiggies($options['export']['piggies']);
         $data       = $exporter->export();
         if (0 === count($data)) {
-            $this->friendlyError('You must export *something*. Use --export-transactions or another option. See docs.firefly-iii.org');
+            $this->friendlyError('You must export *something*. Use --export-transactions or another option. See https://github.com/INSHADH/finance-module/tree/main/docs');
         }
         $returnCode = 0;
         if (0 !== count($data)) {

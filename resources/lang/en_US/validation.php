@@ -203,7 +203,7 @@ return [
     'same_account_currency'           => 'Both accounts must have the same currency setting',
     'piggy_no_change_currency'        => 'Because there are piggy banks linked to this account, you cannot change the currency of the account.',
 
-    'secure_password'                 => 'This is not a secure password. Please try again. For more information, visit https://bit.ly/FF3-password',
+    'secure_password'                 => 'This is not a secure password. Please try again. For more information, visit https://github.com/INSHADH/finance-module/tree/main/docs',
     'valid_recurrence_rep_type'       => 'Invalid repetition type for recurring transactions.',
     'valid_recurrence_rep_moment'     => 'Invalid repetition moment for this type of repetition.',
     'invalid_account_info'            => 'Invalid account information.',

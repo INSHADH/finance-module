@@ -11,7 +11,7 @@
     <!--
     (SESSION)
     If the base href URL begins with "http://" but you are sure it should start with "https://",
-    please visit the following page: https://bit.ly/FF3-broken-base-href
+    please visit the following page: https://github.com/INSHADH/finance-module/tree/main/docs
     -->
     <base href="{{ route('index', null, true) }}/">
     <title>
@@ -250,7 +250,7 @@
                 {{--
                 <div class="p-3 mt-3 border-top border-secondary border-opacity-25">
                     <a
-                        href="https://docs.firefly-iii.org/"
+                        href="https://github.com/INSHADH/finance-module/tree/main/docs"
                         class="btn btn-sm btn-outline-light w-100 d-flex align-items-center justify-content-center gap-2"
                     >
                         <i class="bi bi-book" aria-hidden="true"></i>
@@ -325,8 +325,9 @@
             <a href="{{route('debug')}}">v{{ $FF_VERSION }}</a>
         </div>
         <span>
-            <a href="https://www.firefly-iii.org/" target="_blank" title="Finance Module">Finance Module</a> &copy; James Cole, <a
-                href="https://www.gnu.org/licenses/agpl-3.0.html" title="AGPL-3.0-or-later.">AGPL-3.0-or-later</a>.
+            Finance Module, based on Firefly III &copy; James Cole and contributors.
+            <a href="https://www.gnu.org/licenses/agpl-3.0.html" title="AGPL-3.0-or-later.">AGPL-3.0-or-later</a>,
+            <a href="https://github.com/INSHADH/finance-module" target="_blank" rel="noopener">source code</a>.
             @if($FF_IS_ALPHA)<small class="text-danger"><br>{{ __('firefly.is_alpha_warning') }}</small>@endif
             @if($FF_IS_BETA)<small class="text-warning"><br>{{ __('firefly.is_beta_warning') }}</small>@endif
         </span>

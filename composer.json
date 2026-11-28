@@ -1,6 +1,6 @@
 {
-    "name": "grumpydictator/firefly-iii",
-    "description": "Firefly III: a personal finances manager.",
+    "name": "inshadh/finance-module",
+    "description": "Finance Module: double-entry finance management, based on Firefly III.",
     "keywords": [
         "finance",
         "finances",
@@ -35,35 +35,20 @@
         "management"
     ],
     "license": "AGPL-3.0-or-later",
-    "homepage": "https://github.com/firefly-iii/firefly-iii",
+    "homepage": "https://github.com/INSHADH/finance-module",
     "type": "project",
-    "readme": "readme.md",
+    "readme": "README.md",
     "authors": [
         {
             "name": "James Cole",
-            "email": "james@firefly-iii.org",
-            "homepage": "https://github.com/firefly-iii",
-            "role": "Developer"
+            "role": "Original author (Firefly III)"
         }
     ],
     "support": {
-        "email": "james@firefly-iii.org",
-        "issues": "https://github.com/firefly-iii/firefly-iii/issues",
-        "forum": "https://gitter.im/firefly-iii/firefly-iii",
-        "wiki": "https://github.com/firefly-iii/help/wiki",
-        "source": "https://github.com/firefly-iii/firefly-iii",
-        "docs": "https://docs.firefly-iii.org/"
+        "issues": "https://github.com/INSHADH/finance-module/issues",
+        "source": "https://github.com/INSHADH/finance-module",
+        "docs": "https://github.com/INSHADH/finance-module/tree/main/docs"
     },
-    "funding": [
-        {
-            "type": "patreon",
-            "url": "https://www.patreon.com/JC5"
-        },
-        {
-            "type": "github",
-            "url": "https://github.com/sponsors/JC5"
-        }
-    ],
     "require": {
         "php": ">=8.5",
         "ext-bcmath": "*",

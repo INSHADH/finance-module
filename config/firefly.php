@@ -116,7 +116,7 @@ return [
     'custom_logout_url'                        => env_default_when_empty(env('CUSTOM_LOGOUT_URL'), ''),
 
     // static config (cannot be changed by user)
-    'update_endpoint'                          => 'https://version.firefly-iii.org/index.json',
+    'update_endpoint'                          => env('UPDATE_ENDPOINT', ''),
     'update_minimum_age'                       => 7,
 
     // system preference keys.

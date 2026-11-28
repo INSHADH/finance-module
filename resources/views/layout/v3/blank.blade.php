@@ -11,7 +11,7 @@
     <!--
     (BLANK)
     If the base href URL begins with "http://" but you are sure it should start with "https://",
-    please visit the following page: https://bit.ly/FF3-broken-base-href
+    please visit the following page: https://github.com/INSHADH/finance-module/tree/main/docs
     -->
     <base href="{{ route('index', null, true) }}/">
     <title>@yield('status') - {{ $title ?? 'Finance Module'  }}</title>

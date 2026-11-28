@@ -75,8 +75,6 @@ final class ConfigurationController extends Controller
     }
 
     /**
-     * This endpoint is documented at:
-     * https://api-docs.firefly-iii.org/?urls.primaryName=2.0.0%20(v1)#/configuration/getSingleConfiguration
      */
     public function show(string $configKey): JsonResponse
     {
@@ -112,8 +110,6 @@ final class ConfigurationController extends Controller
     }
 
     /**
-     * This endpoint is documented at:
-     * https://api-docs.firefly-iii.org/?urls.primaryName=2.0.0%20(v1)#/configuration/setConfiguration
      *
      * Update the configuration.
      *

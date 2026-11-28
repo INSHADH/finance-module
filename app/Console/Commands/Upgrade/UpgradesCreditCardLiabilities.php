@@ -72,7 +72,7 @@ class UpgradesCreditCardLiabilities extends Command
         }
         if ($accounts->count() > 0) {
             $this->friendlyWarning(
-                'Credit card liability types are no longer supported and have been converted to generic debts. See: https://bit.ly/FF3-credit-cards'
+                'Credit card liability types are no longer supported and have been converted to generic debts. See: https://github.com/INSHADH/finance-module/tree/main/docs'
             );
         }
         $this->markAsExecuted();

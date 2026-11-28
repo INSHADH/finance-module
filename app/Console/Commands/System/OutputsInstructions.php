@@ -77,11 +77,10 @@ class OutputsInstructions extends Command
         }
     }
 
-    private function donationText(): void
+    private function sourceText(): void
     {
-        $this->boxed('Did you know you can support the development of Finance Module?');
-        $this->boxed('You can donate in many ways, like GitHub Sponsors or Patreon.');
-        $this->boxed('For more information, please visit https://bit.ly/donate-to-Finance Module');
+        $this->boxed('Finance Module is based on Firefly III and licensed under the AGPL-3.0.');
+        $this->boxed('Source code: https://github.com/INSHADH/finance-module');
     }
 
     /**
@@ -123,7 +122,7 @@ class OutputsInstructions extends Command
             $this->boxedInfo('There are no extra installation instructions.');
             $this->boxed('Finance Module should be ready for use.');
             $this->boxed('');
-            $this->donationText();
+            $this->sourceText();
             $this->boxed('');
             $this->showLine();
 
@@ -133,7 +132,7 @@ class OutputsInstructions extends Command
         $this->boxed(sprintf('Thank you for installing Finance Module, %s%s!', $prefix, $version));
         $this->boxedInfo($text);
         $this->boxed('');
-        $this->donationText();
+        $this->sourceText();
         $this->boxed('');
         $this->showLine();
     }
@@ -259,7 +258,7 @@ class OutputsInstructions extends Command
             $this->boxedInfo('There are no extra upgrade instructions.');
             $this->boxed('Finance Module should be ready for use.');
             $this->boxed('');
-            $this->donationText();
+            $this->sourceText();
             $this->boxed('');
             $this->showLine();
 
@@ -269,7 +268,7 @@ class OutputsInstructions extends Command
         $this->boxed(sprintf('Thank you for updating to Finance Module, %s%s!', $prefix, $version));
         $this->boxedInfo($text);
         $this->boxed('');
-        $this->donationText();
+        $this->sourceText();
         $this->boxed('');
         $this->showLine();
     }

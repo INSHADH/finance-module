@@ -63,8 +63,6 @@ final class ListController extends Controller
     }
 
     /**
-     * This endpoint is documented at:
-     * https://api-docs.firefly-iii.org/?urls.primaryName=2.0.0%20(v1)#/links/listTransactionByLinkType
      */
     public function transactions(Request $request, LinkType $linkType): JsonResponse
     {
