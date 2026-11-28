@@ -62,7 +62,7 @@ class RuleForm
 
         // get all currencies:
         $list             = $groupRepos->get();
-        $array            = [0 => (string) trans('firefly.none_in_select_list')];
+        $array            = [0 => (string) trans('finsphere.none_in_select_list')];
 
         /** @var RuleGroup $group */
         foreach ($list as $group) {

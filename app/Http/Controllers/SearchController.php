@@ -51,7 +51,7 @@ final class SearchController extends Controller
         app('view')->share('showCategory', true);
         $this->middleware(static function ($request, $next) {
             app('view')->share('mainTitleIcon', 'bi-search');
-            app('view')->share('title', (string) trans('firefly.search'));
+            app('view')->share('title', (string) trans('finsphere.search'));
 
             return $next($request);
         });
@@ -92,7 +92,7 @@ final class SearchController extends Controller
         $invalidOperators = $searcher->getInvalidOperators();
         $subTitle         = (string) trans('breadcrumbs.search_result', ['query' => $fullQuery]);
 
-        // overrule the FF3_FROM variable.
+        // overrule the FS_FROM variable.
 
         return view('search.index', [
             'words'            => $words,
@@ -140,7 +140,7 @@ final class SearchController extends Controller
         $url        = route('search.index').'?'.http_build_query($parameters);
         $groups->setPath($url);
 
-        ViewFacade::share('FF3_FROM', $from);
+        ViewFacade::share('FS_FROM', $from);
 
         try {
             $html = view('search.search', ['groups' => $groups, 'hasPages' => $hasPages, 'searchTime' => $searchTime])->render();

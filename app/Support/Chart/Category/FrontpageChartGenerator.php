@@ -133,7 +133,7 @@ class FrontpageChartGenerator
         foreach ($noCatExp as $currency) {
             $this->addCurrency($currency);
             $tempData[] = [
-                'name'        => trans('firefly.no_category'),
+                'name'        => trans('finsphere.no_category'),
                 'sum'         => $currency['sum'],
                 'sum_float'   => round((float) $currency['sum'], $currency['currency_decimal_places'] ?? 2), // intentional float
                 'currency_id' => (int) $currency['currency_id'],
@@ -154,7 +154,7 @@ class FrontpageChartGenerator
         foreach ($this->currencies as $currencyId => $currency) {
             $key          = sprintf('spent-%d', $currencyId);
             $return[$key] = [
-                'label'           => sprintf('%s (%s)', (string) trans('firefly.spent'), $currency['currency_name']),
+                'label'           => sprintf('%s (%s)', (string) trans('finsphere.spent'), $currency['currency_name']),
                 'type'            => 'bar',
                 'currency_symbol' => $currency['currency_symbol'],
                 'entries'         => $names,

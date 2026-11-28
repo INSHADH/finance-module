@@ -233,7 +233,7 @@ if (!function_exists('journal_object_amount')) {
 if (!function_exists('journal_link_translation')) {
     function journal_link_translation(string $direction, string $original): string
     {
-        $key         = sprintf('firefly.%s_%s', $original, $direction);
+        $key         = sprintf('finsphere.%s_%s', $original, $direction);
         $translation = (string) trans($key);
         if ($key === $translation) {
             return $original;
@@ -247,9 +247,9 @@ if (!function_exists('all_journal_triggers')) {
     function all_journal_triggers(): array
     {
         return [
-            'store-journal'     => (string) trans('firefly.rule_trigger_store_journal'),
-            'update-journal'    => (string) trans('firefly.rule_trigger_update_journal'),
-            'manual-activation' => (string) trans('firefly.rule_trigger_manual'),
+            'store-journal'     => (string) trans('finsphere.rule_trigger_store_journal'),
+            'update-journal'    => (string) trans('finsphere.rule_trigger_update_journal'),
+            'manual-activation' => (string) trans('finsphere.rule_trigger_manual'),
         ];
     }
 }
@@ -258,10 +258,10 @@ if (!function_exists('all_rule_actions')) {
     function all_rule_actions(): array
     {
         // array of valid values for actions
-        $ruleActions     = array_keys(config('firefly.rule-actions'));
+        $ruleActions     = array_keys(config('finsphere.rule-actions'));
         $possibleActions = [];
         foreach ($ruleActions as $key) {
-            $possibleActions[$key] = (string) trans('firefly.rule_action_'.$key.'_choice');
+            $possibleActions[$key] = (string) trans('finsphere.rule_action_'.$key.'_choice');
         }
         unset($ruleActions);
         asort($possibleActions);
@@ -274,9 +274,9 @@ if (!function_exists('all_journal_triggers')) {
     function all_journal_triggers(): array
     {
         return [
-            'store-journal'     => (string) trans('firefly.rule_trigger_store_journal'),
-            'update-journal'    => (string) trans('firefly.rule_trigger_update_journal'),
-            'manual-activation' => (string) trans('firefly.rule_trigger_manual'),
+            'store-journal'     => (string) trans('finsphere.rule_trigger_store_journal'),
+            'update-journal'    => (string) trans('finsphere.rule_trigger_update_journal'),
+            'manual-activation' => (string) trans('finsphere.rule_trigger_manual'),
         ];
     }
 }

@@ -1,10 +1,10 @@
 <table class="table table-valign-middle table-sm table-hover sortable">
     <thead>
     <tr>
-        <th data-defaultsign="az">{{ __('firefly.currency') }}</th>
-        <th data-defaultsign="_19">{{ __('firefly.money_flowing_in')}}</th>
-        <th data-defaultsign="_19">{{ __('firefly.money_flowing_out') }}</th>
-        <th data-defaultsign="_19">{{ __('firefly.difference') }}</th>
+        <th data-defaultsign="az">{{ __('finsphere.currency') }}</th>
+        <th data-defaultsign="_19">{{ __('finsphere.money_flowing_in')}}</th>
+        <th data-defaultsign="_19">{{ __('finsphere.money_flowing_out') }}</th>
+        <th data-defaultsign="_19">{{ __('finsphere.difference') }}</th>
     </tr>
     </thead>
     <tbody>

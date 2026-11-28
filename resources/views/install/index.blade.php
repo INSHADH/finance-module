@@ -9,7 +9,7 @@
                     <div class="col-lg-12">
                         <div id="status-box" class="p-3 install-box-border">
                             <div class="spinner-border spinner-border-sm" role="status">
-                                <span class="visually-hidden">{{ __('firefly.thinking') }}</span>
+                                <span class="visually-hidden">{{ __('finsphere.thinking') }}</span>
                             </div>
                         </div>
                     </div>
@@ -26,5 +26,5 @@
     var runCommandUrl = '{{ route('installer.runCommand') }}';
     var homeUrl = '{{ route('flush') }}';
 </script>
-<script type="text/javascript" src="v1/js/ff/install/index.js" nonce="{{ $JS_NONCE }}"></script>
+<script type="text/javascript" src="v1/js/fs/install/index.js" nonce="{{ $JS_NONCE }}"></script>
 @endsection

@@ -73,7 +73,7 @@ final class BillController extends Controller
          */
         foreach ($paid as $info) {
             $amount            = $info['sum'];
-            $label             = (string) trans('firefly.paid_in_currency', ['currency' => $info['name']]);
+            $label             = (string) trans('finsphere.paid_in_currency', ['currency' => $info['name']]);
             $chartData[$label] = ['amount' => $amount, 'currency_symbol' => $info['symbol'], 'currency_code' => $info['code']];
         }
 
@@ -82,7 +82,7 @@ final class BillController extends Controller
          */
         foreach ($unpaid as $info) {
             $amount            = $info['sum'];
-            $label             = (string) trans('firefly.unpaid_in_currency', ['currency' => $info['name']]);
+            $label             = (string) trans('finsphere.unpaid_in_currency', ['currency' => $info['name']]);
             $chartData[$label] = ['amount' => $amount, 'currency_symbol' => $info['symbol'], 'currency_code' => $info['code']];
         }
 
@@ -131,21 +131,21 @@ final class BillController extends Controller
         $chartData  = [
             [
                 'type'            => 'line',
-                'label'           => (string) trans('firefly.min-amount'),
+                'label'           => (string) trans('finsphere.min-amount'),
                 'currency_symbol' => $currency->symbol,
                 'currency_code'   => $currency->code,
                 'entries'         => [],
             ],
             [
                 'type'            => 'line',
-                'label'           => (string) trans('firefly.max-amount'),
+                'label'           => (string) trans('finsphere.max-amount'),
                 'currency_symbol' => $currency->symbol,
                 'currency_code'   => $currency->code,
                 'entries'         => [],
             ],
             [
                 'type'            => 'bar',
-                'label'           => (string) trans('firefly.journal-amount'),
+                'label'           => (string) trans('finsphere.journal-amount'),
                 'currency_symbol' => $currency->symbol,
                 'currency_code'   => $currency->code,
                 'entries'         => [],

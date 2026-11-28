@@ -13,7 +13,7 @@
                             :aria-controls="'split-'+index+'-pane'"
                             aria-selected="true">
                         <template x-if="'' === transaction.description">
-                            <span>{{ __('firefly.single_split') }} #<span x-text="index+1"></span></span>
+                            <span>{{ __('finsphere.single_split') }} #<span x-text="index+1"></span></span>
                         </template>
                         <template x-if="'' !== transaction.description">
                             <span x-text="transaction.description"></span>
@@ -26,7 +26,7 @@
             </li>
             <li class="nav-item">
                 <a class="nav-link disabled" aria-disabled="true">
-                    {{ __('firefly.total') }}:
+                    {{ __('finsphere.total') }}:
                     <span x-text="parseTotalAmount()"></span>
                 </a>
             </li>

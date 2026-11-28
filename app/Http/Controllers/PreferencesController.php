@@ -62,7 +62,7 @@ final class PreferencesController extends Controller
         parent::__construct();
 
         $this->middleware(static function ($request, $next) {
-            app('view')->share('title', (string) trans('firefly.preferences'));
+            app('view')->share('title', (string) trans('finsphere.preferences'));
             app('view')->share('mainTitleIcon', 'bi-gear-wide-connected');
 
             return $next($request);
@@ -86,7 +86,7 @@ final class PreferencesController extends Controller
             AccountTypeEnum::DEBT->value,
             AccountTypeEnum::MORTGAGE->value,
         ]);
-        $isDocker                       = config('firefly.is_docker');
+        $isDocker                       = config('finsphere.is_docker');
         $groupedAccounts                = [];
 
         /** @var Account $account */
@@ -101,7 +101,7 @@ final class PreferencesController extends Controller
             if ('opt_group_' === $role) {
                 $role = 'opt_group_defaultAsset';
             }
-            $groupedAccounts[(string) trans(sprintf('firefly.%s', $role))][$account->id] = $account->name;
+            $groupedAccounts[(string) trans(sprintf('finsphere.%s', $role))][$account->id] = $account->name;
         }
         ksort($groupedAccounts);
 
@@ -114,8 +114,8 @@ final class PreferencesController extends Controller
             $frontpageAccounts = $accountIds;
         }
         $language                       = Steam::getLanguage();
-        $languages                      = config('firefly.languages');
-        $locale                         = Preferences::get('locale', config('firefly.default_locale', 'equal'))->data;
+        $languages                      = config('finsphere.languages');
+        $locale                         = Preferences::get('locale', config('finsphere.default_locale', 'equal'))->data;
         $listPageSize                   = Preferences::get('listPageSize', 50)->data;
         $darkMode                       = Preferences::get('darkMode', 'browser')->data;
         $customFiscalYear               = Preferences::get('customFiscalYear', 0)->data;
@@ -132,7 +132,7 @@ final class PreferencesController extends Controller
         $tjOptionalFields['location']     ??= false;
         $tjOptionalFields['links']        ??= false;
 
-        $availableDarkModes             = config('firefly.available_dark_modes');
+        $availableDarkModes             = config('finsphere.available_dark_modes');
 
         // notifications settings
         $slackUrl                       = Preferences::getEncrypted('slack_webhook_url', '')->data;
@@ -174,7 +174,7 @@ final class PreferencesController extends Controller
             Log::error($e->getMessage());
             $locales = [];
         }
-        $locales                        = ['equal' => (string) trans('firefly.equal_to_language')] + $locales;
+        $locales                        = ['equal' => (string) trans('finsphere.equal_to_language')] + $locales;
         // an important fallback is that the frontPageAccount array gets refilled automatically
         // when it turns up empty.
         if (0 === count($frontpageAccounts)) {
@@ -194,7 +194,7 @@ final class PreferencesController extends Controller
             $ntfyPass          = '';
         }
 
-        $mapEnabled                     = true === AppConfiguration::get('enable_external_map', config('firefly.enable_external_map', false))->data;
+        $mapEnabled                     = true === AppConfiguration::get('enable_external_map', config('finsphere.enable_external_map', false))->data;
 
         return view('preferences.index', [
             'anonymous'          => $anonymous,
@@ -323,7 +323,7 @@ final class PreferencesController extends Controller
         /** @var Preference $currentLang */
         $currentLang       = Preferences::get('language', 'en_US');
         $lang              = $request->input('language');
-        if (array_key_exists($lang, config('firefly.languages'))) {
+        if (array_key_exists($lang, config('finsphere.languages'))) {
             Preferences::set('language', $lang);
         }
         if ($currentLang->data !== $lang) {
@@ -358,7 +358,7 @@ final class PreferencesController extends Controller
 
         // dark mode
         $darkMode          = $request->input('darkMode') ?? 'browser';
-        if (in_array($darkMode, config('firefly.available_dark_modes'), true)) {
+        if (in_array($darkMode, config('finsphere.available_dark_modes'), true)) {
             Preferences::set('darkMode', $darkMode);
         }
 
@@ -367,7 +367,7 @@ final class PreferencesController extends Controller
         Preferences::set('anonymous', $anonymous);
 
         // save and continue
-        session()->flash('success', (string) trans('firefly.saved_preferences'));
+        session()->flash('success', (string) trans('finsphere.saved_preferences'));
         Preferences::mark();
         Log::debug('Done saving settings.');
 
@@ -380,14 +380,14 @@ final class PreferencesController extends Controller
         $channel = $all['channel'] ?? '';
 
         if (true === auth()->user()->hasRole('demo')) {
-            session()->flash('error', (string) trans('firefly.not_available_demo_user'));
+            session()->flash('error', (string) trans('finsphere.not_available_demo_user'));
 
             return redirect(route('preferences.index'));
         }
 
         switch ($channel) {
             default:
-                session()->flash('error', (string) trans('firefly.notification_test_failed', ['channel' => $channel]));
+                session()->flash('error', (string) trans('finsphere.notification_test_failed', ['channel' => $channel]));
 
                 break;
 
@@ -399,7 +399,7 @@ final class PreferencesController extends Controller
                 $user = auth()->user();
                 Log::debug(sprintf('Now in testNotification("%s") controller.', $channel));
                 event(new UserTestsNotificationChannel($channel, $user));
-                session()->flash('success', (string) trans('firefly.notification_test_executed', ['channel' => $channel]));
+                session()->flash('success', (string) trans('finsphere.notification_test_executed', ['channel' => $channel]));
         }
 
         return '';

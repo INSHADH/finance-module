@@ -34,7 +34,7 @@ return [
     'admin_test_body'                            => 'This is a test message from your Finance Module instance. It was sent to :email.',
     'admin_test_message'                         => 'This is a test message from your Finance Module instance over channel ":channel".',
     'admin_test_link'                            => 'The following link should point to your Finance Module installation. It should be correctly adorned with "http" or "https". If not, please set your `APP_URL` environment variable: [:link](:link)',
-    'firefly_iii_url'                            => 'Finance Module',
+    'finsphere_url'                            => 'Finance Module',
 
     // invite
     'invitation_created_subject'                 => 'An invitation has been created',
@@ -79,7 +79,7 @@ return [
     'registered_pw'                              => 'If you have forgotten your password already, please reset it using [the password reset tool](:address/password/reset).',
     'registered_help'                            => 'There is a help-icon in the top right corner of each page. If you need help, click it!',
     'registered_closing'                         => 'Enjoy!',
-    'registered_firefly_iii_link'                => 'Finance Module:',
+    'registered_finsphere_link'                => 'Finance Module:',
     'registered_pw_reset_link'                   => 'Password reset:',
     'registered_doc_link'                        => 'Documentation:',
 

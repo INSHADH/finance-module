@@ -4,7 +4,7 @@
         <div class="col-lg-6 col-md-6 col-sm-12 col-xs-12">
             <div class="card mb-2">
                 <div class="card-header">
-                    <h3 class="card-title">{{ __('firefly.meta_data') }}</h3>
+                    <h3 class="card-title">{{ __('finsphere.meta_data') }}</h3>
 
 
                     <div class="box-tools text-end">
@@ -13,8 +13,8 @@
                                 <span class="bi bi-list"></span>
                             </button>
                             <ul class="dropdown-menu" aria-labelledby="card_header_meta">
-                                <li><a class="dropdown-item" href="{{ route('tags.edit',$tag->id) }}?_from={{ urlencode($FF3_FROM) }}"><span class="bi bi-pencil"></span> {{ trans('firefly.edit_tag',['tag' => $tag->tag]) }}</a></li>
-                                <li><a class="dropdown-item" href="{{ route('tags.delete',$tag->id) }}?_from={{ urlencode($FF3_FROM) }}"><span class="bi bi-trash"></span> {{ trans('firefly.delete_tag',['tag' => $tag->tag]) }}</a></li>
+                                <li><a class="dropdown-item" href="{{ route('tags.edit',$tag->id) }}?_from={{ urlencode($FS_FROM) }}"><span class="bi bi-pencil"></span> {{ trans('finsphere.edit_tag',['tag' => $tag->tag]) }}</a></li>
+                                <li><a class="dropdown-item" href="{{ route('tags.delete',$tag->id) }}?_from={{ urlencode($FS_FROM) }}"><span class="bi bi-trash"></span> {{ trans('finsphere.delete_tag',['tag' => $tag->tag]) }}</a></li>
                             </ul>
                         </div>
                     </div>
@@ -163,13 +163,13 @@
                 </div>
                 <div class="card-footer">
                     <div class="btn-group btn-group-sm">
-                        <a href="{{ route('tags.edit',$tag->id) }}?_from={{ urlencode($FF3_FROM) }}" class="btn btn-outline-secondary"><span
+                        <a href="{{ route('tags.edit',$tag->id) }}?_from={{ urlencode($FS_FROM) }}" class="btn btn-outline-secondary"><span
                                 class="bi bi-pencil"></span></a>
-                        <a href="{{ route('tags.delete',$tag->id) }}?_from={{ urlencode($FF3_FROM) }}" class="btn btn-danger"><span
+                        <a href="{{ route('tags.delete',$tag->id) }}?_from={{ urlencode($FS_FROM) }}" class="btn btn-danger"><span
                                 class="bi bi-trash"></span></a>
                     </div>
                     <p class="text-muted">
-                        <small>{{ __('firefly.sums_apply_to_range') }}</small>
+                        <small>{{ __('finsphere.sums_apply_to_range') }}</small>
                     </p>
                 </div>
             </div>
@@ -177,15 +177,15 @@
         <div class="col-lg-6 col-md-6 col-sm-12 col-xs-12">
             <div class="card mb-2">
                 <div class="card-header">
-                    <h3 class="card-title">{{ __('firefly.location') }}</h3>
+                    <h3 class="card-title">{{ __('finsphere.location') }}</h3>
                     <div class="box-tools text-end">
                         <div class="btn-group">
                             <button class="btn btn-sm btn-outline-secondary dropdown-toggle" type="button" id="card_header_meta" data-bs-toggle="dropdown" aria-expanded="false">
                                 <span class="bi bi-list"></span>
                             </button>
                             <ul class="dropdown-menu" aria-labelledby="card_header_meta">
-                                <li><a class="dropdown-item" href="{{ route('tags.edit',$tag->id) }}?_from={{ urlencode($FF3_FROM) }}"><span class="bi bi-pencil"></span> {{ trans('firefly.edit_tag',['tag' => $tag->tag]) }}</a></li>
-                                <li><a class="dropdown-item" href="{{ route('tags.delete',$tag->id) }}?_from={{ urlencode($FF3_FROM) }}"><span class="bi bi-trash"></span> {{ trans('firefly.delete_tag',['tag' => $tag->tag]) }}</a></li>
+                                <li><a class="dropdown-item" href="{{ route('tags.edit',$tag->id) }}?_from={{ urlencode($FS_FROM) }}"><span class="bi bi-pencil"></span> {{ trans('finsphere.edit_tag',['tag' => $tag->tag]) }}</a></li>
+                                <li><a class="dropdown-item" href="{{ route('tags.delete',$tag->id) }}?_from={{ urlencode($FS_FROM) }}"><span class="bi bi-trash"></span> {{ trans('finsphere.delete_tag',['tag' => $tag->tag]) }}</a></li>
                             </ul>
                         </div>
                     </div>
@@ -194,7 +194,7 @@
                     @if($location)
                         <div id="location_map" class="map-size"></div>
                     @else
-                        <p>{{ __('firefly.no_location_set') }}</p>
+                        <p>{{ __('finsphere.no_location_set') }}</p>
                     @endif
                 </div>
             </div>
@@ -206,7 +206,7 @@
                 <div class="card mb-2">
                     <div class="card-header">
                         <h3 class="card-title">
-                            {{ __('firefly.attachments') }}
+                            {{ __('finsphere.attachments') }}
                         </h3>
                     </div>
                     <div class="card-body p-0">
@@ -221,7 +221,7 @@
         <div class="row">
             <div class="offset-lg-10 col-lg-2 offset-md-10 col-md-2 col-sm-12 col-xs-12">
                 <p class="small text-center"><a
-                        href="{{ route('tags.show',[$tag->id,'all']) }}">{{ __('firefly.showEverything') }}</a></p>
+                        href="{{ route('tags.show',[$tag->id,'all']) }}">{{ __('finsphere.showEverything') }}</a></p>
             </div>
         </div>
     @endif
@@ -229,7 +229,7 @@
         <div class="@if(count($periods) > 0) col-lg-10 col-md-10 col-sm-12 col-xs-12 @else col-lg-12 col-md-12 col-sm-12 col-xs-12 @endif">
             <div class="card mb-2">
                 <div class="card-header">
-                    <h3 class="card-title">{{ __('firefly.transactions') }}</h3>
+                    <h3 class="card-title">{{ __('finsphere.transactions') }}</h3>
 
 
                     <div class="box-tools text-end">
@@ -238,8 +238,8 @@
                                 <span class="bi bi-list"></span>
                             </button>
                             <ul class="dropdown-menu" aria-labelledby="card_header_meta">
-                                <li><a class="dropdown-item" href="{{ route('tags.edit',$tag->id) }}?_from={{ urlencode($FF3_FROM) }}"><span class="bi bi-pencil"></span> {{ trans('firefly.edit_tag',['tag' => $tag->tag]) }}</a></li>
-                                <li><a class="dropdown-item" href="{{ route('tags.delete',$tag->id) }}?_from={{ urlencode($FF3_FROM) }}"><span class="bi bi-trash"></span> {{ trans('firefly.delete_tag',['tag' => $tag->tag]) }}</a></li>
+                                <li><a class="dropdown-item" href="{{ route('tags.edit',$tag->id) }}?_from={{ urlencode($FS_FROM) }}"><span class="bi bi-pencil"></span> {{ trans('finsphere.edit_tag',['tag' => $tag->tag]) }}</a></li>
+                                <li><a class="dropdown-item" href="{{ route('tags.delete',$tag->id) }}?_from={{ urlencode($FS_FROM) }}"><span class="bi bi-trash"></span> {{ trans('finsphere.delete_tag',['tag' => $tag->tag]) }}</a></li>
                             </ul>
                         </div>
                     </div>
@@ -250,14 +250,14 @@
                         <p>
                             <span class="bi bi-calendar"></span>
                             <a href="{{ route('tags.show', [$tag->id,'all']) }}">
-                                {{ __('firefly.show_all_no_filter') }}
+                                {{ __('finsphere.show_all_no_filter') }}
                             </a>
                         </p>
                     @else
                         <p>
                             <span class="bi bi-calendar"></span>
                             <a href="{{ route('tags.show', [$tag->id]) }}">
-                                {{ __('firefly.show_the_current_period_and_overview') }}
+                                {{ __('finsphere.show_the_current_period_and_overview') }}
                             </a>
                         </p>
                     @endif
@@ -273,7 +273,7 @@
     @if(count($periods) > 0)
         <div class="row">
             <div class="offset-lg-10 col-lg-2 offset-md-10 col-md-2 col-sm-12 col-xs-12">
-                <p class="small text-center"><a href="{{ route('tags.show',[$tag->id]) }}">{{ __('firefly.showEverything') }}</a>
+                <p class="small text-center"><a href="{{ route('tags.show',[$tag->id]) }}">{{ __('finsphere.showEverything') }}</a>
                 </p>
             </div>
         </div>
@@ -281,7 +281,7 @@
 
 @endsection
 @section('styles')
-    <link rel="stylesheet" href="v1/lib/leaflet/leaflet.css?v={{ $FF_BUILD_TIME }}"/>
+    <link rel="stylesheet" href="v1/lib/leaflet/leaflet.css?v={{ $FS_BUILD_TIME }}"/>
 @endsection
 @section('scripts')
     @vite(['js/pages/generic.js'])
@@ -293,6 +293,6 @@
             var zoomLevel = {{ $location->zoom_level ?? "6" }};
         @endif
     </script>
-    <script src="v1/lib/leaflet/leaflet.js?v={{ $FF_BUILD_TIME }}" nonce="{{ $JS_NONCE }}"></script>
-     <script src="v1/js/ff/list/groups.js?v={{ $FF_BUILD_TIME }}" nonce="{{ $JS_NONCE }}"></script>
+    <script src="v1/lib/leaflet/leaflet.js?v={{ $FS_BUILD_TIME }}" nonce="{{ $JS_NONCE }}"></script>
+     <script src="v1/js/fs/list/groups.js?v={{ $FS_BUILD_TIME }}" nonce="{{ $JS_NONCE }}"></script>
 @endsection

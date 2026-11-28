@@ -108,7 +108,7 @@ trait AccountServiceTrait
 
         // remove currency_id if necessary.
         $type    = $account->accountType->type;
-        $list    = config('firefly.valid_currency_account_types');
+        $list    = config('finsphere.valid_currency_account_types');
         if (!in_array($type, $list, true)) {
             $pos = array_search('currency_id', $fields, true);
             if (false !== $pos) {
@@ -220,7 +220,7 @@ trait AccountServiceTrait
         // first, assume the amount is positive and go from there:
         // if amount is positive ("I am owed this debt"), source is special account, destination is the liability.
         $sourceId   = null;
-        $sourceName = trans('firefly.liability_credit_description', ['account' => $account->name], $language);
+        $sourceName = trans('finsphere.liability_credit_description', ['account' => $account->name], $language);
         $destId     = $account->id;
         $destName   = null;
         if (-1 === bccomp($openingBalance, '0')) {
@@ -228,7 +228,7 @@ trait AccountServiceTrait
             $sourceId   = $account->id;
             $sourceName = null;
             $destId     = null;
-            $destName   = trans('firefly.liability_credit_description', ['account' => $account->name], $language);
+            $destName   = trans('finsphere.liability_credit_description', ['account' => $account->name], $language);
         }
 
         // amount must be positive for the transaction to work.
@@ -257,7 +257,7 @@ trait AccountServiceTrait
                 'order'            => 0,
                 'amount'           => $amount,
                 'foreign_amount'   => null,
-                'description'      => trans('firefly.liability_credit_description', ['account' => $account->name]),
+                'description'      => trans('finsphere.liability_credit_description', ['account' => $account->name]),
                 'budget_id'        => null,
                 'budget_name'      => null,
                 'category_id'      => null,
@@ -309,13 +309,13 @@ trait AccountServiceTrait
         // amount is positive.
         if (1 === bccomp((string) $amount, '0')) {
             Log::debug(sprintf('Amount is %s, which is positive. Source is a new IB account, destination is #%d', $amount, $account->id));
-            $sourceName = trans('firefly.initial_balance_description', ['account' => $account->name], $language);
+            $sourceName = trans('finsphere.initial_balance_description', ['account' => $account->name], $language);
             $destId     = $account->id;
         }
         // amount is not positive
         if (-1 === bccomp((string) $amount, '0')) {
             Log::debug(sprintf('Amount is %s, which is negative. Destination is a new IB account, source is #%d', $amount, $account->id));
-            $destName = trans('firefly.initial_balance_account', ['account' => $account->name], $language);
+            $destName = trans('finsphere.initial_balance_account', ['account' => $account->name], $language);
             $sourceId = $account->id;
         }
         // amount is 0
@@ -352,7 +352,7 @@ trait AccountServiceTrait
                 'order'            => 0,
                 'amount'           => $amount,
                 'foreign_amount'   => null,
-                'description'      => trans('firefly.initial_balance_description', ['account' => $account->name]),
+                'description'      => trans('finsphere.initial_balance_description', ['account' => $account->name]),
                 'budget_id'        => null,
                 'budget_name'      => null,
                 'category_id'      => null,
@@ -401,13 +401,13 @@ trait AccountServiceTrait
         // amount is positive.
         if (1 === bccomp($openingBalance, '0')) {
             Log::debug(sprintf('Amount is %s, which is positive. Source is a new IB account, destination is #%d', $openingBalance, $account->id));
-            $sourceName = trans('firefly.initial_balance_description', ['account' => $account->name], $language);
+            $sourceName = trans('finsphere.initial_balance_description', ['account' => $account->name], $language);
             $destId     = $account->id;
         }
         // amount is not positive
         if (-1 === bccomp($openingBalance, '0')) {
             Log::debug(sprintf('Amount is %s, which is negative. Destination is a new IB account, source is #%d', $openingBalance, $account->id));
-            $destName = trans('firefly.initial_balance_account', ['account' => $account->name], $language);
+            $destName = trans('finsphere.initial_balance_account', ['account' => $account->name], $language);
             $sourceId = $account->id;
         }
         // amount is 0
@@ -444,7 +444,7 @@ trait AccountServiceTrait
                 'order'            => 0,
                 'amount'           => $amount,
                 'foreign_amount'   => null,
-                'description'      => trans('firefly.initial_balance_description', ['account' => $account->name]),
+                'description'      => trans('finsphere.initial_balance_description', ['account' => $account->name]),
                 'budget_id'        => null,
                 'budget_name'      => null,
                 'category_id'      => null,

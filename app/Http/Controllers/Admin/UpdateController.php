@@ -47,7 +47,7 @@ final class UpdateController extends Controller
     {
         parent::__construct();
         $this->middleware(static function ($request, $next) {
-            app('view')->share('title', (string) trans('firefly.system_settings'));
+            app('view')->share('title', (string) trans('finsphere.system_settings'));
             app('view')->share('mainTitleIcon', 'bi-cpu');
 
             return $next($request);
@@ -62,22 +62,22 @@ final class UpdateController extends Controller
      */
     public function index(): Factory|\Illuminate\Contracts\View\View
     {
-        $subTitle        = (string) trans('firefly.update_check_title');
+        $subTitle        = (string) trans('finsphere.update_check_title');
         $subTitleIcon    = 'bi-star';
         $permission      = AppConfiguration::get('permission_update_check', -1);
         $channel         = AppConfiguration::get('update_channel', 'stable');
         $selected        = $permission->data;
         $channelSelected = $channel->data;
         $options         = [
-            -1 => (string) trans('firefly.updates_ask_me_later'),
-            0  => (string) trans('firefly.updates_do_not_check'),
-            1  => (string) trans('firefly.updates_enable_check'),
+            -1 => (string) trans('finsphere.updates_ask_me_later'),
+            0  => (string) trans('finsphere.updates_do_not_check'),
+            1  => (string) trans('finsphere.updates_enable_check'),
         ];
 
         $channelOptions  = [
-            'stable' => (string) trans('firefly.update_channel_stable'),
-            'beta'   => (string) trans('firefly.update_channel_beta'),
-            'alpha'  => (string) trans('firefly.update_channel_alpha'),
+            'stable' => (string) trans('finsphere.update_channel_stable'),
+            'beta'   => (string) trans('finsphere.update_channel_beta'),
+            'alpha'  => (string) trans('finsphere.update_channel_alpha'),
         ];
 
         return view('settings.update.index', [
@@ -102,7 +102,7 @@ final class UpdateController extends Controller
         AppConfiguration::set('permission_update_check', $checkForUpdates);
         AppConfiguration::set('last_update_check', Carbon::now()->getTimestamp());
         AppConfiguration::set('update_channel', $channel);
-        session()->flash('success', (string) trans('firefly.configuration_updated'));
+        session()->flash('success', (string) trans('finsphere.configuration_updated'));
 
         return redirect(route('settings.update-check'));
     }
@@ -114,19 +114,19 @@ final class UpdateController extends Controller
     {
         $release = $this->getLatestRelease();
         $level   = 'info';
-        $message = trans('firefly.no_new_release_available');
+        $message = trans('finsphere.no_new_release_available');
         if ('' !== $release->getError()) {
             $level   = 'error';
             $message = $release->getError();
         }
         if ($release->isNewVersionAvailable()) {
             // if running develop, slightly different message.
-            if (str_contains(config('firefly.version'), 'develop')) {
-                $message = trans('firefly.update_current_dev_older', ['version' => config('firefly.version'), 'new_version' => $release->getNewVersion()]);
+            if (str_contains(config('finsphere.version'), 'develop')) {
+                $message = trans('finsphere.update_current_dev_older', ['version' => config('finsphere.version'), 'new_version' => $release->getNewVersion()]);
             }
-            if (!str_contains(config('firefly.version'), 'develop')) {
-                $message = trans('firefly.update_new_version_alert', [
-                    'your_version' => config('firefly.version'),
+            if (!str_contains(config('finsphere.version'), 'develop')) {
+                $message = trans('finsphere.update_new_version_alert', [
+                    'your_version' => config('finsphere.version'),
                     'new_version'  => $release->getNewVersion(),
                     'date'         => $release->getPublishedAt()->format('Y-m-d H:i:s'),
                 ]);

@@ -3,7 +3,7 @@
     <div class="row">
         <div class="col-lg-12 col-md-12 col-sm-12">
             <div class="card mb-2">
-                <x-elements.card-header-with-menu :cardTitle="$objectGroup['object_group_title']" :route="route('piggy-banks.create')" :linkTitle="__('firefly.create_new_piggy_bank')" />
+                <x-elements.card-header-with-menu :cardTitle="$objectGroup['object_group_title']" :route="route('piggy-banks.create')" :linkTitle="__('finsphere.create_new_piggy_bank')" />
                 <div class="card-body p-0">
 
 <table class="table table-valign-middle table-hover table-sm piggy-sortable">
@@ -11,14 +11,14 @@
     <tr>
         <th class="w-4">&nbsp;</th>
         <th class="w-4 d-lg-none"></th> {{-- mobile handlers --}}
-        <th class="w-25" style="width:30%;">{{ __('firefly.piggy_bank') }}</th>
-        <th class="w-10 text-end">{{ __('firefly.saved_so_far') }}</th>
+        <th class="w-25" style="width:30%;">{{ __('finsphere.piggy_bank') }}</th>
+        <th class="w-10 text-end">{{ __('finsphere.saved_so_far') }}</th>
         <th class="d-none d-lg-table-cell"></th>
         <th class="d-none d-lg-table-cell"></th>
         <th class="d-none d-lg-table-cell"></th>
-        <th class="w-10 text-end">{{ __('firefly.target_amount') }}</th>
-        <th class="w-10 text-end d-none d-lg-table-cell">{{ __('firefly.left_to_save') }}</th>
-        <th class="w-15 text-end d-none d-xxl-table-cell">{{ __('firefly.suggested_savings_per_month') }}</th>
+        <th class="w-10 text-end">{{ __('finsphere.target_amount') }}</th>
+        <th class="w-10 text-end d-none d-lg-table-cell">{{ __('finsphere.left_to_save') }}</th>
+        <th class="w-15 text-end d-none d-xxl-table-cell">{{ __('finsphere.suggested_savings_per_month') }}</th>
         <th class="w-4">&nbsp;</th>
     </tr>
     </thead>
@@ -86,17 +86,17 @@
         </td>
         <td class="text-end">
             @if(null !== $piggy['target_amount'] && 0 !== $piggy['target_amount'])
-            <span title="{{ __('firefly.target_amount') }}">{!! format_amount_by_symbol($piggy['target_amount'],$piggy['currency_symbol'],$piggy['currency_decimal_places']) !!}</span>
+            <span title="{{ __('finsphere.target_amount') }}">{!! format_amount_by_symbol($piggy['target_amount'],$piggy['currency_symbol'],$piggy['currency_decimal_places']) !!}</span>
             @if($convertToPrimary && $piggy['currency_id'] !== $primaryCurrency->id && null !== $piggy['pc_target_amount'])
-            (<span title="{{ __('firefly.target_amount') }}">{!! format_amount_by_symbol($piggy['pc_target_amount'],$primaryCurrency->symbol, $primaryCurrency->decimal_places)  !!}</span>)
+            (<span title="{{ __('finsphere.target_amount') }}">{!! format_amount_by_symbol($piggy['pc_target_amount'],$primaryCurrency->symbol, $primaryCurrency->decimal_places)  !!}</span>)
             @endif
             @endif
         </td>
         <td class="text-end d-none d-lg-table-cell">
             @if($piggy['left_to_save'] > 0)
-            <span title="{{ __('firefly.left_to_save') }}">{!! format_amount_by_symbol($piggy['left_to_save'],$piggy['currency_symbol'],$piggy['currency_decimal_places']) !!}</span>
+            <span title="{{ __('finsphere.left_to_save') }}">{!! format_amount_by_symbol($piggy['left_to_save'],$piggy['currency_symbol'],$piggy['currency_decimal_places']) !!}</span>
                 @if($convertToPrimary && $piggy['currency_id'] !== $primaryCurrency->id && null !== $piggy['pc_left_to_save'])
-            (<span title="{{ __('firefly.left_to_save') }}">{!! format_amount_by_symbol($piggy['pc_left_to_save'], $primaryCurrency->symbol,$primaryCurrency->decimal_places) !!}</span>)
+            (<span title="{{ __('finsphere.left_to_save') }}">{!! format_amount_by_symbol($piggy['pc_left_to_save'], $primaryCurrency->symbol,$primaryCurrency->decimal_places) !!}</span>)
             @endif
             @endif
         </td>
@@ -111,11 +111,11 @@
         <td class="text-end">
             <div class="dropdown">
                 <button class="btn btn-sm btn-outline-secondary dropdown-toggle" type="button" data-bs-toggle="dropdown" aria-expanded="false">
-                    {{__('firefly.actions')}}
+                    {{__('finsphere.actions')}}
                 </button>
                 <ul class="dropdown-menu">
-                    <li><a class="dropdown-item" href="{{ route('piggy-banks.edit', $piggy['id']) }}?_from={{ urlencode($FF3_FROM) }}"><span class="bi bi-pencil"></span> {{ __('firefly.edit') }}</a></li>
-                    <li><a class="dropdown-item text-danger" href="{{ route('piggy-banks.delete', $piggy['id']) }}?_from={{ urlencode($FF3_FROM) }}"><span class="bi bi-trash"></span> {{ __('firefly.delete') }}</a></li>
+                    <li><a class="dropdown-item" href="{{ route('piggy-banks.edit', $piggy['id']) }}?_from={{ urlencode($FS_FROM) }}"><span class="bi bi-pencil"></span> {{ __('finsphere.edit') }}</a></li>
+                    <li><a class="dropdown-item text-danger" href="{{ route('piggy-banks.delete', $piggy['id']) }}?_from={{ urlencode($FS_FROM) }}"><span class="bi bi-trash"></span> {{ __('finsphere.delete') }}</a></li>
                 </ul>
             </div>
         </td>
@@ -156,7 +156,7 @@
     @endif
 </table>
                 </div>
-                <x-elements.card-footer-with-menu :route="route('piggy-banks.create')" :linkTitle="__('firefly.create_new_piggy_bank')" />
+                <x-elements.card-footer-with-menu :route="route('piggy-banks.create')" :linkTitle="__('finsphere.create_new_piggy_bank')" />
             </div>
         </div>
     </div>

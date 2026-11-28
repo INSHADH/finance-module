@@ -48,7 +48,7 @@ final class DeleteController extends Controller
         parent::__construct();
 
         $this->middleware(function ($request, $next) {
-            app('view')->share('title', (string) trans('firefly.rules'));
+            app('view')->share('title', (string) trans('finsphere.rules'));
             app('view')->share('mainTitleIcon', 'bi-shuffle');
 
             $this->ruleRepos = app(RuleRepositoryInterface::class);
@@ -64,7 +64,7 @@ final class DeleteController extends Controller
      */
     public function delete(Rule $rule): Factory|\Illuminate\Contracts\View\View
     {
-        $subTitle = (string) trans('firefly.delete_rule', ['title' => $rule->title]);
+        $subTitle = (string) trans('finsphere.delete_rule', ['title' => $rule->title]);
 
         // put previous url in session
         $this->rememberPreviousUrl('rules.delete.url');
@@ -80,7 +80,7 @@ final class DeleteController extends Controller
         $title = $rule->title;
         $this->ruleRepos->destroy($rule);
 
-        session()->flash('success', (string) trans('firefly.deleted_rule', ['title' => $title]));
+        session()->flash('success', (string) trans('finsphere.deleted_rule', ['title' => $title]));
         Preferences::mark();
 
         return redirect($this->getPreviousUrl('rules.delete.url'));

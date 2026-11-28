@@ -68,7 +68,7 @@ class MailError extends Job implements ShouldQueue
      */
     public function handle(): void
     {
-        $email            = (string) config('firefly.site_owner');
+        $email            = (string) config('finsphere.site_owner');
         $args             = $this->exception;
         $args['loggedIn'] = $this->userData['id'] > 0;
         $args['user']     = $this->userData;

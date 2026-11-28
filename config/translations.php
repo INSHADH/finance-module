@@ -60,7 +60,7 @@ return [
                 'bad_type_source',
                 'bad_type_destination',
             ],
-            'firefly'    => [
+            'finsphere'    => [
 
                 // link types
                 'Paid_name',
@@ -234,7 +234,7 @@ return [
             ],
         ],
         'v1' => [
-            'firefly' => [
+            'finsphere' => [
                 'explain_pats',
                 'profile_oauth_clients_explain',
                 'regenerate_secret',
@@ -440,7 +440,7 @@ return [
         ],
     ],
 
-    // TODO duplicate with firefly.php
+    // TODO duplicate with finsphere.php
     'languages' => [
         // currently enabled languages
         'af_ZA',

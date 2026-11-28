@@ -5,7 +5,7 @@
     @if(count($periods) > 0)
         <div class="row">
             <div class="offset-lg-10 col-lg-2 offset-md-9 col-md-3 col-sm-12 col-xs-12">
-                <p class="small text-center"><a href="{{ route('categories.no-category.all') }}">{{ __('firefly.showEverything') }}</a></p>
+                <p class="small text-center"><a href="{{ route('categories.no-category.all') }}">{{ __('finsphere.showEverything') }}</a></p>
             </div>
         </div>
     @endif
@@ -22,13 +22,13 @@
                         <x-lists.groups-large :groups="$groups" />
                         <p>
                             <span class="bi bi-calendar"></span>
-                            <a href="{{ route('categories.no-category.all') }}">{{ __('firefly.show_all_no_filter') }}</a>
+                            <a href="{{ route('categories.no-category.all') }}">{{ __('finsphere.show_all_no_filter') }}</a>
                         </p>
                     @else
                         <x-lists.groups-large :groups="$groups" />
                         <p>
                             <span class="bi bi-calendar"></span>
-                            <a href="{{ route('categories.no-category') }}">{{ __('firefly.show_the_current_period_and_overview') }}</a>
+                            <a href="{{ route('categories.no-category') }}">{{ __('finsphere.show_the_current_period_and_overview') }}</a>
                         </p>
                     @endif
                 </div>
@@ -47,7 +47,7 @@
     @if(count($periods) > 0)
         <div class="row">
             <div class="offset-lg-10 col-lg-2 offset-md-9 col-md-3 col-sm-12 col-xs-12">
-                <p class="small text-center"><a href="{{ route('categories.no-category',['all']) }}">{{ __('firefly.showEverything') }}</a></p>
+                <p class="small text-center"><a href="{{ route('categories.no-category',['all']) }}">{{ __('finsphere.showEverything') }}</a></p>
             </div>
         </div>
     @endif
@@ -56,5 +56,5 @@
 @section('scripts')
     @vite(['js/pages/generic.js'])
     {{-- required for groups.twig --}}
-     <script src="v1/js/ff/list/groups.js?v={{ $FF_BUILD_TIME }}" nonce="{{ $JS_NONCE }}"></script>
+     <script src="v1/js/fs/list/groups.js?v={{ $FS_BUILD_TIME }}" nonce="{{ $JS_NONCE }}"></script>
 @endsection

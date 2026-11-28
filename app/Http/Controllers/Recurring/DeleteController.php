@@ -50,7 +50,7 @@ final class DeleteController extends Controller
         // translations:
         $this->middleware(function ($request, $next) {
             app('view')->share('mainTitleIcon', 'bi-paint-bucket');
-            app('view')->share('title', (string) trans('firefly.recurrences'));
+            app('view')->share('title', (string) trans('finsphere.recurrences'));
 
             $this->repository = app(RecurringRepositoryInterface::class);
 
@@ -65,7 +65,7 @@ final class DeleteController extends Controller
      */
     public function delete(Recurrence $recurrence): Factory|\Illuminate\Contracts\View\View
     {
-        $subTitle        = (string) trans('firefly.delete_recurring', ['title' => $recurrence->title]);
+        $subTitle        = (string) trans('finsphere.delete_recurring', ['title' => $recurrence->title]);
         // put previous url in session
         $this->rememberPreviousUrl('recurrences.delete.url');
 
@@ -80,7 +80,7 @@ final class DeleteController extends Controller
     public function destroy(RecurringRepositoryInterface $repository, Request $request, Recurrence $recurrence): RedirectResponse
     {
         $repository->destroy($recurrence);
-        $request->session()->flash('success', (string) trans('firefly.recurrence_deleted', ['title' => $recurrence->title]));
+        $request->session()->flash('success', (string) trans('finsphere.recurrence_deleted', ['title' => $recurrence->title]));
         Preferences::mark();
 
         return redirect($this->getPreviousUrl('recurrences.delete.url'));

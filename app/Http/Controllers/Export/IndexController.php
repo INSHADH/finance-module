@@ -54,7 +54,7 @@ final class IndexController extends Controller
         // translations:
         $this->middleware(function ($request, $next) {
             app('view')->share('mainTitleIcon', 'bi-upload');
-            app('view')->share('title', (string) trans('firefly.export_data_title'));
+            app('view')->share('title', (string) trans('finsphere.export_data_title'));
             $this->journalRepository = app(JournalRepositoryInterface::class);
             $this->middleware(IsDemoUser::class)->except(['index']);
 
@@ -68,7 +68,7 @@ final class IndexController extends Controller
     public function export(): LaravelResponse|RedirectResponse
     {
         if (auth()->user()->hasRole('demo')) {
-            session()->flash('info', (string) trans('firefly.demo_user_export'));
+            session()->flash('info', (string) trans('finsphere.demo_user_export'));
 
             return redirect(route('export.index'));
         }

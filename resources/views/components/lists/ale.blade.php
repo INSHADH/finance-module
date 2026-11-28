@@ -1,7 +1,7 @@
 <table class="table table-sm" aria-label="Table">
     <thead>
     <tr>
-        <td colspan="3"><em>{{ __('firefly.incomplete_ale') }}</em></td>
+        <td colspan="3"><em>{{ __('finsphere.incomplete_ale') }}</em></td>
     </tr>
     </thead>
     <tbody>
@@ -10,7 +10,7 @@
             <th class="twenty" scope="row">
                 {{-- link to object: --}}
                 @if ('FinSphere\\Models\\Rule' == $logEntry->changer_type)
-                    <a href="{{ route('rules.edit', [$logEntry->changer_id] ) }}?_from={{ urlencode($FF3_FROM) }}">
+                    <a href="{{ route('rules.edit', [$logEntry->changer_id] ) }}?_from={{ urlencode($FS_FROM) }}">
                 @endif
                 @if ('FinSphere\\User' == $logEntry->changer_type)
                     <a href="{{ route('profile.index') }}">
@@ -20,7 +20,7 @@
                     </a>
             </th>
             <td class="thirty" title="{{ $logEntry->created_at->isoFormat($dateTimeFormat) }}">
-                {{ __('firefly.ale_action_' . $logEntry->action) }}
+                {{ __('finsphere.ale_action_' . $logEntry->action) }}
             </td>
             <td>
                 {{-- this tag was added --}}
@@ -87,7 +87,7 @@
                     <code>{{ carbonize($logEntry->after)->isoFormat($dateTimeFormat) }}</code>
                     @endif
                     @if ('update_transaction_type' == $logEntry->action)
-                        {{ trans('firefly.' . $logEntry->before) }} &rarr; {{ trans('firefly.' . $logEntry->after) }}
+                        {{ trans('finsphere.' . $logEntry->before) }} &rarr; {{ trans('finsphere.' . $logEntry->after) }}
                 @endif
 
                 @if ('update_notes' == $logEntry->action)
@@ -111,10 +111,10 @@
                         <code>{{ $logEntry->after }}</code>
                     @endif
                     @if ('add_to_piggy' == $logEntry->action)
-                        {{ trans('firefly.ale_action_log_add', ['amount' => format_amount_by_symbol($logEntry->after['amount'], $logEntry->after['currency_symbol'], $logEntry->after['decimal_places'], true), 'name' => $logEntry->after['piggy']]) }}
+                        {{ trans('finsphere.ale_action_log_add', ['amount' => format_amount_by_symbol($logEntry->after['amount'], $logEntry->after['currency_symbol'], $logEntry->after['decimal_places'], true), 'name' => $logEntry->after['piggy']]) }}
                     @endif
                     @if ('remove_from_piggy' == $logEntry->action)
-                        {{ trans('firefly.ale_action_log_remove', ['amount' => format_amount_by_symbol($logEntry->after['amount'], $logEntry->after['currency_symbol'], $logEntry->after['decimal_places'], true), 'name' => $logEntry->after['piggy']]) }}
+                        {{ trans('finsphere.ale_action_log_remove', ['amount' => format_amount_by_symbol($logEntry->after['amount'], $logEntry->after['currency_symbol'], $logEntry->after['decimal_places'], true), 'name' => $logEntry->after['piggy']]) }}
                     @endif
             </td>
 

@@ -12,6 +12,6 @@
 @endsection
 @section('scripts')
     @vite(['js/pages/generic-nodates.js'])
-    <script src="v1/js/lib/jquery-ui.min.js?v={{ $FF_BUILD_TIME }}" type="text/javascript" nonce="{{ $JS_NONCE }}"></script>
-     <script src="v1/js/ff/bills/index.js?v={{ $FF_BUILD_TIME }}" nonce="{{ $JS_NONCE }}"></script>
+    <script src="v1/js/lib/jquery-ui.min.js?v={{ $FS_BUILD_TIME }}" type="text/javascript" nonce="{{ $JS_NONCE }}"></script>
+     <script src="v1/js/fs/bills/index.js?v={{ $FS_BUILD_TIME }}" nonce="{{ $JS_NONCE }}"></script>
 @endsection

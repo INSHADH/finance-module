@@ -192,7 +192,7 @@ final class BudgetController extends Controller
 
             $start->addDay();
         }
-        $data                                   = $this->generator->singleSet((string) trans('firefly.left'), $entries);
+        $data                                   = $this->generator->singleSet((string) trans('finsphere.left'), $entries);
         // add currency symbol from budget limit:
         $data['datasets'][0]['currency_symbol'] = $currency->symbol;
         $data['datasets'][0]['currency_code']   = $currency->code;
@@ -505,14 +505,14 @@ final class BudgetController extends Controller
         $preferredRange = Navigation::preferredRangeFormat($start, $end);
         $chartData      = [
             [
-                'label'           => (string) trans('firefly.box_spent_in_currency', ['currency' => $currency->name]),
+                'label'           => (string) trans('finsphere.box_spent_in_currency', ['currency' => $currency->name]),
                 'type'            => 'bar',
                 'entries'         => [],
                 'currency_symbol' => $currency->symbol,
                 'currency_code'   => $currency->code,
             ],
             [
-                'label'           => (string) trans('firefly.box_budgeted_in_currency', ['currency' => $currency->name]),
+                'label'           => (string) trans('finsphere.box_budgeted_in_currency', ['currency' => $currency->name]),
                 'type'            => 'bar',
                 'currency_symbol' => $currency->symbol,
                 'currency_code'   => $currency->code,
@@ -583,7 +583,7 @@ final class BudgetController extends Controller
             $currentStart      = Navigation::addPeriod($currentStart, $preferredRange, 0);
         }
 
-        $data           = $this->generator->singleSet((string) trans('firefly.spent'), $chartData);
+        $data           = $this->generator->singleSet((string) trans('finsphere.spent'), $chartData);
         $cache->store($data);
 
         return response()->json($data);

@@ -98,7 +98,7 @@ class CurrencyForm
 
         // get all currencies:
         $list          = $currencyRepos->get();
-        $array         = [0 => (string) trans('firefly.no_currency')];
+        $array         = [0 => (string) trans('finsphere.no_currency')];
 
         /** @var TransactionCurrency $currency */
         foreach ($list as $currency) {

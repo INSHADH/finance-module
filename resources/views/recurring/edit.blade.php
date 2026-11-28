@@ -13,15 +13,15 @@
                 {{-- mandatory recurrence stuff --}}
                 <div class="card mb-2">
                     <div class="card-header">
-                        <h3 class="card-title">{{ __('firefly.mandatory_for_recurring') }}</h3>
+                        <h3 class="card-title">{{ __('finsphere.mandatory_for_recurring') }}</h3>
                     </div>
                     <div class="card-body">
                         <input type="hidden" name="id" value="{{ $array['id'] }}"/>
                         {!! ExpandedForm::text('title', $array['title']) !!}
-                        {!! ExpandedForm::date('first_date',$array['first_date'], ['helpText' => trans('firefly.help_first_date_no_past')]) !!}
-                        {!! ExpandedForm::select('repetition_type', [], null, ['helpText' => trans('firefly.change_date_other_options')]) !!}
-                        {!! ExpandedForm::integer('skip', $array['repetitions'][0]['skip'], ['helpText' => trans('firefly.skip_help_text')]) !!}
-                        {!! ExpandedForm::select('weekend', $weekendResponses, $array['repetitions'][0]['weekend'], ['helpText' => trans('firefly.help_weekend')]) !!}
+                        {!! ExpandedForm::date('first_date',$array['first_date'], ['helpText' => trans('finsphere.help_first_date_no_past')]) !!}
+                        {!! ExpandedForm::select('repetition_type', [], null, ['helpText' => trans('finsphere.change_date_other_options')]) !!}
+                        {!! ExpandedForm::integer('skip', $array['repetitions'][0]['skip'], ['helpText' => trans('finsphere.skip_help_text')]) !!}
+                        {!! ExpandedForm::select('weekend', $weekendResponses, $array['repetitions'][0]['weekend'], ['helpText' => trans('finsphere.help_weekend')]) !!}
                         {!! ExpandedForm::select('repetition_end', $repetitionEnds, $repetitionEnd) !!}
                         {!! ExpandedForm::date('repeat_until',$array['repeat_until']) !!}
                         {!! ExpandedForm::integer('repetitions', $array['nr_of_repetitions']) !!}
@@ -33,7 +33,7 @@
                                 <div class="col-sm-9">
                                     <button
                                         data-bs-toggle="modal" data-bs-target="#calendarModal"
-                                        class="btn btn-outline-secondary" type="button" id="calendar-link">{{ __('firefly.click_for_calendar') }}</button>
+                                        class="btn btn-outline-secondary" type="button" id="calendar-link">{{ __('finsphere.click_for_calendar') }}</button>
                                 </div>
                             </div>
                         </div>
@@ -45,7 +45,7 @@
                 {{-- optional recurrence stuff --}}
                 <div class="card mb-2">
                     <div class="card-header">
-                        <h3 class="card-title">{{ __('firefly.optional_for_recurring') }}</h3>
+                        <h3 class="card-title">{{ __('finsphere.optional_for_recurring') }}</h3>
                     </div>
                     <div class="card-body">
                         {!! ExpandedForm::textarea('recurring_description',$array['description']) !!}
@@ -53,7 +53,7 @@
                         {{-- only correct way to do active checkbox --}}
                         {!! ExpandedForm::checkbox('active', 1, $preFilled['active']) !!}
                         {!! ExpandedForm::checkbox('apply_rules', 1, $preFilled['apply_rules']) !!}
-                        {!! ExpandedForm::file('attachments[]', ['multiple' => 'multiple','helpText' => trans('firefly.upload_max_file_size', ['size' => print_nice_filesize($uploadSize)])]) !!}
+                        {!! ExpandedForm::file('attachments[]', ['multiple' => 'multiple','helpText' => trans('finsphere.upload_max_file_size', ['size' => print_nice_filesize($uploadSize)])]) !!}
                     </div>
                 </div>
             </div>
@@ -64,10 +64,10 @@
                 {{-- mandatory transaction information --}}
                 <div class="card mb-2">
                     <div class="card-header">
-                        <h3 class="card-title">{{ __('firefly.mandatory_for_transaction') }}</h3>
+                        <h3 class="card-title">{{ __('finsphere.mandatory_for_transaction') }}</h3>
                     </div>
                     <div class="card-body">
-                        <p><em>{{ __('firefly.mandatory_fields_for_tranaction') }}</em></p>
+                        <p><em>{{ __('finsphere.mandatory_fields_for_tranaction') }}</em></p>
                         {{-- three buttons to distinguish type of transaction --}}
                         <div class="row mb-2" id="transaction_type_holder">
                             <div class="input-group">
@@ -76,11 +76,11 @@
                                 <div class="col-sm-9 pt-1">
                                     <div class="btn-group btn-group-sm">
                                         <button type="button" class="btn btn-secondary switch-button"
-                                                data-value="withdrawal">{{ __('firefly.withdrawal') }}</button>
+                                                data-value="withdrawal">{{ __('finsphere.withdrawal') }}</button>
                                         <button type="button" class="btn btn-secondary switch-button"
-                                                data-value="deposit">{{ __('firefly.deposit') }}</button>
+                                                data-value="deposit">{{ __('finsphere.deposit') }}</button>
                                         <button type="button" class="btn btn-secondary switch-button"
-                                                data-value="transfer">{{ __('firefly.transfer') }}</button>
+                                                data-value="transfer">{{ __('finsphere.transfer') }}</button>
                                     </div>
                                 </div>
                             </div>
@@ -110,7 +110,7 @@
                 {{-- optional transaction information --}}
                 <div class="card mb-2">
                     <div class="card-header">
-                        <h3 class="card-title">{{ __('firefly.optional_for_transaction') }}</h3>
+                        <h3 class="card-title">{{ __('finsphere.optional_for_transaction') }}</h3>
                     </div>
                     <div class="card-body">
                         {{-- transaction information (optional) --}}
@@ -121,7 +121,7 @@
                         @if(count($budgets) > 0)
                             {!! ExpandedForm::select('budget_id', $budgets, $array['transactions'][0]['budget_id']) !!}
                         @else
-                            {!! ExpandedForm::select('budget_id', $budgets, $array['transactions'][0]['budget_id'], ['helpText' => trans('firefly.no_budget_pointer', ['link' => route('budgets.index')])]) !!}
+                            {!! ExpandedForm::select('budget_id', $budgets, $array['transactions'][0]['budget_id'], ['helpText' => trans('finsphere.no_budget_pointer', ['link' => route('budgets.index')])]) !!}
                             {{-- budgets --}}
                         @endif
 
@@ -132,7 +132,7 @@
                         @if(count($bills) > 0)
                             {!! ExpandedForm::select('bill_id', $bills, $array['transactions'][0]['subscription_id']) !!}
                         @else
-                            {!! ExpandedForm::select('bill_id', $bills, $array['transactions'][0]['subscription_id'], ['helpText' => trans('firefly.no_bill_pointer', ['link' => route('subscriptions.index')])]) !!}
+                            {!! ExpandedForm::select('bill_id', $bills, $array['transactions'][0]['subscription_id'], ['helpText' => trans('finsphere.no_bill_pointer', ['link' => route('subscriptions.index')])]) !!}
                         @endif
 
                         {{-- TAGS --}}
@@ -150,14 +150,14 @@
             <div class="col-lg-6 col-md-6 col-sm-12 col-xs-12">
                 <div class="card mb-2">
                     <div class="card-header">
-                        <h3 class="card-title">{{ __('firefly.options') }}</h3>
+                        <h3 class="card-title">{{ __('finsphere.options') }}</h3>
                     </div>
                     <div class="card-body">
                         {!! ExpandedForm::optionsList('update','recurrence') !!}
                     </div>
                     <div class="card-footer text-end">
                         <button type="submit" class="btn btn-success">
-                            {{ __('firefly.update_recurrence') }}
+                            {{ __('finsphere.update_recurrence') }}
                         </button>
                     </div>
                 </div>
@@ -167,7 +167,7 @@
         <div class="row">
             <div class="card mb-2">
                 <div class="card-header">
-                    <h3 class="card-title">{{ __('firefly.expected_repetitions') }}</h3>
+                    <h3 class="card-title">{{ __('finsphere.expected_repetitions') }}</h3>
                 </div>
                 <div class="card-body">
                     Here.
@@ -184,7 +184,7 @@
         <div class="modal-dialog modal-lg">
             <div class="modal-content">
                 <div class="modal-header">
-                    <h5 class="modal-title">{{ __('firefly.recurring_calendar_view') }}</h5>
+                    <h5 class="modal-title">{{ __('finsphere.recurring_calendar_view') }}</h5>
                 </div>
                 <div class="modal-body">
                     <div id="recurring_calendar"  class="calendar-display">

@@ -108,7 +108,7 @@ final class JavascriptController extends Controller
         $locale                    = Steam::getLocale();
         $accounting                = Amount::getJsConfig();
         $accounting['frac_digits'] = $currency->decimal_places;
-        $pref                      = Preferences::get('language', config('firefly.default_language', 'en_US'));
+        $pref                      = Preferences::get('language', config('finsphere.default_language', 'en_US'));
         $lang                      = $pref->data;
         $dateRange                 = $this->getDateRangeConfig();
         $uid                       = substr(hash('sha256', sprintf('%s-%s-%s', (string) config('app.key'), auth()->user()->id, auth()->user()->email)), 0, 12);

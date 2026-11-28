@@ -60,7 +60,7 @@ final class CreateController extends Controller
         parent::__construct();
 
         $this->middleware(function ($request, $next) {
-            app('view')->share('title', (string) trans('firefly.rules'));
+            app('view')->share('title', (string) trans('finsphere.rules'));
             app('view')->share('mainTitleIcon', 'bi-shuffle');
 
             $this->ruleRepos = app(RuleRepositoryInterface::class);
@@ -92,13 +92,13 @@ final class CreateController extends Controller
             $excludedWords = $search->getExcludedWords();
             $operators     = $search->getOperators()->toArray();
             if (count($words) > 0) {
-                session()->flash('warning', trans('firefly.rule_from_search_words', ['string' => implode('', $words)]));
+                session()->flash('warning', trans('finsphere.rule_from_search_words', ['string' => implode('', $words)]));
                 foreach ($words as $word) {
                     $operators[] = ['type' => 'description_contains', 'value' => $word];
                 }
             }
             if (count($excludedWords) > 0) {
-                session()->flash('warning', trans('firefly.rule_from_search_words', ['string' => implode('', $excludedWords)]));
+                session()->flash('warning', trans('finsphere.rule_from_search_words', ['string' => implode('', $excludedWords)]));
                 foreach ($excludedWords as $excludedWord) {
                     $operators[] = ['type' => '-description_contains', 'value' => $excludedWord];
                 }
@@ -118,9 +118,9 @@ final class CreateController extends Controller
         $subTitleIcon = 'bi-copy';
 
         // title depends on whether or not there is a rule group:
-        $subTitle     = (string) trans('firefly.make_new_rule_no_group');
+        $subTitle     = (string) trans('finsphere.make_new_rule_no_group');
         if ($ruleGroup instanceof RuleGroup) {
-            $subTitle = (string) trans('firefly.make_new_rule', ['title' => $ruleGroup->title]);
+            $subTitle = (string) trans('finsphere.make_new_rule', ['title' => $ruleGroup->title]);
         }
 
         // flash old data
@@ -153,13 +153,13 @@ final class CreateController extends Controller
      */
     public function createFromBill(Request $request, Bill $bill): Factory|\Illuminate\Contracts\View\View
     {
-        $request->session()->flash('info', (string) trans('firefly.instructions_rule_from_bill', ['name' => e($bill->name)]));
+        $request->session()->flash('info', (string) trans('finsphere.instructions_rule_from_bill', ['name' => e($bill->name)]));
 
         $this->createDefaultRuleGroup();
         $preFilled    = [
             'strict'      => true,
-            'title'       => (string) trans('firefly.new_rule_for_bill_title', ['name' => $bill->name]),
-            'description' => (string) trans('firefly.new_rule_for_bill_description', ['name' => $bill->name]),
+            'title'       => (string) trans('finsphere.new_rule_for_bill_title', ['name' => $bill->name]),
+            'description' => (string) trans('finsphere.new_rule_for_bill_description', ['name' => $bill->name]),
         ];
 
         // make triggers and actions from the bill itself.
@@ -179,7 +179,7 @@ final class CreateController extends Controller
         $subTitleIcon = 'bi-copy';
 
         // title depends on whether there is a rule group:
-        $subTitle     = (string) trans('firefly.make_new_rule_no_group');
+        $subTitle     = (string) trans('finsphere.make_new_rule_no_group');
 
         // flash old data
         $request->session()->flash('preFilled', $preFilled);
@@ -207,10 +207,10 @@ final class CreateController extends Controller
      */
     public function createFromJournal(Request $request, TransactionJournal $journal): Factory|\Illuminate\Contracts\View\View
     {
-        $request->session()->flash('info', (string) trans('firefly.instructions_rule_from_journal', ['name' => e($journal->description)]));
+        $request->session()->flash('info', (string) trans('finsphere.instructions_rule_from_journal', ['name' => e($journal->description)]));
 
         $subTitleIcon = 'bi-copy';
-        $subTitle     = (string) trans('firefly.make_new_rule_no_group');
+        $subTitle     = (string) trans('finsphere.make_new_rule_no_group');
 
         // get triggers and actions for journal.
         $oldTriggers  = $this->getTriggersForJournal($journal);
@@ -221,8 +221,8 @@ final class CreateController extends Controller
         // collect pre-filled information:
         $preFilled    = [
             'strict'      => true,
-            'title'       => (string) trans('firefly.new_rule_for_journal_title', ['description' => $journal->description]),
-            'description' => (string) trans('firefly.new_rule_for_journal_description', ['description' => $journal->description]),
+            'title'       => (string) trans('finsphere.new_rule_for_journal_title', ['description' => $journal->description]),
+            'description' => (string) trans('finsphere.new_rule_for_journal_description', ['description' => $journal->description]),
         ];
 
         // restore actions and triggers from old input:
@@ -276,7 +276,7 @@ final class CreateController extends Controller
         $data     = $request->getRuleData();
         $rule     = $this->ruleRepos->store($data);
         session()->flash('success_url', route('rules.select-transactions', [$rule->id]));
-        session()->flash('success', (string) trans('firefly.stored_new_rule', ['title' => $rule->title]));
+        session()->flash('success', (string) trans('finsphere.stored_new_rule', ['title' => $rule->title]));
         Preferences::mark();
 
         // redirect to show bill.

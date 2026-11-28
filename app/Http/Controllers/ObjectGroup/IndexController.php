@@ -50,7 +50,7 @@ final class IndexController extends Controller
         // translations:
         $this->middleware(function ($request, $next) {
             app('view')->share('mainTitleIcon', 'bi-envelope');
-            app('view')->share('title', (string) trans('firefly.object_groups_page_title'));
+            app('view')->share('title', (string) trans('finsphere.object_groups_page_title'));
             $this->repository = app(ObjectGroupRepositoryInterface::class);
 
             return $next($request);
@@ -61,7 +61,7 @@ final class IndexController extends Controller
     {
         $this->repository->deleteEmpty();
         $this->repository->resetOrder();
-        $subTitle     = (string) trans('firefly.object_groups_index');
+        $subTitle     = (string) trans('finsphere.object_groups_index');
         $objectGroups = $this->repository->get();
 
         return view('object-groups.index', ['subTitle' => $subTitle, 'objectGroups' => $objectGroups]);

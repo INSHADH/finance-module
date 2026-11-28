@@ -1,7 +1,7 @@
 <template x-if="form.deliveries.loading">
     <div class="row mb-2 text-center">
             <span class="form-control-plaintext"><div class="spinner-border spinner-border-sm" role="status">
-                <span class="visually-hidden">{{ __('firefly.thinking') }}</span>
+                <span class="visually-hidden">{{ __('finsphere.thinking') }}</span>
             </div></span>
     </div>
 </template>

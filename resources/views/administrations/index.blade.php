@@ -6,11 +6,11 @@
                 <div class="card mb-2">
                     <div class="card-header">
                         <h3 class="box-title">
-                            {{ __('firefly.administrations_index_menu') }}
+                            {{ __('finsphere.administrations_index_menu') }}
                         </h3>
                     </div>
                     <div class="card-body">
-                        {{ __('firefly.temp_administrations_introduction') }}
+                        {{ __('finsphere.temp_administrations_introduction') }}
                     </div>
                 </div>
             </div>
@@ -20,7 +20,7 @@
                 <div class="card mb-2">
                     <div class="card-header">
                         <h3 class="box-title">
-                            {{ __('firefly.table') }}
+                            {{ __('finsphere.table') }}
                         </h3>
                     </div>
                     <div class="card-body p-0">
@@ -44,10 +44,10 @@
                                 </td>
                                 <td>
                                     <button class="btn btn-sm btn-outline-secondary dropdown-toggle" type="button" :id="'card_header_' + administration.id" data-bs-toggle="dropdown" aria-expanded="false">
-                                            {{ __('firefly.actions') }} <span class="caret"></span></button>
+                                            {{ __('finsphere.actions') }} <span class="caret"></span></button>
                                     <ul class="dropdown-menu" :aria-labelledby="'card_header_' + administration.id">
                                             <li><a class="dropdown-item" :href="'./administrations/edit/' + administration.id"><span class="bi bi-pencil"></span>
-                                                    {{ __('firefly.edit') }}</a></li>
+                                                    {{ __('finsphere.edit') }}</a></li>
                                         </ul>
                                 </td>
                             </tr>

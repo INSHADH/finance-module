@@ -14,7 +14,7 @@
     please visit the following page: https://github.com/INSHADH/finance-module/tree/main/docs
     -->
     <base href="{{ route('index', null, true) }}/">
-    <title>{{ __('firefly.debug_page')  }}</title>
+    <title>{{ __('finsphere.debug_page')  }}</title>
     <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes"/>
     <meta name="theme-color" content="#007bff" media="(prefers-color-scheme: light)"/>
     <meta name="theme-color" content="#1a1a1a" media="(prefers-color-scheme: dark)"/>
@@ -39,15 +39,15 @@
                 <p class="text-center">
                     <img src="images/logo-session.png" width="68" height="100" alt="Finance Module Logo" title="Finance Module"/><br>
                 </p>
-                @if(str_starts_with($FF_VERSION, 'develop'))
+                @if(str_starts_with($FS_VERSION, 'develop'))
                     <h1 style="font-family: monospace;font-size:14pt;">
                         <em class="bi bi-bug"></em>
-                        <strong>Finance</strong> Module {{ $FF_VERSION }} - Debug information</h1>
+                        <strong>Finance</strong> Module {{ $FS_VERSION }} - Debug information</h1>
                 @endif
-                @if(!str_starts_with($FF_VERSION, 'develop'))
+                @if(!str_starts_with($FS_VERSION, 'develop'))
                     <h1>
                         <em class="bi bi-bug"></em>
-                        <strong>Finance</strong> Module v{{ $FF_VERSION }} - Debug information</h1>
+                        <strong>Finance</strong> Module v{{ $FS_VERSION }} - Debug information</h1>
                 @endif
                 <h2 class="text-danger">@yield('sub_title')</h2>
                 @yield('content')

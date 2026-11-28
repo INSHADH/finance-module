@@ -6,15 +6,15 @@
             <div class="col-lg-6 offset-lg-3 col-md-12 col-sm-12 col-xs-12">
                 <div class="card mb-2">
                     <div class="card-header">
-                        <h3 class="card-title">{{ __('firefly.mfa_backup_codes_title') }}</h3>
+                        <h3 class="card-title">{{ __('finsphere.mfa_backup_codes_title') }}</h3>
                     </div>
                     <div class="card-body">
                         <div class="form group">
                             <p>
-                                {{ __('firefly.mfa_backup_codes_intro') }}
+                                {{ __('finsphere.mfa_backup_codes_intro') }}
                             </p>
                             <p class="text-danger">
-                                {{ __('firefly.mfa_backup_codes_quick') }}
+                                {{ __('finsphere.mfa_backup_codes_quick') }}
                             </p>
                         </div>
                     </div>
@@ -26,11 +26,11 @@
         <div class="col-lg-6 offset-lg-3 col-md-12 col-sm-12 col-xs-12">
             <div class="card mb-2">
                 <div class="card-body">
-                    {!! ExpandedForm::password('password', ['helpText' => __('firefly.current_password_confirm_mfa')]) !!}
+                    {!! ExpandedForm::password('password', ['helpText' => __('finsphere.current_password_confirm_mfa')]) !!}
                     {!! ExpandedForm::text('code', $code ?? '') !!}
                 </div>
                 <div class="card-footer">
-                    <button type="submit" class="btn btn-success">{{ __('firefly.pref_save_settings') }}</button>
+                    <button type="submit" class="btn btn-success">{{ __('finsphere.pref_save_settings') }}</button>
                 </div>
             </div>
         </div>

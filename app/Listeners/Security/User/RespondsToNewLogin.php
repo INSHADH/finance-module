@@ -60,7 +60,7 @@ class RespondsToNewLogin implements ShouldQueue
             $role = $repository->getRole('owner');
             if (null === $role) {
                 // create role, does not exist. Very strange situation so let's raise a big fuss about it.
-                $role = $repository->createRole('owner', 'Site Owner', 'User runs this instance of FF3');
+                $role = $repository->createRole('owner', 'Site Owner', 'User runs this instance of FinSphere');
                 Log::error('Could not find role "owner". This is weird.');
             }
 

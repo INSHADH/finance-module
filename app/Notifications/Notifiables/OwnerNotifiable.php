@@ -51,7 +51,7 @@ class OwnerNotifiable
         Log::debug(sprintf('No method "%s" found, return generic settings.', $method));
 
         return match ($driver) {
-            'mail'  => (string) config('firefly.site_owner'),
+            'mail'  => (string) config('finsphere.site_owner'),
             default => null
         };
     }

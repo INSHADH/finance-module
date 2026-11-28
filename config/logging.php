@@ -111,7 +111,7 @@ return [
         ],
         'daily'            => [
             'driver' => 'daily',
-            'path'   => storage_path('logs/ff3-'.PHP_SAPI.'.log'),
+            'path'   => storage_path('logs/finsphere-'.PHP_SAPI.'.log'),
             'level'  => env_default_when_empty(env('APP_LOG_LEVEL'), 'info'),
             'days'   => 7,
         ],
@@ -146,7 +146,7 @@ return [
         ],
         'audit_daily'      => [
             'driver' => 'daily',
-            'path'   => storage_path('logs/ff3-audit.log'),
+            'path'   => storage_path('logs/finsphere-audit.log'),
             'tap'    => [AuditLogger::class],
             'level'  => env_default_when_empty(env('AUDIT_LOG_LEVEL'), 'info'),
             'days'   => 90,

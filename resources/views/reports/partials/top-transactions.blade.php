@@ -3,10 +3,10 @@ UNUSED, I THINK? 2
 <table class="table table-hover sortable">
     <thead>
     <tr>
-        <th data-defaultsign="az">{{ __('firefly.account') }}</th>
-        <th data-defaultsign="az">{{ __('firefly.description') }}</th>
-        <th data-defaultsign="month">{{ __('firefly.date') }}</th>
-        <th class="quarter" class="hidden-xs" data-defaultsign="_19">{{ __('firefly.amount') }}</th>
+        <th data-defaultsign="az">{{ __('finsphere.account') }}</th>
+        <th data-defaultsign="az">{{ __('finsphere.description') }}</th>
+        <th data-defaultsign="month">{{ __('finsphere.date') }}</th>
+        <th class="quarter" class="hidden-xs" data-defaultsign="_19">{{ __('finsphere.amount') }}</th>
     </tr>
     </thead>
     <tbody>

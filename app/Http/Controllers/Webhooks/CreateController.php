@@ -44,8 +44,8 @@ final class CreateController extends Controller
         $this->middleware(static function ($request, $next) {
             app('view')->share('mainTitleIcon', 'bi-lightning');
             app('view')->share('subTitleIcon', 'bi-plus');
-            app('view')->share('title', (string) trans('firefly.webhooks'));
-            app('view')->share('subTitle', (string) trans('firefly.create_new_webhook'));
+            app('view')->share('title', (string) trans('finsphere.webhooks'));
+            app('view')->share('subTitle', (string) trans('finsphere.create_new_webhook'));
 
             return $next($request);
         });
@@ -58,7 +58,7 @@ final class CreateController extends Controller
      */
     public function index(): Factory|\Illuminate\Contracts\View\View
     {
-        if (false === AppConfiguration::get('allow_webhooks', config('firefly.allow_webhooks'))->data) {
+        if (false === AppConfiguration::get('allow_webhooks', config('finsphere.allow_webhooks'))->data) {
             Log::channel('audit')->warning('User visits webhook create page, but webhooks are DISABLED.');
 
             throw new NotFoundHttpException('Webhooks are not enabled.');

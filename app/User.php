@@ -337,7 +337,7 @@ class User extends Authenticatable implements OAuthenticatable
         }
         // if user is demo user, send to owner:
         if ($this->hasRole('demo')) {
-            $email = config('firefly.site_owner');
+            $email = config('finsphere.site_owner');
         }
 
         return match ($driver) {

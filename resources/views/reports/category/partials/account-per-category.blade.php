@@ -1,7 +1,7 @@
 <table class="table table-valign-middle table-sm table-hover sortable">
     <thead>
     <tr>
-        <th data-defaultsign="az">{{ __('firefly.name') }}</th>
+        <th data-defaultsign="az">{{ __('finsphere.name') }}</th>
         @foreach($categories as $category)
             <th data-defaultsign="_19" class="text-end">{{ $category['name'] }}</th>
         @endforeach
@@ -17,7 +17,7 @@
                 @foreach($categories as $category)
                     <td class="text-end">
                         @if(array_key_exists($category['id'], $currency['categories']))
-                            <span title="{{ __('firefly.earned') }}: {!! format_amount_by_symbol($currency['categories'][$category['id']]['earned'], $currency['currency_symbol'], $currency['currency_decimal_places'], false) !!}, {{ __('firefly.spent') }}: {!! format_amount_by_symbol($currency['categories'][$category['id']]['spent'], $currency['currency_symbol'], $currency['currency_decimal_places'], false) !!}"
+                            <span title="{{ __('finsphere.earned') }}: {!! format_amount_by_symbol($currency['categories'][$category['id']]['earned'], $currency['currency_symbol'], $currency['currency_decimal_places'], false) !!}, {{ __('finsphere.spent') }}: {!! format_amount_by_symbol($currency['categories'][$category['id']]['spent'], $currency['currency_symbol'], $currency['currency_decimal_places'], false) !!}"
                             {!! format_amount_by_symbol($currency['categories'][$category['id']]['sum'], $currency['currency_symbol'], $currency['currency_decimal_places'])  !!}
                             @else
                             &mdash;

@@ -987,7 +987,7 @@ class ExportDataGenerator
             'notes',
         ];
 
-        $metaFields = config('firefly.journal_meta_fields');
+        $metaFields = config('finsphere.journal_meta_fields');
         $header     = array_merge($header, $metaFields);
         $primary    = Amount::getPrimaryCurrency();
 

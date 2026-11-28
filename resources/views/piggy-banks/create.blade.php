@@ -6,13 +6,13 @@
             <div class="col-lg-6 col-md-6 col-sm-12 col-xs-12">
                 <div class="card mb-2">
                     <div class="card-header">
-                        <h3 class="card-title">{{ __('firefly.mandatoryFields') }}</h3>
+                        <h3 class="card-title">{{ __('finsphere.mandatoryFields') }}</h3>
                     </div>
                     <div class="card-body">
                         {!! ExpandedForm::text('name') !!}
                         {!! ExpandedForm::amountNoCurrency('target_amount') !!}
-                        {!! CurrencyForm::currencyList('transaction_currency_id', $preFilled['transaction_currency_id'], ['helpText' => __('firefly.piggy_default_currency')]) !!}
-                        {!! AccountForm::assetLiabilityMultiAccountList('accounts', $preFilled['accounts'] ?? [], ['label' => __('firefly.saveOnAccounts'), 'helpText' => __('firefly.piggy_account_currency_match')]) !!}
+                        {!! CurrencyForm::currencyList('transaction_currency_id', $preFilled['transaction_currency_id'], ['helpText' => __('finsphere.piggy_default_currency')]) !!}
+                        {!! AccountForm::assetLiabilityMultiAccountList('accounts', $preFilled['accounts'] ?? [], ['label' => __('finsphere.saveOnAccounts'), 'helpText' => __('finsphere.piggy_account_currency_match')]) !!}
 
                     </div>
                 </div>
@@ -20,12 +20,12 @@
             <div class="col-lg-6 col-md-6 col-sm-12 col-xs-12">
                 <div class="card mb-2">
                     <div class="card-header">
-                        <h3 class="card-title">{{ __('firefly.optionalFields') }}</h3>
+                        <h3 class="card-title">{{ __('finsphere.optionalFields') }}</h3>
                     </div>
                     <div class="card-body">
                         {!! ExpandedForm::date('target_date') !!}
-                        {!! ExpandedForm::textarea('notes', null, ['helpText' => trans('firefly.field_supports_markdown')]) !!}
-                        {!! ExpandedForm::file('attachments[]', ['multiple' => 'multiple','helpText' => trans('firefly.upload_max_file_size', ['size' => print_nice_filesize($uploadSize)])]) !!}
+                        {!! ExpandedForm::textarea('notes', null, ['helpText' => trans('finsphere.field_supports_markdown')]) !!}
+                        {!! ExpandedForm::file('attachments[]', ['multiple' => 'multiple','helpText' => trans('finsphere.upload_max_file_size', ['size' => print_nice_filesize($uploadSize)])]) !!}
                         {!! ExpandedForm::objectGroup() !!}
                     </div>
                 </div>
@@ -36,14 +36,14 @@
                 {{-- panel for options --}}
                 <div class="card mb-2">
                     <div class="card-header">
-                        <h3 class="card-title">{{ __('firefly.options') }}</h3>
+                        <h3 class="card-title">{{ __('finsphere.options') }}</h3>
                     </div>
                     <div class="card-body">
                         {!! ExpandedForm::optionsList('create','piggy bank') !!}
                     </div>
                     <div class="card-footer text-end">
                         <button type="submit" class="btn btn-success">
-                            {{ __('firefly.store_piggy_bank') }}
+                            {{ __('finsphere.store_piggy_bank') }}
                         </button>
                     </div>
                 </div>
@@ -55,8 +55,8 @@
 
 @section('scripts')
     @vite(['js/pages/generic-nodates.js'])
-     <script src="v1/js/lib/bootstrap-simple-autocomplete.js?v={{ $FF_BUILD_TIME }}" nonce="{{ $JS_NONCE }}"></script>
-     <script src="v1/js/ff/object-groups/ac.js?v={{ $FF_BUILD_TIME }}" nonce="{{ $JS_NONCE }}"></script>
+     <script src="v1/js/lib/bootstrap-simple-autocomplete.js?v={{ $FS_BUILD_TIME }}" nonce="{{ $JS_NONCE }}"></script>
+     <script src="v1/js/fs/object-groups/ac.js?v={{ $FS_BUILD_TIME }}" nonce="{{ $JS_NONCE }}"></script>
 @endsection
 
 @section('styles')

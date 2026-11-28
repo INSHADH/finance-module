@@ -102,7 +102,7 @@ final class IntroController extends Controller
         Preferences::set($key, false);
         Preferences::mark();
 
-        return response()->json(['message' => (string) trans('firefly.intro_boxes_after_refresh')]);
+        return response()->json(['message' => (string) trans('finsphere.intro_boxes_after_refresh')]);
     }
 
     /**

@@ -65,7 +65,7 @@ final class ResetPasswordController extends Controller
         parent::__construct();
         $this->middleware('guest');
 
-        if ('web' !== config('firefly.authentication_guard')) {
+        if ('web' !== config('finsphere.authentication_guard')) {
             throw new FinSphereException('Using external identity provider. Cannot continue.');
         }
     }
@@ -79,8 +79,8 @@ final class ResetPasswordController extends Controller
      */
     public function reset(Request $request)
     {
-        if ('web' !== config('firefly.authentication_guard')) {
-            $message = sprintf('Cannot reset password when authenticating over "%s".', config('firefly.authentication_guard'));
+        if ('web' !== config('finsphere.authentication_guard')) {
+            $message = sprintf('Cannot reset password when authenticating over "%s".', config('finsphere.authentication_guard'));
 
             return view('errors.error', ['message' => $message]);
         }
@@ -117,17 +117,17 @@ final class ResetPasswordController extends Controller
      */
     public function showResetForm(Request $request, #[SensitiveParameter] $token = null)
     {
-        if ('web' !== config('firefly.authentication_guard')) {
-            $message = sprintf('Cannot reset password when authenticating over "%s".', config('firefly.authentication_guard'));
+        if ('web' !== config('finsphere.authentication_guard')) {
+            $message = sprintf('Cannot reset password when authenticating over "%s".', config('finsphere.authentication_guard'));
 
             return view('errors.error', ['message' => $message]);
         }
 
         // is allowed to register?
-        $singleUserMode    = AppConfiguration::get('single_user_mode', config('firefly.configuration.single_user_mode'))->data;
+        $singleUserMode    = AppConfiguration::get('single_user_mode', config('finsphere.configuration.single_user_mode'))->data;
         $userCount         = User::count();
         $allowRegistration = true;
-        $pageTitle         = (string) trans('firefly.reset_pw_page_title');
+        $pageTitle         = (string) trans('finsphere.reset_pw_page_title');
         if (true === $singleUserMode && $userCount > 0) {
             $allowRegistration = false;
         }

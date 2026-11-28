@@ -62,7 +62,7 @@ final class MassController extends Controller
         parent::__construct();
 
         $this->middleware(function ($request, $next) {
-            app('view')->share('title', (string) trans('firefly.transactions'));
+            app('view')->share('title', (string) trans('finsphere.transactions'));
             app('view')->share('mainTitleIcon', 'bi-shuffle');
             $this->repository = app(JournalRepositoryInterface::class);
 
@@ -75,7 +75,7 @@ final class MassController extends Controller
      */
     public function delete(array $journals): IlluminateView
     {
-        $subTitle = (string) trans('firefly.mass_delete_journals');
+        $subTitle = (string) trans('finsphere.mass_delete_journals');
 
         // put previous url in session
         $this->rememberPreviousUrl('transactions.mass-delete.url');
@@ -113,7 +113,7 @@ final class MassController extends Controller
             }
         }
         Preferences::mark();
-        session()->flash('success', trans_choice('firefly.mass_deleted_transactions_success', $count));
+        session()->flash('success', trans_choice('finsphere.mass_deleted_transactions_success', $count));
 
         // trigger just after destruction
         $flags   = new TransactionGroupEventFlags();
@@ -129,17 +129,17 @@ final class MassController extends Controller
      */
     public function edit(array $journals): IlluminateView
     {
-        $subTitle            = (string) trans('firefly.mass_edit_journals');
+        $subTitle            = (string) trans('finsphere.mass_edit_journals');
 
         /** @var AccountRepositoryInterface $accountRepository */
         $accountRepository   = app(AccountRepositoryInterface::class);
 
         // valid withdrawal sources:
-        $array               = array_keys(config(sprintf('firefly.source_dests.%s', TransactionTypeEnum::WITHDRAWAL->value)));
+        $array               = array_keys(config(sprintf('finsphere.source_dests.%s', TransactionTypeEnum::WITHDRAWAL->value)));
         $withdrawalSources   = $accountRepository->getAccountsByType($array);
 
         // valid deposit destinations:
-        $array               = config(sprintf('firefly.source_dests.%s.%s', TransactionTypeEnum::DEPOSIT->value, AccountTypeEnum::REVENUE->value));
+        $array               = config(sprintf('finsphere.source_dests.%s.%s', TransactionTypeEnum::DEPOSIT->value, AccountTypeEnum::REVENUE->value));
         $depositDestinations = $accountRepository->getAccountsByType($array);
 
         /** @var BudgetRepositoryInterface $budgetRepository */
@@ -190,7 +190,7 @@ final class MassController extends Controller
         }
 
         Preferences::mark();
-        session()->flash('success', trans_choice('firefly.mass_edited_transactions_success', $count));
+        session()->flash('success', trans_choice('finsphere.mass_edited_transactions_success', $count));
 
         // redirect to previous URL:
         return redirect($this->getPreviousUrl('transactions.mass-edit.url'));

@@ -8,9 +8,9 @@
                         <div class="col-9">
                             <h3 class="card-title">
                                 @if(null !== $budgetLimit)
-                                    {{ trans('firefly.chart_budget_in_period', ['name' => $budget->name, 'start' => $budgetLimit->start_date->isoFormat($monthAndDayFormat), 'end' =>  $budgetLimit->end_date->isoFormat($monthAndDayFormat), 'currency' => $budgetLimit->transactionCurrency->name]) }}
+                                    {{ trans('finsphere.chart_budget_in_period', ['name' => $budget->name, 'start' => $budgetLimit->start_date->isoFormat($monthAndDayFormat), 'end' =>  $budgetLimit->end_date->isoFormat($monthAndDayFormat), 'currency' => $budgetLimit->transactionCurrency->name]) }}
                                 @else
-                                    {{ trans('firefly.chart_all_journals_for_budget', ['name' => $budget->name]) }}
+                                    {{ trans('finsphere.chart_all_journals_for_budget', ['name' => $budget->name]) }}
                                 @endif
                             </h3>
                         </div>
@@ -19,8 +19,8 @@
                                 <span class="bi bi-list"></span>
                             </button>
                             <ul class="dropdown-menu" aria-labelledby="card_header_menu">
-                                <li><a class="dropdown-item" href="{{ route('budgets.edit',$budget->id) }}?_from={{ urlencode($FF3_FROM) }}"><span class="bi bi-pencil"></span> {{ __('firefly.edit') }}</a></li>
-                                <li><a class="dropdown-item" href="{{ route('budgets.delete',$budget->id) }}?_from={{ urlencode($FF3_FROM) }}"><span class="bi bi-trash"></span> {{ __('firefly.delete') }}</a></li>
+                                <li><a class="dropdown-item" href="{{ route('budgets.edit',$budget->id) }}?_from={{ urlencode($FS_FROM) }}"><span class="bi bi-pencil"></span> {{ __('finsphere.edit') }}</a></li>
+                                <li><a class="dropdown-item" href="{{ route('budgets.delete',$budget->id) }}?_from={{ urlencode($FS_FROM) }}"><span class="bi bi-trash"></span> {{ __('finsphere.delete') }}</a></li>
                             </ul>
                         </div>
                     </div>
@@ -31,7 +31,7 @@
                 @if(null !== $budgetLimit)
                     <div class="card-footer">
                         <p class="text-muted">
-                            {{ trans('firefly.chart_budget_in_period_only_currency', ['currency' => $budgetLimit->transactionCurrency->name]) }}
+                            {{ trans('finsphere.chart_budget_in_period_only_currency', ['currency' => $budgetLimit->transactionCurrency->name]) }}
                         </p>
                     </div>
                 @endif
@@ -42,7 +42,7 @@
                 <div class="card mb-2">
                     <div class="card-header">
                         <h3 class="card-title">
-                            {{ __('firefly.attachments') }}
+                            {{ __('finsphere.attachments') }}
                         </h3>
                     </div>
                     <div class="card-body p-0">
@@ -56,7 +56,7 @@
         <div class="col-lg-4 col-md-6 col-sm-12 col-xs-12">
             <div class="card mb-2">
                 <div class="card-header">
-                    <h3 class="card-title">{{ __('firefly.expenses_by_category') }}</h3>
+                    <h3 class="card-title">{{ __('finsphere.expenses_by_category') }}</h3>
                 </div>
                 <div class="card-body">
                     <div class="center-chart">
@@ -66,7 +66,7 @@
                 @if(null !== ($budgetLimit ?? null))
                     <div class="card-footer">
                         <p class="text-muted">
-                            {{ trans('firefly.chart_budget_in_period_only_currency', ['currency' => $budgetLimit->transactionCurrency->name]) }}
+                            {{ trans('finsphere.chart_budget_in_period_only_currency', ['currency' => $budgetLimit->transactionCurrency->name]) }}
                         </p>
                     </div>
                 @endif
@@ -75,7 +75,7 @@
         <div class="col-lg-4 col-md-6 col-sm-12 col-xs-12">
             <div class="card mb-2">
                 <div class="card-header">
-                    <h3 class="card-title">{{ __('firefly.expenses_by_asset_account') }}</h3>
+                    <h3 class="card-title">{{ __('finsphere.expenses_by_asset_account') }}</h3>
                 </div>
                 <div class="card-body">
                     <div class="center-chart">
@@ -85,7 +85,7 @@
                 @if(null !== ($budgetLimit ?? null))
                     <div class="card-footer">
                         <p class="text-muted">
-                            {{ trans('firefly.chart_budget_in_period_only_currency', ['currency' => $budgetLimit->transactionCurrency->name]) }}
+                            {{ trans('finsphere.chart_budget_in_period_only_currency', ['currency' => $budgetLimit->transactionCurrency->name]) }}
                         </p>
                     </div>
                 @endif
@@ -94,7 +94,7 @@
         <div class="col-lg-4 col-md-6 col-sm-12 col-xs-12">
             <div class="card mb-2">
                 <div class="card-header">
-                    <h3 class="card-title">{{ __('firefly.expenses_by_expense_account') }}</h3>
+                    <h3 class="card-title">{{ __('finsphere.expenses_by_expense_account') }}</h3>
                 </div>
                 <div class="card-body">
                     <div class="center-chart">
@@ -104,7 +104,7 @@
                 @if(null !== ($budgetLimit ?? null))
                     <div class="card-footer">
                         <p class="text-muted">
-                            {{ trans('firefly.chart_budget_in_period_only_currency', ['currency' => $budgetLimit->transactionCurrency->name]) }}
+                            {{ trans('finsphere.chart_budget_in_period_only_currency', ['currency' => $budgetLimit->transactionCurrency->name]) }}
                         </p>
                     </div>
                 @endif
@@ -114,7 +114,7 @@
     @if(count($limits) > 0)
         <div class="row">
             <div class="offset-lg-9 col-lg-3 offset-md-9 col-md-3 col-sm-12 col-xs-12">
-                <p class="small text-center"><a href="{{ route('budgets.show',$budget->id) }}">{{ __('firefly.showEverything') }}</a></p>
+                <p class="small text-center"><a href="{{ route('budgets.show',$budget->id) }}">{{ __('finsphere.showEverything') }}</a></p>
             </div>
         </div>
     @endif
@@ -124,7 +124,7 @@
 
             <div class="card mb-2">
                 <div class="card-header">
-                    <h3 class="card-title">{{ __('firefly.transactions') }}</h3>
+                    <h3 class="card-title">{{ __('finsphere.transactions') }}</h3>
                 </div>
                 <div class="card-body">
                     <x-lists.groups-large :groups="$groups"  :show-category="true" :show-budget="false"/>
@@ -132,7 +132,7 @@
                         <p>
                             <span class="bi bi-calendar"></span>
                             <a href="{{ route('budgets.show', [$budget->id]) }}">
-                                {{ __('firefly.show_all_no_filter') }}
+                                {{ __('finsphere.show_all_no_filter') }}
                             </a>
                         </p>
                     @endif
@@ -151,7 +151,7 @@
                         <div class="card-body p-0">
                             <table class="table table-hover table-sm">
                                 <tr>
-                                    <td class="third">{{ __('firefly.amount') }}</td>
+                                    <td class="third">{{ __('finsphere.amount') }}</td>
                                     <td>
                                         {!! format_amount_by_symbol($limit->amount, $limit->transactionCurrency->symbol, $limit->transactionCurrency->decimal_places) !!}
                                         @if($convertToPrimary && null !== $limit->native_amount)
@@ -160,7 +160,7 @@
                                     </td>
                                 </tr>
                                 <tr>
-                                    <td class="third">{{ __('firefly.spent') }}</td>
+                                    <td class="third">{{ __('finsphere.spent') }}</td>
                                     <td>
                                         @if($convertToPrimary)
                                             {!! format_amount_by_symbol($limit->spent, $limit->transactionCurrency->symbol, $limit->transactionCurrency->decimal_places) !!}
@@ -207,7 +207,7 @@
                         </div>
                     </div>
                 @endforeach
-                <p class="small text-center"><a href="{{ route('budgets.show',$budget->id) }}">{{ __('firefly.showEverything') }}</a></p>
+                <p class="small text-center"><a href="{{ route('budgets.show',$budget->id) }}">{{ __('finsphere.showEverything') }}</a></p>
             </div>
         @endif
     </div>
@@ -233,10 +233,10 @@
         @endif
     </script>
 
-     <script src="v1/js/lib/Chart.bundle.min.js?v={{ $FF_BUILD_TIME }}" nonce="{{ $JS_NONCE }}"></script>
-     <script src="v1/js/ff/charts.defaults.js?v={{ $FF_BUILD_TIME }}" nonce="{{ $JS_NONCE }}"></script>
-     <script src="v1/js/ff/charts.js?v={{ $FF_BUILD_TIME }}" nonce="{{ $JS_NONCE }}"></script>
-     <script src="v1/js/ff/budgets/show.js?v={{ $FF_BUILD_TIME }}" nonce="{{ $JS_NONCE }}"></script>
+     <script src="v1/js/lib/Chart.bundle.min.js?v={{ $FS_BUILD_TIME }}" nonce="{{ $JS_NONCE }}"></script>
+     <script src="v1/js/fs/charts.defaults.js?v={{ $FS_BUILD_TIME }}" nonce="{{ $JS_NONCE }}"></script>
+     <script src="v1/js/fs/charts.js?v={{ $FS_BUILD_TIME }}" nonce="{{ $JS_NONCE }}"></script>
+     <script src="v1/js/fs/budgets/show.js?v={{ $FS_BUILD_TIME }}" nonce="{{ $JS_NONCE }}"></script>
     {{-- required for groups.twig --}}
-     <script src="v1/js/ff/list/groups.js?v={{ $FF_BUILD_TIME }}" nonce="{{ $JS_NONCE }}"></script>
+     <script src="v1/js/fs/list/groups.js?v={{ $FS_BUILD_TIME }}" nonce="{{ $JS_NONCE }}"></script>
 @endsection

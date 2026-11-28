@@ -151,7 +151,7 @@ final class ConfigurationController extends Controller
         $enableExternalRates   = AppConfiguration::get('enable_external_rates', false);
         $allowWebhooks         = AppConfiguration::get('allow_webhooks', false);
         $enableBatchProcessing = AppConfiguration::get('enable_batch_processing', true);
-        $validUrlProtocols     = AppConfiguration::get('valid_url_protocols', config('firefly.valid_url_protocols'));
+        $validUrlProtocols     = AppConfiguration::get('valid_url_protocols', config('finsphere.valid_url_protocols'));
 
         return [
             'is_demo_site'            => $isDemoSite?->data,
@@ -164,7 +164,7 @@ final class ConfigurationController extends Controller
             'enable_external_rates'   => $enableExternalRates?->data,
             'allow_webhooks'          => $allowWebhooks?->data,
             'enable_batch_processing' => $enableBatchProcessing?->data,
-            'valid_url_protocols'     => $validUrlProtocols->data ?? config('firefly.valid_url_protocols'),
+            'valid_url_protocols'     => $validUrlProtocols->data ?? config('finsphere.valid_url_protocols'),
         ];
     }
 

@@ -5,10 +5,10 @@
             <div class="col-lg-8 offset-lg-2 col-md-12 col-sm-12 col-xs-12">
                 <div class="card mb-2">
                     <div class="card-header">
-                        <h3 class="card-title">{{ __('firefly.header_exchange_rates') }}</h3>
+                        <h3 class="card-title">{{ __('finsphere.header_exchange_rates') }}</h3>
                     </div>
                     <div class="card-body">
-                        <p>{!! __('firefly.exchange_rates_intro')  !!}</p>
+                        <p>{!! __('finsphere.exchange_rates_intro')  !!}</p>
                     </div>
                 </div>
             </div>
@@ -19,11 +19,11 @@
                 <template x-for="currency in currencies" :key="currency.id">
                 <div class="card mb-2">
                     <div class="card-header">
-                        <h3 class="card-title">{{ __('firefly.not_enough_currencies') }}</h3>
+                        <h3 class="card-title">{{ __('finsphere.not_enough_currencies') }}</h3>
                     </div>
                     <div class="card-body">
                         <p>
-                            {{ __('firefly.not_enough_currencies_enabled') }}
+                            {{ __('finsphere.not_enough_currencies_enabled') }}
                         </p>
                     </div>
                 </div>
@@ -44,8 +44,8 @@
                                 <template x-if="notEqualIds(currency.id, sub.id)">
                                     <li>
                                         <a :href="'exchange-rates/' + currency.code + '/' + sub.code"
-                                           :title="i18next.t('firefly.exchange_rates_from_to', {from: currency.name, to: sub.name})"
-                                           x-text="i18next.t('firefly.exchange_rates_from_to', {from: currency.name, to: sub.name})"></a>
+                                           :title="i18next.t('finsphere.exchange_rates_from_to', {from: currency.name, to: sub.name})"
+                                           x-text="i18next.t('finsphere.exchange_rates_from_to', {from: currency.name, to: sub.name})"></a>
                                     </li>
                                 </template>
                             </template>

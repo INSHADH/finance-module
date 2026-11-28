@@ -65,7 +65,7 @@ class Preferences
         if (null === $user) {
             return new Collection();
         }
-        $systemPreferences = config('firefly.api_hidden_preference_keys');
+        $systemPreferences = config('finsphere.api_hidden_preference_keys');
 
         $set               = Preference::query()
             ->where('user_id', $user->id)
@@ -99,7 +99,7 @@ class Preferences
 
     public function delete(string $name, bool $overrule = false): bool
     {
-        $systemPreferences = config('firefly.system_preference_keys');
+        $systemPreferences = config('finsphere.system_preference_keys');
         if (
             false === $overrule
             && (in_array($name, $systemPreferences, true) || array_any($systemPreferences, fn (string $arrayValue) => str_starts_with($name, $arrayValue)))
@@ -117,7 +117,7 @@ class Preferences
 
     public function deleteForUser(User $user, string $name, bool $overrule = false): bool
     {
-        $systemPreferences = config('firefly.system_preference_keys');
+        $systemPreferences = config('finsphere.system_preference_keys');
         if (
             false === $overrule
             && (in_array($name, $systemPreferences, true) || array_any($systemPreferences, fn (string $arrayValue) => str_starts_with($name, $arrayValue)))
@@ -322,7 +322,7 @@ class Preferences
 
     public function set(string $name, array|bool|int|string|null $value, bool $overrule = false): Preference
     {
-        $systemPreferences = config('firefly.system_preference_keys');
+        $systemPreferences = config('finsphere.system_preference_keys');
         if (
             false === $overrule
             && (in_array($name, $systemPreferences, true) || array_any($systemPreferences, fn (string $arrayValue) => str_starts_with($name, $arrayValue)))
@@ -346,7 +346,7 @@ class Preferences
 
     public function setEncrypted(string $name, mixed $value, bool $overrule = false): Preference
     {
-        $systemPreferences = config('firefly.system_preference_keys');
+        $systemPreferences = config('finsphere.system_preference_keys');
         if (
             false === $overrule
             && (in_array($name, $systemPreferences, true) || array_any($systemPreferences, fn (string $arrayValue) => str_starts_with($name, $arrayValue)))
@@ -367,7 +367,7 @@ class Preferences
 
     public function setForUser(User $user, string $name, array|bool|int|string|null $value, bool $overrule = false): Preference
     {
-        $systemPreferences = config('firefly.system_preference_keys');
+        $systemPreferences = config('finsphere.system_preference_keys');
         if (
             false === $overrule
             && (in_array($name, $systemPreferences, true) || array_any($systemPreferences, fn (string $arrayValue) => str_starts_with($name, $arrayValue)))
@@ -423,7 +423,7 @@ class Preferences
     private function getUserGroupId(User $user, string $preferenceName): ?int
     {
         $groupId = null;
-        $items   = config('firefly.admin_specific_prefs') ?? [];
+        $items   = config('finsphere.admin_specific_prefs') ?? [];
         if (in_array($preferenceName, $items, true)) {
             return (int) $user->user_group_id;
         }

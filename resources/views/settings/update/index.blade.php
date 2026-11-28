@@ -9,11 +9,11 @@
             <div class="col-lg-6 col-md-8 col-sm-12 col-xs-12">
                 <div class="card mb-2">
                     <div class="card-header">
-                        <h3 class="card-title">{{ __('firefly.admin_update_channel_title') }}</h3>
+                        <h3 class="card-title">{{ __('finsphere.admin_update_channel_title') }}</h3>
                     </div>
                     <div class="card-body">
                         <p class="text-info">
-                            {{ __('firefly.admin_update_channel_explain') }}
+                            {{ __('finsphere.admin_update_channel_explain') }}
                         </p>
                         {!! ExpandedForm::select('update_channel', $channelOptions, $channelSelected) !!}
                     </div>
@@ -24,11 +24,11 @@
             <div class="col-lg-6 col-md-8 col-sm-12 col-xs-12">
                 <div class="card mb-2">
                     <div class="card-header">
-                        <h3 class="card-title">{{ __('firefly.admin_update_check_title') }}</h3>
+                        <h3 class="card-title">{{ __('finsphere.admin_update_check_title') }}</h3>
                     </div>
                     <div class="card-body">
                         <p class="text-info">
-                            {{ __('firefly.admin_update_check_explain') }}
+                            {{ __('finsphere.admin_update_check_explain') }}
                         </p>
                         {!! ExpandedForm::select('check_for_updates',$options, $selected) !!}
                     </div>
@@ -39,14 +39,14 @@
             <div class="col-lg-4 col-md-4 col-sm-12 col-xs-12">
                 <div class="card mb-2">
                     <div class="card-header">
-                        <h3 class="card-title">{{ __('firefly.admin_update_check_now_title') }}</h3>
+                        <h3 class="card-title">{{ __('finsphere.admin_update_check_now_title') }}</h3>
                     </div>
                     <div class="card-body">
                         <p class="text-info">
-                            {{ __('firefly.admin_update_check_now_explain') }}
+                            {{ __('finsphere.admin_update_check_now_explain') }}
                         </p>
                         <p>
-                            <a href="{{ route('settings.update-check.manual') }}" class="btn btn-info">{{ __('firefly.check_for_updates_button') }}</a>
+                            <a href="{{ route('settings.update-check.manual') }}" class="btn btn-info">{{ __('finsphere.check_for_updates_button') }}</a>
                         </p>
                     </div>
                 </div>
@@ -55,7 +55,7 @@
         <div class="row">
             <div class="col-lg-4 col-md-6 col-sm-12 col-xs-12">
                 <button type="submit" class="btn btn-success">
-                    {{ __('firefly.store_configuration') }}
+                    {{ __('finsphere.store_configuration') }}
                 </button>
             </div>
         </div>

@@ -35,7 +35,7 @@
     @vite(['js/pages/generic.js'])
     <!-- just a bit of inline code -->
      <script nonce="{{ $JS_NONCE }}">
-        var confirmText= '{{ __('firefly.are_you_sure') }}';
+        var confirmText= '{{ __('finsphere.are_you_sure') }}';
         $(function () {
             "use strict";
             $('.delete-user').click(function () {

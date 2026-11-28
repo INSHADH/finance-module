@@ -79,7 +79,7 @@ final class TransactionController extends Controller
         /** @var array $journal */
         foreach ($result as $journal) {
             $resolved               = $this->resolveJournalAmountAndCurrency($journal);
-            $budget                 = $journal['budget_name'] ?? (string) trans('firefly.no_budget');
+            $budget                 = $journal['budget_name'] ?? (string) trans('finsphere.no_budget');
             $title                  = sprintf('%s (%s)', $budget, $resolved['currency_symbol']);
             $data[$title] ??= [
                 'amount'          => '0',
@@ -131,7 +131,7 @@ final class TransactionController extends Controller
         /** @var array $journal */
         foreach ($result as $journal) {
             $resolved               = $this->resolveJournalAmountAndCurrency($journal);
-            $category               = $journal['category_name'] ?? (string) trans('firefly.no_category');
+            $category               = $journal['category_name'] ?? (string) trans('finsphere.no_category');
             $title                  = sprintf('%s (%s)', $category, $resolved['currency_symbol']);
             $data[$title] ??= [
                 'amount'          => '0',

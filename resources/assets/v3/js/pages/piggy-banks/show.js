@@ -40,7 +40,7 @@ let show = function () {
             });
         },
         confirmHistoryRemoval() {
-            if (confirm(i18next.t("firefly.reset_history_confirm"))) {
+            if (confirm(i18next.t("finsphere.reset_history_confirm"))) {
                 document.getElementById("reset-form").submit();
             }
             return false;
@@ -65,7 +65,7 @@ function loadPage(comps) {
 }
 
 // wait for load until bootstrapped event is received.
-document.addEventListener("firefly-iii-bootstrapped", () => {
+document.addEventListener("finsphere-bootstrapped", () => {
     // console.log('Loaded through event listener.');
     loadPage(comps);
 });

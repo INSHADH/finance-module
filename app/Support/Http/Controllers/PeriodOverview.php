@@ -383,7 +383,7 @@ trait PeriodOverview
     {
         $filterType = sprintf('all_%s', $type);
         $statistics = $this->filterStatistics($start, $end, $filterType);
-        $types      = config(sprintf('firefly.transactionTypesByType.%s', $type));
+        $types      = config(sprintf('finsphere.transactionTypesByType.%s', $type));
         // nothing found, regenerate them.
         if (0 === $statistics->count()) {
             if (0 === count($this->transactions)) {

@@ -31,7 +31,7 @@ trait ChecksSortType
         if (0 === count($instructions)) {
             return true;
         }
-        $config = config(sprintf('firefly.allowed_db_sort_parameters.%s', $model));
+        $config = config(sprintf('finsphere.allowed_db_sort_parameters.%s', $model));
         if (null === $config) {
             return true;
         }

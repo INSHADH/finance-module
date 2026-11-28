@@ -460,7 +460,7 @@ class AccountEnrichment implements EnrichmentInterface
 
     private function sortData(): void
     {
-        $dbParams = config('firefly.allowed_db_sort_parameters.Account', []);
+        $dbParams = config('finsphere.allowed_db_sort_parameters.Account', []);
 
         /** @var array $parameter */
         foreach ($this->sort as $parameter) {

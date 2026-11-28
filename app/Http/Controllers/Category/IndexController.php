@@ -38,7 +38,7 @@ final class IndexController extends Controller
         parent::__construct();
 
         $this->middleware(function ($request, $next) {
-            app('view')->share('title', (string) trans('firefly.categories'));
+            app('view')->share('title', (string) trans('finsphere.categories'));
             app('view')->share('mainTitleIcon', 'bi-bookmark');
 
             return $next($request);

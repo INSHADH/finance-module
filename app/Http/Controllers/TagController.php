@@ -60,7 +60,7 @@ final class TagController extends Controller
         $this->redirectUrl = route('tags.index');
 
         $this->middleware(function ($request, $next) {
-            app('view')->share('title', (string) trans('firefly.tags'));
+            app('view')->share('title', (string) trans('finsphere.tags'));
             app('view')->share('mainTitleIcon', 'bi-tags');
 
             $this->attachmentsHelper = app(AttachmentHelperInterface::class);
@@ -77,16 +77,16 @@ final class TagController extends Controller
      */
     public function create(Request $request): Factory|\Illuminate\Contracts\View\View
     {
-        $subTitle     = (string) trans('firefly.new_tag');
+        $subTitle     = (string) trans('finsphere.new_tag');
         $subTitleIcon = 'bi-tag';
 
         // location info:
         $hasOldInput  = null !== $request->old('_token');
         $locations    = [
             'location' => [
-                'latitude'     => $hasOldInput ? old('location_latitude') : config('firefly.default_location.latitude'),
-                'longitude'    => $hasOldInput ? old('location_longitude') : config('firefly.default_location.longitude'),
-                'zoom_level'   => $hasOldInput ? old('location_zoom_level') : config('firefly.default_location.zoom_level'),
+                'latitude'     => $hasOldInput ? old('location_latitude') : config('finsphere.default_location.latitude'),
+                'longitude'    => $hasOldInput ? old('location_longitude') : config('finsphere.default_location.longitude'),
+                'zoom_level'   => $hasOldInput ? old('location_zoom_level') : config('finsphere.default_location.zoom_level'),
                 'has_location' => $hasOldInput && 'true' === old('location_has_location'),
             ],
         ];
@@ -123,7 +123,7 @@ final class TagController extends Controller
         $tagName = $tag->tag;
         $this->repository->destroy($tag);
 
-        session()->flash('success', (string) trans('firefly.deleted_tag', ['tag' => $tagName]));
+        session()->flash('success', (string) trans('finsphere.deleted_tag', ['tag' => $tagName]));
         Preferences::mark();
 
         return redirect($this->getPreviousUrl('tags.delete.url'));
@@ -136,13 +136,13 @@ final class TagController extends Controller
      */
     public function edit(Tag $tag): Factory|\Illuminate\Contracts\View\View
     {
-        $subTitle     = (string) trans('firefly.edit_tag', ['tag' => $tag->tag]);
+        $subTitle     = (string) trans('finsphere.edit_tag', ['tag' => $tag->tag]);
         $subTitleIcon = 'bi-tag';
 
         $location     = $this->repository->getLocation($tag);
-        $latitude     = $location instanceof Location ? $location->latitude : config('firefly.default_location.latitude');
-        $longitude    = $location instanceof Location ? $location->longitude : config('firefly.default_location.longitude');
-        $zoomLevel    = $location instanceof Location ? $location->zoom_level : config('firefly.default_location.zoom_level');
+        $latitude     = $location instanceof Location ? $location->latitude : config('finsphere.default_location.latitude');
+        $longitude    = $location instanceof Location ? $location->longitude : config('finsphere.default_location.longitude');
+        $zoomLevel    = $location instanceof Location ? $location->zoom_level : config('finsphere.default_location.zoom_level');
         $hasLocation  = $location instanceof Location;
         $locations    = [
             'location' => [
@@ -178,7 +178,7 @@ final class TagController extends Controller
 
         if ($oldestTagDate->year < 1970) {
             $oldestTagDate = Carbon::create(1970, 1, 1, 0, 0, 0, config('app.timezone'));
-            request()->session()->flash('error', trans('firefly.bad_date_transaction'));
+            request()->session()->flash('error', trans('finsphere.bad_date_transaction'));
         }
 
         $tags            = [];
@@ -198,7 +198,7 @@ final class TagController extends Controller
     {
         $tags  = $request->input('tags');
         if (null === $tags || !is_array($tags)) {
-            session()->flash('info', (string) trans('firefly.select_tags_to_delete'));
+            session()->flash('info', (string) trans('finsphere.select_tags_to_delete'));
 
             return redirect(route('tags.index'));
         }
@@ -211,7 +211,7 @@ final class TagController extends Controller
                 ++$count;
             }
         }
-        session()->flash('success', trans_choice('firefly.deleted_x_tags', $count));
+        session()->flash('success', trans_choice('finsphere.deleted_x_tags', $count));
 
         return redirect(route('tags.index'));
     }
@@ -235,7 +235,7 @@ final class TagController extends Controller
         $end         ??= session('end');
         $location     = $this->repository->getLocation($tag);
         $attachments  = $this->repository->getAttachments($tag);
-        $subTitle     = trans('firefly.journals_in_period_for_tag', [
+        $subTitle     = trans('finsphere.journals_in_period_for_tag', [
             'tag'   => $tag->tag,
             'start' => $start->isoFormat($this->monthAndDayFormat),
             'end'   => $end->isoFormat($this->monthAndDayFormat),
@@ -301,7 +301,7 @@ final class TagController extends Controller
         $page         = clamp(value: $page, min: 1, max: 2 ** 16);
         $pageSize     = (int) Preferences::get('listPageSize', 50)->data;
         $periods      = [];
-        $subTitle     = (string) trans('firefly.all_journals_for_tag', ['tag' => $tag->tag]);
+        $subTitle     = (string) trans('finsphere.all_journals_for_tag', ['tag' => $tag->tag]);
         $start        = $this->repository->firstUseDate($tag) ?? today(config('app.timezone'));
         $end          = $this->repository->lastUseDate($tag) ?? today(config('app.timezone'));
         $attachments  = $this->repository->getAttachments($tag);
@@ -356,7 +356,7 @@ final class TagController extends Controller
         $result   = $this->repository->store($data);
         Log::debug('Data after storage', $result->toArray());
 
-        session()->flash('success', (string) trans('firefly.created_tag', ['tag' => $data['tag']]));
+        session()->flash('success', (string) trans('finsphere.created_tag', ['tag' => $data['tag']]));
         Preferences::mark();
 
         // store attachment(s):
@@ -367,7 +367,7 @@ final class TagController extends Controller
         }
         if (null !== $files && auth()->user()->hasRole('demo')) {
             Log::channel('audit')->warning(sprintf('The demo user is trying to upload attachments in %s.', __METHOD__));
-            session()->flash('info', (string) trans('firefly.no_att_demo_user'));
+            session()->flash('info', (string) trans('finsphere.no_att_demo_user'));
         }
 
         if (count($this->attachmentsHelper->getMessages()->get('attachments')) > 0) {
@@ -394,7 +394,7 @@ final class TagController extends Controller
         $data     = $request->collectTagData();
         $tag      = $this->repository->update($tag, $data);
 
-        session()->flash('success', (string) trans('firefly.updated_tag', ['tag' => $data['tag']]));
+        session()->flash('success', (string) trans('finsphere.updated_tag', ['tag' => $data['tag']]));
         Preferences::mark();
 
         // store new attachment(s):
@@ -405,7 +405,7 @@ final class TagController extends Controller
         }
         if (null !== $files && auth()->user()->hasRole('demo')) {
             Log::channel('audit')->warning(sprintf('The demo user is trying to upload attachments in %s.', __METHOD__));
-            session()->flash('info', (string) trans('firefly.no_att_demo_user'));
+            session()->flash('info', (string) trans('finsphere.no_att_demo_user'));
         }
 
         if (count($this->attachmentsHelper->getMessages()->get('attachments')) > 0) {

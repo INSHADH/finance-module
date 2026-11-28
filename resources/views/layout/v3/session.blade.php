@@ -7,7 +7,7 @@
     <meta name="robots" content="noindex, nofollow, noarchive, noodp, NoImageIndex, noydir">
     <meta name="apple-mobile-web-app-capable" content="yes">
     <meta name="mobile-web-app-capable" content="yes">
-    <meta name="x-firefly-iii-version" content="{{ str_replace('/','-',$FF_VERSION) }}">
+    <meta name="x-finsphere-version" content="{{ str_replace('/','-',$FS_VERSION) }}">
     <!--
     (SESSION)
     If the base href URL begins with "http://" but you are sure it should start with "https://",
@@ -82,7 +82,7 @@
 {{-- this entry is in the header so it's loaded early --}}
 <script type="text/javascript" nonce="{{ $JS_NONCE }}">
     var forceDemoOff = false;
-    if ('true' === localStorage.getItem('ff3_sidebar_collapsed')) {
+    if ('true' === localStorage.getItem('finsphere_sidebar_collapsed')) {
         document.body.classList.add('sidebar-collapse');
     }
 </script>
@@ -104,7 +104,7 @@
             </ul>
             <!--begin::End Navbar Links-->
             <ul class="navbar-nav ms-auto">
-                @if($FF_IS_DEVELOP)
+                @if($FS_IS_DEVELOP)
                 <li class="nav-item">
                     <span class="nav-link">
                         Size:
@@ -175,7 +175,7 @@
                                 aria-pressed="false"
                             >
                                 <i class="bi bi-sun-fill me-2"></i>
-                                {{ __('firefly.dark_mode_option_light') }}
+                                {{ __('finsphere.dark_mode_option_light') }}
                                 <i class="bi bi-check-lg ms-auto d-none"></i>
                             </button>
                         </li>
@@ -187,7 +187,7 @@
                                 aria-pressed="false"
                             >
                                 <i class="bi bi-moon-fill me-2"></i>
-                                {{ __('firefly.dark_mode_option_dark') }}
+                                {{ __('finsphere.dark_mode_option_dark') }}
                                 <i class="bi bi-check-lg ms-auto d-none"></i>
                             </button>
                         </li>
@@ -199,7 +199,7 @@
                                 aria-pressed="true"
                             >
                                 <i class="bi bi-circle-half me-2"></i>
-                                {{ __('firefly.dark_mode_option_browser') }}
+                                {{ __('finsphere.dark_mode_option_browser') }}
                                 <i class="bi bi-check-lg ms-auto d-none"></i>
                             </button>
                         </li>
@@ -254,7 +254,7 @@
                         class="btn btn-sm btn-outline-light w-100 d-flex align-items-center justify-content-center gap-2"
                     >
                         <i class="bi bi-book" aria-hidden="true"></i>
-                        {{ trans('firefly.view_documentation') }}
+                        {{ trans('finsphere.view_documentation') }}
                     </a>
                 </div>
                 --}}
@@ -322,30 +322,30 @@
     </main>
     <footer class="app-footer">
         <div class="float-end d-none d-sm-inline">
-            <a href="{{route('debug')}}">v{{ $FF_VERSION }}</a>
+            <a href="{{route('debug')}}">v{{ $FS_VERSION }}</a>
         </div>
         <span>
-            Finance Module, based on Firefly III &copy; James Cole and contributors.
+            FinSphere. Copyright &copy; James Cole and contributors.
             <a href="https://www.gnu.org/licenses/agpl-3.0.html" title="AGPL-3.0-or-later.">AGPL-3.0-or-later</a>,
             <a href="https://github.com/INSHADH/finance-module" target="_blank" rel="noopener">source code</a>.
-            @if($FF_IS_ALPHA)<small class="text-danger"><br>{{ __('firefly.is_alpha_warning') }}</small>@endif
-            @if($FF_IS_BETA)<small class="text-warning"><br>{{ __('firefly.is_beta_warning') }}</small>@endif
+            @if($FS_IS_ALPHA)<small class="text-danger"><br>{{ __('finsphere.is_alpha_warning') }}</small>@endif
+            @if($FS_IS_BETA)<small class="text-warning"><br>{{ __('finsphere.is_beta_warning') }}</small>@endif
         </span>
     </footer>
 </div>
 
 {{-- Moment JS  --}}
-<script src="v1/js/lib/moment.min.js?v={{ $FF_BUILD_TIME }}" type="text/javascript" nonce="{{ $JS_NONCE }}"></script>
-<script src="v1/js/lib/moment/{{ str_replace('-','_', $language) }}.js?v={{ $FF_BUILD_TIME }}" type="text/javascript"
+<script src="v1/js/lib/moment.min.js?v={{ $FS_BUILD_TIME }}" type="text/javascript" nonce="{{ $JS_NONCE }}"></script>
+<script src="v1/js/lib/moment/{{ str_replace('-','_', $language) }}.js?v={{ $FS_BUILD_TIME }}" type="text/javascript"
         nonce="{{ $JS_NONCE }}"></script>
 
 {{-- All kinds of variables. --}}
 <script
-    src="{{ route('javascript.variables') }}?ext=.js&amp;v={{ $FF_VERSION }}@if(isset($account) && is_object($account))&amp;account={{ $account->id }}@elseif(isset($account) && is_array($account))&amp;account={{ $account['id'] ?? '' }}@endif"
+    src="{{ route('javascript.variables') }}?ext=.js&amp;v={{ $FS_VERSION }}@if(isset($account) && is_object($account))&amp;account={{ $account->id }}@elseif(isset($account) && is_array($account))&amp;account={{ $account['id'] ?? '' }}@endif"
     type="text/javascript" nonce="{{ $JS_NONCE }}"></script>
 
 {{-- Base script: jquery and bootstrap --}}
-<script src="v1/lib/jquery-4.0.0.min.js?v={{ $FF_BUILD_TIME }}" type="text/javascript" nonce="{{ $JS_NONCE }}"></script>
+<script src="v1/lib/jquery-4.0.0.min.js?v={{ $FS_BUILD_TIME }}" type="text/javascript" nonce="{{ $JS_NONCE }}"></script>
 
 {{-- introduction --}}
 @if(!$shownDemo)
@@ -364,12 +364,12 @@
 
 {{-- date range picker, current template, etc. --}}
 
-<script type="text/javascript" src="v1/js/lib/accounting.min.js?v={{ $FF_BUILD_TIME }}"
+<script type="text/javascript" src="v1/js/lib/accounting.min.js?v={{ $FS_BUILD_TIME }}"
         nonce="{{ $JS_NONCE }}"></script>
 
 {{--  Finance Module code --}}
-<script type="text/javascript" src="v1/js/ff/firefly.js?v={{ $FF_BUILD_TIME }}" nonce="{{ $JS_NONCE }}"></script>
-<script type="text/javascript" src="v1/js/ff/help.js?v={{ $FF_BUILD_TIME }}" nonce="{{ $JS_NONCE }}"></script>
+<script type="text/javascript" src="v1/js/fs/finsphere.js?v={{ $FS_BUILD_TIME }}" nonce="{{ $JS_NONCE }}"></script>
+<script type="text/javascript" src="v1/js/fs/help.js?v={{ $FS_BUILD_TIME }}" nonce="{{ $JS_NONCE }}"></script>
 
 @yield('scripts')
 
@@ -440,11 +440,11 @@
         <form action="{{ route('daterange') }}?redirect=true" method="POST" id="daterange-form">
             <input name="_token" type="hidden" value="{{ csrf_token() }}">
             <input type="hidden" name="start" value="" id="customStart"/>
-            <input type="hidden" name="_from" value="{{ $FF3_FROM }}" />
+            <input type="hidden" name="_from" value="{{ $FS_FROM }}" />
             <input type="hidden" name="end" value="" id="customEnd"/>
             <div class="modal-content">
                 <div class="modal-header">
-                    <h4 class="modal-title">{{ __('firefly.customRange') }}</h4>
+                    <h4 class="modal-title">{{ __('finsphere.customRange') }}</h4>
                 </div>
                 <div class="modal-body">
                     <style>
@@ -535,8 +535,8 @@
                     </div>
                 </div>
                 <div class="modal-footer">
-                    <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">{{ __('firefly.close') }}</button>
-                    <button type="submit" class="btn btn-primary">{{ trans('firefly.submit') }}</button>
+                    <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">{{ __('finsphere.close') }}</button>
+                    <button type="submit" class="btn btn-primary">{{ trans('finsphere.submit') }}</button>
                 </div>
             </div>
         </form>
@@ -561,10 +561,10 @@
                     <div class="form-check">
                         <input class="form-check-input" id="revisitCheckbox" type="checkbox" name="show-again" value="1">
                         <label class="form-check-label" for="revisitCheckbox">
-                            {{ trans('firefly.notes_again_in_two_days') }}
+                            {{ trans('finsphere.notes_again_in_two_days') }}
                         </label>
                     </div>
-                <button type="button" class="btn btn-primary" data-bs-dismiss="modal">{{ trans('firefly.close') }}</button>
+                <button type="button" class="btn btn-primary" data-bs-dismiss="modal">{{ trans('finsphere.close') }}</button>
             </div>
         </div>
     </div>
@@ -579,20 +579,20 @@
             <div class="modal-body" id="helpBody">&nbsp;</div>
             <div class="modal-footer">
                 <small class="pull-left">
-                    {!! __('firefly.need_more_help') !!}
+                    {!! __('finsphere.need_more_help') !!}
                 </small>
                 <br/>
                 <small class="pull-left">
-                    {!!  trans('firefly.reenable_intro_text')  !!}
+                    {!!  trans('finsphere.reenable_intro_text')  !!}
                 </small>
-                <button type="button" class="btn btn-primary" data-bs-dismiss="modal">{{ trans('firefly.close') }}</button>
+                <button type="button" class="btn btn-primary" data-bs-dismiss="modal">{{ trans('finsphere.close') }}</button>
             </div>
         </div>
     </div>
 </div>
 <x-layout.tracking />
 
-@if('' !== config('firefly.tracker_site_id') && '' !== config('firefly.tracker_url'))
+@if('' !== config('finsphere.tracker_site_id') && '' !== config('finsphere.tracker_url'))
     <!-- This tracker tag is only here because this instance of Finance Module was purposefully configured to include it -->
     <!-- Your own installation will NOT include it, unless you explicitly configure it to have it. -->
      <script nonce="{{ $JS_NONCE }}">
@@ -600,9 +600,9 @@
         _paq.push(['trackPageView']);
         _paq.push(['enableLinkTracking']);
         (function () {
-            var u = "//{{ config('firefly.tracker_url') }}/";
+            var u = "//{{ config('finsphere.tracker_url') }}/";
             _paq.push(['setTrackerUrl', u + 'matomo.php']);
-            _paq.push(['setSiteId', '{{ config('firefly.tracker_site_id') }}']);
+            _paq.push(['setSiteId', '{{ config('finsphere.tracker_site_id') }}']);
             var d = document, g = d.createElement('script'), s = d.getElementsByTagName('script')[0];
             g.type = 'text/javascript';
             g.async = true;
@@ -612,7 +612,7 @@
         })();
     </script>
     <noscript><p><img
-                src="//{{ config('firefly.tracker_url') }}/matomo.php?idsite={{ config('firefly.tracker_site_id') }}&amp;rec=1"
+                src="//{{ config('finsphere.tracker_url') }}/matomo.php?idsite={{ config('finsphere.tracker_site_id') }}&amp;rec=1"
                 class="no-border" alt=""/></p></noscript>
 @endif
 

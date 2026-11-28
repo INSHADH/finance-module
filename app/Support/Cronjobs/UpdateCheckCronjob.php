@@ -88,19 +88,19 @@ class UpdateCheckCronjob extends AbstractCronjob
         $this->jobFired     = true;
         $this->jobErrored   = false;
         $this->jobSucceeded = false;
-        $this->message      = trans('firefly.no_new_release_available');
+        $this->message      = trans('finsphere.no_new_release_available');
 
         if ($release->isNewVersionAvailable()) {
             // if running develop, slightly different message.
-            if (str_contains(config('firefly.version'), 'develop')) {
-                $this->message = trans('firefly.update_current_dev_older', [
-                    'version'     => config('firefly.version'),
+            if (str_contains(config('finsphere.version'), 'develop')) {
+                $this->message = trans('finsphere.update_current_dev_older', [
+                    'version'     => config('finsphere.version'),
                     'new_version' => $release->getNewVersion(),
                 ]);
             }
-            if (!str_contains(config('firefly.version'), 'develop')) {
-                $this->message = trans('firefly.update_new_version_alert', [
-                    'your_version' => config('firefly.version'),
+            if (!str_contains(config('finsphere.version'), 'develop')) {
+                $this->message = trans('finsphere.update_new_version_alert', [
+                    'your_version' => config('finsphere.version'),
                     'new_version'  => $release->getNewVersion(),
                     'date'         => $release->getPublishedAt()->format('Y-m-d H:i:s'),
                 ]);

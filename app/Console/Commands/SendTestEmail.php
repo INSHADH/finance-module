@@ -46,7 +46,7 @@ class SendTestEmail extends Command
      *
      * @var string
      */
-    protected $signature   = 'firefly-iii:send-test-email
+    protected $signature   = 'finsphere:send-test-email
                             {--user=1 : The user ID.}
                             {--token= : The user\'s access token.}';
 
@@ -57,7 +57,7 @@ class SendTestEmail extends Command
     {
         $user             = $this->getUser();
         if (!$user->hasRole('owner')) {
-            $this->friendlyError((string) trans('firefly.must_be_owner'));
+            $this->friendlyError((string) trans('finsphere.must_be_owner'));
 
             return Command::FAILURE;
         }
@@ -65,7 +65,7 @@ class SendTestEmail extends Command
         /** @var int $lastNotification */
         $lastNotification = AppConfiguration::get('last_test_notification', 123)->data;
         if ((time() - $lastNotification) < 120) {
-            $this->friendlyError((string) trans('firefly.test_rate_limited'));
+            $this->friendlyError((string) trans('finsphere.test_rate_limited'));
 
             return Command::FAILURE;
         }

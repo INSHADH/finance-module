@@ -2,7 +2,7 @@
     <div class="row mb-2">
     <label :for="'external_url_' + index"
            class="col-sm-1 col-form-label d-none d-sm-block">
-        <em title="{{ __('firefly.external_url') }}" class="bi bi-link"></em>
+        <em title="{{ __('finsphere.external_url') }}" class="bi bi-link"></em>
     </label>
     <div class="col-sm-10">
         <input type="text"
@@ -11,7 +11,7 @@
                x-model="transaction.external_url"
                :data-index="index"
                :class="{'is-invalid': transaction.errors.external_url.length > 0, 'form-control': true}"
-               placeholder="{{ __('firefly.external_url')  }}" />
+               placeholder="{{ __('finsphere.external_url')  }}" />
         <template x-if="transaction.errors.external_url.length > 0">
             <div class="invalid-feedback"
                  x-text="transaction.errors.external_url[0]">

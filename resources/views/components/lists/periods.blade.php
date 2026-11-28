@@ -8,7 +8,7 @@
         <table class="table table-valign-middle table-sm">
             @if($period['total_transactions'] > 0)
                 <tr>
-                    <td class="third">{{ __('firefly.transactions') }}</td>
+                    <td class="third">{{ __('finsphere.transactions') }}</td>
                     <td class="text-end">{{ $period['total_transactions'] }}</td>
                 </tr>
             @endif
@@ -16,7 +16,7 @@
             @foreach($period['spent'] as $spent)
                 @if(is_array($spent) && $spent['amount'] !== 0)
                     <tr>
-                        <td class="third">{{ __('firefly.spent') }}</td>
+                        <td class="third">{{ __('finsphere.spent') }}</td>
                         <td class="text-end">
                             <span title="Count: {{ $spent['count'] }}">
                                 {!! format_amount_by_symbol($spent['amount'], $spent['currency_symbol'], $spent['currency_decimal_places']) !!}
@@ -30,7 +30,7 @@
                     @foreach($period['earned'] as $entry)
                         @if(is_array($entry) && $entry['amount'] !== 0)
                             <tr>
-                                <td class="third">{{ __('firefly.earned') }}</td>
+                                <td class="third">{{ __('finsphere.earned') }}</td>
                                 <td class="text-end">
                                     <span title="Count: {{ $entry['count'] }}">
                                         @if($entry['amount'] < 0)
@@ -47,7 +47,7 @@
                 @foreach($period['transferred'] ?? [] as $entry)
                         @if(is_array($entry) && $entry['amount'] !== 0)
             <tr>
-                <td class="third">{{ __('firefly.transferred') }}</td>
+                <td class="third">{{ __('finsphere.transferred') }}</td>
                 <td class="text-end">
                                 <span title="Count: {{ $entry['count'] }}">
                                     {!! format_amount_by_symbol($entry['amount']*-1, $entry['currency_symbol'], $entry['currency_decimal_places']) !!}
@@ -60,7 +60,7 @@
             @foreach($period['transferred_away'] ?? [] as $entry)
                             @if(is_array($entry) && $entry['amount'] !== 0)
             <tr>
-                <td class="third">{{ __('firefly.transferred_away') }}</td>
+                <td class="third">{{ __('finsphere.transferred_away') }}</td>
                 <td class="text-end">
                                 <span title="Count: {{ $entry['count'] }}">
                                     @if($entry['amount'] < 0)
@@ -77,7 +77,7 @@
                 @foreach($period['transferred_in'] ?? [] as $entry)
                                 @if($entry['amount'] !== 0)
             <tr>
-                <td class="third">{{ __('firefly.transferred_in') }}</td>
+                <td class="third">{{ __('finsphere.transferred_in') }}</td>
                 <td class="text-end">
                                 <span title="Count: {{ $entry['count'] }}">
                                     @if($entry['amount'] < 0)

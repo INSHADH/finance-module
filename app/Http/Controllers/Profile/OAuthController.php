@@ -51,12 +51,12 @@ final class OAuthController extends Controller
         parent::__construct();
 
         $this->middleware(static function ($request, $next) {
-            app('view')->share('title', (string) trans('firefly.oauth_tokens'));
+            app('view')->share('title', (string) trans('finsphere.oauth_tokens'));
             app('view')->share('mainTitleIcon', 'bi-person');
 
             return $next($request);
         });
-        $authGuard          = config('firefly.authentication_guard');
+        $authGuard          = config('finsphere.authentication_guard');
         $this->internalAuth = 'web' === $authGuard;
         Log::debug(sprintf('ProfileController::__construct(). Authentication guard is "%s"', $authGuard));
     }
@@ -167,7 +167,7 @@ final class OAuthController extends Controller
 
     public function storeClient(Request $request): JsonResponse
     {
-        $validProtocols     = AppConfiguration::get('valid_url_protocols', config('firefly.valid_url_protocols'))->data;
+        $validProtocols     = AppConfiguration::get('valid_url_protocols', config('finsphere.valid_url_protocols'))->data;
         $this->validation->make($request->only(['name', 'redirect_uris', 'confidential']), [
             'name'          => ['required', 'string', 'max:255'],
             'redirect_uris' => ['required', sprintf('url:%s', $validProtocols)],
@@ -199,7 +199,7 @@ final class OAuthController extends Controller
     public function updateClient(Request $request, string $clientId): Client|Response
     {
         $client         = auth()->user()->oauthApps()->where('revoked', false)->find($clientId);
-        $validProtocols = AppConfiguration::get('valid_url_protocols', config('firefly.valid_url_protocols'))->data;
+        $validProtocols = AppConfiguration::get('valid_url_protocols', config('finsphere.valid_url_protocols'))->data;
         if (null === $client) {
             return new Response('', 404);
         }

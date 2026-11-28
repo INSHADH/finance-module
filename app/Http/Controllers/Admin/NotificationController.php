@@ -39,9 +39,9 @@ final class NotificationController extends Controller
     public function index(): View
     {
         Log::channel('audit')->info('User visits notifications index.');
-        $title                          = (string) trans('firefly.system_settings');
+        $title                          = (string) trans('finsphere.system_settings');
         $mainTitleIcon                  = 'bi-cpu';
-        $subTitle                       = (string) trans('firefly.title_owner_notifications');
+        $subTitle                       = (string) trans('finsphere.title_owner_notifications');
         $subTitleIcon                   = 'envelope-o';
 
         // notification settings:
@@ -111,7 +111,7 @@ final class NotificationController extends Controller
         }
         AppConfiguration::set('ntfy_auth', $all['ntfy_auth'] ?? false);
 
-        session()->flash('success', (string) trans('firefly.notification_settings_saved'));
+        session()->flash('success', (string) trans('finsphere.notification_settings_saved'));
 
         return redirect(route('settings.notification.index'));
     }
@@ -119,7 +119,7 @@ final class NotificationController extends Controller
     public function testNotification(Request $request): RedirectResponse
     {
         if (true === auth()->user()->hasRole('demo')) {
-            session()->flash('error', (string) trans('firefly.not_available_demo_user'));
+            session()->flash('error', (string) trans('finsphere.not_available_demo_user'));
 
             return redirect(route('settings.notification.index'));
         }
@@ -127,7 +127,7 @@ final class NotificationController extends Controller
         /** @var int $lastNotification */
         $lastNotification = AppConfiguration::get('last_test_notification', 123)->data;
         if ((time() - $lastNotification) < 120) {
-            session()->flash('error', (string) trans('firefly.test_rate_limited'));
+            session()->flash('error', (string) trans('finsphere.test_rate_limited'));
 
             return redirect(route('settings.notification.index'));
         }
@@ -137,7 +137,7 @@ final class NotificationController extends Controller
 
         switch ($channel) {
             default:
-                session()->flash('error', (string) trans('firefly.notification_test_failed', ['channel' => $channel]));
+                session()->flash('error', (string) trans('finsphere.notification_test_failed', ['channel' => $channel]));
 
                 break;
 
@@ -148,7 +148,7 @@ final class NotificationController extends Controller
                 $owner = new OwnerNotifiable();
                 Log::debug(sprintf('Now in testNotification("%s") controller.', $channel));
                 event(new OwnerTestsNotificationChannel($channel, $owner));
-                session()->flash('success', (string) trans('firefly.notification_test_executed', ['channel' => $channel]));
+                session()->flash('success', (string) trans('finsphere.notification_test_executed', ['channel' => $channel]));
         }
         AppConfiguration::set('last_test_notification', time());
 

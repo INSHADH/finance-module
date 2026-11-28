@@ -70,7 +70,7 @@ class NoCategoryRepository implements NoCategoryRepositoryInterface, UserGroupIn
             // info about the non-existent category:
             $array[$currencyId]['categories'][0] ??= [
                 'id'                   => 0,
-                'name'                 => (string) trans('firefly.noCategory'),
+                'name'                 => (string) trans('finsphere.noCategory'),
                 'transaction_journals' => [],
             ];
 
@@ -129,7 +129,7 @@ class NoCategoryRepository implements NoCategoryRepositoryInterface, UserGroupIn
             // info about the non-existent category:
             $array[$currencyId]['categories'][0] ??= [
                 'id'                   => 0,
-                'name'                 => (string) trans('firefly.noCategory'),
+                'name'                 => (string) trans('finsphere.noCategory'),
                 'transaction_journals' => [],
             ];
             // add journal to array:

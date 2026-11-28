@@ -44,7 +44,7 @@ let index = function () {
             // only if no tour!
             if (!window.showTour) {
                 // get config, then get preference.
-                const version = document.head.querySelector('meta[name="x-firefly-iii-version"]').content;
+                const version = document.head.querySelector('meta[name="x-finsphere-version"]').content;
                 const whatsNewDialog = "wn_" + version;
                 const lastTimeDialog = "lt_" + version;
                 getVariables([whatsNewDialog, lastTimeDialog]).then((values) => {
@@ -90,7 +90,7 @@ let index = function () {
                                 let element = document.getElementById("releaseNotesModal");
                                 let modal = new Modal(element, {});
                                 element.querySelector(".modal-title").innerHTML = i18next.t(
-                                    "firefly.release_notes_title",
+                                    "finsphere.release_notes_title",
                                     { version: version },
                                 );
                                 element.querySelector(".modal-body").innerHTML = releaseNotes;
@@ -167,7 +167,7 @@ let index = function () {
                             null === current.attributes.target_amount ? "0" : current.attributes.target_amount;
                         let groupOrder = current.attributes.object_group_order;
                         let groupTitle =
-                            current.attributes.object_group_title ?? i18next.t("firefly.default_group_title_name");
+                            current.attributes.object_group_title ?? i18next.t("finsphere.default_group_title_name");
                         if (0.0 === parseFloat(currentAmount)) {
                             continue;
                         }
@@ -234,7 +234,7 @@ function loadPage(comps) {
 }
 
 // wait for load until bootstrapped event is received.
-document.addEventListener("firefly-iii-bootstrapped", () => {
+document.addEventListener("finsphere-bootstrapped", () => {
     // console.log("Loaded through event listener.");
     loadPage(comps);
 });

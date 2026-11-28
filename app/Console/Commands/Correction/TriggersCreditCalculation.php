@@ -55,7 +55,7 @@ class TriggersCreditCalculation extends Command
     {
         $accounts = Account::leftJoin('account_types', 'accounts.account_type_id', 'account_types.id')->whereIn(
             'account_types.type',
-            config('firefly.valid_liabilities')
+            config('finsphere.valid_liabilities')
         )->get(['accounts.*']);
         foreach ($accounts as $account) {
             $this->processAccount($account);

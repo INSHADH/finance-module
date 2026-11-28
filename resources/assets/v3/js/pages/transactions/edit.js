@@ -323,7 +323,7 @@ let transactions = function () {
             this.i18next = i18next;
             // download translations and get the transaction group.
             this.notifications.wait.show = true;
-            this.notifications.wait.text = i18next.t("firefly.wait_loading_transaction");
+            this.notifications.wait.text = i18next.t("finsphere.wait_loading_transaction");
 
             // load meta data.
             loadCurrencies().then((data) => {
@@ -447,7 +447,7 @@ let transactions = function () {
                     if (attachmentCount > 0) {
                         // if count is more than zero, system is processing transactions in the background.
                         this.notifications.wait.show = true;
-                        this.notifications.wait.text = i18next.t("firefly.wait_attachments");
+                        this.notifications.wait.text = i18next.t("finsphere.wait_attachments");
                         return;
                     }
 
@@ -484,7 +484,7 @@ function loadPage() {
 }
 
 // wait for load until bootstrapped event is received.
-document.addEventListener("firefly-iii-bootstrapped", () => {
+document.addEventListener("finsphere-bootstrapped", () => {
     console.log("Loaded through event listener.");
     loadPage();
 });

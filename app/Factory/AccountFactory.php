@@ -65,11 +65,11 @@ class AccountFactory
     public function __construct()
     {
         $this->accountRepository     = app(AccountRepositoryInterface::class);
-        $this->canHaveVirtual        = config('firefly.can_have_virtual_amounts');
-        $this->canHaveOpeningBalance = config('firefly.can_have_opening_balance');
-        $this->validAssetFields      = config('firefly.valid_asset_fields');
-        $this->validCCFields         = config('firefly.valid_cc_fields');
-        $this->validFields           = config('firefly.valid_account_fields');
+        $this->canHaveVirtual        = config('finsphere.can_have_virtual_amounts');
+        $this->canHaveOpeningBalance = config('finsphere.can_have_opening_balance');
+        $this->validAssetFields      = config('finsphere.valid_asset_fields');
+        $this->validCCFields         = config('finsphere.valid_cc_fields');
+        $this->validFields           = config('finsphere.valid_account_fields');
     }
 
     /**
@@ -168,7 +168,7 @@ class AccountFactory
 
         // try with type:
         if (null === $result) {
-            $types = config(sprintf('firefly.accountTypeByIdentifier.%s', $accountTypeName)) ?? [];
+            $types = config(sprintf('finsphere.accountTypeByIdentifier.%s', $accountTypeName)) ?? [];
             if (0 !== count($types)) {
                 $result = AccountType::query()->whereIn('type', $types)->first();
             }
@@ -198,7 +198,7 @@ class AccountFactory
             $accountRole = '';
         }
         // only liability may have direction:
-        if (array_key_exists('liability_direction', $data) && !in_array($account->accountType->type, config('firefly.valid_liabilities'), true)) {
+        if (array_key_exists('liability_direction', $data) && !in_array($account->accountType->type, config('finsphere.valid_liabilities'), true)) {
             $data['liability_direction'] = null;
         }
         $data['account_role'] = $accountRole;
@@ -301,7 +301,7 @@ class AccountFactory
         $account->refresh();
         $accountType = $account->accountType->type;
         $direction   = $this->accountRepository->getMetaValue($account, 'liability_direction');
-        $valid       = config('firefly.valid_liabilities');
+        $valid       = config('finsphere.valid_liabilities');
         if (in_array($accountType, $valid, true)) {
             Log::debug('Is a liability with credit ("i am owed") direction.');
             if ($this->validOBData($data)) {
@@ -330,7 +330,7 @@ class AccountFactory
 
         // remove currency_id if necessary.
         $type    = $account->accountType->type;
-        $list    = config('firefly.valid_currency_account_types');
+        $list    = config('finsphere.valid_currency_account_types');
         if (!in_array($type, $list, true)) {
             $pos = array_search('currency_id', $fields, true);
             if (false !== $pos) {

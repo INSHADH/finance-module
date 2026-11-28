@@ -454,12 +454,12 @@ class SubscriptionEnrichment implements EnrichmentInterface
     private function getNextExpectedMatchDiff(?Carbon $nem, array $payDates): string
     {
         if (!$nem instanceof Carbon) {
-            return trans('firefly.not_expected_period');
+            return trans('finsphere.not_expected_period');
         }
-        $nemDiff = trans('firefly.not_expected_period');
+        $nemDiff = trans('finsphere.not_expected_period');
         // converting back and forth is bad code but OK.
         if ($nem->isToday()) {
-            $nemDiff = trans('firefly.today');
+            $nemDiff = trans('finsphere.today');
         }
 
         $current = $payDates[0] ?? null;
@@ -469,7 +469,7 @@ class SubscriptionEnrichment implements EnrichmentInterface
             } catch (InvalidFormatException) {
                 $temp2 = today(config('app.timezone'));
             }
-            $nemDiff = trans('firefly.bill_expected_date', [
+            $nemDiff = trans('finsphere.bill_expected_date', [
                 'date' => $temp2->diffForHumans(today(config('app.timezone')), CarbonInterface::DIFF_RELATIVE_TO_NOW),
             ]);
         }

@@ -49,8 +49,8 @@ final class AboutController extends Controller
         $phpOs         = str_replace($search, $replace, PHP_OS);
         $currentDriver = DB::getDriverName();
         $data          = [
-            'version'     => config('firefly.version'),
-            'api_version' => config('firefly.version'),
+            'version'     => config('finsphere.version'),
+            'api_version' => config('finsphere.version'),
             'php_version' => $phpVersion,
             'os'          => $phpOs,
             'driver'      => $currentDriver,

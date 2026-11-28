@@ -55,7 +55,7 @@ final class EditController extends Controller
         parent::__construct();
 
         $this->middleware(function ($request, $next) {
-            app('view')->share('title', (string) trans('firefly.budgets'));
+            app('view')->share('title', (string) trans('finsphere.budgets'));
             app('view')->share('mainTitleIcon', 'bi-pie-chart');
             $this->repository  = app(BudgetRepositoryInterface::class);
             $this->attachments = app(AttachmentHelperInterface::class);
@@ -71,24 +71,24 @@ final class EditController extends Controller
      */
     public function edit(Request $request, Budget $budget): Factory|\Illuminate\Contracts\View\View
     {
-        $subTitle          = (string) trans('firefly.edit_budget', ['name' => $budget->name]);
+        $subTitle          = (string) trans('finsphere.edit_budget', ['name' => $budget->name]);
         $autoBudget        = $this->repository->getAutoBudget($budget);
         $preFilled         = [];
 
         // auto budget types
         $autoBudgetTypes   = [
-            0                                           => (string) trans('firefly.auto_budget_none'),
-            AutoBudgetType::AUTO_BUDGET_RESET->value    => (string) trans('firefly.auto_budget_reset'),
-            AutoBudgetType::AUTO_BUDGET_ROLLOVER->value => (string) trans('firefly.auto_budget_rollover'),
-            AutoBudgetType::AUTO_BUDGET_ADJUSTED->value => (string) trans('firefly.auto_budget_adjusted'),
+            0                                           => (string) trans('finsphere.auto_budget_none'),
+            AutoBudgetType::AUTO_BUDGET_RESET->value    => (string) trans('finsphere.auto_budget_reset'),
+            AutoBudgetType::AUTO_BUDGET_ROLLOVER->value => (string) trans('finsphere.auto_budget_rollover'),
+            AutoBudgetType::AUTO_BUDGET_ADJUSTED->value => (string) trans('finsphere.auto_budget_adjusted'),
         ];
         $autoBudgetPeriods = [
-            'daily'     => (string) trans('firefly.auto_budget_period_daily'),
-            'weekly'    => (string) trans('firefly.auto_budget_period_weekly'),
-            'monthly'   => (string) trans('firefly.auto_budget_period_monthly'),
-            'quarterly' => (string) trans('firefly.auto_budget_period_quarterly'),
-            'half_year' => (string) trans('firefly.auto_budget_period_half_year'),
-            'yearly'    => (string) trans('firefly.auto_budget_period_yearly'),
+            'daily'     => (string) trans('finsphere.auto_budget_period_daily'),
+            'weekly'    => (string) trans('finsphere.auto_budget_period_weekly'),
+            'monthly'   => (string) trans('finsphere.auto_budget_period_monthly'),
+            'quarterly' => (string) trans('finsphere.auto_budget_period_quarterly'),
+            'half_year' => (string) trans('finsphere.auto_budget_period_half_year'),
+            'yearly'    => (string) trans('finsphere.auto_budget_period_yearly'),
         ];
 
         // code to handle active-checkboxes
@@ -132,7 +132,7 @@ final class EditController extends Controller
         $data     = $request->getBudgetData();
         $this->repository->update($budget, $data);
 
-        $request->session()->flash('success', (string) trans('firefly.updated_budget', ['name' => $budget->name]));
+        $request->session()->flash('success', (string) trans('finsphere.updated_budget', ['name' => $budget->name]));
         $this->repository->cleanupBudgets();
         Preferences::mark();
 
@@ -148,7 +148,7 @@ final class EditController extends Controller
         }
         if (null !== $files && auth()->user()->hasRole('demo')) {
             Log::channel('audit')->warning(sprintf('The demo user is trying to upload attachments in %s.', __METHOD__));
-            session()->flash('info', (string) trans('firefly.no_att_demo_user'));
+            session()->flash('info', (string) trans('finsphere.no_att_demo_user'));
         }
 
         if (count($this->attachments->getMessages()->get('attachments')) > 0) {

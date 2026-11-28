@@ -5,7 +5,7 @@
             <div class="col-lg-12 text-center">
                 <div id="status-box" class="p-3 install-box-border">
                     <div class="spinner-border spinner-border-sm" role="status">
-                        <span class="visually-hidden">{{ __('firefly.thinking') }}</span>
+                        <span class="visually-hidden">{{ __('finsphere.thinking') }}</span>
                     </div>
                 </div>
             </div>
@@ -17,7 +17,7 @@
                         <div class="row">
                             <div class="col">
                                 <template x-if="'ungrouped' === data.title">
-                                    <h3 class="card-title" x-text="i18next.t('firefly.default_group_title_name')"></h3>
+                                    <h3 class="card-title" x-text="i18next.t('finsphere.default_group_title_name')"></h3>
                                 </template>
                                 <template x-if="'ungrouped' !== data.title">
                                     <h3 class="card-title" x-text="data.title"></h3>
@@ -25,15 +25,15 @@
                             </div>
                             <div class="col text-end" role="group">
                                 <div class="btn-group" role="group">
-                                <a href="{{ route('categories.create') . '?_from=' . urlencode($FF3_FROM) }}" class="btn btn-sm btn-outline-success">
-                                    <span class="bi bi-plus-circle"></span> {{ __('firefly.create_new_category') }}
+                                <a href="{{ route('categories.create') . '?_from=' . urlencode($FS_FROM) }}" class="btn btn-sm btn-outline-success">
+                                    <span class="bi bi-plus-circle"></span> {{ __('finsphere.create_new_category') }}
                                 </a>
                                 <div class="btn-group" role="group">
                                     <button class="btn btn-sm btn-outline-secondary dropdown-toggle" type="button" data-bs-toggle="dropdown" aria-expanded="false">
                                         <em class="bi bi-list"></em>
                                     </button>
                                     <ul class="dropdown-menu">
-                                        <li><a class="dropdown-item" href="{{ route('categories.no-category') }}?_from={{ urlencode($FF3_FROM) }}"><span class="bi bi-bookmark-x"></span> {{ __('firefly.tr_without_category') }}</a></li>
+                                        <li><a class="dropdown-item" href="{{ route('categories.no-category') }}?_from={{ urlencode($FS_FROM) }}"><span class="bi bi-bookmark-x"></span> {{ __('finsphere.tr_without_category') }}</a></li>
                                     </ul>
                                 </div>
                                 </div>
@@ -79,11 +79,11 @@
                             <td class="text-end">
                                 <div class="dropdown">
                                     <button class="btn btn-sm btn-outline-secondary dropdown-toggle" type="button" data-bs-toggle="dropdown" aria-expanded="false">
-                                        {{ __('firefly.actions') }}
+                                        {{ __('finsphere.actions') }}
                                     </button>
                                     <ul class="dropdown-menu">
-                                        <li><a class="dropdown-item" :href="'./categories/edit/' + category.id + '?_from={{ urlencode($FF3_FROM) }}'"><span class="bi bi-pencil"></span> {{ __('firefly.edit') }}</a></li>
-                                        <li><a class="dropdown-item text-danger" :href="'./categories/delete/' + category.id + '?_from={{ urlencode($FF3_FROM) }}'"><span class="bi bi-trash"></span> {{ __('firefly.delete') }}</a></li>
+                                        <li><a class="dropdown-item" :href="'./categories/edit/' + category.id + '?_from={{ urlencode($FS_FROM) }}'"><span class="bi bi-pencil"></span> {{ __('finsphere.edit') }}</a></li>
+                                        <li><a class="dropdown-item text-danger" :href="'./categories/delete/' + category.id + '?_from={{ urlencode($FS_FROM) }}'"><span class="bi bi-trash"></span> {{ __('finsphere.delete') }}</a></li>
                                     </ul>
                                 </div>
                             </td>
@@ -106,15 +106,15 @@
                 </template>
 
                 <x-elements.card-footer-with-menu
-                    :route="route('categories.create') . '?_from=' . urlencode($FF3_FROM)"
-                    :linkTitle="__('firefly.create_new_category')"/>
+                    :route="route('categories.create') . '?_from=' . urlencode($FS_FROM)"
+                    :linkTitle="__('finsphere.create_new_category')"/>
 
             </div>
         </div>
 
                 {{--
         <template x-if="0 === groupedObjects.ungrouped.length && false === loadingPage && false === sortableTable.isFiltering">
-            <x-empty-page :route="route('categories.create') . '?_from=' . urlencode($FF3_FROM)"
+            <x-empty-page :route="route('categories.create') . '?_from=' . urlencode($FS_FROM)"
                           type="categories" object-type=""/>
         </template>
         --}}
@@ -136,12 +136,12 @@
         <div class="row">
             <div class="col-lg-12 col-md-12 col-sm-12">
                 <div class="card mb-2">
-                    <x-elements.card-header-with-menu :cardTitle="trans('firefly.categories')" :route="route('categories.create')" :linkTitle="__('firefly.new_category')"/>
+                    <x-elements.card-header-with-menu :cardTitle="trans('finsphere.categories')" :route="route('categories.create')" :linkTitle="__('finsphere.new_category')"/>
 
                     <div class="card-body p-0">
                         <x-lists.categories :categories="$categories" />
                     </div>
-                    <x-elements.card-footer-with-menu :route="route('categories.create')" :linkTitle="__('firefly.new_category')" />
+                    <x-elements.card-footer-with-menu :route="route('categories.create')" :linkTitle="__('finsphere.new_category')" />
                 </div>
 
             </div>

@@ -12,7 +12,7 @@
     {{-- Finance Module version --}}
     <tr>
         <td>Finance Module</td>
-        <td>{!! $FF_IS_DEVELOP ? '<!-- .Z9JBCmw64Zkx1pQw -->' : 'v' !!}{{ $FF_VERSION }}</td>
+        <td>{!! $FS_IS_DEVELOP ? '<!-- .Z9JBCmw64Zkx1pQw -->' : 'v' !!}{{ $FS_VERSION }}</td>
     </tr>
     <tr>
         <td>Installation ID</td>
@@ -97,7 +97,7 @@
     </tr>
     <tr>
         <td>Trusted proxies</td>
-        <td><code>{{ config('firefly.trusted_proxies') }}</code></td>
+        <td><code>{{ config('finsphere.trusted_proxies') }}</code></td>
     </tr>
     <tr>
         <td>Login provider & user guard</td>

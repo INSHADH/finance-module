@@ -4,27 +4,27 @@
             <div class="col-lg-6 col-md-6 col-sm-12 col-xs-12">
                 <form class="nodisablebutton" id="report-form" action="{{ route('reports.index.post') }}" method="post">
                 <div class="card mb-2">
-                    <x-elements.card-header-with-menu :cardTitle="__('firefly.reports')" :route="''" :linkTitle="''"/>
+                    <x-elements.card-header-with-menu :cardTitle="__('finsphere.reports')" :route="''" :linkTitle="''"/>
                     <div class="card-body">
                         <p class="text-info">
-                            {{ __('firefly.more_info_help') }}
+                            {{ __('finsphere.more_info_help') }}
                         </p>
                         <input type="hidden" name="_token" value="{{ csrf_token() }}"/>
                         <div class="row mb-2">
-                            <label for="inputReportType" class="col-sm-3 col-form-label">{{ __('firefly.report_type') }}</label>
+                            <label for="inputReportType" class="col-sm-3 col-form-label">{{ __('finsphere.report_type') }}</label>
                             <div class="col-sm-9">
                                 <select name="report_type" class="form-select" id="inputReportType">
-                                    <option selected label="{{ __('firefly.report_type_default') }}" value="default">{{ __('firefly.report_type_default') }}</option>
-                                    <option label="{{ __('firefly.report_type_audit') }}" value="audit">{{ __('firefly.report_type_audit') }}</option>
-                                    <option label="{{ __('firefly.report_type_budget') }}" value="budget">{{ __('firefly.report_type_budget') }}</option>
-                                    <option label="{{ __('firefly.report_type_category') }}" value="category">{{ __('firefly.report_type_category') }}</option>
-                                    <option label="{{ __('firefly.report_type_tag') }}" value="tag">{{ __('firefly.report_type_tag') }}</option>
-                                    <option label="{{ __('firefly.report_type_double') }}" value="double">{{ __('firefly.report_type_double') }}</option>
+                                    <option selected label="{{ __('finsphere.report_type_default') }}" value="default">{{ __('finsphere.report_type_default') }}</option>
+                                    <option label="{{ __('finsphere.report_type_audit') }}" value="audit">{{ __('finsphere.report_type_audit') }}</option>
+                                    <option label="{{ __('finsphere.report_type_budget') }}" value="budget">{{ __('finsphere.report_type_budget') }}</option>
+                                    <option label="{{ __('finsphere.report_type_category') }}" value="category">{{ __('finsphere.report_type_category') }}</option>
+                                    <option label="{{ __('finsphere.report_type_tag') }}" value="tag">{{ __('finsphere.report_type_tag') }}</option>
+                                    <option label="{{ __('finsphere.report_type_double') }}" value="double">{{ __('finsphere.report_type_double') }}</option>
                                 </select>
                             </div>
                         </div>
                         <div class="row mb-2">
-                            <label for="inputAccounts" class="col-sm-3 col-form-label">{{ __('firefly.report_included_accounts') }}</label>
+                            <label for="inputAccounts" class="col-sm-3 col-form-label">{{ __('finsphere.report_included_accounts') }}</label>
                             <div class="col-sm-9" id="inputAccountsSelect">
                                 <select id="inputAccounts" name="accounts[]" size="15" multiple class="form-select">
                                     @foreach($groupedAccounts as $role => $subList)
@@ -32,8 +32,8 @@
                                             @foreach($subList as $account)
                                                 <option
                                                     value="{{ $account->id }}"
-                                                    label="{{ $account->name }}@if('sharedAsset' === account_get_meta_field($account, 'accountRole')) ({{ strtolower(__('firefly.shared')) }})@endif">
-                                                    {{ $account->name }}@if('sharedAsset' === account_get_meta_field($account, 'accountRole'))({{ strtolower(__('firefly.shared')) }})@endif
+                                                    label="{{ $account->name }}@if('sharedAsset' === account_get_meta_field($account, 'accountRole')) ({{ strtolower(__('finsphere.shared')) }})@endif">
+                                                    {{ $account->name }}@if('sharedAsset' === account_get_meta_field($account, 'accountRole'))({{ strtolower(__('finsphere.shared')) }})@endif
                                                 </option>
                                             @endforeach
                                         </optgroup>
@@ -43,7 +43,7 @@
                         </div>
 
                         <div class="row mb-2">
-                            <label for="inputDateRange" class="col-sm-3 col-form-label">{{ __('firefly.report_date_range') }}</label>
+                            <label for="inputDateRange" class="col-sm-3 col-form-label">{{ __('finsphere.report_date_range') }}</label>
                             <div class="col-sm-4">
                                 <input type="date" value="{{ session('start')->format('Y-m-d') }}" class="form-control" name="start" id="dateRange-start" />
                             </div>
@@ -55,7 +55,7 @@
                             </div>
                         </div>
                         <div class="row mb-2">
-                            <label for="__none__" class="col-sm-3 col-form-label">{{ __('firefly.report_preset_ranges') }}</label>
+                            <label for="__none__" class="col-sm-3 col-form-label">{{ __('finsphere.report_preset_ranges') }}</label>
 
                             <div class="col-sm-9">
                                 @foreach($months as $year => $data)
@@ -63,7 +63,7 @@
                                 @if(1 === $customFiscalYear || true === $customFiscalYear)
                                         <br/>
                                         <a href="#" class="date-select" data-start="{{ $data['fiscal_start'] }}" data-end="{{ $data['fiscal_end'] }}">{{ $year }}
-                                            ({{ __('firefly.fiscal_year') }})</a>
+                                            ({{ __('finsphere.fiscal_year') }})</a>
                                     @endif
                                     @if(0 === $customFiscalYear || false === $customFiscalYear)
                                 (<a href="#" class="date-select" data-start="{{ $year }}-01-01" data-end="{{ $year }}-03-31">Q1</a>,
@@ -87,25 +87,25 @@
                 </div>
                 <div class="card mb-2" id="extra-options-box">
                     <div class="card-header">
-                        <h3 class="card-title">{{ __('firefly.reports_extra_options') }}</h3>
+                        <h3 class="card-title">{{ __('finsphere.reports_extra_options') }}</h3>
                     </div>
                     <div class="card-body" id="extra-options">
                     </div>
                     {{-- extra options loading indicator. --}}
                     <div class="overlay text-center m-2">
                         <div class="spinner-border spinner-border-sm" role="status">
-                            <span class="visually-hidden">{{ __('firefly.thinking') }}</span>
+                            <span class="visually-hidden">{{ __('finsphere.thinking') }}</span>
                         </div>
                     </div>
                 </div>
                 <div class="card mb-2">
                     <div class="card-header">
-                        <h3 class="card-title">{{ __('firefly.reports_submit') }}</h3>
+                        <h3 class="card-title">{{ __('finsphere.reports_submit') }}</h3>
                     </div>
                     <div class="card-body">
                         <div class="form-group">
                             <div class="col-sm-offset-3 col-sm-9">
-                                <button type="submit" class="btn btn-outline-secondary">{{ __('firefly.submit') }}</button>
+                                <button type="submit" class="btn btn-outline-secondary">{{ __('finsphere.submit') }}</button>
                             </div>
                         </div>
                     </div>
@@ -116,58 +116,58 @@
         <div class="col-lg-6 col-md-6 col-sm-12 col-xs-12">
             <div class="card mb-2">
                 <div class="card-header">
-                    <h3 class="card-title">{{ __('firefly.quick_link_reports') }}</h3>
+                    <h3 class="card-title">{{ __('finsphere.quick_link_reports') }}</h3>
                 </div>
                 <div class="card-body">
                     @if('' === $accountList)
                     <p class="text-danger">
-                        {{ __('firefly.quick_link_needs_accounts') }}
+                        {{ __('finsphere.quick_link_needs_accounts') }}
                     </p>
                     @endif
                     @if('' !== $accountList)
                     <p>
-                        {{ __('firefly.quick_link_examples') }}
+                        {{ __('finsphere.quick_link_examples') }}
                     </p>
-                    <h4>{{ __('firefly.quick_link_default_report') }}</h4>
+                    <h4>{{ __('finsphere.quick_link_default_report') }}</h4>
                     <ul>
                         <li>
-                            <a href="{{ route('reports.report.default',[$accountList, 'currentMonthStart','currentMonthEnd']) }}">{{ __('firefly.report_this_month_quick') }}</a>
+                            <a href="{{ route('reports.report.default',[$accountList, 'currentMonthStart','currentMonthEnd']) }}">{{ __('finsphere.report_this_month_quick') }}</a>
                         </li>
                         <li>
-                            <a href="{{ route('reports.report.default',[$accountList, 'currentYearStart','currentYearEnd']) }}">{{ __('firefly.report_this_year_quick') }}</a>
+                            <a href="{{ route('reports.report.default',[$accountList, 'currentYearStart','currentYearEnd']) }}">{{ __('finsphere.report_this_year_quick') }}</a>
                         </li>
                         @if(1 === $customFiscalYear)
                             <li>
-                                <a href="{{ route('reports.report.default',[$accountList, 'currentFiscalYearStart','currentFiscalYearEnd']) }}">{{ __('firefly.report_this_fiscal_year_quick') }}</a>
+                                <a href="{{ route('reports.report.default',[$accountList, 'currentFiscalYearStart','currentFiscalYearEnd']) }}">{{ __('finsphere.report_this_fiscal_year_quick') }}</a>
                             </li>
                         @endif
                         <li>
-                            <a href="{{ route('reports.report.default',[$accountList, 'previousMonthStart','previousMonthEnd']) }}">{{ __('firefly.report_last_month_quick') }}</a>
+                            <a href="{{ route('reports.report.default',[$accountList, 'previousMonthStart','previousMonthEnd']) }}">{{ __('finsphere.report_last_month_quick') }}</a>
                         </li>
                         <li>
-                            <a href="{{ route('reports.report.default',[$accountList, $start->format('Ymd'),'currentMonthEnd']) }}">{{ __('firefly.report_all_time_quick') }}</a>
+                            <a href="{{ route('reports.report.default',[$accountList, $start->format('Ymd'),'currentMonthEnd']) }}">{{ __('finsphere.report_all_time_quick') }}</a>
                         </li>
                     </ul>
 
-                    <h4>{{ __('firefly.quick_link_audit_report') }}</h4>
+                    <h4>{{ __('finsphere.quick_link_audit_report') }}</h4>
                     <ul>
                         <li>
-                            <a href="{{ route('reports.report.audit',[$accountList, 'currentMonthStart','currentMonthEnd']) }}">{{ __('firefly.report_this_month_quick') }}</a>
+                            <a href="{{ route('reports.report.audit',[$accountList, 'currentMonthStart','currentMonthEnd']) }}">{{ __('finsphere.report_this_month_quick') }}</a>
                         </li>
                         <li>
-                            <a href="{{ route('reports.report.audit',[$accountList, 'currentYearStart','currentYearEnd']) }}">{{ __('firefly.report_this_year_quick') }}</a>
+                            <a href="{{ route('reports.report.audit',[$accountList, 'currentYearStart','currentYearEnd']) }}">{{ __('finsphere.report_this_year_quick') }}</a>
                         </li>
                         @if(1 === $customFiscalYear)
                             <li>
-                                <a href="{{ route('reports.report.audit',[$accountList, 'currentFiscalYearStart','currentFiscalYearEnd']) }}">{{ __('firefly.report_this_fiscal_year_quick') }}</a>
+                                <a href="{{ route('reports.report.audit',[$accountList, 'currentFiscalYearStart','currentFiscalYearEnd']) }}">{{ __('finsphere.report_this_fiscal_year_quick') }}</a>
                             </li>
                         @endif
                         <li>
-                            <a href="{{ route('reports.report.audit',[$accountList, $start->format('Ymd'),'currentMonthEnd']) }}">{{ __('firefly.report_all_time_quick') }}</a>
+                            <a href="{{ route('reports.report.audit',[$accountList, $start->format('Ymd'),'currentMonthEnd']) }}">{{ __('finsphere.report_all_time_quick') }}</a>
                         </li>
                     </ul>
                     <p>
-                        <em>{{ __('firefly.reports_can_bookmark') }}</em>
+                        <em>{{ __('finsphere.reports_can_bookmark') }}</em>
                     </p>
                     @endif
                 </div>
@@ -186,12 +186,12 @@
      <script nonce="{{ $JS_NONCE }}">
         var minDate = "{{ $start->format('Y-m-d') }}";
         var picker;
-        var selectAllText = "{{ escape_for_js(trans('firefly.multi_select_select_all')) }}";
-        var nonSelectedText = "{{ escape_for_js(trans('firefly.multi_select_no_selection')) }}";
-        var nSelectedText = "{{ escape_for_js(trans('firefly.multi_select_n_selected')) }}";
-        var allSelectedText = "{{ escape_for_js(trans('firefly.multi_select_all_selected')) }}";
-        var filterPlaceholder = "{{ escape_for_js(trans('firefly.multi_select_filter_placeholder')) }}";
+        var selectAllText = "{{ escape_for_js(trans('finsphere.multi_select_select_all')) }}";
+        var nonSelectedText = "{{ escape_for_js(trans('finsphere.multi_select_no_selection')) }}";
+        var nSelectedText = "{{ escape_for_js(trans('finsphere.multi_select_n_selected')) }}";
+        var allSelectedText = "{{ escape_for_js(trans('finsphere.multi_select_all_selected')) }}";
+        var filterPlaceholder = "{{ escape_for_js(trans('finsphere.multi_select_filter_placeholder')) }}";
     </script>
-     <script src="v1/js/ff/reports/all.js?v={{ $FF_BUILD_TIME }}" nonce="{{ $JS_NONCE }}"></script>
-     <script src="v1/js/ff/reports/index.js?v={{ $FF_BUILD_TIME }}" nonce="{{ $JS_NONCE }}"></script>
+     <script src="v1/js/fs/reports/all.js?v={{ $FS_BUILD_TIME }}" nonce="{{ $JS_NONCE }}"></script>
+     <script src="v1/js/fs/reports/index.js?v={{ $FS_BUILD_TIME }}" nonce="{{ $JS_NONCE }}"></script>
 @endsection

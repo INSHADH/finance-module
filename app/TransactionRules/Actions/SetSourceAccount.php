@@ -125,7 +125,7 @@ class SetSourceAccount implements ActionInterface
     private function findAssetAccount(string $type, string $accountName): ?Account
     {
         // switch on type:
-        $allowed = config(sprintf('firefly.expected_source_types.source.%s', $type));
+        $allowed = config(sprintf('finsphere.expected_source_types.source.%s', $type));
         $allowed = is_array($allowed) ? $allowed : [];
         Log::debug(sprintf('Check config for expected_source_types.source.%s, result is', $type), $allowed);
 
@@ -134,7 +134,7 @@ class SetSourceAccount implements ActionInterface
 
     private function findDepositSourceAccount(string $accountName): Account
     {
-        $allowed = config('firefly.expected_source_types.source.Deposit');
+        $allowed = config('finsphere.expected_source_types.source.Deposit');
         $account = $this->repository->findByName($accountName, $allowed);
         if (!$account instanceof Account) {
             // create new revenue account with this name:

@@ -81,7 +81,7 @@ class StoreRequest extends FormRequest
     public function rules(): array
     {
         Log::debug('Collect rules of TransactionStoreRequest');
-        $validProtocols = AppConfiguration::get('valid_url_protocols', config('firefly.valid_url_protocols'))->data;
+        $validProtocols = AppConfiguration::get('valid_url_protocols', config('finsphere.valid_url_protocols'))->data;
         $locationRules  = Location::requestRules([]);
 
         return [
@@ -282,7 +282,7 @@ class StoreRequest extends FormRequest
                 // all custom fields:
                 'internal_reference'    => $this->clearString((string) $object['internal_reference']),
                 'external_id'           => $this->clearString((string) $object['external_id']),
-                'original_source'       => sprintf('ff3-v%s', config('firefly.version')),
+                'original_source'       => sprintf('finsphere-v%s', config('finsphere.version')),
                 'recurrence_id'         => $this->integerFromValue($object['recurrence_id']),
                 'bunq_payment_id'       => $this->clearString((string) $object['bunq_payment_id']),
                 'external_url'          => $this->clearString((string) $object['external_url']),

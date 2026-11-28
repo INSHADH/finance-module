@@ -5,8 +5,8 @@
             <div class="row">
                 <div class="col-lg-12">
                     <div class="alert alert-success alert-dismissible" role="alert">
-                        <strong>{{ __("firefly.flash_success") }}</strong> <span x-text="success_message"></span>
-                        <button type="button" class="btn-close" data-bs-dismiss="alert" aria-label="{{ __('firefly.close') }}"></button>
+                        <strong>{{ __("finsphere.flash_success") }}</strong> <span x-text="success_message"></span>
+                        <button type="button" class="btn-close" data-bs-dismiss="alert" aria-label="{{ __('finsphere.close') }}"></button>
                     </div>
                 </div>
             </div>
@@ -15,8 +15,8 @@
             <div class="row">
                 <div class="col-lg-12">
                     <div class="alert alert-danger alert-dismissible" role="alert">
-                        <strong>{{ __("firefly.flash_error") }}</strong> <span x-text="error_message"></span>
-                        <button type="button" class="btn-close" data-bs-dismiss="alert" aria-label="{{ __('firefly.close') }}"></button>
+                        <strong>{{ __("finsphere.flash_error") }}</strong> <span x-text="error_message"></span>
+                        <button type="button" class="btn-close" data-bs-dismiss="alert" aria-label="{{ __('finsphere.close') }}"></button>
                     </div>
                 </div>
             </div>
@@ -51,7 +51,7 @@
                                 <td>
                                     <template x-for="item in triggers" :key="item">
                                         <span>
-                                            <span x-text="i18next.t('firefly.webhook_trigger_' + item)"></span><br>
+                                            <span x-text="i18next.t('finsphere.webhook_trigger_' + item)"></span><br>
                                         </span>
                                     </template>
                                 </td>
@@ -61,7 +61,7 @@
                                 <td>
                                     <template x-for="item in responses" :key="item">
                                         <span>
-                                            <span x-text="i18next.t('firefly.webhook_response_' + item)"></span><br>
+                                            <span x-text="i18next.t('finsphere.webhook_response_' + item)"></span><br>
                                         </span>
                                     </template>
                                 </td>
@@ -71,7 +71,7 @@
                                 <td>
                                     <template x-for="item in deliveries" :key="item">
                                         <span>
-                                            <span x-text="i18next.t('firefly.webhook_delivery_' + item)"></span><br>
+                                            <span x-text="i18next.t('finsphere.webhook_delivery_' + item)"></span><br>
                                         </span>
                                     </template>
 
@@ -83,14 +83,14 @@
                     <div class="card-footer">
                         <div class="btn-group pull-right">
                             <a :href=edit_url class="btn btn-secondary"><em
-                                    class="bi bi-pencil"></em> {{ __('firefly.edit') }}</a>
+                                    class="bi bi-pencil"></em> {{ __('finsphere.edit') }}</a>
                             <template x-if="active">
                                 <a id="triggerButton" href="#" @click="submitTest"
                                    :class="disabledTrigger ? 'btn btn-secondary disabled ' : 'btn btn-secondary'"><em
                                         class="bi bi-lightning"></em>{{ __('list.trigger') }}</a>
                             </template>
                             <a :href=delete_url class="btn btn-danger"><em
-                                    class="bi bi-trash"></em> {{ __('firefly.delete') }}</a>
+                                    class="bi bi-trash"></em> {{ __('finsphere.delete') }}</a>
                         </div>
                     </div>
                 </div>
@@ -98,7 +98,7 @@
             <div class="col-lg-6">
                 <div class="card mb-2">
                     <div class="card-header with-border">
-                        <h3 class="card-title">{{ __('firefly.meta_data') }}</h3>
+                        <h3 class="card-title">{{ __('finsphere.meta_data') }}</h3>
                     </div>
                     <div class="card-body p-0">
                         <table class="table table-sm table-hover">
@@ -132,10 +132,10 @@
                     </div>
                     <div class="card-footer">
                         <a :href=url class="btn btn-outline-secondary">
-                            <em class="bi bi-globe-europe-africa"></em> {{ __('firefly.visit_webhook_url') }}
+                            <em class="bi bi-globe-europe-africa"></em> {{ __('finsphere.visit_webhook_url') }}
                         </a>
                         <a @click="resetSecret" class="btn btn-outline-secondary">
-                            <em class="bi bi-lock"></em> {{ __('firefly.reset_webhook_secret') }}
+                            <em class="bi bi-lock"></em> {{ __('finsphere.reset_webhook_secret') }}
                         </a>
 
                     </div>
@@ -147,12 +147,12 @@
             <div class="col-lg-12">
                 <div class="card mb-2">
                     <div class="card-header with-border">
-                        <h3 class="card-title">{{ __('firefly.webhook_messages') }}</h3>
+                        <h3 class="card-title">{{ __('finsphere.webhook_messages') }}</h3>
                     </div>
                     <div class="card-body">
                         <template x-if="messages.length === 0 && !loading">
                             <p>
-                                {{ __('firefly.no_webhook_messages') }}
+                                {{ __('finsphere.no_webhook_messages') }}
                             </p>
                         </template>
                     </div>
@@ -161,7 +161,7 @@
                             <div class="text-center">
                                 <span class="form-control-plaintext">
                     <div class="spinner-border spinner-border-sm text-primary" role="status">
-                        <span class="visually-hidden">{{ __('firefly.thinking') }}</span>
+                        <span class="visually-hidden">{{ __('finsphere.thinking') }}</span>
                     </div>
                 </span>
                             </div>
@@ -204,13 +204,13 @@
                                                 data-bs-toggle="modal" data-bs-target="#messageModal"
                                                 @click="showWebhookMessage(message.id)" class="btn btn-secondary">
                                                 <em class="bi bi-envelope"></em>
-                                                {{ __('firefly.view_message') }}
+                                                {{ __('finsphere.view_message') }}
                                             </a>
                                             <button
                                                 data-bs-toggle="modal" data-bs-target="#attemptModal"
                                                 @click="showWebhookAttempts(message.id)" class="btn btn-secondary">
                                                 <em class="bi bi-cloud-arrow-up"></em>
-                                                {{ __('firefly.view_attempts') }}
+                                                {{ __('finsphere.view_attempts') }}
                                             </button>
                                         </td>
                                     </tr>
@@ -227,17 +227,17 @@
             <div class="modal-dialog modal-lg">
                 <div class="modal-content">
                     <div class="modal-header">
-                        <h5 class="modal-title">{{ __('firefly.message_content_title') }}</h5>
+                        <h5 class="modal-title">{{ __('finsphere.message_content_title') }}</h5>
                     </div>
                     <div class="modal-body">
                         <p>
-                            {{ __('firefly.message_content_help') }}
+                            {{ __('finsphere.message_content_help') }}
                         </p>
                         <textarea class="form-control" rows="10" readonly x-model="message_content"></textarea>
                     </div>
                     <div class="modal-footer">
                         <button type="button" class="btn btn-secondary"
-                                data-bs-dismiss="modal">{{ __('firefly.close') }}</button>
+                                data-bs-dismiss="modal">{{ __('finsphere.close') }}</button>
                     </div>
                 </div>
             </div>
@@ -248,16 +248,16 @@
             <div class="modal-dialog modal-lg">
                 <div class="modal-content">
                     <div class="modal-header">
-                        <h5 class="modal-title">{{ __('firefly.attempt_content_title') }}</h5>
+                        <h5 class="modal-title">{{ __('finsphere.attempt_content_title') }}</h5>
                     </div>
                     <div class="modal-body">
                         <p>
-                            {{ __('firefly.attempt_content_help') }}
+                            {{ __('finsphere.attempt_content_help') }}
                         </p>
                         <template x-show="0===message_attempts.length">
                             <p>
                                 <em>
-                                    {{ __('firefly.no_attempts') }}
+                                    {{ __('finsphere.no_attempts') }}
                                 </em>
                             </p>
                         </template>
@@ -265,15 +265,15 @@
                             <div style="border:1px #eee solid;margin-bottom:0.5em;">
                                 <strong>
                                     <span
-                                        x-text="i18next.t('firefly.webhook_attempt_at', {moment: message.created_at})"></span>
+                                        x-text="i18next.t('finsphere.webhook_attempt_at', {moment: message.created_at})"></span>
                                     <span class="text-danger">(<span x-text="message.status_code"></span>)</span>
                                 </strong>
                                 <p>
-                                    {{ __('firefly.logs') }}: <br/>
+                                    {{ __('finsphere.logs') }}: <br/>
                                     <textarea class="form-control" rows="5" readonly x-model="message.logs"></textarea>
                                 </p>
                                 <p v-if="null !== message.response">
-                                    {{ __('firefly.response') }}: <br/>
+                                    {{ __('finsphere.response') }}: <br/>
                                     <textarea class="form-control" rows="5" readonly
                                               x-model="message.response"></textarea>
                                 </p>
@@ -283,7 +283,7 @@
                     </div>
                     <div class="modal-footer">
                         <button type="button" class="btn btn-secondary"
-                                data-bs-dismiss="modal">{{ __('firefly.close') }}</button>
+                                data-bs-dismiss="modal">{{ __('finsphere.close') }}</button>
                     </div>
                 </div>
             </div>

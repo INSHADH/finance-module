@@ -7,12 +7,12 @@
             <div class="col-lg-8 offset-lg-2 col-md-8 coll-offset-md-2 col-sm-12">
                 <div class="card card-danger card-outline">
                     <div class="card-header">
-                        <h3 class="card-title">{{ __('firefly.mass_delete_journals') }}</h3>
+                        <h3 class="card-title">{{ __('finsphere.mass_delete_journals') }}</h3>
                     </div>
                     <div class="card-body">
                         <p class="text-danger">
                             {{ trans('form.permDeleteWarning') }}
-                            {{ __('firefly.perm-delete-many') }}
+                            {{ __('finsphere.perm-delete-many') }}
                         </p>
                         <p>
                             {{ trans('form.mass_journal_are_you_sure') }}
@@ -36,22 +36,22 @@
                                     </td>
                                     <td>
                                         @if('Withdrawal' === $journal['transaction_type_type'])
-                                            <span class="bi bi-arrow-left" title="{{ trans('firefly.Withdrawal') }}"></span>
+                                            <span class="bi bi-arrow-left" title="{{ trans('finsphere.Withdrawal') }}"></span>
                                         @endif
 
                                         @if('Deposit' === $journal['transaction_type_type'])
-                                            <span class="bi bi-arrow-right" title="{{ trans('firefly.Deposit') }}"></span>
+                                            <span class="bi bi-arrow-right" title="{{ trans('finsphere.Deposit') }}"></span>
                                         @endif
 
                                         @if('Transfer' === $journal['transaction_type_type'])
-                                            <span class="bi bi-arrow-left-right" title="{{ trans('firefly.Deposit') }}"></span>
+                                            <span class="bi bi-arrow-left-right" title="{{ trans('finsphere.Deposit') }}"></span>
                                         @endif
 
                                         @if('Reconciliation' === $journal['transaction_type_type'])
-                                            <span class="bi bi-calculator" title="{{ trans('firefly.reconciliation_transaction') }}"></span>
+                                            <span class="bi bi-calculator" title="{{ trans('finsphere.reconciliation_transaction') }}"></span>
                                         @endif
                                         @if('Opening balance' === $journal['transaction_type_type'])
-                                            <span class="bi bi-star" title="{{ trans('firefly.Opening balance') }}"></span>
+                                            <span class="bi bi-star" title="{{ trans('finsphere.Opening balance') }}"></span>
                                         @endif
                                     </td>
                                     <td>

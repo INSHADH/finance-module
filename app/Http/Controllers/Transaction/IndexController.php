@@ -58,7 +58,7 @@ final class IndexController extends Controller
         // translations:
         $this->middleware(function ($request, $next) {
             app('view')->share('mainTitleIcon', 'bi-shuffle');
-            app('view')->share('title', (string) trans('firefly.transactions'));
+            app('view')->share('title', (string) trans('finsphere.transactions'));
 
             $this->repository = app(JournalRepositoryInterface::class);
 
@@ -81,8 +81,8 @@ final class IndexController extends Controller
             $objectType = 'transfer';
         }
 
-        $subTitleIcon  = config('firefly.transactionIconsByType.'.$objectType);
-        $types         = config('firefly.transactionTypesByType.'.$objectType);
+        $subTitleIcon  = config('finsphere.transactionIconsByType.'.$objectType);
+        $types         = config('finsphere.transactionTypesByType.'.$objectType);
         $page          = (int) $request->input('page');
         $pageSize      = (int) Preferences::get('listPageSize', 50)->data;
 
@@ -100,7 +100,7 @@ final class IndexController extends Controller
         [$start, $end] = $end < $start ? [$end, $start] : [$start, $end];
         $startStr      = $start->isoFormat($this->monthAndDayFormat);
         $endStr        = $end->isoFormat($this->monthAndDayFormat);
-        $subTitle      = (string) trans(sprintf('firefly.title_%s_between', $objectType), ['start' => $startStr, 'end' => $endStr]);
+        $subTitle      = (string) trans(sprintf('finsphere.title_%s_between', $objectType), ['start' => $startStr, 'end' => $endStr]);
         $path          = route('transactions.index', [$objectType, $start->format('Y-m-d'), $end->format('Y-m-d')]);
         $firstJournal  = $this->repository->firstNull();
         $startPeriod   = $firstJournal instanceof TransactionJournal ? $firstJournal->date : new Carbon();
@@ -151,8 +151,8 @@ final class IndexController extends Controller
      */
     public function indexAll(Request $request, string $objectType): Factory|\Illuminate\Contracts\View\View
     {
-        $subTitleIcon = config('firefly.transactionIconsByType.'.$objectType);
-        $types        = config('firefly.transactionTypesByType.'.$objectType);
+        $subTitleIcon = config('finsphere.transactionIconsByType.'.$objectType);
+        $types        = config('finsphere.transactionTypesByType.'.$objectType);
         $page         = (int) $request->input('page');
         $page         = clamp($page, 1, 2 ** 16);
         $pageSize     = (int) Preferences::get('listPageSize', 50)->data;
@@ -161,7 +161,7 @@ final class IndexController extends Controller
         $start        = $first instanceof TransactionJournal ? $first->date : new Carbon();
         $last         = $this->repository->getLast();
         $end          = $last instanceof TransactionJournal ? $last->date : today(config('app.timezone'));
-        $subTitle     = (string) trans('firefly.all_'.$objectType);
+        $subTitle     = (string) trans('finsphere.all_'.$objectType);
 
         /** @var GroupCollectorInterface $collector */
         $collector    = app(GroupCollectorInterface::class);

@@ -1,8 +1,8 @@
 <table class="table table-valign-middle table-sm table-hover sortable">
     <thead>
     <tr>
-        <th class="sixty-six" data-defaultsign="az" data-defaultsort="asc">{{ __('firefly.category') }}</th>
-        <th class="third" data-defaultsign="_19">{{ __('firefly.spent') }}</th>
+        <th class="sixty-six" data-defaultsign="az" data-defaultsort="asc">{{ __('finsphere.category') }}</th>
+        <th class="third" data-defaultsign="_19">{{ __('finsphere.spent') }}</th>
     </tr>
     </thead>
     <tbody>
@@ -10,7 +10,7 @@
         <tr>
             <td data-value="@if(null === $entry['budget'])zzzzzzzzzzz@else{{ $entry['budget'] }}@endif">
                 @if(null === $entry['budget'])
-                    <a href="{{ route('budgets.no-budget') }}">{{ __('firefly.no_budget_squared') }}</a>
+                    <a href="{{ route('budgets.no-budget') }}">{{ __('finsphere.no_budget_squared') }}</a>
                 @else
                     <a href="{{ route('budgets.show', [$budgetId]) }}">{{ $entry['budget'] }}</a>
                 @endif

@@ -24,24 +24,24 @@
                         <button class="nav-link active" id="general-tab" data-bs-toggle="tab"
                                 data-bs-target="#general-tab-pane" type="button" role="tab"
                                 aria-controls="general-tab-pane"
-                                aria-selected="true">{{ __('firefly.preferences_general') }}</button>
+                                aria-selected="true">{{ __('finsphere.preferences_general') }}</button>
                     </li>
                     <li class="nav-item" role="presentation">
                         <button class="nav-link" id="frontpage-tab" data-bs-toggle="tab"
                                 data-bs-target="#frontpage-tab-pane" type="button" role="tab"
                                 aria-controls="frontpage-tab-pane"
-                                aria-selected="false">{{ __('firefly.preferences_frontpage') }}</button>
+                                aria-selected="false">{{ __('finsphere.preferences_frontpage') }}</button>
                     </li>
                     <li class="nav-item" role="presentation">
                         <button class="nav-link" id="layout-tab" data-bs-toggle="tab" data-bs-target="#layout-tab-pane"
                                 type="button" role="tab" aria-controls="layout-tab-pane"
-                                aria-selected="false">{{ __('firefly.preferences_layout') }}</button>
+                                aria-selected="false">{{ __('finsphere.preferences_layout') }}</button>
                     </li>
                     <li class="nav-item" role="presentation">
                         <button class="nav-link" id="notifications-tab" data-bs-toggle="tab"
                                 data-bs-target="#notifications-tab-pane" type="button" role="tab"
                                 aria-controls="notifications-tab-pane"
-                                aria-selected="false">{{ __('firefly.preferences_notifications') }}</button>
+                                aria-selected="false">{{ __('finsphere.preferences_notifications') }}</button>
                     </li>
                 </ul>
                 <div class="tab-content" id="preferencesTabContent">
@@ -53,10 +53,10 @@
                                 {{-- language --}}
                                 <div class="card mb-2">
                                     <div class="card-header">
-                                        <h3 class="card-title">{{ __('firefly.pref_languages') }}</h3>
+                                        <h3 class="card-title">{{ __('finsphere.pref_languages') }}</h3>
                                     </div>
                                     <div class="card-body">
-                                        <p>{{ __('firefly.pref_languages_help') }}</p>
+                                        <p>{{ __('finsphere.pref_languages_help') }}</p>
                                         <div class="form-group">
                                             <div class="col-sm-12">
                                                 <select class="form-select" id="lang_holder" name="language">
@@ -71,7 +71,7 @@
                                         </div>
                                         <p>
                                             <br/>
-                                            {{ __('firefly.pref_languages_locale') }}
+                                            {{ __('finsphere.pref_languages_locale') }}
                                         </p>
                                     </div>
                                 </div>
@@ -80,11 +80,11 @@
                                 @if(!$isDocker)
                                     <div class="card mb-2">
                                         <div class="card-header">
-                                            <h3 class="card-title">{{ __('firefly.pref_locale') }}</h3>
+                                            <h3 class="card-title">{{ __('finsphere.pref_locale') }}</h3>
                                         </div>
                                         <div class="card-body">
-                                            <p>{{ __('firefly.pref_locale_help') }}</p>
-                                            <p class="text-warning">{{ __('firefly.pref_locale_exception') }}</p>
+                                            <p>{{ __('finsphere.pref_locale_help') }}</p>
+                                            <p class="text-warning">{{ __('finsphere.pref_locale_exception') }}</p>
                                             <div class="form-group">
                                                 <div class="col-sm-12">
                                                     <select class="form-select" id="locale_holder" name="locale">
@@ -92,7 +92,7 @@
                                                             <option @if($locale === $key) selected @endif
                                                             value="{{ $key }}">
                                                                 @if('equal' === $key)
-                                                                    {{ __('firefly.equal_to_language') }}
+                                                                    {{ __('finsphere.equal_to_language') }}
                                                                 @else
                                                                     {{ $loc }}
                                                                 @endif</option>
@@ -103,7 +103,7 @@
                                             </div>
                                             <ul class="text-warning">
                                                 @if($IS_DEMO_SITE)
-                                                    <li class="text-danger">{{ __('firefly.pref_locale_no_demo') }}</li>
+                                                    <li class="text-danger">{{ __('finsphere.pref_locale_no_demo') }}</li>
                                                 @endif
                                             </ul>
                                         </div>
@@ -115,17 +115,17 @@
                                 {{-- fiscal year --}}
                                 <div class="card mb-2">
                                     <div class="card-header">
-                                        <h3 class="card-title">{{ __('firefly.pref_custom_fiscal_year') }}</h3>
+                                        <h3 class="card-title">{{ __('finsphere.pref_custom_fiscal_year') }}</h3>
                                     </div>
                                     <div class="card-body">
                                         <p>
-                                            {{ __('firefly.pref_custom_fiscal_year_help') }}
+                                            {{ __('finsphere.pref_custom_fiscal_year_help') }}
                                         </p>
                                         @php
                                             $isCustomFiscalYear = true === $customFiscalYear;
                                         @endphp
-                                        {!! ExpandedForm::checkbox('customFiscalYear','1',true=== $customFiscalYear,['label' => __('firefly.pref_custom_fiscal_year_label') ]) !!}
-                                        {!! ExpandedForm::date('fiscalYearStart', $fiscalYearStart,['label' => __('firefly.pref_fiscal_year_start_label') ]) !!}
+                                        {!! ExpandedForm::checkbox('customFiscalYear','1',true=== $customFiscalYear,['label' => __('finsphere.pref_custom_fiscal_year_label') ]) !!}
+                                        {!! ExpandedForm::date('fiscalYearStart', $fiscalYearStart,['label' => __('finsphere.pref_fiscal_year_start_label') ]) !!}
                                     </div>
                                 </div>
 
@@ -133,26 +133,26 @@
                                 @if(\FinSphere\Support\Facades\AppConfiguration::get('enable_exchange_rates', true))
                                     <div class="card mb-2">
                                         <div class="card-header">
-                                            <h3 class="card-title">{{ __('firefly.pref_convert_to_primary') }}</h3>
+                                            <h3 class="card-title">{{ __('finsphere.pref_convert_to_primary') }}</h3>
                                         </div>
                                         <div class="card-body">
                                             <p>
-                                                {{ __('firefly.pref_convert_to_primary_help') }}
+                                                {{ __('finsphere.pref_convert_to_primary_help') }}
                                             </p>
-                                            {!! ExpandedForm::checkbox('convertToPrimary','1', $convertToPrimary,['label' => __('firefly.pref_convert_primary_help')]) !!}
+                                            {!! ExpandedForm::checkbox('convertToPrimary','1', $convertToPrimary,['label' => __('finsphere.pref_convert_primary_help')]) !!}
                                         </div>
                                     </div>
                                 @endif
                                 {{--  conversion back to primary currency --}}
                                 <div class="card mb-2">
                                     <div class="card-header">
-                                        <h3 class="card-title">{{ __('firefly.pref_anonymous') }}</h3>
+                                        <h3 class="card-title">{{ __('finsphere.pref_anonymous') }}</h3>
                                     </div>
                                     <div class="card-body">
                                         <p>
-                                            {{ __('firefly.pref_anonymous_help') }}
+                                            {{ __('finsphere.pref_anonymous_help') }}
                                         </p>
-                                        {!! ExpandedForm::checkbox('anonymous','1',$anonymous,[ 'label' => __('firefly.pref_anonymous_label')]) !!}
+                                        {!! ExpandedForm::checkbox('anonymous','1',$anonymous,[ 'label' => __('finsphere.pref_anonymous_label')]) !!}
                                     </div>
                                 </div>
                             </div>
@@ -163,33 +163,33 @@
                                 {{-- transaction preferences --}}
                                 <div class="card mb-2">
                                     <div class="card-header">
-                                        <h3 class="card-title">{{ __('firefly.pref_optional_fields_transaction') }}</h3>
+                                        <h3 class="card-title">{{ __('finsphere.pref_optional_fields_transaction') }}</h3>
                                     </div>
                                     <div class="card-body">
                                         <p>
-                                            {{ __('firefly.pref_optional_fields_transaction_help') }}
+                                            {{ __('finsphere.pref_optional_fields_transaction_help') }}
                                         </p>
-                                        <h4>{{ __('firefly.optional_tj_date_fields') }}</h4>
-                                        {!! ExpandedForm::checkbox('tj[interest_date]','1', $tjOptionalFields['interest_date'] ?? false,['label' => __('firefly.pref_optional_tj_interest_date')]) !!}
-                                        {!! ExpandedForm::checkbox('tj[book_date]','1', $tjOptionalFields['book_date'] ?? false,['label' => __('firefly.pref_optional_tj_book_date')]) !!}
-                                        {!! ExpandedForm::checkbox('tj[process_date]','1', $tjOptionalFields['process_date'] ?? false,['label' => __('firefly.pref_optional_tj_process_date')]) !!}
-                                        {!! ExpandedForm::checkbox('tj[due_date]','1', $tjOptionalFields['due_date'] ?? false,['label' => __('firefly.pref_optional_tj_due_date')]) !!}
-                                        {!! ExpandedForm::checkbox('tj[payment_date]','1', $tjOptionalFields['payment_date'] ?? false,['label' => __('firefly.pref_optional_tj_payment_date')]) !!}
-                                        {!! ExpandedForm::checkbox('tj[invoice_date]','1', $tjOptionalFields['invoice_date'] ?? false,['label' => __('firefly.pref_optional_tj_invoice_date')]) !!}
+                                        <h4>{{ __('finsphere.optional_tj_date_fields') }}</h4>
+                                        {!! ExpandedForm::checkbox('tj[interest_date]','1', $tjOptionalFields['interest_date'] ?? false,['label' => __('finsphere.pref_optional_tj_interest_date')]) !!}
+                                        {!! ExpandedForm::checkbox('tj[book_date]','1', $tjOptionalFields['book_date'] ?? false,['label' => __('finsphere.pref_optional_tj_book_date')]) !!}
+                                        {!! ExpandedForm::checkbox('tj[process_date]','1', $tjOptionalFields['process_date'] ?? false,['label' => __('finsphere.pref_optional_tj_process_date')]) !!}
+                                        {!! ExpandedForm::checkbox('tj[due_date]','1', $tjOptionalFields['due_date'] ?? false,['label' => __('finsphere.pref_optional_tj_due_date')]) !!}
+                                        {!! ExpandedForm::checkbox('tj[payment_date]','1', $tjOptionalFields['payment_date'] ?? false,['label' => __('finsphere.pref_optional_tj_payment_date')]) !!}
+                                        {!! ExpandedForm::checkbox('tj[invoice_date]','1', $tjOptionalFields['invoice_date'] ?? false,['label' => __('finsphere.pref_optional_tj_invoice_date')]) !!}
 
-                                        <h4>{{ __('firefly.optional_tj_other_fields') }}</h4>
-                                        {!! ExpandedForm::checkbox('tj[internal_reference]','1', $tjOptionalFields['internal_reference'] ?? false,['label' => __('firefly.pref_optional_tj_internal_reference')]) !!}
-                                        {!! ExpandedForm::checkbox('tj[external_url]','1', $tjOptionalFields['external_url'] ?? false,['label' => __('firefly.pref_optional_tj_external_url')]) !!}
-                                        {!! ExpandedForm::checkbox('tj[notes]','1', $tjOptionalFields['notes'] ?? false,['label' => __('firefly.pref_optional_tj_notes')]) !!}
+                                        <h4>{{ __('finsphere.optional_tj_other_fields') }}</h4>
+                                        {!! ExpandedForm::checkbox('tj[internal_reference]','1', $tjOptionalFields['internal_reference'] ?? false,['label' => __('finsphere.pref_optional_tj_internal_reference')]) !!}
+                                        {!! ExpandedForm::checkbox('tj[external_url]','1', $tjOptionalFields['external_url'] ?? false,['label' => __('finsphere.pref_optional_tj_external_url')]) !!}
+                                        {!! ExpandedForm::checkbox('tj[notes]','1', $tjOptionalFields['notes'] ?? false,['label' => __('finsphere.pref_optional_tj_notes')]) !!}
                                         @if($mapEnabled)
-                                            {!! ExpandedForm::checkbox('tj[location]','1', $tjOptionalFields['location'] ?? false,['label' => __('firefly.pref_optional_tj_location')]) !!}
+                                            {!! ExpandedForm::checkbox('tj[location]','1', $tjOptionalFields['location'] ?? false,['label' => __('finsphere.pref_optional_tj_location')]) !!}
                                         @else
-                                            {!! ExpandedForm::checkbox('__DISABLED__','1', false, ['disabled' => true, 'helpText'=> __('firefly.no_external_map_disabled'),'label' => __('firefly.pref_optional_tj_location')]) !!}
+                                            {!! ExpandedForm::checkbox('__DISABLED__','1', false, ['disabled' => true, 'helpText'=> __('finsphere.no_external_map_disabled'),'label' => __('finsphere.pref_optional_tj_location')]) !!}
                                         @endif
-                                        {!! ExpandedForm::checkbox('tj[links]','1', $tjOptionalFields['links'] ?? false,['label' => __('firefly.pref_optional_tj_links')]) !!}
+                                        {!! ExpandedForm::checkbox('tj[links]','1', $tjOptionalFields['links'] ?? false,['label' => __('finsphere.pref_optional_tj_links')]) !!}
 
-                                        <h4>{{ __('firefly.optional_tj_attachment_fields') }}</h4>
-                                        {!! ExpandedForm::checkbox('tj[attachments]','1', $tjOptionalFields['attachments'] ?? false, ['label' => __('firefly.pref_optional_tj_attachments')]) !!}
+                                        <h4>{{ __('finsphere.optional_tj_attachment_fields') }}</h4>
+                                        {!! ExpandedForm::checkbox('tj[attachments]','1', $tjOptionalFields['attachments'] ?? false, ['label' => __('finsphere.pref_optional_tj_attachments')]) !!}
                                     </div>
 
                                 </div>
@@ -203,10 +203,10 @@
                             <div class="col-lg-6 col-md-6 col-sm-12 col-xs-12 mt-1">
                                 <div class="card mb-2">
                                     <div class="card-header">
-                                        <h3 class="card-title">{{ __('firefly.pref_home_screen_accounts') }}</h3>
+                                        <h3 class="card-title">{{ __('finsphere.pref_home_screen_accounts') }}</h3>
                                     </div>
                                     <div class="card-body">
-                                        <p>{{ __('firefly.pref_home_screen_accounts_help') }}</p>
+                                        <p>{{ __('finsphere.pref_home_screen_accounts_help') }}</p>
                                         @foreach($groupedAccounts as $type => $accounts)
                                             <strong>{{ $type }}</strong>
                                             @foreach($accounts as $id => $name)
@@ -245,16 +245,16 @@
                                 {{-- view range --}}
                                 <div class="card mb-2">
                                     <div class="card-header">
-                                        <h3 class="card-title">{{ __('firefly.pref_view_range') }}</h3>
+                                        <h3 class="card-title">{{ __('finsphere.pref_view_range') }}</h3>
                                     </div>
                                     <div class="card-body">
-                                        <p>{{ __('firefly.pref_view_range_help') }}</p>
+                                        <p>{{ __('finsphere.pref_view_range_help') }}</p>
 
                                         <div class="radio">
                                             <label>
                                                 <input type="radio" name="viewRange"
                                                        value="1D" @if($viewRange === '1D') checked @endif>
-                                                {{ __('firefly.pref_1D') }}
+                                                {{ __('finsphere.pref_1D') }}
                                             </label>
                                         </div>
 
@@ -262,7 +262,7 @@
                                             <label>
                                                 <input type="radio" name="viewRange"
                                                        value="1W" @if($viewRange === '1W') checked @endif>
-                                                {{ __('firefly.pref_1W') }}
+                                                {{ __('finsphere.pref_1W') }}
                                             </label>
                                         </div>
 
@@ -270,7 +270,7 @@
                                             <label>
                                                 <input type="radio" name="viewRange"
                                                        value="last7" @if($viewRange === 'last7') checked @endif>
-                                                {{ __('firefly.pref_last7') }}
+                                                {{ __('finsphere.pref_last7') }}
                                             </label>
                                         </div>
 
@@ -278,21 +278,21 @@
                                             <label>
                                                 <input type="radio" name="viewRange"
                                                        value="1M" @if($viewRange === '1M') checked @endif>
-                                                {{ __('firefly.pref_1M') }}
+                                                {{ __('finsphere.pref_1M') }}
                                             </label>
                                         </div>
                                         <div class="radio">
                                             <label>
                                                 <input type="radio" name="viewRange"
                                                        value="last30" @if($viewRange === 'last30') checked @endif>
-                                                {{ __('firefly.pref_last30') }}
+                                                {{ __('finsphere.pref_last30') }}
                                             </label>
                                         </div>
                                         <div class="radio">
                                             <label>
                                                 <input type="radio" name="viewRange"
                                                        value="MTD" @if($viewRange === 'MTD') checked @endif>
-                                                {{ __('firefly.pref_MTD') }}
+                                                {{ __('finsphere.pref_MTD') }}
                                             </label>
                                         </div>
 
@@ -300,21 +300,21 @@
                                             <label>
                                                 <input type="radio" name="viewRange"
                                                        value="3M" @if($viewRange === '3M') checked @endif>
-                                                {{ __('firefly.pref_3M') }}
+                                                {{ __('finsphere.pref_3M') }}
                                             </label>
                                         </div>
                                         <div class="radio">
                                             <label>
                                                 <input type="radio" name="viewRange"
                                                        value="last90" @if($viewRange === 'last90') checked @endif>
-                                                {{ __('firefly.pref_last90') }}
+                                                {{ __('finsphere.pref_last90') }}
                                             </label>
                                         </div>
                                         <div class="radio">
                                             <label>
                                                 <input type="radio" name="viewRange"
                                                        value="QTD" @if($viewRange === 'QTD') checked @endif>
-                                                {{ __('firefly.pref_QTD') }}
+                                                {{ __('finsphere.pref_QTD') }}
                                             </label>
                                         </div>
 
@@ -322,28 +322,28 @@
                                             <label>
                                                 <input type="radio" name="viewRange"
                                                        value="6M" @if($viewRange === '6M') checked @endif>
-                                                {{ __('firefly.pref_6M') }}
+                                                {{ __('finsphere.pref_6M') }}
                                             </label>
                                         </div>
                                         <div class="radio">
                                             <label>
                                                 <input type="radio" name="viewRange"
                                                        value="1Y" @if($viewRange === '1Y') checked @endif>
-                                                {{ __('firefly.pref_1Y') }}
+                                                {{ __('finsphere.pref_1Y') }}
                                             </label>
                                         </div>
                                         <div class="radio">
                                             <label>
                                                 <input type="radio" name="viewRange"
                                                        value="YTD" @if($viewRange === 'YTD') checked @endif>
-                                                {{ __('firefly.pref_YTD') }}
+                                                {{ __('finsphere.pref_YTD') }}
                                             </label>
                                         </div>
                                         <div class="radio">
                                             <label>
                                                 <input type="radio" name="viewRange"
                                                        value="last365" @if($viewRange === 'last365') checked @endif>
-                                                {{ __('firefly.pref_last365') }}
+                                                {{ __('finsphere.pref_last365') }}
                                             </label>
                                         </div>
                                     </div>
@@ -354,26 +354,26 @@
                             <div class="col-lg-6 col-md-6 col-sm-12 col-xs-12 mt-1">
                                 <div class="card mb-2">
                                     <div class="card-header">
-                                        <h3 class="card-title">{{ __('firefly.list_page_size_title') }}</h3>
+                                        <h3 class="card-title">{{ __('finsphere.list_page_size_title') }}</h3>
                                     </div>
                                     <div class="card-body">
-                                        <p>{{ __('firefly.list_page_size_help') }}</p>
-                                        {!! ExpandedForm::integer('listPageSize',$listPageSize,['label' => __('firefly.list_page_size_label')]) !!}
+                                        <p>{{ __('finsphere.list_page_size_help') }}</p>
+                                        {!! ExpandedForm::integer('listPageSize',$listPageSize,['label' => __('finsphere.list_page_size_label')]) !!}
                                     </div>
                                 </div>
                                 <div class="card mb-2">
                                     <div class="card-header">
-                                        <h3 class="card-title">{{ __('firefly.dark_mode_preference') }}</h3>
+                                        <h3 class="card-title">{{ __('finsphere.dark_mode_preference') }}</h3>
                                     </div>
                                     <div class="card-body">
-                                        <p>{{ __('firefly.dark_mode_preference_help') }}</p>
+                                        <p>{{ __('finsphere.dark_mode_preference_help') }}</p>
                                         @foreach($availableDarkModes as $mode)
                                             <div class="radio">
                                                 <label>
                                                     <input type="radio" name="darkMode"
                                                            value="{{ $mode }}"
                                                            @if($darkMode === $mode) checked @endif>
-                                                    {{ __('firefly.dark_mode_option_' . $mode) }}
+                                                    {{ __('finsphere.dark_mode_option_' . $mode) }}
                                                 </label>
                                             </div>
                                         @endforeach
@@ -391,29 +391,29 @@
                                 {{-- view range --}}
                                 <div class="card mb-2">
                                     <div class="card-header">
-                                        <h3 class="card-title">{{ __('firefly.pref_notifications') }}</h3>
+                                        <h3 class="card-title">{{ __('finsphere.pref_notifications') }}</h3>
                                     </div>
                                     <div class="card-body">
                                         <p>
-                                            {{ __('firefly.available_channels_expl') }}
+                                            {{ __('finsphere.available_channels_expl') }}
                                         </p>
                                         <ul>
                                             @foreach($channels as $name => $info)
                                                 <li>
                                                     @if(true === $info['enabled'] && true === $forcedAvailability[$name])
-                                                        ☑️ {{ trans('firefly.notification_channel_name_' . $name) }}
+                                                        ☑️ {{ trans('finsphere.notification_channel_name_' . $name) }}
                                                         @if(0 === $info['ui_configurable'])
-                                                            ({{ __('firefly.configure_channel_in_env') }})
+                                                            ({{ __('finsphere.configure_channel_in_env') }})
                                                         @endif
                                                     @endif
                                                     @if(false === $info['enabled'] || false === $forcedAvailability[$name])
-                                                        ⚠️ {{ trans('firefly.notification_channel_name_' . $name) }}
-                                                        ({{ __('firefly.channel_not_available') }})
+                                                        ⚠️ {{ trans('finsphere.notification_channel_name_' . $name) }}
+                                                        ({{ __('finsphere.channel_not_available') }})
                                                     @endif
                                                 </li>
                                             @endforeach
                                         </ul>
-                                        <p>{{ __('firefly.pref_notifications_help') }}</p>
+                                        <p>{{ __('finsphere.pref_notifications_help') }}</p>
                                         @foreach($notifications as $id => $info)
                                             <div class="form-group">
                                                 <div class="col-sm-10">
@@ -426,7 +426,7 @@
                                                                 <input readonly disabled type="checkbox" checked
                                                                        value="1">
                                                             @endif
-                                                            {{ trans('firefly.pref_notification_' . $id) }}
+                                                            {{ trans('finsphere.pref_notification_' . $id) }}
                                                         </label>
                                                     </div>
                                                 </div>
@@ -438,10 +438,10 @@
                             <div class="col-lg-6 col-md-6 col-sm-12 col-xs-12">
                                 <div class="card mb-2">
                                     <div class="card-header">
-                                        <h3 class="card-title">{{ __('firefly.pref_notifications_settings') }}</h3>
+                                        <h3 class="card-title">{{ __('finsphere.pref_notifications_settings') }}</h3>
                                     </div>
                                     <div class="card-body">
-                                        <p>{{ __('firefly.pref_notifications_settings_help') }}</p>
+                                        <p>{{ __('finsphere.pref_notifications_settings_help') }}</p>
                                         {!! ExpandedForm::text('slack_webhook_url', $slackUrl, ['label' => 'slack_url_label', 'helpText' => 'slack_discord_double']) !!}
 
                                         {!! ExpandedForm::text('pushover_app_token', $pushoverAppToken) !!}
@@ -453,14 +453,14 @@
                                         {!! ExpandedForm::hidden('ntfy_user', $ntfyUser) !!}
                                         {!! ExpandedForm::hidden('ntfy_pass', $ntfyPass) !!}
                                         <p>
-                                            {{ __('firefly.pref_notifications_settings_help') }}
+                                            {{ __('finsphere.pref_notifications_settings_help') }}
                                         </p>
                                         <div class="btn-group">
                                             @foreach($channels as $name => $info)
                                                 @if(true === $info['enabled'] && true === $forcedAvailability[$name])
                                                     <a href="#" data-channel="{{ $name }}"
                                                        class="btn btn-outline-secondary submit-test">
-                                                        {{ trans('firefly.test_notification_channel_name_'.$name) }}
+                                                        {{ trans('finsphere.test_notification_channel_name_'.$name) }}
                                                     </a>
                                                 @endif
                                             @endforeach
@@ -477,7 +477,7 @@
             <div class="col-lg-12 col-md-12 col-sm-12">
                 <div class="form-group">
                     <div class="col-sm-12">
-                        <button type="submit" name="form_submit" value="form_submit" class="btn btn-success btn-lg">{{ __('firefly.pref_save_settings') }}</button>
+                        <button type="submit" name="form_submit" value="form_submit" class="btn btn-success btn-lg">{{ __('finsphere.pref_save_settings') }}</button>
                     </div>
                 </div>
             </div>
@@ -500,7 +500,7 @@
             }
         });
     </script>
-     <script src="v1/js/ff/preferences/index.js?v={{ $FF_BUILD_TIME }}"
+     <script src="v1/js/fs/preferences/index.js?v={{ $FS_BUILD_TIME }}"
             nonce="{{ $JS_NONCE }}"></script>
 @endsection
 

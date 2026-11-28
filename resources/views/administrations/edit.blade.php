@@ -8,8 +8,8 @@
             <div class="row">
                 <div class="col-lg-12">
                     <div class="alert alert-danger alert-dismissible" role="alert">
-                        <strong>{{ __("firefly.flash_error") }}</strong> <span x-text="error_message"></span>
-                        <button type="button" class="btn-close" data-bs-dismiss="alert" aria-label="{{ __('firefly.close') }}"></button>
+                        <strong>{{ __("finsphere.flash_error") }}</strong> <span x-text="error_message"></span>
+                        <button type="button" class="btn-close" data-bs-dismiss="alert" aria-label="{{ __('finsphere.close') }}"></button>
                     </div>
                 </div>
             </div>
@@ -19,8 +19,8 @@
             <div class="row">
                 <div class="col-lg-12">
                     <div class="alert alert-success alert-dismissible" role="alert">
-                        <strong>{{ __("firefly.flash_success") }}</strong> <span x-text="success_message"></span>
-                        <button type="button" class="btn-close" data-bs-dismiss="alert" aria-label="{{ __('firefly.close') }}"></button>
+                        <strong>{{ __("finsphere.flash_success") }}</strong> <span x-text="success_message"></span>
+                        <button type="button" class="btn-close" data-bs-dismiss="alert" aria-label="{{ __('finsphere.close') }}"></button>
                     </div>
                 </div>
             </div>
@@ -30,12 +30,12 @@
                 <div class="col-lg-12 col-md-12 col-sm-12">
                     <div class="card mb-2">
                         <div class="card-header">
-                            <h3 class="box-title" x-text="i18next.t('firefly.administrations_page_edit_sub_title_js', {title: this.pageTitle})">
+                            <h3 class="box-title" x-text="i18next.t('finsphere.administrations_page_edit_sub_title_js', {title: this.pageTitle})">
 
                             </h3>
                         </div>
                         <div class="card-body">
-                            {{ __('firefly.temp_administrations_introduction') }}
+                            {{ __('finsphere.temp_administrations_introduction') }}
                         </div>
                     </div>
                 </div>
@@ -44,7 +44,7 @@
                 <div class="col-lg-8 offset-lg-2 col-md-12 col-sm-12">
                     <div class="card mb-2">
                         <div class="card-header">
-                            <h3 class="card-title" x-text="i18next.t('firefly.administrations_page_edit_sub_title_js', {title: this.pageTitle})"></h3>
+                            <h3 class="card-title" x-text="i18next.t('finsphere.administrations_page_edit_sub_title_js', {title: this.pageTitle})"></h3>
                         </div>
                         <div class="card-body">
                             <x-form.alpine.title value="administration.title" />
@@ -58,7 +58,7 @@
                         <div class="card-footer">
                             <div class="text-end">
                                 <button id="submitButton" ref="submitButton" class="btn btn-success" @click="submit">
-                                    {{ __('firefly.submit') }}
+                                    {{ __('finsphere.submit') }}
                                 </button>
                             </div>
                             <p class="text-success" x-text="success_message"></p>

@@ -61,8 +61,8 @@ final class CreateController extends Controller
         // translations:
         $this->middleware(function ($request, $next) {
             app('view')->share('mainTitleIcon', 'bi-paint-bucket');
-            app('view')->share('title', (string) trans('firefly.recurrences'));
-            app('view')->share('subTitle', (string) trans('firefly.create_new_recurrence'));
+            app('view')->share('title', (string) trans('finsphere.recurrences'));
+            app('view')->share('subTitle', (string) trans('finsphere.create_new_recurrence'));
 
             $this->repository     = app(RecurringRepositoryInterface::class);
             $this->budgetRepos    = app(BudgetRepositoryInterface::class);
@@ -92,15 +92,15 @@ final class CreateController extends Controller
         }
         $request->session()->forget('recurring.create.fromStore');
         $repetitionEnds    = [
-            'forever'    => (string) trans('firefly.repeat_forever'),
-            'until_date' => (string) trans('firefly.repeat_until_date'),
-            'times'      => (string) trans('firefly.repeat_times'),
+            'forever'    => (string) trans('finsphere.repeat_forever'),
+            'until_date' => (string) trans('finsphere.repeat_until_date'),
+            'times'      => (string) trans('finsphere.repeat_times'),
         ];
         $weekendResponses  = [
-            RecurrenceRepetitionWeekend::WEEKEND_DO_NOTHING->value    => (string) trans('firefly.do_nothing'),
-            RecurrenceRepetitionWeekend::WEEKEND_SKIP_CREATION->value => (string) trans('firefly.skip_transaction'),
-            RecurrenceRepetitionWeekend::WEEKEND_TO_FRIDAY->value     => (string) trans('firefly.jump_to_friday'),
-            RecurrenceRepetitionWeekend::WEEKEND_TO_MONDAY->value     => (string) trans('firefly.jump_to_monday'),
+            RecurrenceRepetitionWeekend::WEEKEND_DO_NOTHING->value    => (string) trans('finsphere.do_nothing'),
+            RecurrenceRepetitionWeekend::WEEKEND_SKIP_CREATION->value => (string) trans('finsphere.skip_transaction'),
+            RecurrenceRepetitionWeekend::WEEKEND_TO_FRIDAY->value     => (string) trans('finsphere.jump_to_friday'),
+            RecurrenceRepetitionWeekend::WEEKEND_TO_MONDAY->value     => (string) trans('finsphere.jump_to_monday'),
         ];
         $hasOldInput       = null !== $request->old('_token'); // flash some data
         $preFilled         = [
@@ -135,15 +135,15 @@ final class CreateController extends Controller
 
         // put previous url in session if not redirect from store (not "create another").
         $repetitionEnds    = [
-            'forever'    => (string) trans('firefly.repeat_forever'),
-            'until_date' => (string) trans('firefly.repeat_until_date'),
-            'times'      => (string) trans('firefly.repeat_times'),
+            'forever'    => (string) trans('finsphere.repeat_forever'),
+            'until_date' => (string) trans('finsphere.repeat_until_date'),
+            'times'      => (string) trans('finsphere.repeat_times'),
         ];
         $weekendResponses  = [
-            RecurrenceRepetitionWeekend::WEEKEND_DO_NOTHING->value    => (string) trans('firefly.do_nothing'),
-            RecurrenceRepetitionWeekend::WEEKEND_SKIP_CREATION->value => (string) trans('firefly.skip_transaction'),
-            RecurrenceRepetitionWeekend::WEEKEND_TO_FRIDAY->value     => (string) trans('firefly.jump_to_friday'),
-            RecurrenceRepetitionWeekend::WEEKEND_TO_MONDAY->value     => (string) trans('firefly.jump_to_monday'),
+            RecurrenceRepetitionWeekend::WEEKEND_DO_NOTHING->value    => (string) trans('finsphere.do_nothing'),
+            RecurrenceRepetitionWeekend::WEEKEND_SKIP_CREATION->value => (string) trans('finsphere.skip_transaction'),
+            RecurrenceRepetitionWeekend::WEEKEND_TO_FRIDAY->value     => (string) trans('finsphere.jump_to_friday'),
+            RecurrenceRepetitionWeekend::WEEKEND_TO_MONDAY->value     => (string) trans('finsphere.jump_to_monday'),
         ];
 
         // fill prefilled with journal info
@@ -234,7 +234,7 @@ final class CreateController extends Controller
         }
         Log::channel('audit')->info('Stored new recurrence.', $data);
 
-        $request->session()->flash('success', (string) trans('firefly.stored_new_recurrence', ['title' => $recurrence->title]));
+        $request->session()->flash('success', (string) trans('finsphere.stored_new_recurrence', ['title' => $recurrence->title]));
         Preferences::mark();
 
         // store attachment(s):
@@ -245,7 +245,7 @@ final class CreateController extends Controller
         }
         if (null !== $files && auth()->user()->hasRole('demo')) {
             Log::channel('audit')->warning(sprintf('The demo user is trying to upload attachments in %s.', __METHOD__));
-            session()->flash('info', (string) trans('firefly.no_att_demo_user'));
+            session()->flash('info', (string) trans('finsphere.no_att_demo_user'));
         }
 
         if (count($this->attachments->getMessages()->get('attachments')) > 0) {

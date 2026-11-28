@@ -31,7 +31,7 @@
                         @endif
                         @if($account->transactions()->count() > 0 && 'Asset account' === $account->accountType->type)
                             <p class="text-success">
-                                {{ trans_choice('firefly.save_transactions_by_moving', $account->transactions->count() ) }}
+                                {{ trans_choice('finsphere.save_transactions_by_moving', $account->transactions->count() ) }}
                             </p>
 
                             <p>

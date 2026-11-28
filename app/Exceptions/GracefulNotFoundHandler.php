@@ -175,7 +175,7 @@ class GracefulNotFoundHandler extends ExceptionHandler
             return parent::render($request, $exception);
         }
         $type      = $account->accountType;
-        $shortType = config(sprintf('firefly.shortNamesByFullName.%s', $type->type));
+        $shortType = config(sprintf('finsphere.shortNamesByFullName.%s', $type->type));
         $request->session()->reflash();
         session()->flash('info', trans('errors.note_not_found_account', ['name' => $account->name]));
 

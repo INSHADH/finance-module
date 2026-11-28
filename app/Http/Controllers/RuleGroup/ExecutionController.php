@@ -55,7 +55,7 @@ final class ExecutionController extends Controller
         $this->repository          = app(AccountRepositoryInterface::class);
         $this->ruleGroupRepository = app(RuleGroupRepositoryInterface::class);
         $this->middleware(function ($request, $next) {
-            app('view')->share('title', (string) trans('firefly.rules'));
+            app('view')->share('title', (string) trans('finsphere.rules'));
             app('view')->share('mainTitleIcon', 'bi-shuffle');
             $this->repository->setUser(auth()->user());
             $this->ruleGroupRepository->setUser(auth()->user());
@@ -102,7 +102,7 @@ final class ExecutionController extends Controller
         $resultCount   = $newRuleEngine->getResults();
 
         // Tell the user that the job is queued
-        session()->flash('success', trans_choice('firefly.applied_rule_group_selection', $resultCount, ['title' => $ruleGroup->title]));
+        session()->flash('success', trans_choice('finsphere.applied_rule_group_selection', $resultCount, ['title' => $ruleGroup->title]));
 
         return redirect()->route('rules.index');
     }
@@ -114,7 +114,7 @@ final class ExecutionController extends Controller
      */
     public function selectTransactions(RuleGroup $ruleGroup): Factory|\Illuminate\Contracts\View\View
     {
-        $subTitle = (string) trans('firefly.apply_rule_group_selection', ['title' => $ruleGroup->title]);
+        $subTitle = (string) trans('finsphere.apply_rule_group_selection', ['title' => $ruleGroup->title]);
 
         return view('rules.rule-group.select-transactions', ['ruleGroup' => $ruleGroup, 'subTitle' => $subTitle]);
     }

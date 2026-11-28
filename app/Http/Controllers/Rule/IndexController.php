@@ -52,7 +52,7 @@ final class IndexController extends Controller
     {
         parent::__construct();
         $this->middleware(function ($request, $next) {
-            app('view')->share('title', (string) trans('firefly.rules'));
+            app('view')->share('title', (string) trans('finsphere.rules'));
             app('view')->share('mainTitleIcon', 'bi-shuffle');
             $this->ruleGroupRepos = app(RuleGroupRepositoryInterface::class);
             $this->ruleRepos      = app(RuleRepositoryInterface::class);

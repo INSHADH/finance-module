@@ -107,7 +107,7 @@ trait UserNavigation
             $transaction = $account->transactions()->first();
             if (null === $transaction) {
                 Log::error(sprintf('Account #%d has no transactions. Dont know where it belongs.', $account->id));
-                session()->flash('error', trans('firefly.cant_find_redirect_account'));
+                session()->flash('error', trans('finsphere.cant_find_redirect_account'));
 
                 return redirect(route('index'));
             }
@@ -119,7 +119,7 @@ trait UserNavigation
             $other       = $journal->transactions()->where('id', '!=', $transaction->id)->first();
             if (null === $other) {
                 Log::error(sprintf('Account #%d has no valid journals. Dont know where it belongs.', $account->id));
-                session()->flash('error', trans('firefly.cant_find_redirect_account'));
+                session()->flash('error', trans('finsphere.cant_find_redirect_account'));
 
                 return redirect(route('index'));
             }

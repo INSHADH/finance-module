@@ -5,7 +5,7 @@
     {{-- SUCCESS MESSAGE (ALWAYS SINGULAR) --}}
     @if(session()->has('success'))
         <div class="alert alert-success" role="alert">
-            <strong>{{ trans('firefly.flash_success') }}</strong> {{ session('success') }}
+            <strong>{{ trans('finsphere.flash_success') }}</strong> {{ session('success') }}
         </div>
     @endif
 
@@ -27,7 +27,7 @@
 
     <div class="card mb-2">
         <div class="card-body register-card-body">
-            <p class="login-box-msg">{{ trans('firefly.register_new_account') }}</p>
+            <p class="login-box-msg">{{ trans('finsphere.register_new_account') }}</p>
 
             <form action="{{ route('register') }}" method="post">
                 <input type="hidden" name="_token" value="{{ csrf_token() }}">
@@ -69,10 +69,10 @@
             </form>
 
             <p class="mb-1 mt-3">
-                <a href="{{ route('login') }}">{{ trans('firefly.want_to_login') }}</a>
+                <a href="{{ route('login') }}">{{ trans('finsphere.want_to_login') }}</a>
             </p>
             <p class="mb-0">
-                <a href="{{ route('password.reset.request') }}">{{ trans('firefly.forgot_my_password') }}</a>
+                <a href="{{ route('password.reset.request') }}">{{ trans('finsphere.forgot_my_password') }}</a>
             </p>
         </div>
         <!-- /.form-box -->
@@ -89,5 +89,5 @@
         var waitForVerify = '{{ blade_escape_js(trans('validation.verifying_password')) }}';
         var needSecurePassword = '{{ blade_escape_js(trans('validation.secure_password')) }}';
         </script>
-    <script nonce="{{$JS_NONCE}}" src="v1/js/ff/auth/register.js"></script>
+    <script nonce="{{$JS_NONCE}}" src="v1/js/fs/auth/register.js"></script>
 @endsection

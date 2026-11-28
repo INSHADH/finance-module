@@ -38,7 +38,7 @@ class NotificationSender
     public static function send(OwnerNotifiable|User $user, Notification $notification): void
     {
         // ::locale($user->locale))
-        $lang = config('firefly.default_language');
+        $lang = config('finsphere.default_language');
         Log::debug(sprintf('Notification send language defaults to "%s"', $lang));
         if ($user instanceof User) {
             $lang = Preferences::getForUser($user, 'language', $lang)->data;
@@ -53,7 +53,7 @@ class NotificationSender
                 config('mail.mailers.smtp.port'),
                 config('mail.mailers.smtp.encryption'),
                 config('mail.mailers.smtp.username'),
-                $user instanceof OwnerNotifiable ? config('firefly.site_owner') : $user->email
+                $user instanceof OwnerNotifiable ? config('finsphere.site_owner') : $user->email
             ));
         }
 

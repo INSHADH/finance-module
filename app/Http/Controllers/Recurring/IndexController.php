@@ -59,7 +59,7 @@ final class IndexController extends Controller
         // translations:
         $this->middleware(function ($request, $next) {
             app('view')->share('mainTitleIcon', 'bi-paint-bucket');
-            app('view')->share('title', (string) trans('firefly.recurrences'));
+            app('view')->share('title', (string) trans('finsphere.recurrences'));
 
             $this->repository = app(RecurringRepositoryInterface::class);
 

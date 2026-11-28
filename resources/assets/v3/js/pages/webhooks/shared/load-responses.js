@@ -30,7 +30,7 @@ function loadResponses() {
                 if (Object.hasOwn(response.data.data.value, key)) {
                     result.push({
                         id: key,
-                        name: i18next.t("firefly.webhook_response_" + key),
+                        name: i18next.t("finsphere.webhook_response_" + key),
                     });
                 }
             }

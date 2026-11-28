@@ -154,7 +154,7 @@ class ConvertToWithdrawal implements ActionInterface
         // this becomes a new or existing (expense) account, which is the destination of the new withdrawal.
         $opposingName    = '' === $actionValue ? $sourceAccount->name : $actionValue;
         // we check all possible source account types if one exists:
-        $validTypes      = config('firefly.expected_source_types.destination.Withdrawal');
+        $validTypes      = config('finsphere.expected_source_types.destination.Withdrawal');
         $opposingAccount = $repository->findByName($opposingName, $validTypes);
         if (null === $opposingAccount) {
             $opposingAccount = $factory->findOrCreate($opposingName, AccountTypeEnum::EXPENSE->value);
@@ -201,7 +201,7 @@ class ConvertToWithdrawal implements ActionInterface
         // this becomes a new or existing (expense) account, which is the destination of the new withdrawal.
         $opposingName    = '' === $actionValue ? $destAccount->name : $actionValue;
         // we check all possible source account types if one exists:
-        $validTypes      = config('firefly.expected_source_types.destination.Withdrawal');
+        $validTypes      = config('finsphere.expected_source_types.destination.Withdrawal');
         $opposingAccount = $repository->findByName($opposingName, $validTypes);
         if (null === $opposingAccount) {
             $opposingAccount = $factory->findOrCreate($opposingName, AccountTypeEnum::EXPENSE->value);

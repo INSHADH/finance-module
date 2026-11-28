@@ -135,7 +135,7 @@ final class CategoryController extends Controller
                 Log::debug(sprintf('Converted %s %s to %s %s', $journal['currency_code'], $amount, $this->primaryCurrency->code, $pcAmount));
             }
 
-            $categoryName                   = $journal['category_name'] ?? (string) trans('firefly.no_category');
+            $categoryName                   = $journal['category_name'] ?? (string) trans('finsphere.no_category');
             $key                            = sprintf('%s-%s', $categoryName, $currencyCode);
             // create arrays
             $return[$key] ??= [

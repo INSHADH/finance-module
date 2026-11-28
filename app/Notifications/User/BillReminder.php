@@ -95,7 +95,7 @@ class BillReminder extends Notification
         return new SlackMessage()
             ->warning()
             ->attachment(static function ($attachment) use ($bill, $url): void {
-                $attachment->title((string) trans('firefly.visit_bill', ['name' => $bill->name]), $url);
+                $attachment->title((string) trans('finsphere.visit_bill', ['name' => $bill->name]), $url);
             })
             ->content($this->getSubject())
         ;

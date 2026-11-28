@@ -4,7 +4,7 @@
     {{-- SUCCESS MESSAGE (ALWAYS SINGULAR) --}}
     @if(session()->has('success'))
         <div class="alert alert-success" role="alert">
-            <strong>{{ trans('firefly.flash_success') }}</strong> {{ session('success') }}
+            <strong>{{ trans('finsphere.flash_success') }}</strong> {{ session('success') }}
         </div>
     @endif
 
@@ -29,7 +29,7 @@
                 {{ session('status') }}
             </p>
             @else
-            <p class="login-box-msg">{{ trans('firefly.reset_password') }}</p>
+            <p class="login-box-msg">{{ trans('finsphere.reset_password') }}</p>
             <form action="{{ route('password.email') }}" method="post">
                 <input type="hidden" name="_token" value="{{ csrf_token() }}"/>
                 <div class="input-group mb-2">
@@ -39,18 +39,18 @@
                 </div>
                 <div class="row">
                     <div class="col-12">
-                        <button type="submit" class="btn btn-primary btn-block">{{ trans('firefly.reset_button') }}</button>
+                        <button type="submit" class="btn btn-primary btn-block">{{ trans('finsphere.reset_button') }}</button>
                     </div>
                     <!-- /.col -->
                 </div>
             </form>
 
             <p class="mt-3 mb-1">
-                <a href="{{ route('login') }}">{{ trans('firefly.want_to_login') }}</a>
+                <a href="{{ route('login') }}">{{ trans('finsphere.want_to_login') }}</a>
             </p>
                 @if($allowRegistration)
                 <p class="mb-0">
-                    <a href="{{ route('register') }}" class="text-center">{{ trans('firefly.register_new_account') }}</a>
+                    <a href="{{ route('register') }}" class="text-center">{{ trans('finsphere.register_new_account') }}</a>
                 </p>
                 @endif
             @endif

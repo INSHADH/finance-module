@@ -52,7 +52,7 @@ class AddsTransactionIdentifiers extends Command
      *
      * In the database this is reflected as 6 transactions: -3/+3, -4/+4, -5/+5.
      *
-     * When either of these are the same amount, FF3 can't keep them apart: +3/-3, +3/-3, +3/-3. This happens more
+     * When either of these are the same amount, FinSphere can't keep them apart: +3/-3, +3/-3, +3/-3. This happens more
      * often than you would think. So each set gets a number (1,2,3) to keep them apart.
      */
     public function handle(): int
@@ -103,9 +103,9 @@ class AddsTransactionIdentifiers extends Command
         } catch (QueryException $e) {
             Log::error($e->getMessage());
             $this->friendlyError('Finance Module could not find the "identifier" field in the "transactions" table.');
-            $this->friendlyError(sprintf('This field is required for Finance Module version %s to run.', config('firefly.version')));
+            $this->friendlyError(sprintf('This field is required for Finance Module version %s to run.', config('finsphere.version')));
             $this->friendlyError('Please run "php artisan migrate --force" to add this field to the table.');
-            $this->friendlyError('Then, run "php artisan firefly:upgrade-database" to try again.');
+            $this->friendlyError('Then, run "php artisan finsphere:upgrade-database" to try again.');
 
             return null;
         }

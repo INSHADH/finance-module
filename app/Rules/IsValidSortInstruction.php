@@ -46,7 +46,7 @@ class IsValidSortInstruction implements ValidationRule
 
             return;
         }
-        $validParameters = config(sprintf('firefly.allowed_sort_parameters.%s', $shortClass));
+        $validParameters = config(sprintf('finsphere.allowed_sort_parameters.%s', $shortClass));
         if (!is_array($validParameters)) {
             $fail('validation.no_sort_instructions')->translate(['object' => $shortClass]);
 

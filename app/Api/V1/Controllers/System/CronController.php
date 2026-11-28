@@ -55,7 +55,7 @@ final class CronController extends Controller
         }
 
         // no user matches the cliToken but that is OK if the token matches the static token (we check again)
-        if (null === $user && hash_equals($result, (string) config('firefly.static_cron_token')) && 32 === strlen(config('firefly.static_cron_token'))) {
+        if (null === $user && hash_equals($result, (string) config('finsphere.static_cron_token')) && 32 === strlen(config('finsphere.static_cron_token'))) {
             Log::info('No user matches the cliToken but the static token matches, so we will continue for ALL users.');
             $users = $repository->allAvailable();
         }

@@ -1,5 +1,5 @@
 /*
- * firefly.js
+ * finsphere.js
  * Copyright (c) 2019 james@firefly-iii.org
  *
  * This file is part of Firefly III (https://github.com/firefly-iii).
@@ -58,7 +58,7 @@ $(function () {
         var res =  !($('body').hasClass('sidebar-collapse'));
         console.log('Click on sidebar, new setting is ', res);
 
-        localStorage.setItem('ff3_sidebar_collapsed',res);
+        localStorage.setItem('finsphere_sidebar_collapsed',res);
     });
 
 

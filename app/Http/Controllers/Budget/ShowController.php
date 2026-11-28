@@ -62,7 +62,7 @@ final class ShowController extends Controller
         app('view')->share('showCategory', true);
         parent::__construct();
         $this->middleware(function ($request, $next) {
-            app('view')->share('title', (string) trans('firefly.budgets'));
+            app('view')->share('title', (string) trans('finsphere.budgets'));
             app('view')->share('mainTitleIcon', 'bi-pie-chart');
             $this->journalRepos = app(JournalRepositoryInterface::class);
             $this->repository   = app(BudgetRepositoryInterface::class);
@@ -87,7 +87,7 @@ final class ShowController extends Controller
 
         /** @var Carbon $start */
         /** @var Carbon $end */
-        $subTitle  = trans('firefly.without_budget_between', [
+        $subTitle  = trans('finsphere.without_budget_between', [
             'start' => $start->isoFormat($this->monthAndDayFormat),
             'end'   => $end->isoFormat($this->monthAndDayFormat),
         ]);
@@ -127,7 +127,7 @@ final class ShowController extends Controller
      */
     public function noBudgetAll(Request $request): Factory|\Illuminate\Contracts\View\View
     {
-        $subTitle  = (string) trans('firefly.all_journals_without_budget');
+        $subTitle  = (string) trans('finsphere.all_journals_without_budget');
         $first     = $this->journalRepos->firstNull();
         $start     = $first instanceof TransactionJournal ? $first->date : new Carbon();
         $end       = today(config('app.timezone'));
@@ -187,7 +187,7 @@ final class ShowController extends Controller
         $groups      = $collector->getPaginatedGroups();
         $groups->setPath(route('budgets.show', [$budget->id]));
 
-        $subTitle    = (string) trans('firefly.all_journals_for_budget', ['name' => $budget->name]);
+        $subTitle    = (string) trans('finsphere.all_journals_for_budget', ['name' => $budget->name]);
 
         return view('budgets.show', [
             'limits'      => $limits,
@@ -219,7 +219,7 @@ final class ShowController extends Controller
         $page           = (int) $request->input('page');
         $page           = clamp($page, 1, 2 ** 16);
         $pageSize       = (int) Preferences::get('listPageSize', 50)->data;
-        $subTitle       = trans('firefly.budget_in_period', [
+        $subTitle       = trans('finsphere.budget_in_period', [
             'name'     => $budget->name,
             'start'    => $budgetLimit->start_date->isoFormat($this->monthAndDayFormat),
             'end'      => $budgetLimit->end_date->isoFormat($this->monthAndDayFormat),

@@ -48,7 +48,7 @@ final class EditController extends Controller
         $this->middleware(static function ($request, $next) {
             app('view')->share('mainTitleIcon', 'bi-lightning');
             app('view')->share('subTitleIcon', 'bi-pencil');
-            app('view')->share('title', (string) trans('firefly.webhooks'));
+            app('view')->share('title', (string) trans('finsphere.webhooks'));
 
             return $next($request);
         });
@@ -56,13 +56,13 @@ final class EditController extends Controller
 
     public function index(Webhook $webhook): Factory|View
     {
-        if (false === AppConfiguration::get('allow_webhooks', config('firefly.allow_webhooks'))->data) {
+        if (false === AppConfiguration::get('allow_webhooks', config('finsphere.allow_webhooks'))->data) {
             Log::channel('audit')->warning('User visits webhook edit page, but webhooks are DISABLED.');
 
             throw new NotFoundHttpException('Webhooks are not enabled.');
         }
         Log::channel('audit')->info('User visits webhook edit page.');
-        $subTitle = (string) trans('firefly.edit_webhook', ['title' => $webhook->title]);
+        $subTitle = (string) trans('finsphere.edit_webhook', ['title' => $webhook->title]);
         $this->rememberPreviousUrl('webhooks.edit.url');
 
         return view('webhooks.edit', ['webhook' => $webhook, 'subTitle' => $subTitle]);

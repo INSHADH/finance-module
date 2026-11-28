@@ -49,7 +49,7 @@ final class DeleteController extends Controller
         parent::__construct();
 
         $this->middleware(function ($request, $next) {
-            app('view')->share('title', (string) trans('firefly.budgets'));
+            app('view')->share('title', (string) trans('finsphere.budgets'));
             app('view')->share('mainTitleIcon', 'bi-pie-chart');
             $this->repository = app(BudgetRepositoryInterface::class);
 
@@ -64,7 +64,7 @@ final class DeleteController extends Controller
      */
     public function delete(Budget $budget): Factory|\Illuminate\Contracts\View\View
     {
-        $subTitle = (string) trans('firefly.delete_budget', ['name' => $budget->name]);
+        $subTitle = (string) trans('finsphere.delete_budget', ['name' => $budget->name]);
 
         // put previous url in session
         $this->rememberPreviousUrl('budgets.delete.url');
@@ -79,7 +79,7 @@ final class DeleteController extends Controller
     {
         $name = $budget->name;
         $this->repository->destroy($budget);
-        $request->session()->flash('success', (string) trans('firefly.deleted_budget', ['name' => $name]));
+        $request->session()->flash('success', (string) trans('finsphere.deleted_budget', ['name' => $name]));
         Preferences::mark();
 
         return redirect($this->getPreviousUrl('budgets.delete.url'));

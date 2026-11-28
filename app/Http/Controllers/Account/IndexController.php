@@ -44,7 +44,7 @@ final class IndexController extends Controller
         // translations:
         $this->middleware(function ($request, $next) {
             app('view')->share('mainTitleIcon', 'bi-credit-card');
-            app('view')->share('title', (string) trans('firefly.accounts'));
+            app('view')->share('title', (string) trans('finsphere.accounts'));
 
             return $next($request);
         });
@@ -58,8 +58,8 @@ final class IndexController extends Controller
      */
     public function inactive(string $objectType): Factory|\Illuminate\Contracts\View\View
     {
-        $subTitle     = (string) trans(sprintf('firefly.%s_accounts_inactive', $objectType));
-        $subTitleIcon = config(sprintf('firefly.subIconsByIdentifier.%s', $objectType));
+        $subTitle     = (string) trans(sprintf('finsphere.%s_accounts_inactive', $objectType));
+        $subTitleIcon = config(sprintf('finsphere.subIconsByIdentifier.%s', $objectType));
 
         return view('accounts.index', [
             'objectType'   => $objectType,
@@ -78,8 +78,8 @@ final class IndexController extends Controller
      */
     public function index(string $objectType): Factory|\Illuminate\Contracts\View\View
     {
-        $subTitle     = (string) trans(sprintf('firefly.%s_accounts', $objectType));
-        $subTitleIcon = config(sprintf('firefly.subIconsByIdentifier.%s', $objectType));
+        $subTitle     = (string) trans(sprintf('finsphere.%s_accounts', $objectType));
+        $subTitleIcon = config(sprintf('finsphere.subIconsByIdentifier.%s', $objectType));
 
         return view('accounts.index', [
             'objectType'   => $objectType,

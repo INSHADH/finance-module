@@ -47,7 +47,7 @@ final class DeleteController extends Controller
         parent::__construct();
 
         $this->middleware(function ($request, $next) {
-            app('view')->share('title', (string) trans('firefly.piggyBanks'));
+            app('view')->share('title', (string) trans('finsphere.piggyBanks'));
             app('view')->share('mainTitleIcon', 'bi-piggy-bank');
 
             $this->piggyRepos = app(PiggyBankRepositoryInterface::class);
@@ -63,7 +63,7 @@ final class DeleteController extends Controller
      */
     public function delete(PiggyBank $piggyBank): Factory|\Illuminate\Contracts\View\View
     {
-        $subTitle = (string) trans('firefly.delete_piggy_bank', ['name' => $piggyBank->name]);
+        $subTitle = (string) trans('finsphere.delete_piggy_bank', ['name' => $piggyBank->name]);
 
         // put previous url in session
         $this->rememberPreviousUrl('piggy-banks.delete.url');
@@ -76,7 +76,7 @@ final class DeleteController extends Controller
      */
     public function destroy(PiggyBank $piggyBank): RedirectResponse
     {
-        session()->flash('success', (string) trans('firefly.deleted_piggy_bank', ['name' => $piggyBank->name]));
+        session()->flash('success', (string) trans('finsphere.deleted_piggy_bank', ['name' => $piggyBank->name]));
         Preferences::mark();
         $this->piggyRepos->destroy($piggyBank);
 

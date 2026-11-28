@@ -1,13 +1,13 @@
 <table class="table table-valign-middle table-sm table-hover">
     <thead>
     <tr>
-        <th>{{ __('firefly.budgets') }}</th>
+        <th>{{ __('finsphere.budgets') }}</th>
         @foreach($report['accounts'] as $account)
             @if($account['sum'] !== 0)
                 <th class="text-end"><a href="{{ route('accounts.show',$account['id']) }}" title="{{ $account['iban'] }}">{{ $account['name'] }}</a></th>
             @endif
         @endforeach
-        <th class="text-end">{{ __('firefly.sum') }}</th>
+        <th class="text-end">{{ __('finsphere.sum') }}</th>
     </tr>
     </thead>
     <tbody>
@@ -28,7 +28,7 @@
                                data-budget-id="{{ $budget['budget_id'] }}"
                                data-account-id="{{ $account['id'] }}"
                                data-currency-id="{{ $array['currency_id'] }}"
-                               class="bi bi-info-circle text-muted firefly-info-button"></span>
+                               class="bi bi-info-circle text-muted finsphere-info-button"></span>
                         </td>
                     @else
                             <td>
@@ -53,7 +53,7 @@
     </tbody>
     <tfoot>
     <tr>
-        <td><em>{{ __('firefly.sum') }}</em></td>
+        <td><em>{{ __('finsphere.sum') }}</em></td>
         @foreach($report['accounts'] as $account)
             @if($account['sum'] !== '0')
                 <td class="text-end">

@@ -388,7 +388,7 @@ class UpgradesTransferCurrencies extends Command
      * For transfers, this is can be a destructive routine since we FORCE them into a currency setting whether they
      * like it or not. Previous routines MUST have set the currency setting for both accounts for this to work.
      *
-     * Both source and destination must match the respective currency preference. So FF3 must verify ALL
+     * Both source and destination must match the respective currency preference. So FinSphere must verify ALL
      * transactions.
      */
     private function startUpdateRoutine(): void

@@ -3,9 +3,9 @@ UNUSED, I THINK?
 <table class="table table-hover sortable">
     <thead>
     <tr>
-        <th class="half" data-defaultsign="az">{{ __('firefly.name') }}</th>
-        <th class="quarter" class="hidden-xs" data-defaultsign="_19">{{ __('firefly.spent') }}</th>
-        <th class="quarter" class="hidden-xs" data-defaultsign="_19">{{ __('firefly.earned') }}</th>
+        <th class="half" data-defaultsign="az">{{ __('finsphere.name') }}</th>
+        <th class="quarter" class="hidden-xs" data-defaultsign="_19">{{ __('finsphere.spent') }}</th>
+        <th class="quarter" class="hidden-xs" data-defaultsign="_19">{{ __('finsphere.earned') }}</th>
     </tr>
     </thead>
     <tbody>

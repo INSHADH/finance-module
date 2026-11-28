@@ -8,7 +8,7 @@
                 <template x-if="notifications.success.url == ''">
                     <span x-text="notifications.success.text"></span>
                 </template>
-                <button type="button" class="btn-close" data-bs-dismiss="alert" aria-label="{{ __('firefly.close') }}"></button>
+                <button type="button" class="btn-close" data-bs-dismiss="alert" aria-label="{{ __('finsphere.close') }}"></button>
             </div>
         </template>
         <template x-if="notifications.error.show">
@@ -19,16 +19,16 @@
                 <template x-if="notifications.error.url == ''">
                     <span x-text="notifications.error.text"></span>
                 </template>
-                <button type="button" class="btn-close" data-bs-dismiss="alert" aria-label="{{ __('firefly.close') }}"></button>
+                <button type="button" class="btn-close" data-bs-dismiss="alert" aria-label="{{ __('finsphere.close') }}"></button>
             </div>
         </template>
         <template x-if="notifications.wait.show">
             <div class="alert alert-info alert-dismissible fade show" role="alert">
                 <div class="spinner-border spinner-border-sm" role="status">
-  <span class="visually-hidden">{{ __('firefly.thinking') }}</span>
+  <span class="visually-hidden">{{ __('finsphere.thinking') }}</span>
 </div>
                 <span x-text="notifications.wait.text"></span>
-                <button type="button" class="btn-close" data-bs-dismiss="alert" aria-label="{{ __('firefly.close') }}"></button>
+                <button type="button" class="btn-close" data-bs-dismiss="alert" aria-label="{{ __('finsphere.close') }}"></button>
             </div>
         </template>
     </div>

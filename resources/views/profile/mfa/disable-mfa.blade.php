@@ -6,11 +6,11 @@
             <div class="col-lg-6 offset-lg-3 col-md-12 col-sm-12 col-xs-12">
                 <div class="card mb-2">
                     <div class="card-header">
-                        <h3 class="card-title">{{ __('firefly.disable_mfa_page') }}</h3>
+                        <h3 class="card-title">{{ __('finsphere.disable_mfa_page') }}</h3>
                     </div>
                     <div class="card-body">
                         <p class="hidden-print">
-                            {!! __('firefly.disable_mfa_intro')  !!}
+                            {!! __('finsphere.disable_mfa_intro')  !!}
                         </p>
                     </div>
                 </div>
@@ -20,11 +20,11 @@
             <div class="col-lg-6 offset-lg-3 col-md-12 col-sm-12 col-xs-12">
                 <div class="card mb-2">
                     <div class="card-body">
-                        {!! ExpandedForm::password('password', ['helpText' => __('firefly.current_password_confirm_mfa')]) !!}
+                        {!! ExpandedForm::password('password', ['helpText' => __('finsphere.current_password_confirm_mfa')]) !!}
                         {!! ExpandedForm::text('code', $code ?? '') !!}
                     </div>
                     <div class="card-footer">
-                        <button type="submit" class="btn btn-danger">{{__('firefly.pref_disable_mfa') }}</button>
+                        <button type="submit" class="btn btn-danger">{{__('finsphere.pref_disable_mfa') }}</button>
                     </div>
                 </div>
             </div>

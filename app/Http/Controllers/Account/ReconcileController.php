@@ -63,7 +63,7 @@ final class ReconcileController extends Controller
         // translations:
         $this->middleware(function ($request, $next) {
             app('view')->share('mainTitleIcon', 'bi-credit-card');
-            app('view')->share('title', (string) trans('firefly.accounts'));
+            app('view')->share('title', (string) trans('finsphere.accounts'));
             $this->repository   = app(JournalRepositoryInterface::class);
             $this->accountRepos = app(AccountRepositoryInterface::class);
 
@@ -87,9 +87,9 @@ final class ReconcileController extends Controller
             return $this->redirectAccountToAccount($account);
         }
         if (AccountTypeEnum::ASSET->value !== $account->accountType->type) {
-            session()->flash('error', (string) trans('firefly.must_be_asset_account'));
+            session()->flash('error', (string) trans('finsphere.must_be_asset_account'));
 
-            return redirect(route('accounts.index', [config(sprintf('firefly.shortNamesByFullName.%s', $account->accountType->type))]));
+            return redirect(route('accounts.index', [config(sprintf('finsphere.shortNamesByFullName.%s', $account->accountType->type))]));
         }
         $currency        = $this->accountRepos->getAccountCurrency($account) ?? $this->primaryCurrency;
 
@@ -136,8 +136,8 @@ final class ReconcileController extends Controller
             $currency->decimal_places
         );
 
-        $subTitleIcon    = config(sprintf('firefly.subIconsByIdentifier.%s', $account->accountType->type));
-        $subTitle        = (string) trans('firefly.reconcile_account', ['account' => $account->name]);
+        $subTitleIcon    = config(sprintf('finsphere.subIconsByIdentifier.%s', $account->accountType->type));
+        $subTitle        = (string) trans('finsphere.reconcile_account', ['account' => $account->name]);
 
         // various links
         $transactionsUrl = route('accounts.reconcile.transactions', [$account->id, '%start%', '%end%']);
@@ -197,10 +197,10 @@ final class ReconcileController extends Controller
         Log::debug('End of routine.');
         Preferences::mark();
         if ('' === $result) {
-            session()->flash('success', (string) trans('firefly.reconciliation_stored'));
+            session()->flash('success', (string) trans('finsphere.reconciliation_stored'));
         }
         if ('' !== $result) {
-            session()->flash('error', (string) trans('firefly.reconciliation_error', ['error' => $result]));
+            session()->flash('error', (string) trans('finsphere.reconciliation_error', ['error' => $result]));
         }
 
         return redirect(route('accounts.show', [$account->id]));
@@ -231,7 +231,7 @@ final class ReconcileController extends Controller
         }
 
         // title:
-        $description    = trans('firefly.reconciliation_transaction_title', [
+        $description    = trans('finsphere.reconciliation_transaction_title', [
             'from' => $start->isoFormat($this->monthAndDayFormat),
             'to'   => $end->isoFormat($this->monthAndDayFormat),
         ]);

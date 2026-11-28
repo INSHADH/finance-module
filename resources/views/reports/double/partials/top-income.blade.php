@@ -1,11 +1,11 @@
 <table class="table table-valign-middle table-sm table-hover sortable">
     <thead>
     <tr>
-        <th data-defaultsort="disabled">{{ __('firefly.description') }}</th>
-        <th data-defaultsign="month">{{ __('firefly.date') }}</th>
-        <th data-defaultsign="az">{{ __('firefly.source_account') }}</th>
-        <th data-defaultsign="az">{{ __('firefly.destination_account') }}</th>
-        <th data-defaultsign="_19" class="text-end">{{ __('firefly.amount') }}</th>
+        <th data-defaultsort="disabled">{{ __('finsphere.description') }}</th>
+        <th data-defaultsign="month">{{ __('finsphere.date') }}</th>
+        <th data-defaultsign="az">{{ __('finsphere.source_account') }}</th>
+        <th data-defaultsign="az">{{ __('finsphere.destination_account') }}</th>
+        <th data-defaultsign="_19" class="text-end">{{ __('finsphere.amount') }}</th>
     </tr>
     </thead>
     <tbody>
@@ -47,7 +47,7 @@
     @if(count($result) > $listLength)
         <tr>
             <td colspan="5" class="active">
-                <a href="#" class="listLengthTrigger">{{ trans('firefly.show_full_list',['number' => $incomeTopLength]) }}</a>
+                <a href="#" class="listLengthTrigger">{{ trans('finsphere.show_full_list',['number' => $incomeTopLength]) }}</a>
             </td>
         </tr>
     @endif

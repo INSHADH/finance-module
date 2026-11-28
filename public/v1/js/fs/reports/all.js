@@ -69,7 +69,7 @@ function readCookie(name) {
 function triggerInfoClick() {
     "use strict";
     // find the little info buttons and respond to them.
-    $('.firefly-info-button').unbind('click').click(clickInfoButton);
+    $('.finsphere-info-button').unbind('click').click(clickInfoButton);
 }
 
 function clickInfoButton(e) {

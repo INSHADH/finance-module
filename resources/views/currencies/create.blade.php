@@ -6,7 +6,7 @@
             <div class="col-lg-6 col-md-6 col-sm-12 col-xs-12">
                 <div class="card mb-2">
                     <div class="card-header">
-                        <h3 class="card-title">{{ __('firefly.mandatoryFields') }}</h3>
+                        <h3 class="card-title">{{ __('finsphere.mandatoryFields') }}</h3>
                     </div>
                     <div class="card-body">
                         {!! ExpandedForm::text('name',null,['maxlength' =>  48]) !!}
@@ -24,14 +24,14 @@
                 {{-- panel for options --}}
                 <div class="card mb-2">
                     <div class="card-header">
-                        <h3 class="card-title">{{ __('firefly.options') }}</h3>
+                        <h3 class="card-title">{{ __('finsphere.options') }}</h3>
                     </div>
                     <div class="card-body">
                         {!! ExpandedForm::optionsList('create','currency') !!}
                     </div>
                     <div class="card-footer text-end">
                         <button type="submit" class="btn btn-success">
-                            {{ __('firefly.store_currency') }}
+                            {{ __('finsphere.store_currency') }}
                         </button>
                     </div>
                 </div>

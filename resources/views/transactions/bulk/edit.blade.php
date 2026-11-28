@@ -7,12 +7,12 @@
             <div class="col-lg-12 col-md-12 col-sm-12 col-xs-12">
                 <div class="card mb-2">
                     <div class="card-header">
-                        <h3 class="card-title">{{ __('firefly.mass_bulk_journals') }}</h3>
+                        <h3 class="card-title">{{ __('finsphere.mass_bulk_journals') }}</h3>
                     </div>
 
                     <div class="card-body">
                         <p>
-                            {{ __('firefly.mass_bulk_journals_explain') }}
+                            {{ __('finsphere.mass_bulk_journals_explain') }}
                         </p>
 
                         <div class="row">
@@ -79,7 +79,7 @@
                                             </td>
                                             <td>
                                                 @if($journal['journals_in_group'] > 1)
-                                                    <span title="{{ __('firefly.part_of_split') }}" class="text-danger bi bi-exclamation-triangle"></span>
+                                                    <span title="{{ __('finsphere.part_of_split') }}" class="text-danger bi bi-exclamation-triangle"></span>
                                                 @endif
                                             </td>
                                         </tr>
@@ -89,7 +89,7 @@
                             </div>
                         </div>
                         <p>
-                            {{__('firefly.bulk_set_new_values') }}
+                            {{__('finsphere.bulk_set_new_values') }}
                         </p>
                         <div class="row">
                             <div class="col-lg-8 col-md-12 col-sm-12 col-xs-12">
@@ -103,7 +103,7 @@
                                             <div class="checkbox">
                                                 <label>
                                                     <input name="ignore_category" type="checkbox" value="1" checked>
-                                                    {{ __('firefly.no_bulk_category') }}
+                                                    {{ __('finsphere.no_bulk_category') }}
                                                 </label>
                                             </div>
                                         </td>
@@ -121,7 +121,7 @@
                                             <div class="checkbox">
                                                 <label>
                                                     <input name="ignore_budget" type="checkbox" value="1" checked>
-                                                    {{ __('firefly.no_bulk_budget') }}
+                                                    {{ __('finsphere.no_bulk_budget') }}
                                                 </label>
                                             </div>
                                         </td>
@@ -133,26 +133,26 @@
                                                 class="form-select ac-tags"
                                                 name="tags[]"
                                                 multiple>
-                                                <option value="">{{ __('firefly.select_tag') }}</option>
+                                                <option value="">{{ __('finsphere.select_tag') }}</option>
                                             </select>
                                         </td>
                                         <td>
                                             <div class="radio">
                                                 <label>
                                                     <input type="radio" name="tags_action" id="tags_action_do_nothing" value="no_nothing" checked/>
-                                                    {{ __('firefly.no_bulk_tags') }}
+                                                    {{ __('finsphere.no_bulk_tags') }}
                                                 </label>
                                             </div>
                                             <div class="radio">
                                                 <label>
                                                     <input type="radio" name="tags_action" id="tags_action_do_replace" value="do_replace"/>
-                                                    {{ __('firefly.replace_with_these_tags') }}
+                                                    {{ __('finsphere.replace_with_these_tags') }}
                                                 </label>
                                             </div>
                                             <div class="radio">
                                                 <label>
                                                     <input type="radio" name="tags_action" id="tags_action_do_append" value="do_append"/>
-                                                    {{ __('firefly.append_these_tags') }}
+                                                    {{ __('finsphere.append_these_tags') }}
                                                 </label>
                                             </div>
                                         </td>

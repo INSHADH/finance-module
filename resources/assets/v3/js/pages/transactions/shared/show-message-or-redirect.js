@@ -46,7 +46,7 @@ export function showMessageOrRedirectUser() {
 
         // title depends on form role.
         if ("create" === this.formBehaviour.formType || true === this.formStates.saveAsNewButton) {
-            this.notifications.success.text = i18next.t("firefly.stored_journal_js", {
+            this.notifications.success.text = i18next.t("finsphere.stored_journal_js", {
                 description: this.groupProperties.title,
                 interpolation: { escapeValue: false },
             });
@@ -70,7 +70,7 @@ export function showMessageOrRedirectUser() {
             if ("" === title) {
                 title = this.entries[0].description;
             }
-            this.notifications.success.text = i18next.t("firefly.updated_journal_js", { description: title });
+            this.notifications.success.text = i18next.t("finsphere.updated_journal_js", { description: title });
         }
 
         return;

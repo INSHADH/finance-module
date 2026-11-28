@@ -21,7 +21,7 @@
 
     <div class="card mb-2">
         <div class="card-body login-card-body">
-            <p class="login-box-msg">{{ trans('firefly.reset_password') }}</p>
+            <p class="login-box-msg">{{ trans('finsphere.reset_password') }}</p>
 
             <form action="{{ url('/password/reset') }}" method="post">
                 <input type="hidden" name="_token" value="{{ csrf_token() }}">
@@ -57,18 +57,18 @@
 
                 <div class="row mt-3">
                     <div class="col">
-                        <button type="submit" class="btn btn-primary btn-block">{{ trans('firefly.button_reset_password') }}</button>
+                        <button type="submit" class="btn btn-primary btn-block">{{ trans('finsphere.button_reset_password') }}</button>
                     </div>
                     <!-- /.col -->
                 </div>
             </form>
 
             <p class="mt-3 mb-1">
-                <a href="{{ route('login') }}">{{ trans('firefly.want_to_login') }}</a>
+                <a href="{{ route('login') }}">{{ trans('finsphere.want_to_login') }}</a>
             </p>
             @if($allowRegistration)
             <p class="mb-0">
-                <a href="{{ route('register') }}" class="text-center">{{ trans('firefly.register_new_account') }}</a>
+                <a href="{{ route('register') }}" class="text-center">{{ trans('finsphere.register_new_account') }}</a>
             </p>
             @endif
         </div>

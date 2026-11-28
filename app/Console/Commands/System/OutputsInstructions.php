@@ -37,7 +37,7 @@ class OutputsInstructions extends Command
 
     protected $description = 'Instructions in case of upgrade trouble.';
 
-    protected $signature   = 'firefly-iii:instructions {task=install}';
+    protected $signature   = 'finsphere:instructions {task=install}';
 
     /**
      * Execute the console command.
@@ -79,7 +79,7 @@ class OutputsInstructions extends Command
 
     private function sourceText(): void
     {
-        $this->boxed('Finance Module is based on Firefly III and licensed under the AGPL-3.0.');
+        $this->boxed('FinSphere is licensed under the AGPL-3.0-or-later.');
         $this->boxed('Source code: https://github.com/INSHADH/finance-module');
     }
 
@@ -88,7 +88,7 @@ class OutputsInstructions extends Command
      */
     private function installInstructions(): void
     {
-        $version = (string) config('firefly.version');
+        $version = (string) config('finsphere.version');
 
         /** @var array $config */
         $config  = config('upgrade.text.install');
@@ -170,7 +170,7 @@ class OutputsInstructions extends Command
         if ('03-31' === $today) {
             $colors = ['bright-blue', 'bright-red', 'white', 'white', 'bright-red', 'bright-blue', 'default', 'default'];
         }
-        if ('ru_RU' === config('firefly.default_language')) {
+        if ('ru_RU' === config('finsphere.default_language')) {
             $colors = ['blue', 'blue', 'blue', 'yellow', 'yellow', 'yellow', 'default', 'default'];
         }
 
@@ -205,7 +205,7 @@ class OutputsInstructions extends Command
         // to stand aside, not to take a stand, not to participate, is to collaborate with whatever is
         // going on, to allow that to happen.
 
-        if ('ru_RU' === config('firefly.default_language')) {
+        if ('ru_RU' === config('finsphere.default_language')) {
             $lines = ['🇺🇦 Слава Україні!', '🇺🇦 Slava Ukraini!'];
         }
 
@@ -222,7 +222,7 @@ class OutputsInstructions extends Command
      */
     private function updateInstructions(): void
     {
-        $version = (string) config('firefly.version');
+        $version = (string) config('finsphere.version');
 
         /** @var array $config */
         $config  = config('upgrade.text.upgrade');

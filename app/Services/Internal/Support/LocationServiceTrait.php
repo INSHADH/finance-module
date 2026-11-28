@@ -37,9 +37,9 @@ trait LocationServiceTrait
         $data['store_location'] ??= false;
         if ($data['store_location']) {
             $location             = new Location();
-            $location->latitude   = $data['latitude'] ?? config('firefly.default_location.latitude');
-            $location->longitude  = $data['longitude'] ?? config('firefly.default_location.longitude');
-            $location->zoom_level = $data['zoom_level'] ?? config('firefly.default_location.zoom_level');
+            $location->latitude   = $data['latitude'] ?? config('finsphere.default_location.latitude');
+            $location->longitude  = $data['longitude'] ?? config('finsphere.default_location.longitude');
+            $location->zoom_level = $data['zoom_level'] ?? config('finsphere.default_location.zoom_level');
             $location->locatable()->associate($model);
             $location->save();
 

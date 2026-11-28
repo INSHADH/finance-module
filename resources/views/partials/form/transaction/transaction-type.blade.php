@@ -4,7 +4,7 @@
             &nbsp;
         </label>
         <div class="col-sm-10">
-            <em x-text="i18next.t('firefly.you_create_' + groupProperties.transactionType)"></em>
+            <em x-text="i18next.t('finsphere.you_create_' + groupProperties.transactionType)"></em>
         </div>
     </div>
 </template>

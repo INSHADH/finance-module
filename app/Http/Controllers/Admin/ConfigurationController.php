@@ -46,7 +46,7 @@ final class ConfigurationController extends Controller
         parent::__construct();
 
         $this->middleware(static function ($request, $next) {
-            app('view')->share('title', (string) trans('firefly.system_settings'));
+            app('view')->share('title', (string) trans('finsphere.system_settings'));
             app('view')->share('mainTitleIcon', 'bi-cpu');
 
             return $next($request);
@@ -61,24 +61,24 @@ final class ConfigurationController extends Controller
      */
     public function index(): Factory|\Illuminate\Contracts\View\View
     {
-        $subTitle               = (string) trans('firefly.instance_configuration');
+        $subTitle               = (string) trans('finsphere.instance_configuration');
         $subTitleIcon           = 'bi-wrench';
 
         Log::channel('audit')->info('User visits admin config index.');
 
         // all available configuration and their default value in case
         // they don't exist yet.
-        $singleUserMode         = AppConfiguration::get('single_user_mode', config('firefly.configuration.single_user_mode'))->data;
-        $isDemoSite             = AppConfiguration::get('is_demo_site', config('firefly.configuration.is_demo_site'))->data;
-        $siteOwner              = config('firefly.site_owner');
+        $singleUserMode         = AppConfiguration::get('single_user_mode', config('finsphere.configuration.single_user_mode'))->data;
+        $isDemoSite             = AppConfiguration::get('is_demo_site', config('finsphere.configuration.is_demo_site'))->data;
+        $siteOwner              = config('finsphere.site_owner');
 
         $enableExchangeRates    = AppConfiguration::get('enable_exchange_rates', config('cer.enabled'))->data;
-        $useRunningBalance      = AppConfiguration::get('use_running_balance', config('firefly.feature_flags.running_balance_column'))->data;
-        $enableExternalMap      = AppConfiguration::get('enable_external_map', config('firefly.enable_external_map'))->data;
+        $useRunningBalance      = AppConfiguration::get('use_running_balance', config('finsphere.feature_flags.running_balance_column'))->data;
+        $enableExternalMap      = AppConfiguration::get('enable_external_map', config('finsphere.enable_external_map'))->data;
         $enableExternalRates    = AppConfiguration::get('enable_external_rates', config('cer.download_enabled'))->data;
-        $allowWebhooks          = AppConfiguration::get('allow_webhooks', config('firefly.allow_webhooks'))->data;
+        $allowWebhooks          = AppConfiguration::get('allow_webhooks', config('finsphere.allow_webhooks'))->data;
         $enableBatchProcessing  = AppConfiguration::get('enable_batch_processing', true)->data;
-        $validUrlProtocols      = AppConfiguration::get('valid_url_protocols', config('firefly.valid_url_protocols'))->data;
+        $validUrlProtocols      = AppConfiguration::get('valid_url_protocols', config('finsphere.valid_url_protocols'))->data;
         $enableExpressionEngine = AppConfiguration::get('enable_expression_engine', false)->data;
 
         return view('settings.configuration.index', [
@@ -124,7 +124,7 @@ final class ConfigurationController extends Controller
         AppConfiguration::set('enable_expression_engine', $data['enable_expression_engine']);
 
         // flash message
-        session()->flash('success', (string) trans('firefly.configuration_updated'));
+        session()->flash('success', (string) trans('finsphere.configuration_updated'));
         Preferences::mark();
 
         return redirect()->route('settings.configuration.index');

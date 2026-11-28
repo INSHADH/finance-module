@@ -106,7 +106,7 @@ final class BudgetReportController extends Controller
         foreach ($spent as $currency) {
             foreach ($currency['budgets'] as $budget) {
                 foreach ($budget['transaction_journals'] as $journal) {
-                    $categoryName             = $journal['category_name'] ?? trans('firefly.no_category');
+                    $categoryName             = $journal['category_name'] ?? trans('finsphere.no_category');
                     $title                    = sprintf('%s (%s)', $categoryName, $currency['currency_name']);
                     $result[$title] ??= [
                         'amount'          => '0',
@@ -169,7 +169,7 @@ final class BudgetReportController extends Controller
             // add things to chart Data for each currency:
             $spentKey = sprintf('%d-spent', $currency['currency_id']);
             $chartData[$spentKey] ??= [
-                'label'           => sprintf('%s (%s)', (string) trans('firefly.spent_in_specific_budget', ['budget' => $budget->name]), $currency['currency_name']),
+                'label'           => sprintf('%s (%s)', (string) trans('finsphere.spent_in_specific_budget', ['budget' => $budget->name]), $currency['currency_name']),
                 'type'            => 'bar',
                 'currency_symbol' => $currency['currency_symbol'],
                 'currency_code'   => $currency['currency_code'],

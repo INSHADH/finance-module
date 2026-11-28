@@ -10,7 +10,7 @@
         <div class="col-lg-12 col-md-12 col-sm-12">
             <div class="card mb-2" id="year-inc-exp">
                 <div class="card-header">
-                    <h3 class="card-title">{{ __('firefly.incomeVsExpenses') }}</h3>
+                    <h3 class="card-title">{{ __('finsphere.incomeVsExpenses') }}</h3>
                 </div>
                 <div class="card-body">
                     <canvas id="income-expenses-chart" class="wide-chart" height="400" width="100%"></canvas>
@@ -24,14 +24,14 @@
         <div class="col-lg-6 col-md-6 col-sm-12 col-xs-12">
             <div class="card mb-2">
                 <div class="card-header">
-                    <h3 class="card-title">{{ __('firefly.accountBalances') }}</h3>
+                    <h3 class="card-title">{{ __('finsphere.accountBalances') }}</h3>
                 </div>
                 <div class="card-body p-0" id="accountReport">
                 </div>
                 {{-- loading indicator --}}
                 <div class="overlay text-center m-2">
                     <div class="spinner-border spinner-border-sm" role="status">
-  <span class="visually-hidden">{{ __('firefly.thinking') }}</span>
+  <span class="visually-hidden">{{ __('finsphere.thinking') }}</span>
 </div>
                 </div>
             </div>
@@ -39,14 +39,14 @@
         <div class="col-lg-6 col-md-6 col-sm-12 col-xs-12">
             <div class="card mb-2">
                 <div class="card-header">
-                    <h3 class="card-title">{{ __('firefly.incomeVsExpenses') }}</h3>
+                    <h3 class="card-title">{{ __('finsphere.incomeVsExpenses') }}</h3>
                 </div>
                 <div class="card-body p-0" id="incomeVsExpenseReport">
                 </div>
                 {{-- loading indicator --}}
                 <div class="overlay text-center m-2">
                     <div class="spinner-border spinner-border-sm" role="status">
-  <span class="visually-hidden">{{ __('firefly.thinking') }}</span>
+  <span class="visually-hidden">{{ __('finsphere.thinking') }}</span>
 </div>
                 </div>
             </div>
@@ -58,14 +58,14 @@
         <div class="col-lg-6 col-md-6 col-sm-12 col-xs-12">
             <div class="card mb-2">
                 <div class="card-header">
-                    <h3 class="card-title">{{ __('firefly.income') }}</h3>
+                    <h3 class="card-title">{{ __('finsphere.income') }}</h3>
                 </div>
                 <div class="card-body p-0" id="incomeReport">
                 </div>
                 {{-- loading indicator --}}
                 <div class="overlay text-center m-2">
                     <div class="spinner-border spinner-border-sm" role="status">
-  <span class="visually-hidden">{{ __('firefly.thinking') }}</span>
+  <span class="visually-hidden">{{ __('finsphere.thinking') }}</span>
 </div>
                 </div>
             </div>
@@ -74,14 +74,14 @@
         <div class="col-lg-6 col-md-6 col-sm-12 col-xs-12">
             <div class="card mb-2">
                 <div class="card-header">
-                    <h3 class="card-title">{{ __('firefly.expenses') }}</h3>
+                    <h3 class="card-title">{{ __('finsphere.expenses') }}</h3>
                 </div>
                 <div class="card-body p-0" id="expenseReport">
                 </div>
                 {{-- loading indicator --}}
                 <div class="overlay text-center m-2">
                     <div class="spinner-border spinner-border-sm" role="status">
-  <span class="visually-hidden">{{ __('firefly.thinking') }}</span>
+  <span class="visually-hidden">{{ __('finsphere.thinking') }}</span>
 </div>
                 </div>
             </div>
@@ -93,14 +93,14 @@
         <div class="col-lg-12 col-md-12 col-sm-12">
             <div class="card mb-2">
                 <div class="card-header">
-                    <h3 class="card-title">{{ __('firefly.net_worth') }}</h3>
+                    <h3 class="card-title">{{ __('finsphere.net_worth') }}</h3>
                 </div>
                 <div class="card-body">
                     <canvas id="net-worth" class="wide-chart" height="400" width="100%"></canvas>
                 </div>
                 <div class="card-footer">
                     <small>
-                        {{ __('firefly.net_filtered_prefs') }}
+                        {{ __('finsphere.net_filtered_prefs') }}
                     </small>
                 </div>
             </div>
@@ -113,14 +113,14 @@
         <div class="col-lg-12 col-md-12 col-sm-12">
             <div class="card mb-2">
                 <div class="card-header">
-                    <h3 class="card-title">{{ __('firefly.budgets') }}</h3>
+                    <h3 class="card-title">{{ __('finsphere.budgets') }}</h3>
                 </div>
                 <div class="card-body p-0" id="budgetPeriodReport">
                 </div>
                 {{-- loading indicator --}}
                 <div class="overlay text-center m-2">
                     <div class="spinner-border spinner-border-sm" role="status">
-  <span class="visually-hidden">{{ __('firefly.thinking') }}</span>
+  <span class="visually-hidden">{{ __('finsphere.thinking') }}</span>
 </div>
                 </div>
             </div>
@@ -133,10 +133,10 @@
         <div class="col-lg-12 col-md-12 col-sm-12">
             <div class="card mb-2">
                 <div class="card-header">
-                    <h3 class="card-title">{{ __('firefly.chart') }}</h3>
+                    <h3 class="card-title">{{ __('finsphere.chart') }}</h3>
                 </div>
                 <div class="card-body">
-                    <p id="budget_help" class="text-muted text-center">{{ __('firefly.budget_chart_click') }}</p>
+                    <p id="budget_help" class="text-muted text-center">{{ __('finsphere.budget_chart_click') }}</p>
                     <canvas id="budget_chart" class="wide-chart" height="400" width="100%"></canvas>
                 </div>
             </div>
@@ -148,14 +148,14 @@
         <div class="col-lg-12 col-md-12 col-sm-12">
             <div class="card mb-2">
                 <div class="card-header">
-                    <h3 class="card-title">{{ __('firefly.categories') }} ({{ __('firefly.expenses') }})</h3>
+                    <h3 class="card-title">{{ __('finsphere.categories') }} ({{ __('finsphere.expenses') }})</h3>
                 </div>
                 <div class="card-body p-0" id="categoryExpense">
                 </div>
                 {{-- loading indicator --}}
                 <div class="overlay text-center m-2">
                     <div class="spinner-border spinner-border-sm" role="status">
-  <span class="visually-hidden">{{ __('firefly.thinking') }}</span>
+  <span class="visually-hidden">{{ __('finsphere.thinking') }}</span>
 </div>
                 </div>
             </div>
@@ -167,14 +167,14 @@
         <div class="col-lg-12 col-md-12 col-sm-12">
             <div class="card mb-2">
                 <div class="card-header">
-                    <h3 class="card-title">{{ __('firefly.categories') }} ({{ __('firefly.income') }})</h3>
+                    <h3 class="card-title">{{ __('finsphere.categories') }} ({{ __('finsphere.income') }})</h3>
                 </div>
                 <div class="card-body p-0" id="categoryIncome">
                 </div>
                 {{-- loading indicator --}}
                 <div class="overlay text-center m-2">
                     <div class="spinner-border spinner-border-sm" role="status">
-  <span class="visually-hidden">{{ __('firefly.thinking') }}</span>
+  <span class="visually-hidden">{{ __('finsphere.thinking') }}</span>
 </div>
                 </div>
             </div>
@@ -186,10 +186,10 @@
         <div class="col-lg-12 col-md-12 col-sm-12">
             <div class="card mb-2">
                 <div class="card-header">
-                    <h3 class="card-title">{{ __('firefly.chart') }}</h3>
+                    <h3 class="card-title">{{ __('finsphere.chart') }}</h3>
                 </div>
                 <div class="card-body">
-                    <p id="category_help" class="text-muted text-center">{{ __('firefly.category_chart_click') }}</p>
+                    <p id="category_help" class="text-muted text-center">{{ __('finsphere.category_chart_click') }}</p>
                     <canvas id="category_chart" class="wide-chart" height="400" width="100%"></canvas>
                 </div>
             </div>
@@ -198,14 +198,14 @@
 
 @endsection
 @section('styles')
-    <link rel="stylesheet" href="v1/css/bootstrap-sortable.css?v={{ $FF_BUILD_TIME }}" type="text/css" media="all" nonce="{{ $JS_NONCE }}">
+    <link rel="stylesheet" href="v1/css/bootstrap-sortable.css?v={{ $FS_BUILD_TIME }}" type="text/css" media="all" nonce="{{ $JS_NONCE }}">
 @endsection
 @section('scripts')
     @vite(['js/pages/generic.js'])
-     <script src="v1/js/lib/bootstrap-sortable.js?v={{ $FF_BUILD_TIME }}" nonce="{{ $JS_NONCE }}"></script>
-     <script src="v1/js/lib/Chart.bundle.min.js?v={{ $FF_BUILD_TIME }}" nonce="{{ $JS_NONCE }}"></script>
-     <script src="v1/js/ff/charts.defaults.js?v={{ $FF_BUILD_TIME }}" nonce="{{ $JS_NONCE }}"></script>
-     <script src="v1/js/ff/charts.js?v={{ $FF_BUILD_TIME }}" nonce="{{ $JS_NONCE }}"></script>
+     <script src="v1/js/lib/bootstrap-sortable.js?v={{ $FS_BUILD_TIME }}" nonce="{{ $JS_NONCE }}"></script>
+     <script src="v1/js/lib/Chart.bundle.min.js?v={{ $FS_BUILD_TIME }}" nonce="{{ $JS_NONCE }}"></script>
+     <script src="v1/js/fs/charts.defaults.js?v={{ $FS_BUILD_TIME }}" nonce="{{ $JS_NONCE }}"></script>
+     <script src="v1/js/fs/charts.js?v={{ $FS_BUILD_TIME }}" nonce="{{ $JS_NONCE }}"></script>
      <script nonce="{{ $JS_NONCE }}">
         var year = {{ $start->year }};
         var month = {{ $start->month }};
@@ -229,7 +229,7 @@
         var billReportUrl = '';
 
     </script>
-     <script src="v1/js/ff/reports/all.js?v={{ $FF_BUILD_TIME }}" nonce="{{ $JS_NONCE }}"></script>
-     <script src="v1/js/ff/reports/default/all.js?v={{ $FF_BUILD_TIME }}" nonce="{{ $JS_NONCE }}"></script>
-     <script src="v1/js/ff/reports/default/multi-year.js?v={{ $FF_BUILD_TIME }}" nonce="{{ $JS_NONCE }}"></script>
+     <script src="v1/js/fs/reports/all.js?v={{ $FS_BUILD_TIME }}" nonce="{{ $JS_NONCE }}"></script>
+     <script src="v1/js/fs/reports/default/all.js?v={{ $FS_BUILD_TIME }}" nonce="{{ $JS_NONCE }}"></script>
+     <script src="v1/js/fs/reports/default/multi-year.js?v={{ $FS_BUILD_TIME }}" nonce="{{ $JS_NONCE }}"></script>
 @endsection

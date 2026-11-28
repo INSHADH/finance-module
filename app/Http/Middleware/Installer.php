@@ -65,7 +65,7 @@ class Installer
 
         // run installer when no tables are present,
         // or when old scheme version
-        // or when old firefly version
+        // or when old finsphere version
         if ($this->hasNoTables() || $this->isOldVersionInstalled()) {
             Log::debug('Will redirect to installer.');
 
@@ -74,7 +74,7 @@ class Installer
         OAuthKeys::verifyKeysRoutine();
 
         // update scheme version
-        // update firefly version
+        // update finsphere version
         return $next($request);
     }
 }

@@ -8,8 +8,8 @@
             <div class="row">
                 <div class="col-lg-12">
                     <div class="alert alert-danger alert-dismissible" role="alert">
-                        <strong>{{ __("firefly.flash_error") }}</strong> <span x-text="error_message"></span>
-                        <button type="button" class="btn-close" data-bs-dismiss="alert" aria-label="{{ __('firefly.close') }}"></button>
+                        <strong>{{ __("finsphere.flash_error") }}</strong> <span x-text="error_message"></span>
+                        <button type="button" class="btn-close" data-bs-dismiss="alert" aria-label="{{ __('finsphere.close') }}"></button>
                     </div>
                 </div>
             </div>
@@ -19,8 +19,8 @@
                 <div class="row">
                     <div class="col-lg-12">
                         <div class="alert alert-success alert-dismissible" role="alert">
-                            <strong>{{ __("firefly.flash_success") }}</strong> <span x-text="success_message"></span>
-                            <button type="button" class="btn-close" data-bs-dismiss="alert" aria-label="{{ __('firefly.close') }}"></button>
+                            <strong>{{ __("finsphere.flash_success") }}</strong> <span x-text="success_message"></span>
+                            <button type="button" class="btn-close" data-bs-dismiss="alert" aria-label="{{ __('finsphere.close') }}"></button>
                         </div>
                     </div>
                 </div>
@@ -31,7 +31,7 @@
                     <div class="card">
                         <div class="card-header">
                             <h3 class="card-title">
-                                {{ __('firefly.create_new_webhook') }}
+                                {{ __('finsphere.create_new_webhook') }}
                             </h3>
                         </div>
                         <div class="card-body">
@@ -49,7 +49,7 @@
                         <div class="card-footer">
                             <div class="btn-group">
                                 <button id="submitButton" ref="submitButton" class="btn btn-success" @click="submit">
-                                    {{ __('firefly.submit') }}
+                                    {{ __('finsphere.submit') }}
                                 </button>
                             </div>
                             <template x-if="'' !== success_message">

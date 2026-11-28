@@ -1,8 +1,8 @@
 <table class="table table-valign-middle table-hover table-sm sortable">
     <thead>
     <tr>
-        <th data-defaultsign="az">{{ __('firefly.name') }}</th>
-        <th data-defaultsign="_19" class="text-end">{{ __('firefly.spent') }}</th>
+        <th data-defaultsign="az">{{ __('finsphere.name') }}</th>
+        <th data-defaultsign="_19" class="text-end">{{ __('finsphere.spent') }}</th>
     </tr>
     </thead>
     <tbody>
@@ -22,7 +22,7 @@
     <tfoot>
     @foreach($sums as $sum)
         <tr>
-            <td>{{ __('firefly.sum') }} ({{ $sum['currency_name'] }})</td>
+            <td>{{ __('finsphere.sum') }} ({{ $sum['currency_name'] }})</td>
             <td class="text-end">
                 {!! format_amount_by_symbol($sum['sum'], $sum['currency_symbol'], $sum['currency_decimal_places']) !!}
             </td>

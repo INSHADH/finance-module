@@ -98,7 +98,7 @@ export function addDrag() {
             draggedRow.classList.remove("is-dragging");
             draggedRow = null;
             const currentOrder = getRowOrder();
-            const event = new CustomEvent("firefly-iii-drag-complete", {
+            const event = new CustomEvent("finsphere-drag-complete", {
                 detail: currentOrder,
             });
             document.dispatchEvent(event);
@@ -144,7 +144,7 @@ export function addDrag() {
             draggedRow.classList.remove("is-dragging");
             draggedRow = null;
             const currentOrder = getRowOrder();
-            const event = new CustomEvent("firefly-iii-drag-complete", {
+            const event = new CustomEvent("finsphere-drag-complete", {
                 detail: currentOrder,
             });
             document.dispatchEvent(event);

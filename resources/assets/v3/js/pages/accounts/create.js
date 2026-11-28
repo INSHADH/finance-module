@@ -39,22 +39,22 @@ let create = function () {
                     let direction = event.target.value;
                     if ("credit" === direction) {
                         document.querySelector('label[for="ffInput_opening_balance"]').textContent =
-                            i18next.t("firefly.i_am_owed_amount");
+                            i18next.t("finsphere.i_am_owed_amount");
                     }
                     if ("debit" === direction) {
                         document.querySelector('label[for="ffInput_opening_balance"]').textContent =
-                            i18next.t("firefly.i_owe_amount");
+                            i18next.t("finsphere.i_owe_amount");
                     }
                 });
                 // also change it the first time around
                 let direction = el.value;
                 if ("credit" === direction) {
                     document.querySelector('label[for="ffInput_opening_balance"]').textContent =
-                        i18next.t("firefly.i_am_owed_amount");
+                        i18next.t("finsphere.i_am_owed_amount");
                 }
                 if ("debit" === direction) {
                     document.querySelector('label[for="ffInput_opening_balance"]').textContent =
-                        i18next.t("firefly.i_owe_amount");
+                        i18next.t("finsphere.i_owe_amount");
                 }
             }
         },
@@ -78,7 +78,7 @@ function loadPage(comps) {
 }
 
 // wait for load until bootstrapped event is received.
-document.addEventListener("firefly-iii-bootstrapped", () => {
+document.addEventListener("finsphere-bootstrapped", () => {
     // console.log('Loaded through event listener.');
     loadPage(comps);
 });

@@ -52,7 +52,7 @@ final class EditController extends Controller
         parent::__construct();
 
         $this->middleware(function ($request, $next) {
-            app('view')->share('title', (string) trans('firefly.currencies'));
+            app('view')->share('title', (string) trans('finsphere.currencies'));
             app('view')->share('mainTitleIcon', 'bi-currency-euro');
             $this->repository     = app(CurrencyRepositoryInterface::class);
             $this->userRepository = app(UserRepositoryInterface::class);
@@ -71,7 +71,7 @@ final class EditController extends Controller
         /** @var User $user */
         $user             = auth()->user();
         if (!$this->userRepository->hasRole($user, 'owner')) {
-            $request->session()->flash('error', (string) trans('firefly.ask_site_owner', ['owner' => e(config('firefly.site_owner'))]));
+            $request->session()->flash('error', (string) trans('finsphere.ask_site_owner', ['owner' => e(config('finsphere.site_owner'))]));
             Log::channel('audit')->warning(sprintf('Tried to edit currency %s but is not owner.', $currency->code));
 
             return redirect(route('currencies.index'));
@@ -117,14 +117,14 @@ final class EditController extends Controller
         }
 
         if (!$this->userRepository->hasRole($user, 'owner')) {
-            $request->session()->flash('error', (string) trans('firefly.ask_site_owner', ['owner' => e(config('firefly.site_owner'))]));
+            $request->session()->flash('error', (string) trans('finsphere.ask_site_owner', ['owner' => e(config('finsphere.site_owner'))]));
             Log::channel('audit')->warning('Tried to update (POST) currency without admin rights.', $data);
 
             return redirect(route('currencies.index'));
         }
         $currency = $this->repository->update($currency, $data);
         Log::channel('audit')->info('Updated (POST) currency.', $data);
-        $request->session()->flash('success', (string) trans('firefly.updated_currency', ['name' => $currency->name]));
+        $request->session()->flash('success', (string) trans('finsphere.updated_currency', ['name' => $currency->name]));
         Preferences::mark();
 
         if (1 === (int) $request->input('return_to_edit')) {

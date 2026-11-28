@@ -185,7 +185,7 @@ class Steam
         if (null !== $cached) {
             return $cached;
         }
-        $anonymous = Preferences::get('anonymous', config('firefly.default_preferences.anonymous', false))->data;
+        $anonymous = Preferences::get('anonymous', config('finsphere.default_preferences.anonymous', false))->data;
         $singleton->setPreference('anonymous', $anonymous);
 
         return $anonymous;
@@ -650,7 +650,7 @@ class Steam
     public function getAccountCurrency(Account $account): ?TransactionCurrency
     {
         $type   = $account->accountType->type;
-        $list   = config('firefly.valid_currency_account_types');
+        $list   = config('finsphere.valid_currency_account_types');
 
         // return null if not in this list.
         if (!in_array($type, $list, true)) {
@@ -691,7 +691,7 @@ class Steam
      */
     public function getLanguage(): string // get preference
     {
-        $preference = Preferences::get('language', config('firefly.default_language', 'en_US'))->data;
+        $preference = Preferences::get('language', config('finsphere.default_language', 'en_US'))->data;
         if (!is_string($preference)) {
             throw new FinSphereException(sprintf('Preference "language" must be a string, but is unexpectedly a "%s".', gettype($preference)));
         }
@@ -731,7 +731,7 @@ class Steam
         if (null !== $cached) {
             return $cached;
         }
-        $locale    = Preferences::get('locale', config('firefly.default_locale', 'equal'))->data;
+        $locale    = Preferences::get('locale', config('finsphere.default_locale', 'equal'))->data;
         if (is_array($locale)) {
             $locale = 'equal';
         }

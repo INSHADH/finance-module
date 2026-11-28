@@ -379,7 +379,7 @@ class CurrencyRepository implements CurrencyRepositoryInterface, UserGroupInterf
 
     public function isFallbackCurrency(TransactionCurrency $currency): bool
     {
-        return $currency->code === config('firefly.default_currency', 'EUR');
+        return $currency->code === config('finsphere.default_currency', 'EUR');
     }
 
     public function makePrimary(TransactionCurrency $currency): void

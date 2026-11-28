@@ -82,14 +82,14 @@ Breadcrumbs::for(
     'accounts.index',
     static function (Generator $breadcrumbs, string $what): void {
         $breadcrumbs->parent('home');
-        $breadcrumbs->push(trans('firefly.'.strtolower(e($what)).'_accounts'), route('accounts.index', [$what]));
+        $breadcrumbs->push(trans('finsphere.'.strtolower(e($what)).'_accounts'), route('accounts.index', [$what]));
     }
 );
 Breadcrumbs::for( // inactive
     'accounts.inactive.index',
     static function (Generator $breadcrumbs, string $what): void {
         $breadcrumbs->parent('home');
-        $breadcrumbs->push(trans('firefly.'.strtolower(e($what)).'_accounts_inactive'), route('accounts.inactive.index', [$what]));
+        $breadcrumbs->push(trans('finsphere.'.strtolower(e($what)).'_accounts_inactive'), route('accounts.inactive.index', [$what]));
     }
 );
 
@@ -97,20 +97,20 @@ Breadcrumbs::for(
     'accounts.create',
     static function (Generator $breadcrumbs, string $what): void {
         $breadcrumbs->parent('accounts.index', $what);
-        $breadcrumbs->push(trans('firefly.new_'.strtolower(e($what)).'_account'), route('accounts.create', [$what]));
+        $breadcrumbs->push(trans('finsphere.new_'.strtolower(e($what)).'_account'), route('accounts.create', [$what]));
     }
 );
 
 Breadcrumbs::for(
     'accounts.show',
     static function (Generator $breadcrumbs, Account $account, ?Carbon $start = null, ?Carbon $end = null): void {
-        $what = config('firefly.shortNamesByFullName.'.$account->accountType->type);
+        $what = config('finsphere.shortNamesByFullName.'.$account->accountType->type);
 
         $breadcrumbs->parent('accounts.index', $what);
         $breadcrumbs->push(limitStringLength($account->name), route('accounts.show.all', [$account->id]));
         if ($start instanceof Carbon && $end instanceof Carbon) {
             $title = trans(
-                'firefly.between_dates_breadcrumb',
+                'finsphere.between_dates_breadcrumb',
                 [
                     'start' => $start->isoFormat((string)trans('config.month_and_day_js')),
                     'end'   => $end->isoFormat((string)trans('config.month_and_day_js')),
@@ -124,7 +124,7 @@ Breadcrumbs::for(
 Breadcrumbs::for(
     'accounts.show.all',
     static function (Generator $breadcrumbs, Account $account): void {
-        $what = config('firefly.shortNamesByFullName.'.$account->accountType->type);
+        $what = config('finsphere.shortNamesByFullName.'.$account->accountType->type);
 
         $breadcrumbs->parent('accounts.index', $what);
         $breadcrumbs->push(limitStringLength($account->name), route('accounts.show', [$account->id]));
@@ -135,7 +135,7 @@ Breadcrumbs::for(
     'accounts.reconcile',
     static function (Generator $breadcrumbs, Account $account): void {
         $breadcrumbs->parent('accounts.show', $account);
-        $breadcrumbs->push(trans('firefly.reconcile_account', ['account' => $account->name]), route('accounts.reconcile', [$account->id]));
+        $breadcrumbs->push(trans('finsphere.reconcile_account', ['account' => $account->name]), route('accounts.reconcile', [$account->id]));
     }
 );
 
@@ -143,7 +143,7 @@ Breadcrumbs::for(
     'accounts.reconcile.show',
     static function (Generator $breadcrumbs, Account $account, TransactionJournal $journal): void {
         $breadcrumbs->parent('accounts.show', $account);
-        $title = trans('firefly.reconciliation').' "'.$journal->description.'"';
+        $title = trans('finsphere.reconciliation').' "'.$journal->description.'"';
         $breadcrumbs->push($title, route('accounts.reconcile.show', [$journal->id]));
     }
 );
@@ -152,7 +152,7 @@ Breadcrumbs::for(
     'accounts.delete',
     static function (Generator $breadcrumbs, Account $account): void {
         $breadcrumbs->parent('accounts.show', $account);
-        $breadcrumbs->push(trans('firefly.delete_account', ['name' => limitStringLength($account->name)]), route('accounts.delete', [$account->id]));
+        $breadcrumbs->push(trans('finsphere.delete_account', ['name' => limitStringLength($account->name)]), route('accounts.delete', [$account->id]));
     }
 );
 
@@ -160,10 +160,10 @@ Breadcrumbs::for(
     'accounts.edit',
     static function (Generator $breadcrumbs, Account $account): void {
         $breadcrumbs->parent('accounts.show', $account);
-        $what = config('firefly.shortNamesByFullName.'.$account->accountType->type);
+        $what = config('finsphere.shortNamesByFullName.'.$account->accountType->type);
 
         $breadcrumbs->push(
-            trans('firefly.edit_'.$what.'_account', ['name' => limitStringLength($account->name)]),
+            trans('finsphere.edit_'.$what.'_account', ['name' => limitStringLength($account->name)]),
             route('accounts.edit', [$account->id])
         );
     }
@@ -174,7 +174,7 @@ Breadcrumbs::for(
     'settings.index',
     static function (Generator $breadcrumbs): void {
         $breadcrumbs->parent('home');
-        $breadcrumbs->push(trans('firefly.system_settings'), route('settings.index'));
+        $breadcrumbs->push(trans('finsphere.system_settings'), route('settings.index'));
     }
 );
 
@@ -182,7 +182,7 @@ Breadcrumbs::for(
     'settings.notification.index',
     static function (Generator $breadcrumbs): void {
         $breadcrumbs->parent('home');
-        $breadcrumbs->push(trans('firefly.administration'), route('settings.index'));
+        $breadcrumbs->push(trans('finsphere.administration'), route('settings.index'));
         $breadcrumbs->push(trans('breadcrumbs.notification_index'), route('settings.notification.index'));
     }
 );
@@ -191,7 +191,7 @@ Breadcrumbs::for(
     'settings.users',
     static function (Generator $breadcrumbs): void {
         $breadcrumbs->parent('settings.index');
-        $breadcrumbs->push(trans('firefly.list_all_users'), route('settings.users'));
+        $breadcrumbs->push(trans('finsphere.list_all_users'), route('settings.users'));
     }
 );
 
@@ -199,21 +199,21 @@ Breadcrumbs::for(
     'settings.users.show',
     static function (Generator $breadcrumbs, User $user): void {
         $breadcrumbs->parent('settings.users');
-        $breadcrumbs->push(trans('firefly.single_user_administration', ['email' => $user->email]), route('settings.users.show', [$user->id]));
+        $breadcrumbs->push(trans('finsphere.single_user_administration', ['email' => $user->email]), route('settings.users.show', [$user->id]));
     }
 );
 Breadcrumbs::for(
     'settings.users.edit',
     static function (Generator $breadcrumbs, User $user): void {
         $breadcrumbs->parent('settings.users');
-        $breadcrumbs->push(trans('firefly.edit_user', ['email' => $user->email]), route('settings.users.edit', [$user->id]));
+        $breadcrumbs->push(trans('finsphere.edit_user', ['email' => $user->email]), route('settings.users.edit', [$user->id]));
     }
 );
 Breadcrumbs::for(
     'settings.users.delete',
     static function (Generator $breadcrumbs, User $user): void {
         $breadcrumbs->parent('settings.users');
-        $breadcrumbs->push(trans('firefly.delete_user', ['email' => $user->email]), route('settings.users.delete', [$user->id]));
+        $breadcrumbs->push(trans('finsphere.delete_user', ['email' => $user->email]), route('settings.users.delete', [$user->id]));
     }
 );
 
@@ -221,7 +221,7 @@ Breadcrumbs::for(
     'settings.users.domains',
     static function (Generator $breadcrumbs): void {
         $breadcrumbs->parent('settings.index');
-        $breadcrumbs->push(trans('firefly.blocked_domains'), route('settings.users.domains'));
+        $breadcrumbs->push(trans('finsphere.blocked_domains'), route('settings.users.domains'));
     }
 );
 
@@ -229,14 +229,14 @@ Breadcrumbs::for(
     'settings.configuration.index',
     static function (Generator $breadcrumbs): void {
         $breadcrumbs->parent('settings.index');
-        $breadcrumbs->push(trans('firefly.instance_configuration'), route('settings.configuration.index'));
+        $breadcrumbs->push(trans('finsphere.instance_configuration'), route('settings.configuration.index'));
     }
 );
 Breadcrumbs::for(
     'settings.update-check',
     static function (Generator $breadcrumbs): void {
         $breadcrumbs->parent('settings.index');
-        $breadcrumbs->push(trans('firefly.update_check_title'), route('settings.update-check'));
+        $breadcrumbs->push(trans('finsphere.update_check_title'), route('settings.update-check'));
     }
 );
 
@@ -244,7 +244,7 @@ Breadcrumbs::for(
     'settings.links.index',
     static function (Generator $breadcrumbs): void {
         $breadcrumbs->parent('settings.index');
-        $breadcrumbs->push(trans('firefly.journal_link_configuration'), route('settings.links.index'));
+        $breadcrumbs->push(trans('finsphere.journal_link_configuration'), route('settings.links.index'));
     }
 );
 
@@ -252,7 +252,7 @@ Breadcrumbs::for(
     'settings.links.create',
     static function (Generator $breadcrumbs): void {
         $breadcrumbs->parent('settings.links.index');
-        $breadcrumbs->push(trans('firefly.create_new_link_type'), route('settings.links.create'));
+        $breadcrumbs->push(trans('finsphere.create_new_link_type'), route('settings.links.create'));
     }
 );
 
@@ -260,7 +260,7 @@ Breadcrumbs::for(
     'settings.links.show',
     static function (Generator $breadcrumbs, LinkType $linkType): void {
         $breadcrumbs->parent('settings.links.index');
-        $breadcrumbs->push(trans('firefly.overview_for_link', ['name' => limitStringLength($linkType->name)]), route('settings.links.show', [$linkType->id]));
+        $breadcrumbs->push(trans('finsphere.overview_for_link', ['name' => limitStringLength($linkType->name)]), route('settings.links.show', [$linkType->id]));
     }
 );
 
@@ -268,7 +268,7 @@ Breadcrumbs::for(
     'settings.links.edit',
     static function (Generator $breadcrumbs, LinkType $linkType): void {
         $breadcrumbs->parent('settings.links.index');
-        $breadcrumbs->push(trans('firefly.edit_link_type', ['name' => limitStringLength($linkType->name)]), route('settings.links.edit', [$linkType->id]));
+        $breadcrumbs->push(trans('finsphere.edit_link_type', ['name' => limitStringLength($linkType->name)]), route('settings.links.edit', [$linkType->id]));
     }
 );
 
@@ -276,7 +276,7 @@ Breadcrumbs::for(
     'settings.links.delete',
     static function (Generator $breadcrumbs, LinkType $linkType): void {
         $breadcrumbs->parent('settings.links.index');
-        $breadcrumbs->push(trans('firefly.delete_link_type', ['name' => limitStringLength($linkType->name)]), route('settings.links.delete', [$linkType->id]));
+        $breadcrumbs->push(trans('finsphere.delete_link_type', ['name' => limitStringLength($linkType->name)]), route('settings.links.delete', [$linkType->id]));
     }
 );
 
@@ -293,7 +293,7 @@ Breadcrumbs::for(
     'attachments.index',
     static function (Generator $breadcrumbs): void {
         $breadcrumbs->parent('home');
-        $breadcrumbs->push(trans('firefly.attachments'), route('attachments.index'));
+        $breadcrumbs->push(trans('finsphere.attachments'), route('attachments.index'));
     }
 );
 
@@ -313,7 +313,7 @@ Breadcrumbs::for(
             $breadcrumbs->parent('bills.show', $object);
         }
         $breadcrumbs->push(
-            limitStringLength(trans('firefly.edit_attachment', ['name' => $attachment->filename])),
+            limitStringLength(trans('finsphere.edit_attachment', ['name' => $attachment->filename])),
             route('attachments.edit', [$attachment])
         );
     }
@@ -330,7 +330,7 @@ Breadcrumbs::for(
             $breadcrumbs->parent('bills.show', $object);
         }
         $breadcrumbs->push(
-            trans('firefly.delete_attachment', ['name' => limitStringLength($attachment->filename)]),
+            trans('finsphere.delete_attachment', ['name' => limitStringLength($attachment->filename)]),
             route('attachments.edit', [$attachment])
         );
     }
@@ -419,14 +419,14 @@ Breadcrumbs::for(
     'budgets.index',
     static function (Generator $breadcrumbs): void {
         $breadcrumbs->parent('home');
-        $breadcrumbs->push(trans('firefly.budgets'), route('budgets.index'));
+        $breadcrumbs->push(trans('finsphere.budgets'), route('budgets.index'));
     }
 );
 Breadcrumbs::for(
     'budgets.create',
     static function (Generator $breadcrumbs): void {
         $breadcrumbs->parent('budgets.index');
-        $breadcrumbs->push(trans('firefly.create_new_budget'), route('budgets.create'));
+        $breadcrumbs->push(trans('finsphere.create_new_budget'), route('budgets.create'));
     }
 );
 
@@ -434,14 +434,14 @@ Breadcrumbs::for(
     'budgets.edit',
     static function (Generator $breadcrumbs, Budget $budget): void {
         $breadcrumbs->parent('budgets.show', $budget);
-        $breadcrumbs->push(trans('firefly.edit_budget', ['name' => limitStringLength($budget->name)]), route('budgets.edit', [$budget->id]));
+        $breadcrumbs->push(trans('finsphere.edit_budget', ['name' => limitStringLength($budget->name)]), route('budgets.edit', [$budget->id]));
     }
 );
 Breadcrumbs::for(
     'budgets.delete',
     static function (Generator $breadcrumbs, Budget $budget): void {
         $breadcrumbs->parent('budgets.show', $budget);
-        $breadcrumbs->push(trans('firefly.delete_budget', ['name' => limitStringLength($budget->name)]), route('budgets.delete', [$budget->id]));
+        $breadcrumbs->push(trans('finsphere.delete_budget', ['name' => limitStringLength($budget->name)]), route('budgets.delete', [$budget->id]));
     }
 );
 
@@ -449,10 +449,10 @@ Breadcrumbs::for(
     'budgets.no-budget',
     static function (Generator $breadcrumbs, ?Carbon $start = null, ?Carbon $end = null): void {
         $breadcrumbs->parent('budgets.index');
-        $breadcrumbs->push(trans('firefly.journals_without_budget'), route('budgets.no-budget'));
+        $breadcrumbs->push(trans('finsphere.journals_without_budget'), route('budgets.no-budget'));
         if ($start instanceof Carbon && $end instanceof Carbon) {
             $title = trans(
-                'firefly.between_dates_breadcrumb',
+                'finsphere.between_dates_breadcrumb',
                 [
                     'start' => $start->isoFormat((string)trans('config.month_and_day_js')),
                     'end'   => $end->isoFormat((string)trans('config.month_and_day_js')),
@@ -467,8 +467,8 @@ Breadcrumbs::for(
     'budgets.no-budget-all',
     static function (Generator $breadcrumbs): void {
         $breadcrumbs->parent('budgets.index');
-        $breadcrumbs->push(trans('firefly.journals_without_budget'), route('budgets.no-budget'));
-        $breadcrumbs->push(trans('firefly.everything'), route('budgets.no-budget-all'));
+        $breadcrumbs->push(trans('finsphere.journals_without_budget'), route('budgets.no-budget'));
+        $breadcrumbs->push(trans('finsphere.everything'), route('budgets.no-budget-all'));
     }
 );
 
@@ -477,7 +477,7 @@ Breadcrumbs::for(
     static function (Generator $breadcrumbs, Budget $budget): void {
         $breadcrumbs->parent('budgets.index');
         $breadcrumbs->push(limitStringLength($budget->name), route('budgets.show', [$budget->id]));
-        $breadcrumbs->push(trans('firefly.everything'), route('budgets.show', [$budget->id]));
+        $breadcrumbs->push(trans('finsphere.everything'), route('budgets.show', [$budget->id]));
     }
 );
 
@@ -488,7 +488,7 @@ Breadcrumbs::for(
         $breadcrumbs->push(limitStringLength($budget->name), route('budgets.show', [$budget->id]));
 
         $title = trans(
-            'firefly.between_dates_breadcrumb',
+            'finsphere.between_dates_breadcrumb',
             [
                 'start' => $budgetLimit->start_date->isoFormat((string)trans('config.month_and_day_js')),
                 'end'   => $budgetLimit->end_date->isoFormat((string)trans('config.month_and_day_js')),
@@ -507,14 +507,14 @@ Breadcrumbs::for(
     'categories.index',
     static function (Generator $breadcrumbs): void {
         $breadcrumbs->parent('home');
-        $breadcrumbs->push(trans('firefly.categories'), route('categories.index'));
+        $breadcrumbs->push(trans('finsphere.categories'), route('categories.index'));
     }
 );
 Breadcrumbs::for(
     'categories.create',
     static function (Generator $breadcrumbs): void {
         $breadcrumbs->parent('categories.index');
-        $breadcrumbs->push(trans('firefly.new_category'), route('categories.create'));
+        $breadcrumbs->push(trans('finsphere.new_category'), route('categories.create'));
     }
 );
 
@@ -522,14 +522,14 @@ Breadcrumbs::for(
     'categories.edit',
     static function (Generator $breadcrumbs, Category $category): void {
         $breadcrumbs->parent('categories.show.all', $category);
-        $breadcrumbs->push(trans('firefly.edit_category', ['name' => limitStringLength($category->name)]), route('categories.edit', [$category->id]));
+        $breadcrumbs->push(trans('finsphere.edit_category', ['name' => limitStringLength($category->name)]), route('categories.edit', [$category->id]));
     }
 );
 Breadcrumbs::for(
     'categories.delete',
     static function (Generator $breadcrumbs, Category $category): void {
         $breadcrumbs->parent('categories.show', $category);
-        $breadcrumbs->push(trans('firefly.delete_category', ['name' => limitStringLength($category->name)]), route('categories.delete', [$category->id]));
+        $breadcrumbs->push(trans('finsphere.delete_category', ['name' => limitStringLength($category->name)]), route('categories.delete', [$category->id]));
     }
 );
 
@@ -540,7 +540,7 @@ Breadcrumbs::for(
         $breadcrumbs->push(limitStringLength($category->name), route('categories.show', [$category->id]));
         if ($start instanceof Carbon && $end instanceof Carbon) {
             $title = trans(
-                'firefly.between_dates_breadcrumb',
+                'finsphere.between_dates_breadcrumb',
                 [
                     'start' => $start->isoFormat((string)trans('config.month_and_day_js')),
                     'end'   => $end->isoFormat((string)trans('config.month_and_day_js')),
@@ -556,7 +556,7 @@ Breadcrumbs::for(
     static function (Generator $breadcrumbs, Category $category): void {
         $breadcrumbs->parent('categories.index');
         $breadcrumbs->push(limitStringLength($category->name), route('categories.show', [$category->id]));
-        $breadcrumbs->push(trans('firefly.everything'), route('categories.show.all', [$category->id]));
+        $breadcrumbs->push(trans('finsphere.everything'), route('categories.show.all', [$category->id]));
     }
 );
 
@@ -564,10 +564,10 @@ Breadcrumbs::for(
     'categories.no-category',
     static function (Generator $breadcrumbs, ?Carbon $start = null, ?Carbon $end = null): void {
         $breadcrumbs->parent('categories.index');
-        $breadcrumbs->push(trans('firefly.journals_without_category'), route('categories.no-category'));
+        $breadcrumbs->push(trans('finsphere.journals_without_category'), route('categories.no-category'));
         if ($start instanceof Carbon && $end instanceof Carbon) {
             $title = trans(
-                'firefly.between_dates_breadcrumb',
+                'finsphere.between_dates_breadcrumb',
                 [
                     'start' => $start->isoFormat((string)trans('config.month_and_day_js')),
                     'end'   => $end->isoFormat((string)trans('config.month_and_day_js')),
@@ -582,8 +582,8 @@ Breadcrumbs::for(
     'categories.no-category.all',
     static function (Generator $breadcrumbs): void {
         $breadcrumbs->parent('categories.index');
-        $breadcrumbs->push(trans('firefly.journals_without_category'), route('categories.no-category'));
-        $breadcrumbs->push(trans('firefly.everything'), route('categories.no-category.all'));
+        $breadcrumbs->push(trans('finsphere.journals_without_category'), route('categories.no-category'));
+        $breadcrumbs->push(trans('finsphere.everything'), route('categories.no-category.all'));
     }
 );
 
@@ -592,7 +592,7 @@ Breadcrumbs::for(
     'currencies.index',
     static function (Generator $breadcrumbs): void {
         $breadcrumbs->parent('home');
-        $breadcrumbs->push(trans('firefly.currencies'), route('currencies.index'));
+        $breadcrumbs->push(trans('finsphere.currencies'), route('currencies.index'));
     }
 );
 
@@ -600,7 +600,7 @@ Breadcrumbs::for(
     'currencies.create',
     static function (Generator $breadcrumbs): void {
         $breadcrumbs->parent('currencies.index');
-        $breadcrumbs->push(trans('firefly.create_currency'), route('currencies.create'));
+        $breadcrumbs->push(trans('finsphere.create_currency'), route('currencies.create'));
     }
 );
 
@@ -624,7 +624,7 @@ Breadcrumbs::for(
     'export.index',
     static function (Generator $breadcrumbs): void {
         $breadcrumbs->parent('home');
-        $breadcrumbs->push(trans('firefly.export_data_bc'), route('export.index'));
+        $breadcrumbs->push(trans('finsphere.export_data_bc'), route('export.index'));
     }
 );
 
@@ -633,7 +633,7 @@ Breadcrumbs::for(
     'piggy-banks.index',
     static function (Generator $breadcrumbs): void {
         $breadcrumbs->parent('home');
-        $breadcrumbs->push(trans('firefly.piggyBanks'), route('piggy-banks.index'));
+        $breadcrumbs->push(trans('finsphere.piggyBanks'), route('piggy-banks.index'));
     }
 );
 Breadcrumbs::for(
@@ -655,7 +655,7 @@ Breadcrumbs::for(
     'piggy-banks.delete',
     static function (Generator $breadcrumbs, PiggyBank $piggyBank): void {
         $breadcrumbs->parent('piggy-banks.show', $piggyBank);
-        $breadcrumbs->push(trans('firefly.delete_piggy_bank', ['name' => $piggyBank->name]), route('piggy-banks.delete', [$piggyBank->id]));
+        $breadcrumbs->push(trans('finsphere.delete_piggy_bank', ['name' => $piggyBank->name]), route('piggy-banks.delete', [$piggyBank->id]));
     }
 );
 
@@ -671,7 +671,7 @@ Breadcrumbs::for(
     'piggy-banks.add-money-mobile',
     static function (Generator $breadcrumbs, PiggyBank $piggyBank): void {
         $breadcrumbs->parent('piggy-banks.show', $piggyBank);
-        $breadcrumbs->push(trans('firefly.add_money_to_piggy', ['name' => $piggyBank->name]), route('piggy-banks.add-money-mobile', [$piggyBank->id]));
+        $breadcrumbs->push(trans('finsphere.add_money_to_piggy', ['name' => $piggyBank->name]), route('piggy-banks.add-money-mobile', [$piggyBank->id]));
     }
 );
 
@@ -680,7 +680,7 @@ Breadcrumbs::for(
     static function (Generator $breadcrumbs, PiggyBank $piggyBank): void {
         $breadcrumbs->parent('piggy-banks.show', $piggyBank);
         $breadcrumbs->push(
-            trans('firefly.remove_money_from_piggy_title', ['name' => $piggyBank->name]),
+            trans('finsphere.remove_money_from_piggy_title', ['name' => $piggyBank->name]),
             route('piggy-banks.remove-money-mobile', [$piggyBank->id])
         );
     }
@@ -798,7 +798,7 @@ Breadcrumbs::for(
     'profile.delete-account',
     static function (Generator $breadcrumbs): void {
         $breadcrumbs->parent('profile.index');
-        $breadcrumbs->push(trans('firefly.delete_account'), route('profile.delete-account'));
+        $breadcrumbs->push(trans('finsphere.delete_account'), route('profile.delete-account'));
     }
 );
 
@@ -806,7 +806,7 @@ Breadcrumbs::for(
     'profile.oauth.index',
     static function (Generator $breadcrumbs): void {
         $breadcrumbs->parent('profile.index');
-        $breadcrumbs->push(trans('firefly.oauth_tokens'), route('profile.oauth.index'));
+        $breadcrumbs->push(trans('finsphere.oauth_tokens'), route('profile.oauth.index'));
     }
 );
 
@@ -829,7 +829,7 @@ Breadcrumbs::for(
         $monthFormat = (string)trans('config.month_and_day_js');
         $startString = $start->isoFormat($monthFormat);
         $endString   = $end->isoFormat($monthFormat);
-        $title       = (string)trans('firefly.report_audit', ['start' => $startString, 'end' => $endString]);
+        $title       = (string)trans('finsphere.report_audit', ['start' => $startString, 'end' => $endString]);
 
         $breadcrumbs->push($title, route('reports.report.audit', [$accountIds, $start->format('Ymd'), $end->format('Ymd')]));
     }
@@ -842,7 +842,7 @@ Breadcrumbs::for(
         $monthFormat = (string)trans('config.month_and_day_js');
         $startString = $start->isoFormat($monthFormat);
         $endString   = $end->isoFormat($monthFormat);
-        $title       = (string)trans('firefly.report_budget', ['start' => $startString, 'end' => $endString]);
+        $title       = (string)trans('finsphere.report_budget', ['start' => $startString, 'end' => $endString]);
 
         $breadcrumbs->push($title, route('reports.report.budget', [$accountIds, $budgetIds, $start->format('Ymd'), $end->format('Ymd')]));
     }
@@ -856,7 +856,7 @@ Breadcrumbs::for(
         $monthFormat = (string)trans('config.month_and_day_js');
         $startString = $start->isoFormat($monthFormat);
         $endString   = $end->isoFormat($monthFormat);
-        $title       = (string)trans('firefly.report_tag', ['start' => $startString, 'end' => $endString]);
+        $title       = (string)trans('finsphere.report_tag', ['start' => $startString, 'end' => $endString]);
 
         $breadcrumbs->push($title, route('reports.report.tag', [$accountIds, $tagTags, $start->format('Ymd'), $end->format('Ymd')]));
     }
@@ -870,7 +870,7 @@ Breadcrumbs::for(
         $monthFormat = (string)trans('config.month_and_day_js');
         $startString = $start->isoFormat($monthFormat);
         $endString   = $end->isoFormat($monthFormat);
-        $title       = (string)trans('firefly.report_category', ['start' => $startString, 'end' => $endString]);
+        $title       = (string)trans('finsphere.report_category', ['start' => $startString, 'end' => $endString]);
 
         $breadcrumbs->push($title, route('reports.report.category', [$accountIds, $categoryIds, $start->format('Ymd'), $end->format('Ymd')]));
     }
@@ -884,7 +884,7 @@ Breadcrumbs::for(
         $monthFormat = (string)trans('config.month_and_day_js');
         $startString = $start->isoFormat($monthFormat);
         $endString   = $end->isoFormat($monthFormat);
-        $title       = (string)trans('firefly.report_double', ['start' => $startString, 'end' => $endString]);
+        $title       = (string)trans('finsphere.report_double', ['start' => $startString, 'end' => $endString]);
 
         $breadcrumbs->push($title, route('reports.report.double', [$accountIds, $doubleIds, $start->format('Ymd'), $end->format('Ymd')]));
     }
@@ -898,7 +898,7 @@ Breadcrumbs::for(
         $monthFormat = (string)trans('config.month_and_day_js');
         $startString = $start->isoFormat($monthFormat);
         $endString   = $end->isoFormat($monthFormat);
-        $title       = (string)trans('firefly.report_default', ['start' => $startString, 'end' => $endString]);
+        $title       = (string)trans('finsphere.report_default', ['start' => $startString, 'end' => $endString]);
 
         $breadcrumbs->push($title, route('reports.report.default', [$accountIds, $start->format('Ymd'), $end->format('Ymd')]));
     }
@@ -909,7 +909,7 @@ Breadcrumbs::for(
     'new-user.index',
     static function (Generator $breadcrumbs): void {
         $breadcrumbs->parent('home');
-        $breadcrumbs->push(trans('firefly.getting_started'), route('new-user.index'));
+        $breadcrumbs->push(trans('finsphere.getting_started'), route('new-user.index'));
     }
 );
 
@@ -918,7 +918,7 @@ Breadcrumbs::for(
     'recurring.index',
     static function (Generator $breadcrumbs): void {
         $breadcrumbs->parent('home');
-        $breadcrumbs->push(trans('firefly.recurrences'), route('recurring.index'));
+        $breadcrumbs->push(trans('finsphere.recurrences'), route('recurring.index'));
     }
 );
 Breadcrumbs::for(
@@ -933,7 +933,7 @@ Breadcrumbs::for(
     'recurring.delete',
     static function (Generator $breadcrumbs, Recurrence $recurrence): void {
         $breadcrumbs->parent('recurring.index');
-        $breadcrumbs->push(trans('firefly.delete_recurring', ['title' => $recurrence->title]), route('recurring.delete', [$recurrence->id]));
+        $breadcrumbs->push(trans('finsphere.delete_recurring', ['title' => $recurrence->title]), route('recurring.delete', [$recurrence->id]));
     }
 );
 
@@ -941,7 +941,7 @@ Breadcrumbs::for(
     'recurring.edit',
     static function (Generator $breadcrumbs, Recurrence $recurrence): void {
         $breadcrumbs->parent('recurring.index');
-        $breadcrumbs->push(trans('firefly.edit_recurrence', ['title' => $recurrence->title]), route('recurring.edit', [$recurrence->id]));
+        $breadcrumbs->push(trans('finsphere.edit_recurrence', ['title' => $recurrence->title]), route('recurring.edit', [$recurrence->id]));
     }
 );
 
@@ -949,7 +949,7 @@ Breadcrumbs::for(
     'recurring.create',
     static function (Generator $breadcrumbs): void {
         $breadcrumbs->parent('recurring.index');
-        $breadcrumbs->push(trans('firefly.create_new_recurrence'), route('recurring.create'));
+        $breadcrumbs->push(trans('finsphere.create_new_recurrence'), route('recurring.create'));
     }
 );
 
@@ -957,7 +957,7 @@ Breadcrumbs::for(
     'recurring.create-from-journal',
     static function (Generator $breadcrumbs): void {
         $breadcrumbs->parent('recurring.index');
-        $breadcrumbs->push(trans('firefly.create_new_recurrence'), route('recurring.create'));
+        $breadcrumbs->push(trans('finsphere.create_new_recurrence'), route('recurring.create'));
     }
 );
 
@@ -966,7 +966,7 @@ Breadcrumbs::for(
     'rules.index',
     static function (Generator $breadcrumbs): void {
         $breadcrumbs->parent('home');
-        $breadcrumbs->push(trans('firefly.rules'), route('rules.index'));
+        $breadcrumbs->push(trans('finsphere.rules'), route('rules.index'));
     }
 );
 
@@ -975,10 +975,10 @@ Breadcrumbs::for(
     static function (Generator $breadcrumbs, ?RuleGroup $ruleGroup = null): void {
         $breadcrumbs->parent('rules.index');
         if (!$ruleGroup instanceof RuleGroup) {
-            $breadcrumbs->push(trans('firefly.make_new_rule_no_group'), route('rules.create'));
+            $breadcrumbs->push(trans('finsphere.make_new_rule_no_group'), route('rules.create'));
         }
         if ($ruleGroup instanceof RuleGroup) {
-            $breadcrumbs->push(trans('firefly.make_new_rule', ['title' => $ruleGroup->title]), route('rules.create', [$ruleGroup]));
+            $breadcrumbs->push(trans('finsphere.make_new_rule', ['title' => $ruleGroup->title]), route('rules.create', [$ruleGroup]));
         }
     }
 );
@@ -987,7 +987,7 @@ Breadcrumbs::for(
     'rules.create-from-bill',
     static function (Generator $breadcrumbs): void {
         $breadcrumbs->parent('rules.index');
-        $breadcrumbs->push(trans('firefly.make_new_rule_no_group'), route('rules.create'));
+        $breadcrumbs->push(trans('finsphere.make_new_rule_no_group'), route('rules.create'));
     }
 );
 
@@ -995,7 +995,7 @@ Breadcrumbs::for(
     'rules.create-from-journal',
     static function (Generator $breadcrumbs): void {
         $breadcrumbs->parent('rules.index');
-        $breadcrumbs->push(trans('firefly.make_new_rule_no_group'), route('rules.create'));
+        $breadcrumbs->push(trans('finsphere.make_new_rule_no_group'), route('rules.create'));
     }
 );
 
@@ -1003,35 +1003,35 @@ Breadcrumbs::for(
     'rules.edit',
     static function (Generator $breadcrumbs, Rule $rule): void {
         $breadcrumbs->parent('rules.index');
-        $breadcrumbs->push(trans('firefly.edit_rule', ['nr' => $rule->order, 'title' => $rule->title]), route('rules.edit', [$rule]));
+        $breadcrumbs->push(trans('finsphere.edit_rule', ['nr' => $rule->order, 'title' => $rule->title]), route('rules.edit', [$rule]));
     }
 );
 Breadcrumbs::for(
     'rules.delete',
     static function (Generator $breadcrumbs, Rule $rule): void {
         $breadcrumbs->parent('rules.index');
-        $breadcrumbs->push(trans('firefly.delete_rule', ['title' => $rule->title]), route('rules.delete', [$rule]));
+        $breadcrumbs->push(trans('finsphere.delete_rule', ['title' => $rule->title]), route('rules.delete', [$rule]));
     }
 );
 Breadcrumbs::for(
     'rule-groups.create',
     static function (Generator $breadcrumbs): void {
         $breadcrumbs->parent('rules.index');
-        $breadcrumbs->push(trans('firefly.make_new_rule_group'), route('rule-groups.create'));
+        $breadcrumbs->push(trans('finsphere.make_new_rule_group'), route('rule-groups.create'));
     }
 );
 Breadcrumbs::for(
     'rule-groups.edit',
     static function (Generator $breadcrumbs, RuleGroup $ruleGroup): void {
         $breadcrumbs->parent('rules.index');
-        $breadcrumbs->push(trans('firefly.edit_rule_group', ['title' => $ruleGroup->title]), route('rule-groups.edit', [$ruleGroup]));
+        $breadcrumbs->push(trans('finsphere.edit_rule_group', ['title' => $ruleGroup->title]), route('rule-groups.edit', [$ruleGroup]));
     }
 );
 Breadcrumbs::for(
     'rule-groups.delete',
     static function (Generator $breadcrumbs, RuleGroup $ruleGroup): void {
         $breadcrumbs->parent('rules.index');
-        $breadcrumbs->push(trans('firefly.delete_rule_group', ['title' => $ruleGroup->title]), route('rule-groups.delete', [$ruleGroup]));
+        $breadcrumbs->push(trans('finsphere.delete_rule_group', ['title' => $ruleGroup->title]), route('rule-groups.delete', [$ruleGroup]));
     }
 );
 
@@ -1040,7 +1040,7 @@ Breadcrumbs::for(
     static function (Generator $breadcrumbs, Rule $rule): void {
         $breadcrumbs->parent('rules.index');
         $breadcrumbs->push(
-            trans('firefly.rule_select_transactions', ['title' => $rule->title]),
+            trans('finsphere.rule_select_transactions', ['title' => $rule->title]),
             route('rules.select-transactions', [$rule])
         );
     }
@@ -1051,7 +1051,7 @@ Breadcrumbs::for(
     static function (Generator $breadcrumbs, RuleGroup $ruleGroup): void {
         $breadcrumbs->parent('rules.index');
         $breadcrumbs->push(
-            trans('firefly.rule_group_select_transactions', ['title' => $ruleGroup->title]),
+            trans('finsphere.rule_group_select_transactions', ['title' => $ruleGroup->title]),
             route('rule-groups.select-transactions', [$ruleGroup])
         );
     }
@@ -1107,7 +1107,7 @@ Breadcrumbs::for(
         $breadcrumbs->push($tag->tag, route('tags.show', [$tag->id]));
         if ($start instanceof Carbon && $end instanceof Carbon) {
             $title = trans(
-                'firefly.between_dates_breadcrumb',
+                'finsphere.between_dates_breadcrumb',
                 [
                     'start' => $start->isoFormat((string)trans('config.month_and_day_js')),
                     'end'   => $end->isoFormat((string)trans('config.month_and_day_js')),
@@ -1123,7 +1123,7 @@ Breadcrumbs::for(
     static function (Generator $breadcrumbs, Tag $tag): void {
         $breadcrumbs->parent('tags.index');
         $breadcrumbs->push($tag->tag, route('tags.show', [$tag->id]));
-        $title = (string)trans('firefly.all_journals_for_tag', ['tag' => $tag->tag]);
+        $title = (string)trans('finsphere.all_journals_for_tag', ['tag' => $tag->tag]);
         $breadcrumbs->push($title, route('tags.show.all', $tag->id));
     }
 );
@@ -1139,7 +1139,7 @@ Breadcrumbs::for(
         if ($start instanceof Carbon && $end instanceof Carbon) {
             // add date range:
             $title = trans(
-                'firefly.between_dates_breadcrumb',
+                'finsphere.between_dates_breadcrumb',
                 [
                     'start' => $start->isoFormat((string)trans('config.month_and_day_js')),
                     'end'   => $end->isoFormat((string)trans('config.month_and_day_js')),
@@ -1239,7 +1239,7 @@ Breadcrumbs::for(
     static function (Generator $breadcrumbs, TransactionGroup $group, string $groupTitle): void {
         $breadcrumbs->parent('transactions.show', $group);
         $breadcrumbs->push(
-            trans('firefly.breadcrumb_convert_group', ['description' => limitStringLength($groupTitle)]),
+            trans('finsphere.breadcrumb_convert_group', ['description' => limitStringLength($groupTitle)]),
             route('transactions.convert.index', [$group->id, 'something'])
         );
     }
@@ -1252,7 +1252,7 @@ Breadcrumbs::for(
         if (0 !== count($journals)) {
             $objectType = strtolower((string) reset($journals)['transaction_type_type']);
             $breadcrumbs->parent('transactions.index', $objectType);
-            $breadcrumbs->push(trans('firefly.mass_edit_journals'), route('transactions.mass.edit', ['']));
+            $breadcrumbs->push(trans('finsphere.mass_edit_journals'), route('transactions.mass.edit', ['']));
 
             return;
         }
@@ -1265,7 +1265,7 @@ Breadcrumbs::for(
     static function (Generator $breadcrumbs, array $journals): void {
         $objectType = strtolower((string) reset($journals)['transaction_type_type']);
         $breadcrumbs->parent('transactions.index', $objectType);
-        $breadcrumbs->push(trans('firefly.mass_edit_journals'), route('transactions.mass.delete', ['']));
+        $breadcrumbs->push(trans('finsphere.mass_edit_journals'), route('transactions.mass.delete', ['']));
     }
 );
 
@@ -1277,7 +1277,7 @@ Breadcrumbs::for(
             $ids   = Arr::pluck($journals, 'transaction_journal_id');
             $first = reset($journals);
             $breadcrumbs->parent('transactions.index', strtolower((string) $first['transaction_type_type']));
-            $breadcrumbs->push(trans('firefly.mass_bulk_journals'), route('transactions.bulk.edit', $ids));
+            $breadcrumbs->push(trans('finsphere.mass_bulk_journals'), route('transactions.bulk.edit', $ids));
 
             return;
         }
@@ -1291,7 +1291,7 @@ Breadcrumbs::for(
     'object-groups.index',
     static function (Generator $breadcrumbs): void {
         $breadcrumbs->parent('index');
-        $breadcrumbs->push(trans('firefly.object_groups_breadcrumb'), route('object-groups.index'));
+        $breadcrumbs->push(trans('finsphere.object_groups_breadcrumb'), route('object-groups.index'));
     }
 );
 
@@ -1316,14 +1316,14 @@ Breadcrumbs::for(
     'webhooks.index',
     static function (Generator $breadcrumbs): void {
         $breadcrumbs->parent('index');
-        $breadcrumbs->push(trans('firefly.webhooks_breadcrumb'), route('webhooks.index'));
+        $breadcrumbs->push(trans('finsphere.webhooks_breadcrumb'), route('webhooks.index'));
     }
 );
 Breadcrumbs::for(
     'webhooks.create',
     static function (Generator $breadcrumbs): void {
         $breadcrumbs->parent('webhooks.index');
-        $breadcrumbs->push(trans('firefly.webhooks_create_breadcrumb'), route('webhooks.create'));
+        $breadcrumbs->push(trans('finsphere.webhooks_create_breadcrumb'), route('webhooks.create'));
     }
 );
 
@@ -1339,7 +1339,7 @@ Breadcrumbs::for(
     'webhooks.delete',
     static function (Generator $breadcrumbs, Webhook $webhook): void {
         $breadcrumbs->parent('webhooks.show', $webhook);
-        $breadcrumbs->push(trans('firefly.delete_webhook', ['title' => limitStringLength($webhook->title)]), route('webhooks.delete', [$webhook->id]));
+        $breadcrumbs->push(trans('finsphere.delete_webhook', ['title' => limitStringLength($webhook->title)]), route('webhooks.delete', [$webhook->id]));
     }
 );
 
@@ -1347,7 +1347,7 @@ Breadcrumbs::for(
     'webhooks.edit',
     static function (Generator $breadcrumbs, Webhook $webhook): void {
         $breadcrumbs->parent('webhooks.show', $webhook);
-        $breadcrumbs->push(trans('firefly.edit_webhook', ['title' => limitStringLength($webhook->title)]), route('webhooks.edit', [$webhook->id]));
+        $breadcrumbs->push(trans('finsphere.edit_webhook', ['title' => limitStringLength($webhook->title)]), route('webhooks.edit', [$webhook->id]));
     }
 );
 
@@ -1355,7 +1355,7 @@ Breadcrumbs::for(
     'administrations.index',
     static function (Generator $breadcrumbs): void {
         $breadcrumbs->parent('index');
-        $breadcrumbs->push(trans('firefly.administrations_breadcrumb'), route('administrations.index'));
+        $breadcrumbs->push(trans('finsphere.administrations_breadcrumb'), route('administrations.index'));
     }
 );
 
@@ -1371,13 +1371,13 @@ Breadcrumbs::for(
     'administrations.create',
     static function (Generator $breadcrumbs): void {
         $breadcrumbs->parent('administrations.index');
-        $breadcrumbs->push(trans('firefly.administrations_create_breadcrumb'), route('administrations.create'));
+        $breadcrumbs->push(trans('finsphere.administrations_create_breadcrumb'), route('administrations.create'));
     }
 );
 Breadcrumbs::for(
     'administrations.edit',
     static function (Generator $breadcrumbs, UserGroup $userGroup): void {
         $breadcrumbs->parent('administrations.index');
-        $breadcrumbs->push(trans('firefly.edit_administration_breadcrumb', ['title' => limitStringLength($userGroup->title)]), route('administrations.edit', [$userGroup->id]));
+        $breadcrumbs->push(trans('finsphere.edit_administration_breadcrumb', ['title' => limitStringLength($userGroup->title)]), route('administrations.edit', [$userGroup->id]));
     }
 );

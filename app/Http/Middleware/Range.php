@@ -69,7 +69,7 @@ class Range
      */
     private function configureList(): void
     {
-        $pref = Preferences::get('list-length', config('firefly.list_length', 10))->data;
+        $pref = Preferences::get('list-length', config('finsphere.list_length', 10))->data;
         app('view')->share('listLength', $pref);
 
         // share security message:

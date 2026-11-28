@@ -46,15 +46,15 @@ class ChecksForUpdates extends Command
      *
      * @var string
      */
-    protected $signature   = 'firefly-iii:check-for-updates {--force}';
+    protected $signature   = 'finsphere:check-for-updates {--force}';
 
     /**
      * Execute the console command.
      */
     public function handle(): int
     {
-        $build      = Carbon::createFromTimestamp(config('firefly.build_time'), config('app.timezone'));
-        $version    = config('firefly.version');
+        $build      = Carbon::createFromTimestamp(config('finsphere.build_time'), config('app.timezone'));
+        $version    = config('finsphere.version');
 
         $this->friendlyLine(sprintf('You are running version "%s", built on %s', $version, $build->format('Y-m-d H:i')));
         $permission = AppConfiguration::get('permission_update_check', -1)->data;
@@ -63,7 +63,7 @@ class ChecksForUpdates extends Command
 
             return Command::SUCCESS;
         }
-        if (str_contains(config('firefly.version'), 'develop')) {
+        if (str_contains(config('finsphere.version'), 'develop')) {
             $this->friendlyWarning('You are running a development version.');
         }
 
@@ -78,17 +78,17 @@ class ChecksForUpdates extends Command
             return Command::FAILURE;
         }
         if (!$info->isNewVersionAvailable()) {
-            $this->friendlyInfo(trans('firefly.no_new_release_available'));
+            $this->friendlyInfo(trans('finsphere.no_new_release_available'));
 
             return Command::SUCCESS;
         }
         // if running develop, slightly different message.
         if (str_contains($version, 'develop')) {
-            $this->friendlyInfo(trans('firefly.update_current_dev_older', ['version' => $version, 'new_version' => $info->getNewVersion()]));
+            $this->friendlyInfo(trans('finsphere.update_current_dev_older', ['version' => $version, 'new_version' => $info->getNewVersion()]));
 
             return Command::SUCCESS;
         }
-        $this->friendlyInfo(trans('firefly.update_new_version_alert', [
+        $this->friendlyInfo(trans('finsphere.update_new_version_alert', [
             'your_version' => $version,
             'new_version'  => $info->getNewVersion(),
             'date'         => $info->getPublishedAt()->format('Y-m-d H:i:s'),

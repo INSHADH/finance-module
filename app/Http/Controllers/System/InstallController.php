@@ -62,19 +62,19 @@ final class InstallController extends Controller
     private array $upgradeCommands      = [
         // there are 5 initial commands
         // Check 4 places: InstallController, Docker image, UpgradeDatabase, composer.json
-        'firefly-iii:create-database'        => [],
+        'finsphere:create-database'        => [],
         'migrate'                            => ['--seed' => true, '--force' => true],
         'generate-keys'                      => [],
-        'firefly-iii:upgrade-database'       => [],
-        'firefly-iii:set-latest-version'     => ['--james-is-cool' => true],
-        'firefly-iii:verify-security-alerts' => [],
+        'finsphere:upgrade-database'       => [],
+        'finsphere:set-latest-version'     => ['--james-is-cool' => true],
+        'finsphere:verify-security-alerts' => [],
     ];
 
     public function index(): Factory|RedirectResponse|View
     {
         Log::debug('Now in installer index.');
         if ($this->hasNoTables() || $this->isOldVersionInstalled()) {
-            app('view')->share('FF_VERSION', config('firefly.version'));
+            app('view')->share('FS_VERSION', config('finsphere.version'));
 
             return view('install.index');
         }
@@ -121,8 +121,8 @@ final class InstallController extends Controller
                 if (false === $response['hasNextCommand']) {
                     // if no next command, set the things
                     try {
-                        AppConfiguration::set('ff3_version', (string) config('firefly.version'));
-                        AppConfiguration::set('ff3_build_time', (int) config('firefly.build_time'));
+                        AppConfiguration::set('finsphere_version', (string) config('finsphere.version'));
+                        AppConfiguration::set('finsphere_build_time', (int) config('finsphere.build_time'));
                     } catch (FinSphereException $e) {
                         Log::warning($e->getMessage());
                     }
@@ -157,7 +157,7 @@ final class InstallController extends Controller
             if ('generate-keys' === $command) {
                 $this->keys();
             }
-            if ('firefly-iii:create-database' === $command && !$this->hasNoTables()) {
+            if ('finsphere:create-database' === $command && !$this->hasNoTables()) {
                 Log::debug('Database already exists, skipping create-database command.');
                 Cache::set($key, Carbon::now()->timestamp);
 

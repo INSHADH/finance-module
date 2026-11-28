@@ -160,7 +160,7 @@ class ConvertToDeposit implements ActionInterface
         // this becomes a new or existing (revenue) account, which is the source of the new deposit.
         $opposingName    = '' === $actionValue ? $sourceAccount->name : $actionValue;
         // we check all possible source account types if one exists:
-        $validTypes      = config('firefly.expected_source_types.source.Deposit');
+        $validTypes      = config('finsphere.expected_source_types.source.Deposit');
         $opposingAccount = $repository->findByName($opposingName, $validTypes);
         if (null === $opposingAccount) {
             $opposingAccount = $factory->findOrCreate($opposingName, AccountTypeEnum::REVENUE->value);
@@ -206,7 +206,7 @@ class ConvertToDeposit implements ActionInterface
         // this becomes a new or existing (revenue) account, which is the source of the new deposit.
         $opposingName    = '' === $actionValue ? $destAccount->name : $actionValue;
         // we check all possible source account types if one exists:
-        $validTypes      = config('firefly.expected_source_types.source.Deposit');
+        $validTypes      = config('finsphere.expected_source_types.source.Deposit');
         $opposingAccount = $repository->findByName($opposingName, $validTypes);
         if (null === $opposingAccount) {
             $opposingAccount = $factory->findOrCreate($opposingName, AccountTypeEnum::REVENUE->value);

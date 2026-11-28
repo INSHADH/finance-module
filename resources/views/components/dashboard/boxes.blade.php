@@ -13,10 +13,10 @@
                 </h4>
                 <p class="mb-0 small">
                     <span x-show="loading" class="spinner-border spinner-border-sm" role="status">
-                        <span class="visually-hidden">{{ __('firefly.thinking') }}</span>
+                        <span class="visually-hidden">{{ __('finsphere.thinking') }}</span>
                     </span>
                     <a x-show="!loading && balanceBox.amounts.length > 0" style="display: none;"
-                       href="{{ route('reports.report.default', ['allAssetAccounts', $start->format('Ymd'), $end->format('Ymd')]) }}">{{ __('firefly.in_out_period') }}</a>
+                       href="{{ route('reports.report.default', ['allAssetAccounts', $start->format('Ymd'), $end->format('Ymd')]) }}">{{ __('finsphere.in_out_period') }}</a>
                     <span x-show="!loading && balanceBox.amounts.length === 0" style="display: none;">&nbsp;</span>
                 </p>
             </div>
@@ -50,11 +50,11 @@
                 </h4>
                 <p class="mb-0 small">
                     <span x-show="loading" class="spinner-border spinner-border-sm" role="status">
-                        <span class="visually-hidden">{{ __('firefly.thinking') }}</span>
+                        <span class="visually-hidden">{{ __('finsphere.thinking') }}</span>
                     </span>
                     <a x-show="!loading && billBox.unpaid.length > 0" style="display: none;"
-                       href="{{ route('subscriptions.index') }}">{{ __('firefly.bills_to_pay') }}</a>
-                    <em x-show="!loading && billBox.unpaid.length === 0" style="display: none;">{{ __('firefly.no_waiting') }}</em>
+                       href="{{ route('subscriptions.index') }}">{{ __('finsphere.bills_to_pay') }}</a>
+                    <em x-show="!loading && billBox.unpaid.length === 0" style="display: none;">{{ __('finsphere.no_waiting') }}</em>
                 </p>
             </div>
             <span class="small-box-icon d-none d-lg-block">
@@ -63,7 +63,7 @@
             <div class="small-box-footer d-none d-xl-block">
                 <span x-show="billBox.paid.length === 0">&nbsp;</span>
                 <span x-show="billBox.paid.length > 0" style="display: none;">
-                    {{ __('firefly.paid') }}:
+                    {{ __('finsphere.paid') }}:
                     <template x-for="(amount, index) in billBox.paid" :key="index">
                         <span>
                             <span x-text="amount"></span><span
@@ -92,11 +92,11 @@
                 </h4>
                 <p class="mb-0 small">
                     <span x-show="loading" class="spinner-border spinner-border-sm" role="status">
-                        <span class="visually-hidden">{{ __('firefly.thinking') }}</span>
+                        <span class="visually-hidden">{{ __('finsphere.thinking') }}</span>
                     </span>
                     <a x-show="!loading && leftBox.left.length > 0" style="display: none;"
-                       href="{{ route('budgets.index') }}">{{ __('firefly.left_to_spend') }}</a>
-                    <em x-show="!loading && leftBox.left.length === 0" style="display: none;">{{ __('firefly.box_no_budgeted') }}</em>
+                       href="{{ route('budgets.index') }}">{{ __('finsphere.left_to_spend') }}</a>
+                    <em x-show="!loading && leftBox.left.length === 0" style="display: none;">{{ __('finsphere.box_no_budgeted') }}</em>
                 </p>
             </div>
             <span class="small-box-icon d-none d-lg-block">
@@ -105,7 +105,7 @@
             <div class="small-box-footer d-none d-xl-block">
                 <span x-show="leftBox.perDay.length === 0">&nbsp;</span>
                 <span x-show="leftBox.perDay.length > 0" style="display: none;">
-                    {{ __('firefly.per_day') }}:
+                    {{ __('finsphere.per_day') }}:
                     <template x-for="(amount, index) in leftBox.perDay" :key="index">
                         <span>
                             <span x-text="amount"></span><span
@@ -133,10 +133,10 @@
                 </h4>
                 <p class="mb-0 small">
                     <span x-show="loading" class="spinner-border spinner-border-sm" role="status">
-                        <span class="visually-hidden">{{ __('firefly.thinking') }}</span>
+                        <span class="visually-hidden">{{ __('finsphere.thinking') }}</span>
                     </span>
                     <a x-show="!loading" style="display: none;"
-                       href="{{ route('reports.report.default', ['allAssetAccounts','currentYearStart','currentYearEnd']) }}">{{ __('firefly.net_worth') }}</a>
+                       href="{{ route('reports.report.default', ['allAssetAccounts','currentYearStart','currentYearEnd']) }}">{{ __('finsphere.net_worth') }}</a>
                 </p>
             </div>
             <span class="small-box-icon d-none d-lg-block">

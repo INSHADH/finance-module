@@ -57,7 +57,7 @@ class IsValidWebhookUrl implements ValidationRule
             Log::error(sprintf('The resolved IP address "%s" is invalid.', $resolved));
             $fail('validation.no_reserved_ip')->translate();
         }
-        $validProtocols = AppConfiguration::get('valid_url_protocols', config('firefly.valid_url_protocols'))->data;
+        $validProtocols = AppConfiguration::get('valid_url_protocols', config('finsphere.valid_url_protocols'))->data;
         $parts          = explode(',', $validProtocols);
         $valid          = false;
         $scheme         = parse_url($value, PHP_URL_SCHEME);

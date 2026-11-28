@@ -4,7 +4,7 @@
             <label class="form-label">&nbsp;</label>
             <template x-if="formStates.loadingCurrencies">
                 <span class="form-control-plaintext"><div class="spinner-border spinner-border-sm" role="status">
-  <span class="visually-hidden">{{ __('firefly.thinking') }}</span>
+  <span class="visually-hidden">{{ __('finsphere.thinking') }}</span>
 </div></span>
             </template>
             <template x-if="!formStates.loadingCurrencies">
@@ -20,10 +20,10 @@
         </div>
         <div class="col-sm-9">
             <template x-if="groupProperties.transactionType != 'transfer'">
-                <label class="small form-label">{{ __('firefly.amount_foreign_if') }}</label>
+                <label class="small form-label">{{ __('finsphere.amount_foreign_if') }}</label>
             </template>
             <template x-if="groupProperties.transactionType == 'transfer'">
-                <label class="small form-label">{{ __('firefly.amount_destination_account') }}</label>
+                <label class="small form-label">{{ __('finsphere.amount_destination_account') }}</label>
             </template>
             <div class="input-group">
             <input type="text" step="any" min="0" inputmode="decimal"

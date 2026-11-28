@@ -24,7 +24,7 @@
                             </p>
 
                             <p class="text-success">
-                                {{ trans_choice('firefly.save_rules_by_moving', count($ruleGroup->rules)) }}
+                                {{ trans_choice('finsphere.save_rules_by_moving', count($ruleGroup->rules)) }}
                             </p>
 
                             <p>

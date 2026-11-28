@@ -72,12 +72,12 @@ final class ProfileController extends Controller
         parent::__construct();
 
         $this->middleware(static function ($request, $next) {
-            app('view')->share('title', (string) trans('firefly.profile'));
+            app('view')->share('title', (string) trans('finsphere.profile'));
             app('view')->share('mainTitleIcon', 'bi-person');
 
             return $next($request);
         });
-        $authGuard          = config('firefly.authentication_guard');
+        $authGuard          = config('finsphere.authentication_guard');
         $this->internalAuth = 'web' === $authGuard;
         Log::debug(sprintf('ProfileController::__construct(). Authentication guard is "%s"', $authGuard));
 
@@ -90,14 +90,14 @@ final class ProfileController extends Controller
     public function changeEmail(Request $request): Factory|RedirectResponse|View
     {
         if (!$this->internalAuth) {
-            $request->session()->flash('error', trans('firefly.external_user_mgt_disabled'));
+            $request->session()->flash('error', trans('finsphere.external_user_mgt_disabled'));
 
             return redirect(route('profile.index'));
         }
 
         $title        = auth()->user()->email;
         $email        = auth()->user()->email;
-        $subTitle     = (string) trans('firefly.change_your_email');
+        $subTitle     = (string) trans('finsphere.change_your_email');
         $subTitleIcon = 'bi-envelope';
 
         return view('profile.change-email', ['title' => $title, 'subTitle' => $subTitle, 'subTitleIcon' => $subTitleIcon, 'email' => $email]);
@@ -111,13 +111,13 @@ final class ProfileController extends Controller
     public function changePassword(Request $request): Factory|\Illuminate\Contracts\View\View|Redirector|RedirectResponse
     {
         if (!$this->internalAuth) {
-            $request->session()->flash('error', trans('firefly.external_user_mgt_disabled'));
+            $request->session()->flash('error', trans('finsphere.external_user_mgt_disabled'));
 
             return redirect(route('profile.index'));
         }
 
         $title        = auth()->user()->email;
-        $subTitle     = (string) trans('firefly.change_your_password');
+        $subTitle     = (string) trans('finsphere.change_your_password');
         $subTitleIcon = 'bi-key';
 
         return view('profile.change-password', ['title' => $title, 'subTitle' => $subTitle, 'subTitleIcon' => $subTitleIcon]);
@@ -131,7 +131,7 @@ final class ProfileController extends Controller
     public function confirmEmailChange(UserRepositoryInterface $repository, #[SensitiveParameter] string $token): RedirectResponse
     {
         if (!$this->internalAuth) {
-            throw new FinSphereException(trans('firefly.external_user_mgt_disabled'));
+            throw new FinSphereException(trans('finsphere.external_user_mgt_disabled'));
         }
 
         // find preference with this token value.
@@ -161,7 +161,7 @@ final class ProfileController extends Controller
         Preferences::deleteForUser($user, 'email_change_undo_token', true);
 
         // return to log in.
-        session()->flash('success', (string) trans('firefly.login_with_new_email'));
+        session()->flash('success', (string) trans('finsphere.login_with_new_email'));
 
         return redirect(route('login'));
     }
@@ -172,12 +172,12 @@ final class ProfileController extends Controller
     public function deleteAccount(Request $request): RedirectResponse|View
     {
         if (!$this->internalAuth) {
-            $request->session()->flash('error', trans('firefly.external_user_mgt_disabled'));
+            $request->session()->flash('error', trans('finsphere.external_user_mgt_disabled'));
 
             return redirect(route('profile.index'));
         }
         $title        = auth()->user()->email;
-        $subTitle     = (string) trans('firefly.delete_account');
+        $subTitle     = (string) trans('finsphere.delete_account');
         $subTitleIcon = 'bi-trash';
 
         return view('profile.delete-account', ['title' => $title, 'subTitle' => $subTitle, 'subTitleIcon' => $subTitleIcon]);
@@ -232,7 +232,7 @@ final class ProfileController extends Controller
     public function logoutOtherSessions(): Factory|RedirectResponse|View
     {
         if (!$this->internalAuth) {
-            session()->flash('info', (string) trans('firefly.external_auth_disabled'));
+            session()->flash('info', (string) trans('finsphere.external_auth_disabled'));
 
             return redirect(route('profile.index'));
         }
@@ -246,7 +246,7 @@ final class ProfileController extends Controller
     public function postChangeEmail(EmailFormRequest $request, UserRepositoryInterface $repository): Factory|Redirector|RedirectResponse
     {
         if (!$this->internalAuth) {
-            $request->session()->flash('error', trans('firefly.external_user_mgt_disabled'));
+            $request->session()->flash('error', trans('finsphere.external_user_mgt_disabled'));
 
             return redirect(route('profile.index'));
         }
@@ -256,7 +256,7 @@ final class ProfileController extends Controller
         $newEmail = $request->convertString('email');
         $oldEmail = $user->email;
         if ($newEmail === $user->email) {
-            session()->flash('error', (string) trans('firefly.email_not_changed'));
+            session()->flash('error', (string) trans('finsphere.email_not_changed'));
 
             return redirect(route('profile.change-email'))->withInput();
         }
@@ -266,7 +266,7 @@ final class ProfileController extends Controller
             Auth::guard()->logout();
             $request->session()->invalidate();
 
-            session()->flash('success', (string) trans('firefly.email_changed'));
+            session()->flash('success', (string) trans('finsphere.email_changed'));
 
             return redirect(route('index'));
         }
@@ -279,7 +279,7 @@ final class ProfileController extends Controller
         // force user logout.
         Auth::guard()->logout();
         $request->session()->invalidate();
-        session()->flash('success', (string) trans('firefly.email_changed'));
+        session()->flash('success', (string) trans('finsphere.email_changed'));
 
         return redirect(route('index'));
     }
@@ -290,7 +290,7 @@ final class ProfileController extends Controller
     public function postChangePassword(ProfileFormRequest $request, UserRepositoryInterface $repository): RedirectResponse
     {
         if (!$this->internalAuth) {
-            $request->session()->flash('error', trans('firefly.external_user_mgt_disabled'));
+            $request->session()->flash('error', trans('finsphere.external_user_mgt_disabled'));
 
             return redirect(route('profile.index'));
         }
@@ -311,7 +311,7 @@ final class ProfileController extends Controller
         }
 
         $repository->changePassword($user, $request->input('new_password'));
-        session()->flash('success', (string) trans('firefly.password_changed'));
+        session()->flash('success', (string) trans('finsphere.password_changed'));
 
         return redirect(route('profile.index'));
     }
@@ -322,13 +322,13 @@ final class ProfileController extends Controller
     public function postDeleteAccount(UserRepositoryInterface $repository, DeleteAccountFormRequest $request): RedirectResponse
     {
         if (!$this->internalAuth) {
-            $request->session()->flash('error', trans('firefly.external_user_mgt_disabled'));
+            $request->session()->flash('error', trans('finsphere.external_user_mgt_disabled'));
 
             return redirect(route('profile.index'));
         }
 
         if (!Hash::check($request->input('password'), auth()->user()->password)) {
-            session()->flash('error', (string) trans('firefly.invalid_password'));
+            session()->flash('error', (string) trans('finsphere.invalid_password'));
 
             return redirect(route('profile.delete-account'));
         }
@@ -350,14 +350,14 @@ final class ProfileController extends Controller
     public function postLogoutOtherSessions(Request $request): RedirectResponse
     {
         if (!$this->internalAuth) {
-            session()->flash('info', (string) trans('firefly.external_auth_disabled'));
+            session()->flash('info', (string) trans('finsphere.external_auth_disabled'));
 
             return redirect(route('profile.index'));
         }
         $creds = ['email' => auth()->user()->email, 'password' => $request->input('password')];
         if (Auth::once($creds)) {
             Auth::logoutOtherDevices($request->input('password'));
-            session()->flash('info', (string) trans('firefly.other_sessions_logged_out'));
+            session()->flash('info', (string) trans('finsphere.other_sessions_logged_out'));
 
             return redirect(route('profile.index'));
         }
@@ -374,7 +374,7 @@ final class ProfileController extends Controller
     public function regenerate(Request $request): RedirectResponse
     {
         if (!$this->internalAuth) {
-            $request->session()->flash('error', trans('firefly.external_user_mgt_disabled'));
+            $request->session()->flash('error', trans('finsphere.external_user_mgt_disabled'));
 
             return redirect(route('profile.index'));
         }
@@ -383,7 +383,7 @@ final class ProfileController extends Controller
         $user  = auth()->user();
         $token = $user->generateAccessToken();
         Preferences::set('access_token', $token, true);
-        session()->flash('success', (string) trans('firefly.token_regenerated'));
+        session()->flash('success', (string) trans('finsphere.token_regenerated'));
 
         return redirect(route('profile.index'));
     }
@@ -396,7 +396,7 @@ final class ProfileController extends Controller
     public function undoEmailChange(UserRepositoryInterface $repository, #[SensitiveParameter] string $token, string $hash): RedirectResponse
     {
         if (!$this->internalAuth) {
-            throw new FinSphereException(trans('firefly.external_user_mgt_disabled'));
+            throw new FinSphereException(trans('finsphere.external_user_mgt_disabled'));
         }
 
         // find preference with this token value.
@@ -438,7 +438,7 @@ final class ProfileController extends Controller
         Preferences::deleteForUser($user, 'email_change_undo_token', true);
 
         // return to login page.
-        session()->flash('success', (string) trans('firefly.login_with_old_email'));
+        session()->flash('success', (string) trans('finsphere.login_with_old_email'));
 
         return redirect(route('login'));
     }

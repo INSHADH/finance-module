@@ -52,7 +52,7 @@ final class CreateController extends Controller
         parent::__construct();
 
         $this->middleware(function ($request, $next) {
-            app('view')->share('title', (string) trans('firefly.bills'));
+            app('view')->share('title', (string) trans('finsphere.bills'));
             app('view')->share('mainTitleIcon', 'bi-calendar');
             $this->attachments = app(AttachmentHelperInterface::class);
             $this->repository  = app(BillRepositoryInterface::class);
@@ -69,11 +69,11 @@ final class CreateController extends Controller
         $periods     = [];
 
         /** @var array $billPeriods */
-        $billPeriods = config('firefly.bill_periods');
+        $billPeriods = config('finsphere.bill_periods');
         foreach ($billPeriods as $current) {
-            $periods[$current] = (string) trans('firefly.repeat_freq_'.$current);
+            $periods[$current] = (string) trans('finsphere.repeat_freq_'.$current);
         }
-        $subTitle    = (string) trans('firefly.create_new_bill');
+        $subTitle    = (string) trans('finsphere.create_new_bill');
 
         // put previous url in session if not redirect from store (not "create another").
         if (true !== session('bills.create.fromStore')) {
@@ -97,13 +97,13 @@ final class CreateController extends Controller
             $bill = $this->repository->store($billData);
         } catch (FinSphereException $e) {
             Log::error($e->getMessage());
-            $request->session()->flash('error', (string) trans('firefly.bill_store_error'));
+            $request->session()->flash('error', (string) trans('finsphere.bill_store_error'));
 
             return redirect(route('bills.create'))->withInput();
         }
 
         Log::channel('audit')->info('Stored new bill.', $billData);
-        $request->session()->flash('success', (string) trans('firefly.stored_new_bill', ['name' => $bill->name]));
+        $request->session()->flash('success', (string) trans('finsphere.stored_new_bill', ['name' => $bill->name]));
         Preferences::mark();
 
         /** @var null|array $files */
@@ -113,7 +113,7 @@ final class CreateController extends Controller
         }
         if (null !== $files && auth()->user()->hasRole('demo')) {
             Log::channel('audit')->warning(sprintf('The demo user is trying to upload attachments in %s.', __METHOD__));
-            session()->flash('info', (string) trans('firefly.no_att_demo_user'));
+            session()->flash('info', (string) trans('finsphere.no_att_demo_user'));
         }
 
         if (count($this->attachments->getMessages()->get('attachments')) > 0) {

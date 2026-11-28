@@ -70,6 +70,6 @@ abstract class TestCase extends BaseTestCase
 
     protected function getAuthenticatedUser(): User
     {
-        return User::query()->where('email', 'james@firefly')->first();
+        return User::query()->where('email', 'james@finsphere')->first();
     }
 }

@@ -114,5 +114,5 @@ return [
     |
     */
 
-    'prefix'  => env('CACHE_PREFIX', 'firefly'),
+    'prefix'  => env('CACHE_PREFIX', 'finsphere'),
 ];

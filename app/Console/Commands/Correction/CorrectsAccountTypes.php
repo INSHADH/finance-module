@@ -59,8 +59,8 @@ class CorrectsAccountTypes extends Command
     {
         $this->stupidLaravel();
         $this->factory  = app(AccountFactory::class);
-        $this->expected = config('firefly.source_dests');
-        $expected       = config('firefly.source_dests');
+        $this->expected = config('finsphere.source_dests');
+        $expected       = config('finsphere.source_dests');
 
         $query          = TransactionJournal::leftJoin('transaction_types', 'transaction_journals.transaction_type_id', '=', 'transaction_types.id')
             ->leftJoin('transactions as source', static function (JoinClause $join): void {

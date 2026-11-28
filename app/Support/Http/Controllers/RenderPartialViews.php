@@ -320,7 +320,7 @@ trait RenderPartialViews
         $triggers        = [];
         foreach ($operators as $key => $operator) {
             if ('user_action' !== $key && false === $operator['alias']) {
-                $triggers[$key] = (string) trans(sprintf('firefly.rule_trigger_%s_choice', $key));
+                $triggers[$key] = (string) trans(sprintf('finsphere.rule_trigger_%s_choice', $key));
             }
         }
         asort($triggers);
@@ -428,7 +428,7 @@ trait RenderPartialViews
         /** @var Tag $tag */
         foreach ($tags as $tag) {
             $year                     = (int) $tag->date?->year;
-            $grouped[$year] ??= ['tags' => [], 'year' => 0 === $year ? trans('firefly.no_date') : $year];
+            $grouped[$year] ??= ['tags' => [], 'year' => 0 === $year ? trans('finsphere.no_date') : $year];
             $grouped[$year]['tags'][] = $tag;
         }
         ksort($grouped);

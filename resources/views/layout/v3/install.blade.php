@@ -39,15 +39,15 @@
                 <p class="text-center">
                     <img src="images/logo-session.png" width="68" height="100" alt="Finance Module Logo" title="Finance Module"/><br>
                 </p>
-                @if(str_starts_with($FF_VERSION, 'develop'))
+                @if(str_starts_with($FS_VERSION, 'develop'))
                     <h1 style="font-family: monospace;font-size:16pt;">
                         <em class="bi bi-wrench"></em>
-                        <strong>Finance</strong> Module {{ $FF_VERSION }} - Installation and upgrade</h1>
+                        <strong>Finance</strong> Module {{ $FS_VERSION }} - Installation and upgrade</h1>
                 @endif
-                @if(!str_starts_with($FF_VERSION, 'develop'))
+                @if(!str_starts_with($FS_VERSION, 'develop'))
                     <h1>
                         <em class="bi bi-wrench"></em>
-                        <strong>Finance</strong> Module v{{ $FF_VERSION }} - Installation and upgrade</h1>
+                        <strong>Finance</strong> Module v{{ $FS_VERSION }} - Installation and upgrade</h1>
                 @endif
                 @yield('content')
             </div>

@@ -54,7 +54,7 @@ final class BudgetController extends Controller
         parent::__construct();
 
         $this->middleware(function ($request, $next) {
-            app('view')->share('title', (string) trans('firefly.budgets'));
+            app('view')->share('title', (string) trans('finsphere.budgets'));
             app('view')->share('mainTitleIcon', 'bi-pie-chart');
             $this->repository   = app(BudgetRepositoryInterface::class);
             $this->abRepository = app(AvailableBudgetRepositoryInterface::class);

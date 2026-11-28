@@ -53,7 +53,7 @@ final class EditController extends Controller
         parent::__construct();
 
         $this->middleware(function ($request, $next) {
-            app('view')->share('title', (string) trans('firefly.bills'));
+            app('view')->share('title', (string) trans('finsphere.bills'));
             app('view')->share('mainTitleIcon', 'bi-calendar');
             $this->attachments = app(AttachmentHelperInterface::class);
             $this->repository  = app(BillRepositoryInterface::class);
@@ -70,13 +70,13 @@ final class EditController extends Controller
         $periods          = [];
 
         /** @var array $billPeriods */
-        $billPeriods      = config('firefly.bill_periods');
+        $billPeriods      = config('finsphere.bill_periods');
 
         foreach ($billPeriods as $current) {
-            $periods[$current] = (string) trans('firefly.'.$current);
+            $periods[$current] = (string) trans('finsphere.'.$current);
         }
 
-        $subTitle         = (string) trans('firefly.edit_bill', ['name' => $bill->name]);
+        $subTitle         = (string) trans('finsphere.edit_bill', ['name' => $bill->name]);
 
         // put previous url in session if not redirect from store (not "return_to_edit").
         if (true !== session('bills.edit.fromUpdate')) {
@@ -115,7 +115,7 @@ final class EditController extends Controller
 
         Log::channel('audit')->info(sprintf('Updated bill #%d.', $bill->id), $billData);
 
-        $request->session()->flash('success', (string) trans('firefly.updated_bill', ['name' => $bill->name]));
+        $request->session()->flash('success', (string) trans('finsphere.updated_bill', ['name' => $bill->name]));
         Preferences::mark();
 
         /** @var null|array $files */
@@ -125,7 +125,7 @@ final class EditController extends Controller
         }
         if (null !== $files && auth()->user()->hasRole('demo')) {
             Log::channel('audit')->warning(sprintf('The demo user is trying to upload attachments in %s.', __METHOD__));
-            session()->flash('info', (string) trans('firefly.no_att_demo_user'));
+            session()->flash('info', (string) trans('finsphere.no_att_demo_user'));
         }
 
         // flash messages

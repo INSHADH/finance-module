@@ -406,7 +406,7 @@ trait RecurrenceValidation
     private function getRecurrenceType(array $data, ?Recurrence $recurrence): string
     {
         $transactionType = $data['type'] ?? 'invalid';
-        if ('invalid' !== $transactionType && in_array(ucfirst($transactionType), array_keys(config('firefly.transactionTypesToShort')), true)) {
+        if ('invalid' !== $transactionType && in_array(ucfirst($transactionType), array_keys(config('finsphere.transactionTypesToShort')), true)) {
             return (string) $transactionType;
         }
 

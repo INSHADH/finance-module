@@ -10,7 +10,7 @@
             <div class="card mb-2 card-outline">
                 <div class="card-header">
                     <div class="card-title"><a href="{{ route('accounts.index',['asset']) }}"
-                                               title="{{ __('firefly.yourAccounts') }}">{{ __('firefly.yourAccounts') }}</a>
+                                               title="{{ __('finsphere.yourAccounts') }}">{{ __('finsphere.yourAccounts') }}</a>
                     </div>
                 </div>
                 <div class="card-body">
@@ -20,14 +20,14 @@
                 </div>
                 <div class="d-print-none card-footer text-end">
                     <a href="{{ route('accounts.index',['asset']) }}" class="btn btn-primary btn-sm"><span
-                            class="bi bi-cash"></span> {{ __('firefly.go_to_asset_accounts') }}</a>
+                            class="bi bi-cash"></span> {{ __('finsphere.go_to_asset_accounts') }}</a>
                 </div>
             </div>
 
             <!--ACCOUNTS -->
             <div class="card mb-2 card-outline">
                 <div class="card-header">
-                    <div class="card-title">{{ __('firefly.in_out_period') }} <small>({{ __('firefly.experimental') }})</small>
+                    <div class="card-title">{{ __('finsphere.in_out_period') }} <small>({{ __('finsphere.experimental') }})</small>
                     </div>
                 </div>
                 <div class="card-body">
@@ -41,7 +41,7 @@
             <div class="card mb-2 card-outline">
                 <div class="card-header ">
                     <div class="card-title"><a href="{{ route('budgets.index') }}"
-                                               title="{{ __('firefly.budgetsAndSpending') }}">{{ __('firefly.budgetsAndSpending') }}</a>
+                                               title="{{ __('finsphere.budgetsAndSpending') }}">{{ __('finsphere.budgetsAndSpending') }}</a>
                     </div>
                 </div>
                 <div class="card-body">
@@ -57,7 +57,7 @@
                 <div class="card-footer text-end d-print-none">
                     <a href="{{ route('budgets.index') }}" class="btn btn-primary btn-sm">
                         <span class="bi bi-pie-chart"></span>
-                        <span>{{ __('firefly.go_to_budgets') }}</span>
+                        <span>{{ __('finsphere.go_to_budgets') }}</span>
                     </a>
                 </div>
             </div>
@@ -65,7 +65,7 @@
             <div class="card mb-2 card-outline">
                 <div class="card-header">
                     <div class="card-title"><a href="{{ route('categories.index') }}"
-                                               title="{{ __('firefly.categories') }}">{{ __('firefly.categories') }}</a>
+                                               title="{{ __('finsphere.categories') }}">{{ __('finsphere.categories') }}</a>
                     </div>
 
                 </div>
@@ -75,7 +75,7 @@
                 <div class="card-footer text-end d-print-none">
                     <a href="{{ route('categories.index') }}" class="btn btn-primary btn-sm">
                         <span class="bi bi-bookmark"></span>
-                        <span>{{ __('firefly.go_to_categories') }}</span>
+                        <span>{{ __('finsphere.go_to_categories') }}</span>
                     </a>
                 </div>
             </div>
@@ -98,7 +98,7 @@
                         <div class="card-body">
                             <p>
                                 <em>
-                                    {{ __('firefly.no_transactions_account', ['name' => $data['account']['name']]) }}
+                                    {{ __('finsphere.no_transactions_account', ['name' => $data['account']['name']]) }}
                                 </em>
                             </p>
 
@@ -109,19 +109,19 @@
                             <div class="col-6">
                                 <button type="button" class="btn btn-primary btn-sm dropdown-toggle"
                                         data-bs-toggle="dropdown"
-                                        aria-expanded="false">{{ __('firefly.sidebar_frontpage_create') }}</button>
+                                        aria-expanded="false">{{ __('finsphere.sidebar_frontpage_create') }}</button>
                                 <ul class="dropdown-menu">
                                     <li>
                                         <a class="dropdown-item"
-                                           href="{{ route('transactions.create', ['withdrawal']) }}?source={{ $data['account']['id'] }}">{{ __('firefly.create_new_withdrawal') }}</a>
+                                           href="{{ route('transactions.create', ['withdrawal']) }}?source={{ $data['account']['id'] }}">{{ __('finsphere.create_new_withdrawal') }}</a>
                                     </li>
                                     <li>
                                         <a class="dropdown-item"
-                                           href="{{ route('transactions.create', ['deposit']) }}?destination={{ $data['account']['id'] }}">{{ __('firefly.create_new_deposit') }}</a>
+                                           href="{{ route('transactions.create', ['deposit']) }}?destination={{ $data['account']['id'] }}">{{ __('finsphere.create_new_deposit') }}</a>
                                     </li>
                                     <li>
                                         <a class="dropdown-item"
-                                           href="{{ route('transactions.create', ['transfer']) }}?source={{ $data['account']['id'] }}">{{ __('firefly.create_new_transfer') }}</a>
+                                           href="{{ route('transactions.create', ['transfer']) }}?source={{ $data['account']['id'] }}">{{ __('finsphere.create_new_transfer') }}</a>
                                     </li>
                                 </ul>
                             </div>
@@ -133,19 +133,19 @@
                                 <ul class="dropdown-menu">
                                     <li>
                                         <a class="dropdown-item"
-                                           href="{{ route('accounts.show', [$data['account']['id']]) }}">{{ __('firefly.show') }}</a>
+                                           href="{{ route('accounts.show', [$data['account']['id']]) }}">{{ __('finsphere.show') }}</a>
                                     </li>
                                     <li>
                                         <a class="dropdown-item"
-                                           href="{{ route('accounts.reconcile', [$data['account']['id']]) }}">{{ __('firefly.reconcile') }}</a>
+                                           href="{{ route('accounts.reconcile', [$data['account']['id']]) }}">{{ __('finsphere.reconcile') }}</a>
                                     </li>
                                     <li>
                                         <a class="dropdown-item"
-                                           href="{{ route('accounts.edit', [$data['account']['id']]) }}?_from={{ urlencode($FF3_FROM) }}">{{ __('firefly.edit') }}</a>
+                                           href="{{ route('accounts.edit', [$data['account']['id']]) }}?_from={{ urlencode($FS_FROM) }}">{{ __('finsphere.edit') }}</a>
                                     </li>
                                     <li>
                                         <a class="dropdown-item"
-                                           href="{{ route('accounts.delete', [$data['account']['id']]) }}">{{ __('firefly.delete') }}</a>
+                                           href="{{ route('accounts.delete', [$data['account']['id']]) }}">{{ __('finsphere.delete') }}</a>
                                     </li>
                                 </ul>
                             </div>
@@ -159,7 +159,7 @@
                 <div class="card mb-2">
                     <div class="card-header">
                         <div class="card-title"><a href="{{ route('subscriptions.index') }}"
-                                                   title="{{ __('firefly.bills') }}">{{ __('firefly.bills') }}</a></div>
+                                                   title="{{ __('finsphere.bills') }}">{{ __('finsphere.bills') }}</a></div>
 
                     </div>
                     <div class="card-body">
@@ -169,7 +169,7 @@
                     </div>
                     <div class="card-footer text-end d-print-none">
                         <a href="{{ route('bills.index') }}" class="btn  btn-primary btn-sm"><span
-                                class="bi bi-calendar"></span> {{ __('firefly.go_to_bills') }}</a>
+                                class="bi bi-calendar"></span> {{ __('finsphere.go_to_bills') }}</a>
                     </div>
                 </div>
             @endif
@@ -179,19 +179,19 @@
                 <div class="card mb-4">
                     <div class="card-header">
                         <div class="card-title"><a href="{{ route('piggy-banks.index') }}"
-                                                   title="{{ __('firefly.go_to_piggies') }}">{{ __('firefly.piggyBanks') }}</a>
+                                                   title="{{ __('finsphere.go_to_piggies') }}">{{ __('finsphere.piggyBanks') }}</a>
                         </div>
                     </div>
                     <div class="card-body">
                         <template x-if="loadingPiggyBanks">
                             <div class="text-center">
                                 <div class="spinner-border spinner-border-sm" role="status">
-                                    <span class="visually-hidden">{{ __('firefly.thinking') }}</span>
+                                    <span class="visually-hidden">{{ __('finsphere.thinking') }}</span>
                                 </div>
                             </div>
                         </template>
                         <template x-if="!loadingPiggyBanks && piggyBanks.length === 0">
-                            <p><em>{{ __('firefly.no_piggies_intro_default') }}</em></p>
+                            <p><em>{{ __('finsphere.no_piggies_intro_default') }}</em></p>
                         </template>
                         <template x-for="group in piggyBanks" :key="group.id">
                             <div class="mb-2">
@@ -224,9 +224,9 @@
                         </template>
                     </div>
                     <div class="card-footer text-end d-print-none">
-                        <a href="{{ route('piggy-banks.index') }}" title="{{ __('firefly.go_to_piggies') }}"
+                        <a href="{{ route('piggy-banks.index') }}" title="{{ __('finsphere.go_to_piggies') }}"
                            class="btn btn-primary btn-sm"><span
-                                class="bi bi-piggy-bank"></span> {{ __('firefly.go_to_piggies') }}</a>
+                                class="bi bi-piggy-bank"></span> {{ __('finsphere.go_to_piggies') }}</a>
                     </div>
                 </div>
             </div>
@@ -238,7 +238,7 @@
             <div class="card mb-2">
                 <div class="card-header">
                     <div class="card-title"><a href="{{ route('accounts.index',['expense']) }}"
-                                               title="{{ __('firefly.expense_accounts') }}">{{ __('firefly.expense_accounts') }}</a>
+                                               title="{{ __('finsphere.expense_accounts') }}">{{ __('finsphere.expense_accounts') }}</a>
                     </div>
                 </div>
                 <div class="card-body">
@@ -247,14 +247,14 @@
                 </div>
                 <div class="card-footer text-end d-print-none">
                     <a href="{{ route('accounts.index', ['expense']) }}" class="btn btn-primary btn-sm"><span
-                            class="bi bi-cart"></span> {{ __('firefly.go_to_expense_accounts') }}</a>
+                            class="bi bi-cart"></span> {{ __('finsphere.go_to_expense_accounts') }}</a>
                 </div>
             </div>
             <!--OPTIONAL REVENUE ACCOUNTS -->
             <div class="card mb-2">
                 <div class="card-header">
                     <div class="card-title"><a href="{{ route('accounts.index',['revenue']) }}"
-                                               title="{{ __('firefly.revenue_accounts') }}">{{ __('firefly.revenue_accounts') }}</a>
+                                               title="{{ __('finsphere.revenue_accounts') }}">{{ __('finsphere.revenue_accounts') }}</a>
                     </div>
 
                 </div>
@@ -264,7 +264,7 @@
                 </div>
                 <div class="card-footer text-end d-print-none">
                     <a href="{{ route('accounts.index', ['revenue']) }}" class="btn btn-primary btn-sm"><span
-                            class="bi bi-box-arrow-down"></span> {{ __('firefly.go_to_revenue_accounts') }}</a>
+                            class="bi bi-box-arrow-down"></span> {{ __('finsphere.go_to_revenue_accounts') }}</a>
                 </div>
             </div>
         </div>
@@ -286,13 +286,13 @@
         var accountExpenseUrl = '{{ route('chart.account.expense') }}';
     </script>
 
-     <script src="v1/js/lib/Chart.bundle.min.js?v={{ $FF_BUILD_TIME }}"
+     <script src="v1/js/lib/Chart.bundle.min.js?v={{ $FS_BUILD_TIME }}"
             nonce="{{ $JS_NONCE }}"></script>
-     <script src="v1/js/lib/chartjs-plugin-annotation.min.js?v={{ $FF_BUILD_TIME }}"
+     <script src="v1/js/lib/chartjs-plugin-annotation.min.js?v={{ $FS_BUILD_TIME }}"
             nonce="{{ $JS_NONCE }}"></script>
-     <script src="v1/js/ff/charts.defaults.js?v={{ $FF_BUILD_TIME }}"
+     <script src="v1/js/fs/charts.defaults.js?v={{ $FS_BUILD_TIME }}"
             nonce="{{ $JS_NONCE }}"></script>
-     <script src="v1/js/ff/charts.js?v={{ $FF_BUILD_TIME }}" nonce="{{ $JS_NONCE }}"></script>
-     <script src="v1/js/ff/index.js?v={{ $FF_BUILD_TIME }}" nonce="{{ $JS_NONCE }}"></script>
+     <script src="v1/js/fs/charts.js?v={{ $FS_BUILD_TIME }}" nonce="{{ $JS_NONCE }}"></script>
+     <script src="v1/js/fs/index.js?v={{ $FS_BUILD_TIME }}" nonce="{{ $JS_NONCE }}"></script>
 
 @endsection

@@ -44,7 +44,7 @@ class IsValidFilterInstruction implements ValidationRule
             return;
         }
         $shortClass      = str_replace('FinSphere\Models\\', '', $this->class);
-        $validParameters = config(sprintf('firefly.allowed_filter_parameters.%s', $shortClass));
+        $validParameters = config(sprintf('finsphere.allowed_filter_parameters.%s', $shortClass));
         if (!is_array($validParameters)) {
             $fail('validation.no_filter_instructions')->translate(['object' => $shortClass]);
 

@@ -227,7 +227,7 @@ class Handler extends ExceptionHandler
     public function report(Throwable $e): void
     {
         self::$lastError = $e;
-        $doMailError     = (bool) config('firefly.send_error_message');
+        $doMailError     = (bool) config('finsphere.send_error_message');
         if ($this->shouldntReportLocal($e) || !$doMailError) {
             parent::report($e);
 
@@ -265,7 +265,7 @@ class Handler extends ExceptionHandler
             'file'         => $e->getFile(),
             'line'         => $e->getLine(),
             'code'         => $e->getCode(),
-            'version'      => config('firefly.version'),
+            'version'      => config('finsphere.version'),
             'url'          => request()->fullUrl(),
             'userAgent'    => request()->userAgent(),
             'json'         => request()->acceptsJson(),
@@ -276,7 +276,7 @@ class Handler extends ExceptionHandler
 
         // create job that will mail.
         $ipAddress       = request()->ip() ?? '0.0.0.0';
-        $job             = new MailError($userData, (string) config('firefly.site_owner'), $ipAddress, $data);
+        $job             = new MailError($userData, (string) config('finsphere.site_owner'), $ipAddress, $data);
         dispatch($job);
 
         parent::report($e);

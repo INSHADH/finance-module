@@ -5,7 +5,7 @@
             <div class="card mb-2">
                 <div class="card-header">
                     <h3 class="card-title">
-                        {{ __('firefly.list_all_attachments') }}
+                        {{ __('finsphere.list_all_attachments') }}
                     </h3>
                 </div>
                 <div class="card-body p-0">
@@ -25,9 +25,9 @@
                             <tr>
                                 <td data-value="{{ $att->id }}">
                                     <div class="btn-group btn-group-sm">
-                                        <a href="{{ route('attachments.edit', $att->id) }}?_from={{ urlencode($FF3_FROM) }}" class="btn btn-outline-secondary"><span class="bi bi-pencil"></span></a>
-                                        <a href="{{ route('attachments.delete', $att->id) }}?_from={{ urlencode($FF3_FROM) }}" class="btn btn-outline-danger"><span class="bi bi-trash"></span></a>
-                                        <a href="{{ route('attachments.download', $att->id) }}?_from={{ urlencode($FF3_FROM) }}" class="btn btn-outline-secondary"><span class="bi bi-download"></span></a>
+                                        <a href="{{ route('attachments.edit', $att->id) }}?_from={{ urlencode($FS_FROM) }}" class="btn btn-outline-secondary"><span class="bi bi-pencil"></span></a>
+                                        <a href="{{ route('attachments.delete', $att->id) }}?_from={{ urlencode($FS_FROM) }}" class="btn btn-outline-danger"><span class="bi bi-trash"></span></a>
+                                        <a href="{{ route('attachments.download', $att->id) }}?_from={{ urlencode($FS_FROM) }}" class="btn btn-outline-secondary"><span class="bi bi-download"></span></a>
                                     </div>
                                 </td>
                                 <td data-value="{{ $att->filename }}">

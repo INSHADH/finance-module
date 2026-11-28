@@ -355,7 +355,7 @@ export class sortableTable {
         let input = document.createElement("input");
         input.classList.add("form-control", "form-control-sm");
         input.setAttribute("type", "search");
-        input.setAttribute("placeholder", i18next.t("firefly.filter_placeholder_" + column));
+        input.setAttribute("placeholder", i18next.t("finsphere.filter_placeholder_" + column));
         input.setAttribute("x-model", "filter." + tableId + "." + column);
         div.appendChild(input);
 

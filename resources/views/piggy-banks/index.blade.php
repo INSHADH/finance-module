@@ -9,18 +9,18 @@
             <div class="col-lg-12 col-md-12 col-sm-12">
                 <div class="card mb-2">
                     <div class="card-header">
-                        <h3 class="card-title">{{ __('firefly.account_status') }}</h3>
+                        <h3 class="card-title">{{ __('finsphere.account_status') }}</h3>
                     </div>
                     <div class="card-body p-0">
                         <table class="table table-hover table-sm" id="accountStatus">
                             <thead>
                             <tr>
-                                <th>{{ __('firefly.account') }}</th>
-                                <th class="text-end">{{ __('firefly.balance') }}</th>
-                                <th class="text-end">{{ __('firefly.left_for_piggy_banks') }}</th>
-                                <th class="text-end">{{ __('firefly.sum_of_piggy_banks') }}</th>
-                                <th class="text-end">{{ __('firefly.saved_so_far') }}</th>
-                                <th class="text-end">{{ __('firefly.left_to_save') }}</th>
+                                <th>{{ __('finsphere.account') }}</th>
+                                <th class="text-end">{{ __('finsphere.balance') }}</th>
+                                <th class="text-end">{{ __('finsphere.left_for_piggy_banks') }}</th>
+                                <th class="text-end">{{ __('finsphere.sum_of_piggy_banks') }}</th>
+                                <th class="text-end">{{ __('finsphere.saved_so_far') }}</th>
+                                <th class="text-end">{{ __('finsphere.left_to_save') }}</th>
                             </tr>
                             </thead>
                             <tbody>
@@ -54,6 +54,6 @@
 @endsection
 @section('scripts')
     @vite(['js/pages/generic-nodates.js'])
-    <script src="v1/js/lib/jquery-ui.min.js?v={{ $FF_BUILD_TIME }}" type="text/javascript" nonce="{{ $JS_NONCE }}"></script>
-     <script src="v1/js/ff/piggy-banks/index.js?v={{ $FF_BUILD_TIME }}" nonce="{{ $JS_NONCE }}"></script>
+    <script src="v1/js/lib/jquery-ui.min.js?v={{ $FS_BUILD_TIME }}" type="text/javascript" nonce="{{ $JS_NONCE }}"></script>
+     <script src="v1/js/fs/piggy-banks/index.js?v={{ $FS_BUILD_TIME }}" nonce="{{ $JS_NONCE }}"></script>
 @endsection

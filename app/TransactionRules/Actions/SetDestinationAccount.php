@@ -134,7 +134,7 @@ class SetDestinationAccount implements ActionInterface
     private function findAssetAccount(string $type, string $accountName): ?Account
     {
         // switch on type:
-        $allowed = config(sprintf('firefly.expected_source_types.destination.%s', $type));
+        $allowed = config(sprintf('finsphere.expected_source_types.destination.%s', $type));
         $allowed = is_array($allowed) ? $allowed : [];
         Log::debug(sprintf('Check config for expected_source_types.destination.%s, result is', $type), $allowed);
 
@@ -143,7 +143,7 @@ class SetDestinationAccount implements ActionInterface
 
     private function findWithdrawalDestinationAccount(string $accountName): Account
     {
-        $allowed = config('firefly.expected_source_types.destination.Withdrawal');
+        $allowed = config('finsphere.expected_source_types.destination.Withdrawal');
         $account = $this->repository->findByName($accountName, $allowed);
         if (!$account instanceof Account) {
             $data    = [

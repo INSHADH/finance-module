@@ -4,7 +4,7 @@
             <div class="row mb-1">
                 <label :for="key + '_' + index"
                        class="col-sm-1 col-form-label d-none d-sm-block">
-                    <em class="bi bi-calendar-date" :title="i18next.t('firefly.pref_optional_tj_' + key)"></em>
+                    <em class="bi bi-calendar-date" :title="i18next.t('finsphere.pref_optional_tj_' + key)"></em>
                 </label>
                 <div class="col-sm-10">
                     <input type="date"

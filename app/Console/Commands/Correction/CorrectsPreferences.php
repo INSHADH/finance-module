@@ -40,7 +40,7 @@ class CorrectsPreferences extends Command
      */
     public function handle(): int
     {
-        $items = config('firefly.admin_specific_prefs');
+        $items = config('finsphere.admin_specific_prefs');
         $users = User::get();
 
         /** @var User $user */

@@ -33,7 +33,7 @@ class CorrectsDatabase extends Command
     use ShowsFriendlyMessages;
 
     protected $description = 'Will validate and correct the integrity of your database, if necessary.';
-    protected $signature   = 'firefly-iii:correct-database';
+    protected $signature   = 'finsphere:correct-database';
 
     /**
      * Execute the console command.
@@ -78,7 +78,7 @@ class CorrectsDatabase extends Command
             'correction:recalculate-pc-amounts',
             'correction:remove-links-to-deleted-objects',
             'correction:clears-empty-foreign-amounts',
-            'firefly-iii:report-integrity',
+            'finsphere:report-integrity',
         ];
         foreach ($commands as $command) {
             $moment = date('H:i:s');

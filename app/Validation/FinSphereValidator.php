@@ -617,7 +617,7 @@ class FinSphereValidator extends Validator
         /** @var AccountMeta $entry */
         foreach ($set as $entry) {
             $otherAccount = $entry->account;
-            $otherType    = (string) config(sprintf('firefly.shortNamesByFullName.%s', $otherAccount->accountType->type));
+            $otherType    = (string) config(sprintf('finsphere.shortNamesByFullName.%s', $otherAccount->accountType->type));
             if (('expense' === $otherType || 'revenue' === $otherType) && $otherType !== $type) {
                 Log::debug(sprintf('The other account with this account number is a "%s" so return true.', $otherType));
 
@@ -879,7 +879,7 @@ class FinSphereValidator extends Validator
     private function validateByAccountTypeString(string $value, array $parameters, string $type): bool
     {
         /** @var null|array $search */
-        $search         = config('firefly.accountTypeByIdentifier.'.$type);
+        $search         = config('finsphere.accountTypeByIdentifier.'.$type);
 
         if (null === $search) {
             return false;

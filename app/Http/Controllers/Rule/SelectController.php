@@ -57,7 +57,7 @@ final class SelectController extends Controller
         parent::__construct();
 
         $this->middleware(static function ($request, $next) {
-            app('view')->share('title', (string) trans('firefly.rules'));
+            app('view')->share('title', (string) trans('finsphere.rules'));
             app('view')->share('mainTitleIcon', 'bi-shuffle');
 
             return $next($request);
@@ -95,7 +95,7 @@ final class SelectController extends Controller
         $newRuleEngine->fire();
         $resultCount   = $newRuleEngine->getResults();
 
-        session()->flash('success', trans_choice('firefly.applied_rule_selection', $resultCount, ['title' => $rule->title]));
+        session()->flash('success', trans_choice('finsphere.applied_rule_selection', $resultCount, ['title' => $rule->title]));
 
         return redirect()->route('rules.index');
     }
@@ -106,12 +106,12 @@ final class SelectController extends Controller
     public function selectTransactions(Rule $rule): Factory|RedirectResponse|View
     {
         if (false === $rule->active) {
-            session()->flash('warning', trans('firefly.cannot_fire_inactive_rules'));
+            session()->flash('warning', trans('finsphere.cannot_fire_inactive_rules'));
 
             return redirect(route('rules.index'));
         }
         // does the user have shared accounts?
-        $subTitle = (string) trans('firefly.apply_rule_selection', ['title' => $rule->title]);
+        $subTitle = (string) trans('finsphere.apply_rule_selection', ['title' => $rule->title]);
 
         return view('rules.rule.select-transactions', ['rule' => $rule, 'subTitle' => $subTitle]);
     }
@@ -136,7 +136,7 @@ final class SelectController extends Controller
 
         // warn if nothing.
         if (0 === count($textTriggers)) {
-            return response()->json(['html' => '', 'warning' => (string) trans('firefly.warning_no_valid_triggers')]);
+            return response()->json(['html' => '', 'warning' => (string) trans('finsphere.warning_no_valid_triggers')]);
         }
 
         foreach ($textTriggers as $textTrigger) {
@@ -169,7 +169,7 @@ final class SelectController extends Controller
         // Warn the user if only a subset of transactions is returned
         $warning            = '';
         if (0 === count($collection)) {
-            $warning = (string) trans('firefly.warning_no_matching_transactions');
+            $warning = (string) trans('finsphere.warning_no_matching_transactions');
         }
 
         // Return json response
@@ -199,7 +199,7 @@ final class SelectController extends Controller
         $triggers      = $rule->ruleTriggers;
 
         if (0 === count($triggers)) {
-            return response()->json(['html' => '', 'warning' => (string) trans('firefly.warning_no_valid_triggers')]);
+            return response()->json(['html' => '', 'warning' => (string) trans('finsphere.warning_no_valid_triggers')]);
         }
         // create new rule engine:
         $newRuleEngine = app(RuleEngineInterface::class);
@@ -211,7 +211,7 @@ final class SelectController extends Controller
 
         $warning       = '';
         if (0 === count($collection)) {
-            $warning = (string) trans('firefly.warning_no_matching_transactions');
+            $warning = (string) trans('finsphere.warning_no_matching_transactions');
         }
 
         try {

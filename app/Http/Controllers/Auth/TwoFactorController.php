@@ -53,8 +53,8 @@ final class TwoFactorController extends Controller
     {
         /** @var User $user */
         $user      = auth()->user();
-        $siteOwner = config('firefly.site_owner');
-        $title     = (string) trans('firefly.two_factor_forgot_title');
+        $siteOwner = config('finsphere.site_owner');
+        $title     = (string) trans('finsphere.two_factor_forgot_title');
 
         return view('auth.lost-two-factor', ['user' => $user, 'siteOwner' => $siteOwner, 'title' => $title]);
     }
@@ -72,7 +72,7 @@ final class TwoFactorController extends Controller
         // is in history? then refuse to use it.
         if ($this->inMFAHistory($mfaCode, $mfaHistory)) {
             $this->filterMFAHistory();
-            session()->flash('error', trans('firefly.wrong_mfa_code'));
+            session()->flash('error', trans('finsphere.wrong_mfa_code'));
 
             return redirect(route('home'));
         }
@@ -119,7 +119,7 @@ final class TwoFactorController extends Controller
             // reset failure count
             $this->resetMFAFailureCounter();
 
-            session()->flash('info', trans('firefly.mfa_backup_code'));
+            session()->flash('info', trans('finsphere.mfa_backup_code'));
             // send user notification.
             $user = auth()->user();
             Log::channel('audit')->info(sprintf('User "%s" has used a backup code.', $user->email));
@@ -128,7 +128,7 @@ final class TwoFactorController extends Controller
             return redirect(route('home'));
         }
 
-        session()->flash('error', trans('firefly.wrong_mfa_code'));
+        session()->flash('error', trans('finsphere.wrong_mfa_code'));
 
         return redirect(route('home'));
     }

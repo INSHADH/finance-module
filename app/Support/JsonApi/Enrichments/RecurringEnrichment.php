@@ -114,27 +114,27 @@ class RecurringEnrichment implements EnrichmentInterface
     public function getRepetitionDescription(RecurrenceRepetition $repetition): string
     {
         if ('daily' === $repetition->repetition_type) {
-            return (string) trans('firefly.recurring_daily', [], $this->language);
+            return (string) trans('finsphere.recurring_daily', [], $this->language);
         }
         if ('weekly' === $repetition->repetition_type) {
             $dayOfWeek = trans(sprintf('config.dow_%s', $repetition->repetition_moment), [], $this->language);
             if ($repetition->repetition_skip > 0) {
-                return (string) trans('firefly.recurring_weekly_skip', ['weekday' => $dayOfWeek, 'skip' => $repetition->repetition_skip + 1], $this->language);
+                return (string) trans('finsphere.recurring_weekly_skip', ['weekday' => $dayOfWeek, 'skip' => $repetition->repetition_skip + 1], $this->language);
             }
 
-            return (string) trans('firefly.recurring_weekly', ['weekday' => $dayOfWeek], $this->language);
+            return (string) trans('finsphere.recurring_weekly', ['weekday' => $dayOfWeek], $this->language);
         }
         if ('monthly' === $repetition->repetition_type) {
             if ($repetition->repetition_skip > 0) {
                 return (string) trans(
-                    'firefly.recurring_monthly_skip',
+                    'finsphere.recurring_monthly_skip',
                     ['dayOfMonth' => $repetition->repetition_moment, 'skip' => $repetition->repetition_skip + 1],
                     $this->language
                 );
             }
 
             return (string) trans(
-                'firefly.recurring_monthly',
+                'finsphere.recurring_monthly',
                 ['dayOfMonth' => $repetition->repetition_moment, 'skip' => $repetition->repetition_skip - 1],
                 $this->language
             );
@@ -145,13 +145,13 @@ class RecurringEnrichment implements EnrichmentInterface
             $dayOfWeek = trans(sprintf('config.dow_%s', $parts[1]), [], $this->language);
             if ($repetition->repetition_skip > 0) {
                 return (string) trans(
-                    'firefly.recurring_ndom_skip',
+                    'finsphere.recurring_ndom_skip',
                     ['skip' => $repetition->repetition_skip, 'weekday' => $dayOfWeek, 'dayOfMonth' => $parts[0]],
                     $this->language
                 );
             }
 
-            return (string) trans('firefly.recurring_ndom', ['weekday' => $dayOfWeek, 'dayOfMonth' => $parts[0]], $this->language);
+            return (string) trans('finsphere.recurring_ndom', ['weekday' => $dayOfWeek, 'dayOfMonth' => $parts[0]], $this->language);
         }
         if ('yearly' === $repetition->repetition_type) {
             $today   = today(config('app.timezone'))->endOfYear();
@@ -163,7 +163,7 @@ class RecurringEnrichment implements EnrichmentInterface
             // $repDate->addYears($diffInYears); // technically not necessary.
             $string  = $repDate->isoFormat((string) trans('config.month_and_day_no_year_js'));
 
-            return (string) trans('firefly.recurring_yearly', ['date' => $string], $this->language);
+            return (string) trans('finsphere.recurring_yearly', ['date' => $string], $this->language);
         }
 
         return '';
@@ -548,7 +548,7 @@ class RecurringEnrichment implements EnrichmentInterface
     private function getLanguage(): void
     {
         /** @var Preference $preference */
-        $preference     = Preferences::getForUser($this->user, 'language', config('firefly.default_language', 'en_US'));
+        $preference     = Preferences::getForUser($this->user, 'language', config('finsphere.default_language', 'en_US'));
         $language       = $preference->data;
         if (is_array($language)) {
             $language = 'en_US';

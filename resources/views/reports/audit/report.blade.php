@@ -8,7 +8,7 @@
         <div class="col-lg-12 col-md-12 col-sm-12 col-xs-12">
             <div class="card mb-2" id="optionsBox">
                 <div class="card-header">
-                    <h3 class="card-title">{{ __('firefly.options') }}</h3>
+                    <h3 class="card-title">{{ __('finsphere.options') }}</h3>
                 </div>
                 <div class="card-body">
                     <ul class="list-inline">
@@ -34,7 +34,7 @@
                     @if(!$auditData[$account->id]['exists'])
                         <div class="card-body">
                             <em>
-                                {!! trans('firefly.no_audit_activity',
+                                {!! trans('finsphere.no_audit_activity',
                                     [
                                         'account_name'=> e($account->name),
                                         'url' => route('accounts.show', [$account->id]),
@@ -47,7 +47,7 @@
                     @else
                         <div class="card-body p-0">
                             <div class="alert alert-info m-2" role="alert">
-                                {!! trans('firefly.audit_end_balance',
+                                {!! trans('finsphere.audit_end_balance',
                                     [
                                         'account_name' => e($account->name),
                                         'url' => route('accounts.show', [$account->id]),
@@ -59,7 +59,7 @@
 
                             <div class="alert alert-info m-2" role="alert">
 
-                                {!! trans('firefly.audit_end_balance',
+                                {!! trans('finsphere.audit_end_balance',
                                     [
                                         'account_name' => e($account->name),
                                         'url' => route('accounts.show',$account->id),
@@ -82,6 +82,6 @@
      <script nonce="{{ $JS_NONCE }}">
         var hideable = {!! json_encode($hideable) !!};
     </script>
-     <script src="v1/js/ff/reports/all.js?v={{ $FF_BUILD_TIME }}" nonce="{{ $JS_NONCE }}"></script>
-     <script src="v1/js/ff/reports/audit/all.js?v={{ $FF_BUILD_TIME }}" nonce="{{ $JS_NONCE }}"></script>
+     <script src="v1/js/fs/reports/all.js?v={{ $FS_BUILD_TIME }}" nonce="{{ $JS_NONCE }}"></script>
+     <script src="v1/js/fs/reports/audit/all.js?v={{ $FS_BUILD_TIME }}" nonce="{{ $JS_NONCE }}"></script>
 @endsection

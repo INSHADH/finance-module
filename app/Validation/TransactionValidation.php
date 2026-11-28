@@ -576,7 +576,7 @@ trait TransactionValidation
     {
         $type = $account->accountType->type;
 
-        return in_array($type, config('firefly.valid_liabilities'), true);
+        return in_array($type, config('finsphere.valid_liabilities'), true);
     }
 
     private function isLiabilityOrAsset(Account $account): bool

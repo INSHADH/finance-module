@@ -50,7 +50,7 @@ class OwnerTestNotificationEmail extends Notification
      */
     public function toMail(OwnerNotifiable $notifiable): MailMessage
     {
-        $address = (string) config('firefly.site_owner');
+        $address = (string) config('finsphere.site_owner');
         $link    = route('index');
 
         return new MailMessage()

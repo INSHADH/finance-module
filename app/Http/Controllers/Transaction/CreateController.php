@@ -55,7 +55,7 @@ final class CreateController extends Controller
         parent::__construct();
 
         $this->middleware(function ($request, $next) {
-            app('view')->share('title', (string) trans('firefly.transactions'));
+            app('view')->share('title', (string) trans('finsphere.transactions'));
             app('view')->share('mainTitleIcon', 'bi-shuffle');
             $this->repository = app(TransactionGroupRepositoryInterface::class);
 
@@ -77,7 +77,7 @@ final class CreateController extends Controller
 
                 $title    = '' === (string) $newGroup->title ? $newGroup->transactionJournals()->first()->description : $newGroup->title;
                 $link     = route('transactions.show', [$newGroup->id]);
-                session()->flash('success', trans('firefly.stored_journal', ['description' => $title]));
+                session()->flash('success', trans('finsphere.stored_journal', ['description' => $title]));
                 session()->flash('success_url', $link);
 
                 if ('edit' === $request->input('redirect')) {
@@ -112,17 +112,17 @@ final class CreateController extends Controller
         $subTitle             = (string) trans(sprintf('breadcrumbs.create_%s', strtolower((string) $objectType)));
         $subTitleIcon         = 'bi-plus';
 
-        $allowedOpposingTypes = config('firefly.allowed_opposing_types');
-        $accountToTypes       = config('firefly.account_to_transaction');
+        $allowedOpposingTypes = config('finsphere.allowed_opposing_types');
+        $accountToTypes       = config('finsphere.account_to_transaction');
         $previousUrl          = $this->rememberPreviousUrl('transactions.create.url');
         $parts                = parse_url((string) $previousUrl);
         $search               = sprintf('?%s', $parts['query'] ?? '');
         $previousUrl          = str_replace($search, '', $previousUrl);
 
         // map info:
-        $longitude            = config('firefly.default_location.longitude');
-        $latitude             = config('firefly.default_location.latitude');
-        $zoomLevel            = config('firefly.default_location.zoom_level');
+        $longitude            = config('finsphere.default_location.longitude');
+        $latitude             = config('finsphere.default_location.latitude');
+        $zoomLevel            = config('finsphere.default_location.zoom_level');
 
         session()->put('preFilled', $preFilled);
 

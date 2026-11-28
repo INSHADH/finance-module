@@ -5,7 +5,7 @@
             <div class="col-lg-12 text-center">
                 <div id="status-box" class="p-3 install-box-border">
                     <div class="spinner-border spinner-border-sm" role="status">
-                        <span class="visually-hidden">{{ __('firefly.thinking') }}</span>
+                        <span class="visually-hidden">{{ __('finsphere.thinking') }}</span>
                     </div>
                 </div>
             </div>
@@ -17,15 +17,15 @@
                         <div class="row">
                             <div class="col">
                                 <template x-if="'ungrouped' === data.title">
-                                    <h3 class="card-title" x-text="i18next.t('firefly.default_group_title_name')"></h3>
+                                    <h3 class="card-title" x-text="i18next.t('finsphere.default_group_title_name')"></h3>
                                 </template>
                                 <template x-if="'ungrouped' !== data.title">
                                     <h3 class="card-title" x-text="data.title"></h3>
                                 </template>
                             </div>
                                 <div class="col text-end" role="group">
-                                    <a href="{{ route('accounts.create', [$objectType]) . '?_from=' . urlencode($FF3_FROM) }}" class="btn btn-sm btn-outline-success">
-                                        <span class="bi bi-plus-circle"></span> {{ __('firefly.make_new_'. $objectType . '_account') }}
+                                    <a href="{{ route('accounts.create', [$objectType]) . '?_from=' . urlencode($FS_FROM) }}" class="btn btn-sm btn-outline-success">
+                                        <span class="bi bi-plus-circle"></span> {{ __('finsphere.make_new_'. $objectType . '_account') }}
                                     </a>
                                 </div>
                         </div>
@@ -66,7 +66,7 @@
                                 </template>
                                 <template x-if="'liabilities' === objectType">
                                     <th data-sort-column="debt_amount">
-                                        <span class="title">{{ trans('firefly.left_in_debt') }}</span>
+                                        <span class="title">{{ trans('finsphere.left_in_debt') }}</span>
                                     </th>
                                 </template>
                                 <th  class="w-5" {{-- hide on SM --}} class="d-md-table-cell d-none">{{ trans('list.active') }}</th>
@@ -83,7 +83,7 @@
                                 <th colspan="12">
                                     <div class="p-3 text-center">
                                         <div class="spinner-border spinner-border-sm" role="status">
-                                            <span class="visually-hidden">{{ __('firefly.thinking') }}</span>
+                                            <span class="visually-hidden">{{ __('finsphere.thinking') }}</span>
                                         </div>
                                     </div>
                                 </th>
@@ -126,7 +126,7 @@
                                     <template x-if="'asset' === objectType">
                                         <td class="d-lg-table-cell d-none">
                                             <template x-if="null !== account.role">
-                                                <span x-text="i18next.t('firefly.account_role_' + account.role)"></span>
+                                                <span x-text="i18next.t('finsphere.account_role_' + account.role)"></span>
                                             </template>
                                             <template x-if="null === account.role || '' === account.role">
                                                 <span>~</span>
@@ -293,19 +293,19 @@
                                             <button class="btn btn-outline-secondary btn-sm dropdown-toggle" type="button"
                                                     :id="'action_menu_' + account.id" data-bs-toggle="dropdown"
                                                     aria-expanded="false">
-                                                {{ __('firefly.actions') }}
+                                                {{ __('finsphere.actions') }}
                                             </button>
                                             <ul class="dropdown-menu" :aria-labelledby="'action_menu_' + account.id">
                                                 <li><a class="dropdown-item"
-                                                       :href="'./accounts/edit/' + account.id + '?_from={{ urlencode($FF3_FROM) }}'"><span
-                                                            class="bi bi-pencil"></span> {{ __('firefly.edit') }}</a></li>
+                                                       :href="'./accounts/edit/' + account.id + '?_from={{ urlencode($FS_FROM) }}'"><span
+                                                            class="bi bi-pencil"></span> {{ __('finsphere.edit') }}</a></li>
                                                 <li><a class="dropdown-item"
-                                                       :href="'./accounts/delete/' + account.id + '?_from={{ urlencode($FF3_FROM) }}'"><span
-                                                            class="bi bi-trash"></span> {{ __('firefly.delete') }}</a></li>
+                                                       :href="'./accounts/delete/' + account.id + '?_from={{ urlencode($FS_FROM) }}'"><span
+                                                            class="bi bi-trash"></span> {{ __('finsphere.delete') }}</a></li>
                                                 <template x-if="'asset' === objectType">
                                                     <li><a class="dropdown-item"
                                                            :href="'./accounts/reconcile/' + account.id + '/index'"><span
-                                                                class="bi bi-check"></span> {{ __('firefly.reconcile_this_account') }}
+                                                                class="bi bi-check"></span> {{ __('finsphere.reconcile_this_account') }}
                                                         </a></li>
                                                 </template>
                                             </ul>
@@ -407,14 +407,14 @@
                         </table>
                     </div>
                     <x-elements.card-footer-with-menu
-                        :route="route('accounts.create', $objectType) . '?_from=' . urlencode($FF3_FROM)"
-                        :linkTitle="__('firefly.make_new_'. $objectType . '_account')"/>
+                        :route="route('accounts.create', $objectType) . '?_from=' . urlencode($FS_FROM)"
+                        :linkTitle="__('finsphere.make_new_'. $objectType . '_account')"/>
                 </div>
             </div>
         </template>
 
         <template x-if="0 === groupedObjects.length && true === active && false === loadingPage && false === sortableTable.isFiltering">
-            <x-empty-page :route="route('accounts.create', [$objectType]) . '?_from=' . urlencode($FF3_FROM)"
+            <x-empty-page :route="route('accounts.create', [$objectType]) . '?_from=' . urlencode($FS_FROM)"
                           type="accounts" :object-type="$objectType"/>
         </template>
         <template x-if="0 === groupedObjects.length && true === active">
@@ -422,7 +422,7 @@
                     <em>
                         <a href="{{ route('accounts.inactive.index', $objectType) }}">
                         <span
-                            x-text="i18next.t('firefly.may_inactive_accounts_link')"></span>
+                            x-text="i18next.t('finsphere.may_inactive_accounts_link')"></span>
                         </a>
                     </em>
                 </small>
@@ -432,7 +432,7 @@
             <p class="text-center"><small>
                     <em>
                         <a href="{{ route('accounts.inactive.index', $objectType) }}">
-                            <span x-text="i18next.t('firefly.inactive_account_link_js')"></span>
+                            <span x-text="i18next.t('finsphere.inactive_account_link_js')"></span>
                         </a>
                     </em>
                 </small>
@@ -442,7 +442,7 @@
             <p class="text-center"><small>
                     <em>
                         <a href="{{ route('accounts.index', $objectType) }}"><span
-                                x-text="i18next.t('firefly.active_account_link')"></span></a>
+                                x-text="i18next.t('finsphere.active_account_link')"></span></a>
                     </em>
                 </small>
             </p>
@@ -451,7 +451,7 @@
             <p class="text-center"><small>
                     <em><a href="{{ route('accounts.index', $objectType) }}">
                         <span
-                            x-text="i18next.t('firefly.no_inactive_accounts', {url: ''})"></span>
+                            x-text="i18next.t('finsphere.no_inactive_accounts', {url: ''})"></span>
                         </a>
                     </em>
                 </small>

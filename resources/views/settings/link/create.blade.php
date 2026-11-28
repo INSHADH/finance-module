@@ -6,12 +6,12 @@
             <div class="col-lg-6 col-md-6 col-sm-12 col-xs-12">
                 <div class="card mb-2">
                     <div class="card-header">
-                        <h3 class="card-title">{{ __('firefly.mandatoryFields') }}</h3>
+                        <h3 class="card-title">{{ __('finsphere.mandatoryFields') }}</h3>
                     </div>
                     <div class="card-body">
-                        {!! ExpandedForm::text('name', null, ['helpText' =>  trans('firefly.link_type_help_name')]) !!}
-                        {!! ExpandedForm::text('inward', null, ['helpText' =>  trans('firefly.link_type_help_inward')]) !!}
-                        {!! ExpandedForm::text('outward', null, ['helpText' =>  trans('firefly.link_type_help_outward')]) !!}
+                        {!! ExpandedForm::text('name', null, ['helpText' =>  trans('finsphere.link_type_help_name')]) !!}
+                        {!! ExpandedForm::text('inward', null, ['helpText' =>  trans('finsphere.link_type_help_inward')]) !!}
+                        {!! ExpandedForm::text('outward', null, ['helpText' =>  trans('finsphere.link_type_help_outward')]) !!}
                     </div>
                 </div>
             </div>
@@ -21,13 +21,13 @@
                 {{-- panel for options --}}
                 <div class="card mb-2">
                     <div class="card-header">
-                        <h3 class="card-title">{{ __('firefly.options') }}</h3>
+                        <h3 class="card-title">{{ __('finsphere.options') }}</h3>
                     </div>
                     <div class="card-body">
                         {!! ExpandedForm::optionsList('create','link_type') !!}
                     </div>
                     <div class="card-footer text-end">
-                        <button type="submit" class="btn btn-success">{{ __('firefly.store_new_link_type') }}</button>
+                        <button type="submit" class="btn btn-success">{{ __('finsphere.store_new_link_type') }}</button>
                     </div>
                 </div>
 

@@ -65,8 +65,8 @@ class AttachmentHelper implements AttachmentHelperInterface
      */
     public function __construct()
     {
-        $this->maxUploadSize = (int) config('firefly.maxUploadSize');
-        $this->allowedMimes  = (array) config('firefly.allowedMimes');
+        $this->maxUploadSize = (int) config('finsphere.maxUploadSize');
+        $this->allowedMimes  = (array) config('finsphere.allowedMimes');
         $this->errors        = new MessageBag();
         $this->messages      = new MessageBag();
         $this->attachments   = new Collection();
@@ -163,7 +163,7 @@ class AttachmentHelper implements AttachmentHelperInterface
             return false;
         }
         $mime                 = (string) finfo_file($finfo, $path);
-        $allowedMime          = config('firefly.allowedMimes');
+        $allowedMime          = config('finsphere.allowedMimes');
         if (!in_array($mime, $allowedMime, true)) {
             Log::error(sprintf('Mime type %s is not allowed for API file upload.', $mime));
             fclose($resource);

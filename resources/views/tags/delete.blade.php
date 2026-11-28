@@ -6,7 +6,7 @@
             <div class="col-lg-6 offset-lg-3 col-md-6 col-sm-12">
                 <div class="card card-danger card-outline">
                     <div class="card-header">
-                        <h3 class="card-title">{{ trans('firefly.delete_tag',['tag' => $tag->tag]) }}</h3>
+                        <h3 class="card-title">{{ trans('finsphere.delete_tag',['tag' => $tag->tag]) }}</h3>
                     </div>
                     <div class="card-body">
                         <p class="text-danger">

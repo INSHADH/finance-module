@@ -238,7 +238,7 @@ class UpgradesVariousCurrencyInformation extends Command
      * This routine verifies that withdrawals, deposits and opening balances have the correct currency settings for
      * the accounts they are linked to.
      * Both source and destination must match the respective currency preference of the related asset account.
-     * So FF3 must verify all transactions.
+     * So FinSphere must verify all transactions.
      */
     private function updateOtherJournalsCurrencies(): void
     {

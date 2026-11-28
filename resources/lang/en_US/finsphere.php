@@ -1,7 +1,7 @@
 <?php
 
 /**
- * firefly.php
+ * finsphere.php
  * Copyright (c) 2019 james@firefly-iii.org
  *
  * This file is part of Firefly III (https://github.com/firefly-iii).
@@ -60,7 +60,7 @@ return [
     'from'                                                => 'From',
     'to'                                                  => 'To',
     'structure'                                           => 'Structure',
-    'help_translating'                                    => 'This help text is not yet available in your language. <a href="https://crowdin.com/project/firefly-iii-help">Will you help translate?</a>',
+    'help_translating'                                    => 'This help text is not yet available in your language. <a href="https://crowdin.com/project/finsphere-help">Will you help translate?</a>',
     'showEverything'                                      => 'Show everything',
     'never'                                               => 'Never',
     'no_results_for_empty_search'                         => 'Your search was empty, so nothing was found.',
@@ -1706,7 +1706,7 @@ return [
     'export_data_main_title'                              => 'Export data from Finance Module',
     'export_data_expl'                                    => 'This link allows you to export all transactions + meta data from Finance Module. Please refer to the help (top right (?)-icon) for more information about the process.',
     'export_data_all_transactions'                        => 'Export all transactions',
-    'export_data_advanced_expl'                           => 'If you need a more advanced or specific type of export, read the help on how to use the console command <code>php artisan help firefly-iii:export-data</code>.',
+    'export_data_advanced_expl'                           => 'If you need a more advanced or specific type of export, read the help on how to use the console command <code>php artisan help finsphere:export-data</code>.',
 
     // attachments
     'nr_of_attachments'                                   => 'One attachment|:count attachments',
@@ -2615,7 +2615,7 @@ return [
     'list_all_users'                                      => 'All users',
     'all_users'                                           => 'All users',
     'instance_configuration'                              => 'Configuration',
-    'firefly_instance_configuration'                      => 'Finance Module configuration',
+    'finsphere_instance_configuration'                      => 'Finance Module configuration',
     'config_security'                                     => 'Security configuration',
     'config_features'                                     => 'Enabled features',
     'config_tech'                                         => 'Tech related features',

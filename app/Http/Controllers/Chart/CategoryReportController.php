@@ -75,7 +75,7 @@ final class CategoryReportController extends Controller
             foreach ($currency['categories'] as $category) {
                 foreach ($category['transaction_journals'] as $journal) {
                     $journalData              = $this->resolveJournalAmountAndCurrency($journal, $currency);
-                    $objectName               = $journal['budget_name'] ?? trans('firefly.no_budget');
+                    $objectName               = $journal['budget_name'] ?? trans('finsphere.no_budget');
                     $title                    = sprintf('%s (%s)', $objectName, $journalData['currency_name']);
                     $result[$title] ??= [
                         'amount'          => '0',
@@ -157,7 +157,7 @@ final class CategoryReportController extends Controller
             foreach ($currency['categories'] as $category) {
                 foreach ($category['transaction_journals'] as $journal) {
                     $journalData              = $this->resolveJournalAmountAndCurrency($journal, $currency);
-                    $objectName               = $journal['destination_account_name'] ?? trans('firefly.empty');
+                    $objectName               = $journal['destination_account_name'] ?? trans('finsphere.empty');
                     $title                    = sprintf('%s (%s)', $objectName, $journalData['currency_name']);
                     $result[$title] ??= [
                         'amount'          => '0',
@@ -185,7 +185,7 @@ final class CategoryReportController extends Controller
             foreach ($currency['categories'] as $category) {
                 foreach ($category['transaction_journals'] as $journal) {
                     $journalData              = $this->resolveJournalAmountAndCurrency($journal, $currency);
-                    $objectName               = $journal['destination_account_name'] ?? trans('firefly.empty');
+                    $objectName               = $journal['destination_account_name'] ?? trans('finsphere.empty');
                     $title                    = sprintf('%s (%s)', $objectName, $journalData['currency_name']);
                     $result[$title] ??= [
                         'amount'          => '0',
@@ -218,7 +218,7 @@ final class CategoryReportController extends Controller
                     $chartData[$spentKey]                  ??= [
                         'label'           => sprintf(
                             '%s (%s)',
-                            (string) trans('firefly.spent_in_specific_category', ['category' => $category->name]),
+                            (string) trans('finsphere.spent_in_specific_category', ['category' => $category->name]),
                             $journalData['currency_name']
                         ),
                         'type'            => 'bar',
@@ -244,7 +244,7 @@ final class CategoryReportController extends Controller
                     $chartData[$spentKey]                  ??= [
                         'label'           => sprintf(
                             '%s (%s)',
-                            (string) trans('firefly.earned_in_specific_category', ['category' => $category->name]),
+                            (string) trans('finsphere.earned_in_specific_category', ['category' => $category->name]),
                             $journalData['currency_name']
                         ),
                         'type'            => 'bar',
@@ -276,7 +276,7 @@ final class CategoryReportController extends Controller
             foreach ($currency['categories'] as $category) {
                 foreach ($category['transaction_journals'] as $journal) {
                     $journalData              = $this->resolveJournalAmountAndCurrency($journal, $currency);
-                    $objectName               = $journal['source_account_name'] ?? trans('firefly.empty');
+                    $objectName               = $journal['source_account_name'] ?? trans('finsphere.empty');
                     $title                    = sprintf('%s (%s)', $objectName, $journalData['currency_name']);
                     $result[$title] ??= [
                         'amount'          => '0',
@@ -304,7 +304,7 @@ final class CategoryReportController extends Controller
             foreach ($currency['categories'] as $category) {
                 foreach ($category['transaction_journals'] as $journal) {
                     $journalData              = $this->resolveJournalAmountAndCurrency($journal, $currency);
-                    $objectName               = $journal['source_account_name'] ?? trans('firefly.empty');
+                    $objectName               = $journal['source_account_name'] ?? trans('finsphere.empty');
                     $title                    = sprintf('%s (%s)', $objectName, $journalData['currency_name']);
                     $result[$title] ??= [
                         'amount'          => '0',

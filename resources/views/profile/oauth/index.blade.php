@@ -6,12 +6,12 @@
                 <div class="col-lg-12">
                     <div class="card mb-2">
                         <div class="card-header">
-                            <h3 class="card-title">{{ __('firefly.oauth_tokens') }}</h3>
+                            <h3 class="card-title">{{ __('finsphere.oauth_tokens') }}</h3>
                         </div>
 
                         <div class="card-body">
                             <p>
-                                {!! trans('firefly.oauth_tokens_explain', ['link' => $link]) !!}
+                                {!! trans('finsphere.oauth_tokens_explain', ['link' => $link]) !!}
                             </p>
                         </div>
                     </div>
@@ -26,7 +26,7 @@
                                     <div class="row">
                                         <div class="col">
                                             <h3 class="card-title">
-                                                {{ __('firefly.profile_oauth_clients') }}
+                                                {{ __('finsphere.profile_oauth_clients') }}
                                             </h3>
                                         </div>
                                         <div class="col text-end">
@@ -34,7 +34,7 @@
                                                 data-bs-toggle="modal" data-bs-target="#modal-create-client"
                                                 class="btn btn-secondary"
                                                 tabindex="-1">
-                                                {{ __('firefly.profile_oauth_create_new_client') }}
+                                                {{ __('finsphere.profile_oauth_create_new_client') }}
                                             </a>
                                         </div>
                                     </div>
@@ -44,14 +44,14 @@
                                 <div class="card-body">
                                     <!-- Current Clients -->
                                     <p>
-                                        {{ __('firefly.profile_oauth_clients_explain') }}
+                                        {{ __('finsphere.profile_oauth_clients_explain') }}
                                     </p>
                                     <p>
-                                        {{ __('firefly.profile_oauth_clients_external_auth') }}
+                                        {{ __('finsphere.profile_oauth_clients_external_auth') }}
                                     </p>
                                     <template x-if="clients.length === 0">
                                         <p>
-                                            {{ __('firefly.profile_oauth_no_clients') }}
+                                            {{ __('finsphere.profile_oauth_no_clients') }}
                                         </p>
                                     </template>
                                     <template x-if="clients.length > 0">
@@ -59,10 +59,10 @@
                                             <thead>
                                             <tr>
                                                 <th class="width-30"
-                                                    scope="col">{{ __('firefly.profile_oauth_client_id') }}</th>
-                                                <th class="width-30" scope="col">{{ __('firefly.name') }}</th>
+                                                    scope="col">{{ __('finsphere.profile_oauth_client_id') }}</th>
+                                                <th class="width-30" scope="col">{{ __('finsphere.name') }}</th>
                                                 <th class="width-40" scope="col"
-                                                    style="text-align:right">{{ __('firefly.actions') }}</th>
+                                                    style="text-align:right">{{ __('finsphere.actions') }}</th>
                                             </tr>
                                             </thead>
 
@@ -83,14 +83,14 @@
                                                     <td style="vertical-align: middle;text-align:right">
                                                         <div class="dropdown">
                                                             <button class="btn btn-sm btn-outline-secondary dropdown-toggle" type="button" data-bs-toggle="dropdown" aria-expanded="false">
-                                                                {{ __('firefly.actions') }}
+                                                                {{ __('finsphere.actions') }}
                                                             </button>
                                                             <ul class="dropdown-menu">
                                                                 <template x-if="client.confidential">
-                                                                    <li><a @click="regenerateSecret(client)" :title="i18next.t('firefly.regenerate_secret')" class="dropdown-item"><em :title="i18next.t('firefly.regenerate_secret')" class="bi bi-arrow-clockwise"></em> {{ __('firefly.regenerate_secret') }}</a></li>
+                                                                    <li><a @click="regenerateSecret(client)" :title="i18next.t('finsphere.regenerate_secret')" class="dropdown-item"><em :title="i18next.t('finsphere.regenerate_secret')" class="bi bi-arrow-clockwise"></em> {{ __('finsphere.regenerate_secret') }}</a></li>
                                                                 </template>
-                                                                <li><a @click="edit(client)" :title="i18next.t('firefly.edit')" tabindex="-1" class="dropdown-item"><em :title="i18next.t('firefly.edit')" class="bi bi-pencil"></em> {{ __('firefly.edit') }}</a></li>
-                                                                <li><a @click="destroy(client)" :title="i18next.t('firefly.delete')" class="dropdown-item btn-danger"><em :title="i18next.t('firefly.delete')" class="bi bi-trash"></em> {{ __('firefly.delete') }}</a></li>
+                                                                <li><a @click="edit(client)" :title="i18next.t('finsphere.edit')" tabindex="-1" class="dropdown-item"><em :title="i18next.t('finsphere.edit')" class="bi bi-pencil"></em> {{ __('finsphere.edit') }}</a></li>
+                                                                <li><a @click="destroy(client)" :title="i18next.t('finsphere.delete')" class="dropdown-item btn-danger"><em :title="i18next.t('finsphere.delete')" class="bi bi-trash"></em> {{ __('finsphere.delete') }}</a></li>
                                                             </ul>
                                                         </div>
                                                     </td>
@@ -104,7 +104,7 @@
                                     <a
                                         data-bs-toggle="modal" data-bs-target="#modal-create-client"
                                         class="btn btn-secondary" tabindex="-1">
-                                        {{ __('firefly.profile_oauth_create_new_client') }}
+                                        {{ __('finsphere.profile_oauth_create_new_client') }}
                                     </a>
                                 </div>
                             </div>
@@ -114,15 +114,15 @@
                                 <div class="modal-dialog">
                                     <div class="modal-content">
                                         <div class="modal-header">
-                                            <h5 class="modal-title">{{ __('firefly.profile_oauth_create_client') }}</h5>
-                                            <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="{{ __('firefly.close') }}"></button>
+                                            <h5 class="modal-title">{{ __('finsphere.profile_oauth_create_client') }}</h5>
+                                            <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="{{ __('finsphere.close') }}"></button>
                                         </div>
                                         <div class="modal-body">
                                             <!-- Form Errors -->
                                             <template x-if="createForm.errors.length > 0">
                                                 <div class="alert alert-danger">
                                                     <p class="mb-0">
-                                                        <strong>{{ __('firefly.profile_whoops') }}</strong> {{__('firefly.profile_something_wrong')}}
+                                                        <strong>{{ __('finsphere.profile_whoops') }}</strong> {{__('finsphere.profile_something_wrong')}}
                                                     </p>
                                                     <br>
                                                     <ul>
@@ -138,7 +138,7 @@
                                                 <!-- Name -->
                                                 <div class="form-group row">
                                                     <label
-                                                        class="col-md-3 col-form-label">{{ __('firefly.name') }}</label>
+                                                        class="col-md-3 col-form-label">{{ __('finsphere.name') }}</label>
 
                                                     <div class="col-md-9">
                                                         <input id="create-client-name" x-model="createForm.name"
@@ -147,13 +147,13 @@
                                                                type="text" @keyup.enter="store">
 
                                                         <span
-                                                            class="form-text text-muted">{{ __('firefly.profile_oauth_name_help') }}</span>
+                                                            class="form-text text-muted">{{ __('finsphere.profile_oauth_name_help') }}</span>
                                                     </div>
                                                 </div>
 
                                                 <!-- Redirect URIs -->
                                                 <div class="form-group row">
-                                                    <label class="col-md-3 col-form-label">{{__('firefly.profile_oauth_redirect_url')}}</label>
+                                                    <label class="col-md-3 col-form-label">{{__('finsphere.profile_oauth_redirect_url')}}</label>
 
                                                     <div class="col-md-9">
                                                         <input x-model="createForm.redirect_uris" class="form-control"
@@ -162,13 +162,13 @@
                                                                type="text" @keyup.enter="store">
 
                                                         <span
-                                                            class="form-text text-muted">{{ __('firefly.profile_oauth_redirect_url_help') }}</span>
+                                                            class="form-text text-muted">{{ __('finsphere.profile_oauth_redirect_url_help') }}</span>
                                                     </div>
                                                 </div>
 
                                                 <!-- Confidential -->
                                                 <div class="form-group row">
-                                                    <label class="col-md-3 col-form-label">{{ __('firefly.profile_oauth_confidential') }}</label>
+                                                    <label class="col-md-3 col-form-label">{{ __('finsphere.profile_oauth_confidential') }}</label>
                                                     <div class="col-md-9">
                                                         <div class="checkbox">
                                                             <label>
@@ -176,7 +176,7 @@
                                                             </label>
                                                         </div>
 
-                                                        <span class="form-text text-muted">{{ __('firefly.profile_oauth_confidential_help') }}</span>
+                                                        <span class="form-text text-muted">{{ __('finsphere.profile_oauth_confidential_help') }}</span>
                                                     </div>
                                                 </div>
                                             </form>
@@ -184,8 +184,8 @@
 
                                         </div>
                                         <div class="modal-footer">
-                                            <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">{{ __('firefly.close') }}</button>
-                                            <button type="button" class="btn btn-primary" @click="store">{{ __('firefly.profile_create') }}</button>
+                                            <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">{{ __('finsphere.close') }}</button>
+                                            <button type="button" class="btn btn-primary" @click="store">{{ __('finsphere.profile_create') }}</button>
                                         </div>
                                     </div>
                                 </div>
@@ -197,17 +197,17 @@
                                     <div class="modal-content">
                                         <div class="modal-header">
                                             <h5 class="modal-title">
-                                                {{ __('firefly.profile_oauth_edit_client') }}
+                                                {{ __('finsphere.profile_oauth_edit_client') }}
                                             </h5>
-                                            <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="{{ __('firefly.close') }}"></button>
+                                            <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="{{ __('finsphere.close') }}"></button>
                                         </div>
 
                                         <div class="modal-body">
                                             <!-- Form Errors -->
                                             <template x-if="editForm.errors.length > 0">
                                                 <div class="alert alert-danger">
-                                                    <p class="mb-0"><strong>{{ __('firefly.profile_whoops') }}</strong> {{
-                                    __('firefly.profile_something_wrong')
+                                                    <p class="mb-0"><strong>{{ __('finsphere.profile_whoops') }}</strong> {{
+                                    __('finsphere.profile_something_wrong')
                                 }}</p>
                                                     <br>
                                                     <ul>
@@ -225,7 +225,7 @@
                                                 <!-- Name -->
                                                 <div class="form-group row">
                                                     <label
-                                                        class="col-md-3 col-form-label">{{ __('firefly.name') }}</label>
+                                                        class="col-md-3 col-form-label">{{ __('finsphere.name') }}</label>
 
                                                     <div class="col-md-9">
                                                         <input id="edit-client-name" x-model="editForm.name"
@@ -234,7 +234,7 @@
                                                                type="text" @keyup.enter="update">
 
                                                         <span class="form-text text-muted">
-                                {{ __('firefly.profile_oauth_name_help') }}
+                                {{ __('finsphere.profile_oauth_name_help') }}
                                   </span>
                                                     </div>
                                                 </div>
@@ -242,7 +242,7 @@
                                                 <!-- Redirect URL -->
                                                 <div class="form-group row">
                                                     <label class="col-md-3 col-form-label">{{
-                                        __('firefly.profile_oauth_redirect_url')
+                                        __('finsphere.profile_oauth_redirect_url')
                                     }}</label>
 
                                                     <div class="col-md-9">
@@ -252,7 +252,7 @@
                                                                type="text" @keyup.enter="update">
 
                                                         <span class="form-text text-muted">
-                                        {{ __('firefly.profile_oauth_redirect_url_help') }}
+                                        {{ __('finsphere.profile_oauth_redirect_url_help') }}
                                     </span>
                                                     </div>
                                                 </div>
@@ -262,12 +262,12 @@
                                         <!-- Modal Actions -->
                                         <div class="modal-footer">
                                             <button class="btn btn-secondary" data-bs-dismiss="modal" type="button">{{
-                                __('firefly.close')
+                                __('finsphere.close')
                             }}
                                             </button>
 
                                             <button class="btn btn-primary" type="button" @click="update">
-                                                {{ __('firefly.profile_save_changes') }}
+                                                {{ __('finsphere.profile_save_changes') }}
                                             </button>
                                         </div>
                                     </div>
@@ -280,14 +280,14 @@
                                     <div class="modal-content">
                                         <div class="modal-header">
                                             <h5 class="modal-title">
-                                                {{ __('firefly.profile_oauth_client_secret_title') }}
+                                                {{ __('finsphere.profile_oauth_client_secret_title') }}
                                             </h5>
-                                            <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="{{ __('firefly.close') }}"></button>
+                                            <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="{{ __('finsphere.close') }}"></button>
                                         </div>
 
                                         <div class="modal-body">
                                             <p>
-                                                {{ __('firefly.profile_oauth_client_secret_expl') }}
+                                                {{ __('finsphere.profile_oauth_client_secret_expl') }}
                                             </p>
                                             <input id="secret_box" x-model="clientSecret" class="form-control" type="text" spellcheck="false">
                                         </div>
@@ -295,7 +295,7 @@
                                         <!-- Modal Actions -->
                                         <div class="modal-footer">
                                             <button class="btn btn-secondary" data-bs-dismiss="modal"
-                                                    type="button">{{__('firefly.close')                           }}
+                                                    type="button">{{__('finsphere.close')                           }}
                                             </button>
                                         </div>
                                     </div>
@@ -311,23 +311,23 @@
                             <div class="card-header">
                                 <div class="row">
                                     <div class="col">
-                                        <h3 class="card-title">{{ __('firefly.profile_personal_access_tokens') }}</h3>
+                                        <h3 class="card-title">{{ __('finsphere.profile_personal_access_tokens') }}</h3>
                                     </div>
                                     <div class="col text-end">
                                         <a class="btn btn-secondary" tabindex="-1" @click="showCreateTokenForm">
-                                            {{ __('firefly.profile_create_new_token') }}
+                                            {{ __('finsphere.profile_create_new_token') }}
                                         </a>
                                     </div>
                                 </div>
                             </div>
                             <div class="card-body">
                                 <p>
-                                    {{ __('firefly.explain_pats') }}
+                                    {{ __('finsphere.explain_pats') }}
                                 </p>
 
                                 <template x-if="tokens.length === 0">
                                     <p class="mb-0">
-                                        {{ __('firefly.profile_no_personal_access_token') }}
+                                        {{ __('finsphere.profile_no_personal_access_token') }}
                                     </p>
                                 </template>
 
@@ -336,8 +336,8 @@
                                     <table class="table table-responsive table-sm table-borderless mb-0">
                                         <thead>
                                         <tr>
-                                            <th scope="col">{{ __('firefly.name') }}</th>
-                                            <th scope="col">{{ __('firefly.expires_at') }}</th>
+                                            <th scope="col">{{ __('finsphere.name') }}</th>
+                                            <th scope="col">{{ __('finsphere.expires_at') }}</th>
                                             <th scope="col"></th>
                                         </tr>
                                         </thead>
@@ -357,7 +357,7 @@
                                                 <!-- Delete Button -->
                                                 <td style="vertical-align: middle;">
                                                     <a class="btn btn-outline-danger action-link" @click="revoke(token)">
-                                                        {{ __('firefly.delete') }}
+                                                        {{ __('finsphere.delete') }}
                                                     </a>
                                                 </td>
                                             </tr>
@@ -368,7 +368,7 @@
                             </div>
                             <div class="card-footer text-end">
                                 <a class="btn btn-secondary" tabindex="-1" @click="showCreateTokenForm">
-                                    {{ __('firefly.profile_create_new_token') }}
+                                    {{ __('finsphere.profile_create_new_token') }}
                                 </a>
                             </div>
                         </div>
@@ -380,17 +380,17 @@
                             <div class="modal-content">
                                 <div class="modal-header">
                                     <h5 class="modal-title">
-                                        {{ __('firefly.profile_create_token') }}
+                                        {{ __('finsphere.profile_create_token') }}
                                     </h5>
-                                    <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="{{ __('firefly.close') }}"></button>
+                                    <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="{{ __('finsphere.close') }}"></button>
                                 </div>
 
                                 <div class="modal-body">
                                     <!-- Form Errors -->
                                     <template x-if="form.errors.length > 0">
                                         <div class="alert alert-danger">
-                                            <p class="mb-0"><strong>{{ __('firefly.profile_whoops') }}</strong>
-                                                {{ __('firefly.profile_something_wrong') }}</p>
+                                            <p class="mb-0"><strong>{{ __('finsphere.profile_whoops') }}</strong>
+                                                {{ __('finsphere.profile_something_wrong') }}</p>
                                             <br>
                                             <ul>
                                                 <template x-for="error in form.errors">
@@ -406,7 +406,7 @@
                                     <form role="form" @submit.prevent="storePat">
                                         <!-- Name -->
                                         <div class="form-group row">
-                                            <label class="col-md-4 col-form-label">{{ __('firefly.name') }}</label>
+                                            <label class="col-md-4 col-form-label">{{ __('finsphere.name') }}</label>
 
                                             <div class="col-md-6">
                                                 <input id="create-token-name" x-model="form.name" class="form-control"
@@ -418,7 +418,7 @@
                                         <template x-if="scopes.length > 0">
                                             <div class="form-group row">
                                                 <label
-                                                    class="col-md-4 col-form-label">{{ __('firefly.profile_scopes') }}</label>
+                                                    class="col-md-4 col-form-label">{{ __('finsphere.profile_scopes') }}</label>
 
                                                 <div class="col-md-6">
                                                     <template x-for="scope in scopes">
@@ -442,7 +442,7 @@
                                 <!-- Modal Actions -->
                                 <div class="modal-footer">
                                     <button class="btn btn-secondary" data-bs-dismiss="modal"
-                                            type="button">{{__('firefly.close')}}
+                                            type="button">{{__('finsphere.close')}}
                                     </button>
                                     <button class="btn btn-primary" type="button" @click="storePat">
                                         Create
@@ -458,14 +458,14 @@
                             <div class="modal-content">
                                 <div class="modal-header">
                                     <h5 class="modal-title">
-                                        {{ __('firefly.profile_personal_access_token') }}
+                                        {{ __('finsphere.profile_personal_access_token') }}
                                     </h5>
-                                    <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="{{ __('firefly.close') }}"></button>
+                                    <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="{{ __('finsphere.close') }}"></button>
                                 </div>
 
                                 <div class="modal-body">
                                     <p>
-                                        {{ __('firefly.profile_personal_access_token_explanation') }}
+                                        {{ __('finsphere.profile_personal_access_token_explanation') }}
                                     </p>
                                     <textarea class="form-control" id="token_box" readonly rows="20"
                                               style="width:100%;" x-text="accessToken"></textarea>
@@ -474,7 +474,7 @@
                                 <!-- Modal Actions -->
                                 <div class="modal-footer">
                                     <button class="btn btn-secondary" data-bs-dismiss="modal" type="button">{{
-                                __('firefly.close')
+                                __('finsphere.close')
                             }}
                                     </button>
                                 </div>

@@ -73,7 +73,7 @@ let edit = function () {
                 queryParam: "query",
                 allowNew: true,
                 //serverDataKey: 'data',
-                notFoundMessage: i18next.t("firefly.nothing_found"),
+                notFoundMessage: i18next.t("finsphere.nothing_found"),
                 noCache: true,
                 fetchOptions: {
                     headers: {
@@ -102,7 +102,7 @@ function loadPage(comps) {
 }
 
 // wait for load until bootstrapped event is received.
-document.addEventListener("firefly-iii-bootstrapped", () => {
+document.addEventListener("finsphere-bootstrapped", () => {
     // console.log('Loaded through event listener.');
     loadPage(comps);
 });

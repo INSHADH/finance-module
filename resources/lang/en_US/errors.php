@@ -1,7 +1,7 @@
 <?php
 
 /**
- * firefly.php
+ * finsphere.php
  * Copyright (c) 2019 james@firefly-iii.org
  *
  * This file is part of Firefly III (https://github.com/firefly-iii).

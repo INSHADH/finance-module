@@ -424,7 +424,7 @@ class BudgetRepository implements BudgetRepositoryInterface, UserGroupInterface
         // exclude specific liabilities
         $repository = app(AccountRepositoryInterface::class);
         $repository->setUser($this->user);
-        $subset     = $repository->getAccountsByType(config('firefly.valid_liabilities'));
+        $subset     = $repository->getAccountsByType(config('finsphere.valid_liabilities'));
         $selection  = new Collection();
 
         /** @var Account $account */
@@ -487,7 +487,7 @@ class BudgetRepository implements BudgetRepositoryInterface, UserGroupInterface
         // exclude specific liabilities
         $repository = app(AccountRepositoryInterface::class);
         $repository->setUser($this->user);
-        $subset     = $repository->getAccountsByType(config('firefly.valid_liabilities'));
+        $subset     = $repository->getAccountsByType(config('finsphere.valid_liabilities'));
         $selection  = new Collection();
 
         /** @var Account $account */

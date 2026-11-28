@@ -59,25 +59,25 @@ final class UserController extends Controller
         parent::__construct();
 
         $this->middleware(function ($request, $next) {
-            app('view')->share('title', (string) trans('firefly.system_settings'));
+            app('view')->share('title', (string) trans('finsphere.system_settings'));
             app('view')->share('mainTitleIcon', 'bi-cpu');
             $this->repository = app(UserRepositoryInterface::class);
 
             return $next($request);
         });
         $this->middleware(IsDemoUser::class)->except(['index', 'show']);
-        $this->externalIdentity = 'web' !== config('firefly.authentication_guard');
+        $this->externalIdentity = 'web' !== config('finsphere.authentication_guard');
     }
 
     public function delete(User $user): Factory|\Illuminate\Contracts\View\View|Redirector|RedirectResponse
     {
         if ($this->externalIdentity) {
-            request()->session()->flash('error', trans('firefly.external_user_mgt_disabled'));
+            request()->session()->flash('error', trans('finsphere.external_user_mgt_disabled'));
 
             return redirect(route('settings.users'));
         }
 
-        $subTitle = (string) trans('firefly.delete_user', ['email' => $user->email]);
+        $subTitle = (string) trans('finsphere.delete_user', ['email' => $user->email]);
 
         return view('settings.users.delete', ['user' => $user, 'subTitle' => $subTitle]);
     }
@@ -87,12 +87,12 @@ final class UserController extends Controller
         Log::debug('Will now delete invitation');
         if (true === $invitedUser->redeemed) {
             Log::debug('Is already redeemed.');
-            session()->flash('error', trans('firefly.invite_is_already_redeemed', ['address' => $invitedUser->email]));
+            session()->flash('error', trans('finsphere.invite_is_already_redeemed', ['address' => $invitedUser->email]));
 
             return response()->json(['success' => false]);
         }
         Log::debug('Delete!');
-        session()->flash('success', trans('firefly.invite_is_deleted', ['address' => $invitedUser->email]));
+        session()->flash('success', trans('finsphere.invite_is_deleted', ['address' => $invitedUser->email]));
         $this->repository->deleteInvite($invitedUser);
 
         return response()->json(['success' => true]);
@@ -104,12 +104,12 @@ final class UserController extends Controller
     public function destroy(User $user): RedirectResponse
     {
         if ($this->externalIdentity) {
-            request()->session()->flash('error', trans('firefly.external_user_mgt_disabled'));
+            request()->session()->flash('error', trans('finsphere.external_user_mgt_disabled'));
 
             return redirect(route('settings.users'));
         }
         $this->repository->destroy($user);
-        session()->flash('success', (string) trans('firefly.user_deleted'));
+        session()->flash('success', (string) trans('finsphere.user_deleted'));
 
         return redirect(route('settings.users'));
     }
@@ -131,15 +131,15 @@ final class UserController extends Controller
         }
         session()->forget('users.edit.fromUpdate');
 
-        $subTitle       = (string) trans('firefly.edit_user', ['email' => $user->email]);
+        $subTitle       = (string) trans('finsphere.edit_user', ['email' => $user->email]);
         $subTitleIcon   = 'bi-person';
         $currentUser    = auth()->user();
         $isAdmin        = $this->repository->hasRole($user, 'owner');
         $codes          = [
-            ''              => (string) trans('firefly.no_block_code'),
-            'bounced'       => (string) trans('firefly.block_code_bounced'),
-            'expired'       => (string) trans('firefly.block_code_expired'),
-            'email_changed' => (string) trans('firefly.block_code_email_changed'),
+            ''              => (string) trans('finsphere.no_block_code'),
+            'bounced'       => (string) trans('finsphere.block_code_bounced'),
+            'expired'       => (string) trans('finsphere.block_code_expired'),
+            'email_changed' => (string) trans('finsphere.block_code_email_changed'),
         ];
 
         return view('settings.users.edit', [
@@ -164,10 +164,10 @@ final class UserController extends Controller
      */
     public function index(): Factory|\Illuminate\Contracts\View\View
     {
-        $subTitle       = (string) trans('firefly.user_administration');
+        $subTitle       = (string) trans('finsphere.user_administration');
         $subTitleIcon   = 'bi-people';
         $users          = $this->repository->all();
-        $singleUserMode = (bool) AppConfiguration::get('single_user_mode', config('firefly.configuration.single_user_mode'))->data;
+        $singleUserMode = (bool) AppConfiguration::get('single_user_mode', config('finsphere.configuration.single_user_mode'))->data;
         $allowInvites   = false;
         if (!$this->externalIdentity && $singleUserMode) {
             // also registration enabled.
@@ -195,7 +195,7 @@ final class UserController extends Controller
     {
         $address = (string) $request->input('invited_user');
         $invitee = $this->repository->inviteUser(auth()->user(), $address);
-        session()->flash('info', trans('firefly.user_is_invited', ['address' => $address]));
+        session()->flash('info', trans('finsphere.user_is_invited', ['address' => $address]));
 
         // event!
         event(new NewInvitationCreated($invitee));
@@ -210,9 +210,9 @@ final class UserController extends Controller
      */
     public function show(User $user): Factory|\Illuminate\Contracts\View\View
     {
-        $title         = (string) trans('firefly.system_settings');
+        $title         = (string) trans('finsphere.system_settings');
         $mainTitleIcon = 'bi-cpu';
-        $subTitle      = (string) trans('firefly.single_user_administration', ['email' => $user->email]);
+        $subTitle      = (string) trans('finsphere.single_user_administration', ['email' => $user->email]);
         $subTitleIcon  = 'bi-person';
         $information   = $this->repository->getUserData($user);
 
@@ -244,7 +244,7 @@ final class UserController extends Controller
         }
         if (true === $data['is_owner']) {
             $this->repository->attachRole($user, 'owner');
-            session()->flash('info', trans('firefly.give_admin_careful'));
+            session()->flash('info', trans('finsphere.give_admin_careful'));
         }
         if (false === $data['is_owner'] && $user->id !== auth()->user()->id) {
             $this->repository->removeRole($user, 'owner');
@@ -253,7 +253,7 @@ final class UserController extends Controller
         $this->repository->changeStatus($user, $data['blocked'], $data['blocked_code']);
         $this->repository->updateEmail($user, $data['email']);
 
-        session()->flash('success', (string) trans('firefly.updated_user', ['email' => $user->email]));
+        session()->flash('success', (string) trans('finsphere.updated_user', ['email' => $user->email]));
         Preferences::mark();
         $redirect = redirect($this->getPreviousUrl('users.edit.url'));
         if (1 === (int) $request->input('return_to_edit')) {

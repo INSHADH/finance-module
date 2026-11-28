@@ -44,7 +44,7 @@ class VerifiesDatabaseConnection extends Command
      *
      * @var string
      */
-    protected $signature   = 'firefly-iii:verify-database-connection';
+    protected $signature   = 'finsphere:verify-database-connection';
 
     /**
      * Execute the console command.

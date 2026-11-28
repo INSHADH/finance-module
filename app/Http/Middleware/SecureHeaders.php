@@ -69,7 +69,7 @@ class SecureHeaders
         ];
 
         //        // overrule in development mode
-        //        if (true === config('firefly.is_local_dev')) {
+        //        if (true === config('finsphere.is_local_dev')) {
         //            $ip  = '192.168.96.165';
         //            $csp = [
         //                "default-src 'none'",
@@ -88,8 +88,8 @@ class SecureHeaders
 
         $route              = $request->route();
         $customUrl          = '';
-        $authGuard          = (string) config('firefly.authentication_guard');
-        $logoutUrl          = (string) config('firefly.custom_logout_url');
+        $authGuard          = (string) config('finsphere.authentication_guard');
+        $logoutUrl          = (string) config('finsphere.custom_logout_url');
         if ('remote_user_guard' === $authGuard && '' !== $logoutUrl) {
             $customUrl = $logoutUrl;
         }
@@ -98,8 +98,8 @@ class SecureHeaders
             $csp[] = sprintf("form-action 'self' %s", $customUrl);
         }
 
-        $disableFrameHeader = config('firefly.disable_frame_header');
-        $disableCSP         = config('firefly.disable_csp_header');
+        $disableFrameHeader = config('finsphere.disable_frame_header');
+        $disableCSP         = config('finsphere.disable_csp_header');
         if (false === $disableFrameHeader) {
             if (method_exists($response, 'header')) {
                 $response->header('X-Frame-Options', 'deny');
@@ -146,8 +146,8 @@ class SecureHeaders
      */
     private function getTrackingScriptSource(): string
     {
-        if ('' !== (string) config('firefly.tracker_site_id') && '' !== (string) config('firefly.tracker_url')) {
-            return (string) config('firefly.tracker_url');
+        if ('' !== (string) config('finsphere.tracker_site_id') && '' !== (string) config('finsphere.tracker_url')) {
+            return (string) config('finsphere.tracker_url');
         }
 
         return '';

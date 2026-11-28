@@ -58,8 +58,8 @@ class AccountForm
         $repository               = $this->getAccountRepository();
         $grouped                  = $this->getAccountsGrouped($types, $repository);
         $cash                     = $repository->getCashAccount();
-        $key                      = (string) trans('firefly.cash_account_type');
-        $grouped[$key][$cash->id] = sprintf('(%s)', (string) trans('firefly.cash'));
+        $key                      = (string) trans('finsphere.cash_account_type');
+        $grouped[$key][$cash->id] = sprintf('(%s)', (string) trans('finsphere.cash'));
 
         return $this->select($name, $grouped, $value, $options);
     }
@@ -80,8 +80,8 @@ class AccountForm
         $grouped                  = $this->getAccountsGrouped($types, $repository);
 
         $cash                     = $repository->getCashAccount();
-        $key                      = (string) trans('firefly.cash_account_type');
-        $grouped[$key][$cash->id] = sprintf('(%s)', (string) trans('firefly.cash'));
+        $key                      = (string) trans('finsphere.cash_account_type');
+        $grouped[$key][$cash->id] = sprintf('(%s)', (string) trans('finsphere.cash'));
 
         return $this->select($name, $grouped, $value, $options);
     }
@@ -205,7 +205,7 @@ class AccountForm
                     $role = 'revenue_account';
                 }
             }
-            $key                         = (string) trans(sprintf('firefly.opt_group_%s', $role));
+            $key                         = (string) trans(sprintf('finsphere.opt_group_%s', $role));
             $grouped[$key][$account->id] = $account->name;
         }
 

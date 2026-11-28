@@ -52,7 +52,7 @@ class OAuthKeys
     {
         Log::debug('Will now run generateKeys()');
         Artisan::registerCommand(new KeysCommand());
-        Artisan::call('firefly-iii:laravel-passport-keys');
+        Artisan::call('finsphere:laravel-passport-keys');
         Log::debug('Done with generateKeys()');
     }
 

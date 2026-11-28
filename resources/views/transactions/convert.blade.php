@@ -12,44 +12,44 @@
             <div class="col-lg-8 offset-lg-2 col-md-12 col-sm-12">
                 <div class="card mb-2">
                     <div class="card-header">
-                        <h3 class="card-title">{{ __('firefly.convert_options_'. $sourceType->type . $destinationType->type) }}</h3>
+                        <h3 class="card-title">{{ __('finsphere.convert_options_'. $sourceType->type . $destinationType->type) }}</h3>
                     </div>
                     <div class="card-body">
                         <p>
                             {{-- ONE: WITHDRAWAL TO DEPOSIT --}}
                             @if($sourceType->type == 'Withdrawal' and $destinationType->type == 'Deposit')
-                                {{ trans_choice('firefly.convert_expl_w_d', count($groupArray['transactions'])) }}
-                                {{ trans_choice('firefly.convert_select_sources', count($groupArray['transactions'])) }}
+                                {{ trans_choice('finsphere.convert_expl_w_d', count($groupArray['transactions'])) }}
+                                {{ trans_choice('finsphere.convert_select_sources', count($groupArray['transactions'])) }}
                             @endif
 
                             {{-- TWO: WITHDRAWAL TO TRANSFER --}}
                             @if($sourceType->type == 'Withdrawal' and $destinationType->type == 'Transfer')
-                                {{ trans_choice('firefly.convert_expl_w_t', count($groupArray['transactions'])) }}
-                                {{ trans_choice('firefly.convert_select_destinations', count($groupArray['transactions'])) }}
+                                {{ trans_choice('finsphere.convert_expl_w_t', count($groupArray['transactions'])) }}
+                                {{ trans_choice('finsphere.convert_select_destinations', count($groupArray['transactions'])) }}
                             @endif
 
                             {{-- THREE: DEPOSIT TO WITHDRAWAL --}}
                             @if($sourceType->type == 'Deposit' and $destinationType->type == 'Withdrawal')
-                                {{ trans_choice('firefly.convert_expl_d_w', count($groupArray['transactions'])) }}
-                                {{ trans_choice('firefly.convert_select_destinations', count($groupArray['transactions'])) }}
+                                {{ trans_choice('finsphere.convert_expl_d_w', count($groupArray['transactions'])) }}
+                                {{ trans_choice('finsphere.convert_select_destinations', count($groupArray['transactions'])) }}
                             @endif
 
                             {{-- FOUR: DEPOSIT TO TRANSFER --}}
                             @if($sourceType->type == 'Deposit' and $destinationType->type == 'Transfer')
-                                {{ trans_choice('firefly.convert_expl_d_t', count($groupArray['transactions'])) }}
-                                {{ trans_choice('firefly.convert_select_sources', count($groupArray['transactions'])) }}
+                                {{ trans_choice('finsphere.convert_expl_d_t', count($groupArray['transactions'])) }}
+                                {{ trans_choice('finsphere.convert_select_sources', count($groupArray['transactions'])) }}
                             @endif
 
                             {{-- FIVE: TRANSFER TO WITHDRAWAL --}}
                             @if($sourceType->type == 'Transfer' and $destinationType->type == 'Withdrawal')
-                                {{ trans_choice('firefly.convert_expl_t_w', count($groupArray['transactions'])) }}
-                                {{ trans_choice('firefly.convert_select_destinations', count($groupArray['transactions'])) }}
+                                {{ trans_choice('finsphere.convert_expl_t_w', count($groupArray['transactions'])) }}
+                                {{ trans_choice('finsphere.convert_select_destinations', count($groupArray['transactions'])) }}
                             @endif
 
                             {{-- SIX: TRANSFER TO DEPOSIT --}}
                             @if($sourceType->type == 'Transfer' and $destinationType->type == 'Deposit')
-                                {{ trans_choice('firefly.convert_expl_t_d', count($groupArray['transactions'])) }}
-                                {{ trans_choice('firefly.convert_select_sources', count($groupArray['transactions'])) }}
+                                {{ trans_choice('finsphere.convert_expl_t_d', count($groupArray['transactions'])) }}
+                                {{ trans_choice('finsphere.convert_select_sources', count($groupArray['transactions'])) }}
                             @endif
                         </p>
 
@@ -279,7 +279,7 @@
                         </table>
                     </div>
                     <div class="card-footer text-end">
-                        <a href="{{ route('transactions.show', $group->id) }}" class="btn btn-danger">{{ __('firefly.cancel') }}</a>
+                        <a href="{{ route('transactions.show', $group->id) }}" class="btn btn-danger">{{ __('finsphere.cancel') }}</a>
                         <button type="submit" id="transaction-btn" class="btn btn-success ">
                             {{ trans('form.convert_'.$sourceType->type) }}
                         </button>

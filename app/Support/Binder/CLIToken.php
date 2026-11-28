@@ -63,7 +63,7 @@ class CLIToken implements BinderInterface
         $users      = $repository->all();
 
         // check for static token
-        if (hash_equals($value, (string) config('firefly.static_cron_token')) && 32 === strlen(config('firefly.static_cron_token'))) {
+        if (hash_equals($value, (string) config('finsphere.static_cron_token')) && 32 === strlen(config('finsphere.static_cron_token'))) {
             return $value;
         }
 

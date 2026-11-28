@@ -1,11 +1,11 @@
 <template x-if="true === formBehaviour.customFields.location">
     <div class="row mb-2">
         <label :for="'map_' + index" class="col-sm-1 col-form-label d-none d-sm-block">
-            <em title="{{ __('firefly.location') }}" class="bi bi-globe-europe-africa"></em>
+            <em title="{{ __('finsphere.location') }}" class="bi bi-globe-europe-africa"></em>
         </label>
         <template x-if="false && index > 0">
             <div class="col-sm-10">
-                <label class="custom-control-label small">{{ __('firefly.location_first_split') }}</label>
+                <label class="custom-control-label small">{{ __('finsphere.location_first_split') }}</label>
             </div>
         </template>
         <template x-if="true || 0 === index">
@@ -31,10 +31,10 @@
                 </template>
                 <span class="muted small">
                     <template x-if="!transaction.hasLocation">
-                        <span>{{ __('firefly.click_tap_location') }}</span>
+                        <span>{{ __('finsphere.click_tap_location') }}</span>
                     </template>
                     <template x-if="transaction.hasLocation">
-                        <a :data-index="index" href="#" @click.prevent="clearLocation">{{ __('firefly.clear_location') }}</a>
+                        <a :data-index="index" href="#" @click.prevent="clearLocation">{{ __('finsphere.clear_location') }}</a>
                     </template>
                 </span>
                 </div>

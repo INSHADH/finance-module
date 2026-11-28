@@ -5,11 +5,11 @@
             <div class="col-lg-8 offset-lg-2 col-md-12 col-sm-12 col-xs-12">
                 <div class="card card-primary card-outline mb-2">
                     <div class="card-header">
-                        <h3 class="box-title">{{ __('firefly.header_exchange_rates_rates') }}</h3>
+                        <h3 class="box-title">{{ __('finsphere.header_exchange_rates_rates') }}</h3>
                     </div>
                     <div class="card-body">
                         <p>
-                            {{ __('firefly.exchange_rates_intro_rates') }}
+                            {{ __('finsphere.exchange_rates_intro_rates') }}
                         </p>
                     </div>
                 </div>
@@ -19,7 +19,7 @@
             <div class="col-lg-8 offset-lg-2 col-md-12 col-sm-12 col-xs-12">
                 <div class="card card-outline mb-2">
                     <div class="card-header">
-                        <h3 class="box-title">{{ __('firefly.header_exchange_rates_table') }}</h3>
+                        <h3 class="box-title">{{ __('finsphere.header_exchange_rates_table') }}</h3>
                     </div>
                     <div class="card-body p-0">
                         <template x-if="totalPages > 1">
@@ -66,7 +66,7 @@
                             <tr>
                                 <td colspan="4" class="text-center">
                                     <div class="spinner-border spinner-border-sm" role="status">
-                                        <span class="visually-hidden">{{ __('firefly.thinking') }}</span>
+                                        <span class="visually-hidden">{{ __('finsphere.thinking') }}</span>
                                     </div>
                                 </td>
                             </tr>
@@ -88,8 +88,8 @@
                                             class="form-control"
                                             name="date[]"
                                             type="date"
-                                            x-bind:placeholder="i18next.t('firefly.date')"
-                                            x-bind:title="i18next.t('firefly.date')"
+                                            x-bind:placeholder="i18next.t('finsphere.date')"
+                                            x-bind:title="i18next.t('finsphere.date')"
                                         >
                                     </td>
                                     <td>
@@ -103,11 +103,11 @@
                                     <td class="text-end">
                                         <div class="dropdown">
                                             <button class="btn btn-sm btn-outline-secondary dropdown-toggle" type="button" data-bs-toggle="dropdown" aria-expanded="false">
-                                                {{ __('firefly.actions') }}
+                                                {{ __('finsphere.actions') }}
                                             </button>
                                             <ul class="dropdown-menu">
-                                                <li><button :disabled="saveButtonDisabled(index)" @click="updateRate(index)" :title="i18next.t('firefly.submit')" class="dropdown-item" href="#"><em class="bi bi-floppy"></em> {{ __('firefly.save') }}</button></li>
-                                                <li><button @click="deleteRate(index)" :title="i18next.t('firefly.delete')" class="dropdown-item text-danger" href="#"><em class="bi bi-trash"></em> {{ __('firefly.delete') }}</button></li>
+                                                <li><button :disabled="saveButtonDisabled(index)" @click="updateRate(index)" :title="i18next.t('finsphere.submit')" class="dropdown-item" href="#"><em class="bi bi-floppy"></em> {{ __('finsphere.save') }}</button></li>
+                                                <li><button @click="deleteRate(index)" :title="i18next.t('finsphere.delete')" class="dropdown-item text-danger" href="#"><em class="bi bi-trash"></em> {{ __('finsphere.delete') }}</button></li>
                                             </ul>
                                         </div>
                                     </td>
@@ -155,7 +155,7 @@
                 <form class="form-horizontal nodisablebutton" @submit="submitRate">
                     <div class="card mb-2">
                         <div class="card-header">
-                            <h3 class="box-title">{{ __('firefly.add_new_rate') }}</h3>
+                            <h3 class="box-title">{{ __('finsphere.add_new_rate') }}</h3>
                         </div>
                         <div class="card-body">
                             <div class="row mb-2" id="name_holder">
@@ -170,13 +170,13 @@
                                 <label for="ffInput_rate" class="col-sm-3 col-form-label" x-text="i18next.t('form.rate')"></label>
                                     <div class="col-sm-9">
                                         <input class="form-control" type="number" name="rate" id="ffInput_rate" :disabled="posting" autocomplete="off" spellcheck="false" x-model="newRate" step="any">
-                                        <p class="form-text" x-text="i18next.t('firefly.help_rate_form', {from: from_code, to: to_code})"></p>
+                                        <p class="form-text" x-text="i18next.t('finsphere.help_rate_form', {from: from_code, to: to_code})"></p>
                                     </div>
                                 </div>
                             </div>
                         </div>
                         <div class="card-footer text-end">
-                            <button type="submit" class="nodisablebutton btn pull-right btn-success" x-text="i18next.t('firefly.save_new_rate')"></button>
+                            <button type="submit" class="nodisablebutton btn pull-right btn-success" x-text="i18next.t('finsphere.save_new_rate')"></button>
                         </div>
                     </div>
 

@@ -52,7 +52,7 @@ final class EditController extends Controller
         parent::__construct();
 
         $this->middleware(function ($request, $next) {
-            app('view')->share('title', (string) trans('firefly.piggyBanks'));
+            app('view')->share('title', (string) trans('finsphere.piggyBanks'));
             app('view')->share('mainTitleIcon', 'bi-piggy-bank');
 
             $this->attachments = app(AttachmentHelperInterface::class);
@@ -69,7 +69,7 @@ final class EditController extends Controller
      */
     public function edit(PiggyBank $piggyBank): Factory|\Illuminate\Contracts\View\View
     {
-        $subTitle     = (string) trans('firefly.update_piggy_title', ['name' => $piggyBank->name]);
+        $subTitle     = (string) trans('finsphere.update_piggy_title', ['name' => $piggyBank->name]);
         $subTitleIcon = 'bi-pencil';
         $note         = $piggyBank->notes()->first();
         // Flash some data to fill the form.
@@ -111,7 +111,7 @@ final class EditController extends Controller
     public function resetHistory(PiggyBank $piggyBank): RedirectResponse
     {
         $this->piggyRepos->resetHistory($piggyBank);
-        session()->flash('success', (string) trans('firefly.piggy_history_reset'));
+        session()->flash('success', (string) trans('finsphere.piggy_history_reset'));
 
         return redirect(route('piggy-banks.show', [$piggyBank->id]));
     }
@@ -124,7 +124,7 @@ final class EditController extends Controller
         $data      = $request->getPiggyBankData();
         $piggyBank = $this->piggyRepos->update($piggyBank, $data);
 
-        session()->flash('success', (string) trans('firefly.updated_piggy_bank', ['name' => $piggyBank->name]));
+        session()->flash('success', (string) trans('finsphere.updated_piggy_bank', ['name' => $piggyBank->name]));
         Preferences::mark();
 
         // store new attachment(s):
@@ -135,7 +135,7 @@ final class EditController extends Controller
         }
         if (null !== $files && auth()->user()->hasRole('demo')) {
             Log::channel('audit')->warning(sprintf('The demo user is trying to upload attachments in %s.', __METHOD__));
-            session()->flash('info', (string) trans('firefly.no_att_demo_user'));
+            session()->flash('info', (string) trans('finsphere.no_att_demo_user'));
         }
 
         if (count($this->attachments->getMessages()->get('attachments')) > 0) {

@@ -42,7 +42,7 @@ class IsValidBulkClause implements ValidationRule
     public function __construct(string $type)
     {
         $this->rules = config(sprintf('bulk.%s', $type));
-        $this->error = (string) trans('firefly.belongs_user');
+        $this->error = (string) trans('finsphere.belongs_user');
     }
 
     public function message(): string

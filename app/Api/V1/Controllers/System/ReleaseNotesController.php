@@ -48,9 +48,9 @@ final class ReleaseNotesController extends Controller
             $ogVersion = $version;
         }
         if (null === $version) {
-            $version   = config('firefly.version');
+            $version   = config('finsphere.version');
             $version   = trim(str_replace('/', '-', $version));
-            $ogVersion = config('firefly.version');
+            $ogVersion = config('finsphere.version');
         }
 
         // find it on the disk.

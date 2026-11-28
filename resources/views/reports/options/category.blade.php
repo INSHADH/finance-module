@@ -1,5 +1,5 @@
 <div class="form-group">
-    <label for="inputCategories" class="col-sm-3 control-label">{{ __('firefly.select_category') }}</label>
+    <label for="inputCategories" class="col-sm-3 control-label">{{ __('finsphere.select_category') }}</label>
     <div class="col-sm-9">
         <select id="inputCategories" name="category[]" multiple="multiple" class="form-select">
             @foreach($categories as $category)

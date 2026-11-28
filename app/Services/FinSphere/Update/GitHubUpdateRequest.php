@@ -180,7 +180,7 @@ class GitHubUpdateRequest implements UpdateRequestInterface
     private function getReleases(): array
     {
         $client = new Client();
-        $opts   = ['timeout' => 5.0, 'headers' => ['User-Agent' => 'FinanceModule/'.config('firefly.version')]];
+        $opts   = ['timeout' => 5.0, 'headers' => ['User-Agent' => 'FinanceModule/'.config('finsphere.version')]];
         $return = [];
         $body   = '';
         if ($this->localDebug && file_exists('json.json')) {

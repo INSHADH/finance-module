@@ -21,7 +21,7 @@
         @endif
         @if('liabilities' === $objectType)
         <th class="text-end">
-            {{ trans('firefly.left_in_debt') }}
+            {{ trans('finsphere.left_in_debt') }}
         </th>
         @endif
         <th {{-- hide on SM --}} class="d-md-table-cell d-none">{{ trans('list.active') }}</th>
@@ -54,14 +54,14 @@
         <td {{-- hide on LG and smaller. --}} class="d-lg-table-cell d-none">
             @foreach($account->accountMeta as $entry)
             @if('account_role' === $entry->name)
-                {{ __('firefly.account_role_'.$entry['data']) }}
+                {{ __('finsphere.account_role_'.$entry['data']) }}
             @endif
             @endforeach
         </td>
         @endif
         @if('liabilities' === $objectType)
         <td>{{ $account->accountTypeString }}</td>
-        <td>{{ trans('firefly.liability_direction_' . $account->liability_direction . '_short')  }}</td>
+        <td>{{ trans('finsphere.liability_direction_' . $account->liability_direction . '_short')  }}</td>
         <td>{{ $account->interest }}% ({{ strtolower($account->interestPeriod) }})</td>
         @endif
         <td>{{ $account->iban }} @if('' === $account->iban) {{ account_get_meta_field($account, 'account_number') }}@endif</td>
@@ -112,7 +112,7 @@
         </td>
         @else
         <td {{-- hide on LG and smaller. --}} class="d-lg-table-cell d-none">
-            <em>{{ __('firefly.never') }}</em>
+            <em>{{ __('finsphere.never') }}</em>
         </td>
         @endif
         @endif
@@ -138,13 +138,13 @@
         <td class="justify-content-end">
             <div class="dropdown">
                 <button class="btn btn-outline-secondary btn-sm dropdown-toggle" type="button" id="action_menu_{{$account->id}}" data-bs-toggle="dropdown" aria-expanded="false">
-                    {{ __('firefly.actions') }}
+                    {{ __('finsphere.actions') }}
                 </button>
                 <ul class="dropdown-menu" aria-labelledby="action_menu_{{$account->id}}">
-                    <li><a class="dropdown-item" href="{{ route('accounts.edit',$account->id) }}?_from={{ urlencode($FF3_FROM) }}"><span class="bi bi-pencil"></span> {{ __('firefly.edit') }}</a></li>
-                    <li><a class="dropdown-item" href="{{ route('accounts.delete',$account->id) }}?_from={{ urlencode($FF3_FROM) }}"><span class="bi bi-trash"></span> {{ __('firefly.delete') }}</a></li>
+                    <li><a class="dropdown-item" href="{{ route('accounts.edit',$account->id) }}?_from={{ urlencode($FS_FROM) }}"><span class="bi bi-pencil"></span> {{ __('finsphere.edit') }}</a></li>
+                    <li><a class="dropdown-item" href="{{ route('accounts.delete',$account->id) }}?_from={{ urlencode($FS_FROM) }}"><span class="bi bi-trash"></span> {{ __('finsphere.delete') }}</a></li>
                     @if('asset' === $objectType)
-                        <li><a class="dropdown-item" href="{{ route('accounts.reconcile',$account->id) }}"><span class="bi bi-check"></span> {{ __('firefly.reconcile_this_account') }}</a></li>
+                        <li><a class="dropdown-item" href="{{ route('accounts.reconcile',$account->id) }}"><span class="bi bi-check"></span> {{ __('finsphere.reconcile_this_account') }}</a></li>
                     @endif
                 </ul>
             </div>

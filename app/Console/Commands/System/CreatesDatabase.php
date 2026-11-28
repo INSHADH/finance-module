@@ -37,7 +37,7 @@ class CreatesDatabase extends Command
 
     protected $description = 'Tries to create the database if it doesn\'t exist yet.';
 
-    protected $signature   = 'firefly-iii:create-database';
+    protected $signature   = 'finsphere:create-database';
 
     public function handle(): int
     {

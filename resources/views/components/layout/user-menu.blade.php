@@ -6,23 +6,23 @@
         <span class="dropdown-item dropdown-header">{{  Auth::user()->email  }}</span>
         <div class="dropdown-divider"></div>
         <a href="{{ route('profile.index') }}" class="dropdown-item">
-            <em class="bi bi-person me-2"></em> {{ __('firefly.profile') }}
+            <em class="bi bi-person me-2"></em> {{ __('finsphere.profile') }}
         </a>
         <div class="dropdown-divider"></div>
         <a href="{{ route('preferences.index') }}" class="dropdown-item">
-            <em class="bi bi-gear-wide-connected me-2"></em> {{ __('firefly.preferences') }}
+            <em class="bi bi-gear-wide-connected me-2"></em> {{ __('finsphere.preferences') }}
         </a>
         <div class="dropdown-divider"></div>
         <a href="{{ route('profile.oauth.index') }}" class="dropdown-item">
-            <em class="bi bi-shield-lock me-2"></em> {{ __('firefly.oauth_tokens') }}
+            <em class="bi bi-shield-lock me-2"></em> {{ __('finsphere.oauth_tokens') }}
         </a>
         <div class="dropdown-divider"></div>
         <a href="{{ route('administrations.index') }}" class="dropdown-item">
-            <em class="bi bi-journals me-2"></em> {{ __('firefly.administrations_index_menu') }}
+            <em class="bi bi-journals me-2"></em> {{ __('finsphere.administrations_index_menu') }}
         </a>
         <div class="dropdown-divider"></div>
         <a href="{{ route('settings.index') }}" class="dropdown-item">
-            <em class="bi bi-cpu me-2"></em> {{ __('firefly.system_settings') }}
+            <em class="bi bi-cpu me-2"></em> {{ __('finsphere.system_settings') }}
         </a>
     </div>
 </li>

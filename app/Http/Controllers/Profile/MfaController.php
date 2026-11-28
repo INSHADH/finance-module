@@ -69,12 +69,12 @@ final class MfaController extends Controller
         parent::__construct();
 
         $this->middleware(static function ($request, $next) {
-            app('view')->share('title', (string) trans('firefly.profile'));
+            app('view')->share('title', (string) trans('finsphere.profile'));
             app('view')->share('mainTitleIcon', 'bi-person');
 
             return $next($request);
         });
-        $authGuard          = config('firefly.authentication_guard');
+        $authGuard          = config('finsphere.authentication_guard');
         $this->internalAuth = 'web' === $authGuard;
         Log::debug(sprintf('ProfileController::__construct(). Authentication guard is "%s"', $authGuard));
 
@@ -84,13 +84,13 @@ final class MfaController extends Controller
     public function backupCodes(Request $request): Factory|RedirectResponse|View
     {
         if (!$this->internalAuth) {
-            $request->session()->flash('error', trans('firefly.external_user_mgt_disabled'));
+            $request->session()->flash('error', trans('finsphere.external_user_mgt_disabled'));
 
             return redirect(route('profile.index'));
         }
         $enabledMFA = null !== auth()->user()->mfa_secret;
         if (false === $enabledMFA) {
-            request()->session()->flash('info', trans('firefly.mfa_not_enabled'));
+            request()->session()->flash('info', trans('finsphere.mfa_not_enabled'));
 
             return redirect(route('profile.index'));
         }
@@ -101,13 +101,13 @@ final class MfaController extends Controller
     public function backupCodesPost(ExistingTokenFormRequest $request): RedirectResponse|View
     {
         if (!$this->internalAuth) {
-            $request->session()->flash('error', trans('firefly.external_user_mgt_disabled'));
+            $request->session()->flash('error', trans('finsphere.external_user_mgt_disabled'));
 
             return redirect(route('profile.index'));
         }
         $enabledMFA    = null !== auth()->user()->mfa_secret;
         if (false === $enabledMFA) {
-            request()->session()->flash('info', trans('firefly.mfa_not_enabled'));
+            request()->session()->flash('info', trans('finsphere.mfa_not_enabled'));
 
             return redirect(route('profile.index'));
         }
@@ -130,17 +130,17 @@ final class MfaController extends Controller
     public function disableMFA(Request $request): Factory|RedirectResponse|View
     {
         if (!$this->internalAuth) {
-            request()->session()->flash('error', trans('firefly.external_user_mgt_disabled'));
+            request()->session()->flash('error', trans('finsphere.external_user_mgt_disabled'));
 
             return redirect(route('profile.index'));
         }
         $enabledMFA   = null !== auth()->user()->mfa_secret;
         if (false === $enabledMFA) {
-            request()->session()->flash('info', trans('firefly.mfa_already_disabled'));
+            request()->session()->flash('info', trans('finsphere.mfa_already_disabled'));
 
             return redirect(route('profile.index'));
         }
-        $subTitle     = (string) trans('firefly.mfa_index_title');
+        $subTitle     = (string) trans('finsphere.mfa_index_title');
         $subTitleIcon = 'bi-calculator';
 
         return view('profile.mfa.disable-mfa')->with(['subTitle' => $subTitle, 'subTitleIcon' => $subTitleIcon, 'enabledMFA' => $enabledMFA]);
@@ -152,7 +152,7 @@ final class MfaController extends Controller
     public function disableMFAPost(ExistingTokenFormRequest $request): RedirectResponse
     {
         if (!$this->internalAuth) {
-            $request->session()->flash('error', trans('firefly.external_user_mgt_disabled'));
+            $request->session()->flash('error', trans('finsphere.external_user_mgt_disabled'));
 
             return redirect(route('profile.index'));
         }
@@ -168,8 +168,8 @@ final class MfaController extends Controller
         $repository->setMFACode($user, null);
         Preferences::mark();
 
-        session()->flash('success', (string) trans('firefly.pref_two_factor_auth_disabled'));
-        session()->flash('info', (string) trans('firefly.pref_two_factor_auth_remove_it'));
+        session()->flash('success', (string) trans('finsphere.pref_two_factor_auth_disabled'));
+        session()->flash('info', (string) trans('finsphere.pref_two_factor_auth_remove_it'));
 
         // also logout current 2FA tokens.
         $cookieName = config('google2fa.cookie_name', 'finance_module_mfa_token');
@@ -188,7 +188,7 @@ final class MfaController extends Controller
     public function enableMFA(Request $request): RedirectResponse|View
     {
         if (!$this->internalAuth) {
-            $request->session()->flash('error', trans('firefly.external_user_mgt_disabled'));
+            $request->session()->flash('error', trans('finsphere.external_user_mgt_disabled'));
 
             return redirect(route('profile.index'));
         }
@@ -197,10 +197,10 @@ final class MfaController extends Controller
         $user       = auth()->user();
         $enabledMFA = null !== $user->mfa_secret;
 
-        // If FF3 already has a secret, just set the two-factor auth enabled to 1,
+        // If FinSphere already has a secret, just set the two-factor auth enabled to 1,
         // and let the user continue with the existing secret.
         if ($enabledMFA) {
-            session()->flash('info', (string) trans('firefly.2fa_already_enabled'));
+            session()->flash('info', (string) trans('finsphere.2fa_already_enabled'));
 
             return redirect(route('profile.index'));
         }
@@ -223,7 +223,7 @@ final class MfaController extends Controller
     public function enableMFAPost(TokenFormRequest $request): RedirectResponse
     {
         if (!$this->internalAuth) {
-            $request->session()->flash('error', trans('firefly.external_user_mgt_disabled'));
+            $request->session()->flash('error', trans('finsphere.external_user_mgt_disabled'));
 
             return redirect(route('profile.index'));
         }
@@ -251,7 +251,7 @@ final class MfaController extends Controller
 
         Preferences::delete('temp-mfa-secret', true);
 
-        session()->flash('success', (string) trans('firefly.saved_preferences'));
+        session()->flash('success', (string) trans('finsphere.saved_preferences'));
         Preferences::mark();
 
         // also save the code so replay attack is prevented.
@@ -276,12 +276,12 @@ final class MfaController extends Controller
     public function index(): Factory|RedirectResponse|View
     {
         if (!$this->internalAuth) {
-            request()->session()->flash('error', trans('firefly.external_user_mgt_disabled'));
+            request()->session()->flash('error', trans('finsphere.external_user_mgt_disabled'));
 
             return redirect(route('profile.index'));
         }
 
-        $subTitle     = (string) trans('firefly.mfa_index_title');
+        $subTitle     = (string) trans('finsphere.mfa_index_title');
         $subTitleIcon = 'bi-calculator';
         $enabledMFA   = null !== auth()->user()->mfa_secret;
 

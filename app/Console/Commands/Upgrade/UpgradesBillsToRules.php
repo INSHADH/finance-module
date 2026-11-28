@@ -110,8 +110,8 @@ class UpgradesBillsToRules extends Command
             'active'          => true,
             'strict'          => false,
             'stop_processing' => false, // field is no longer used.
-            'title'           => (string) trans('firefly.rule_for_bill_title', ['name' => $bill->name], $languageString),
-            'description'     => (string) trans('firefly.rule_for_bill_description', ['name' => $bill->name], $languageString),
+            'title'           => (string) trans('finsphere.rule_for_bill_title', ['name' => $bill->name], $languageString),
+            'description'     => (string) trans('finsphere.rule_for_bill_description', ['name' => $bill->name], $languageString),
             'trigger'         => 'store-journal',
             'triggers'        => [['type' => 'description_contains', 'value' => $match]],
             'actions'         => [['type' => 'link_to_bill', 'value' => $bill->name]],
@@ -156,13 +156,13 @@ class UpgradesBillsToRules extends Command
         /** @var Preference $lang */
         $lang       = Preferences::getForUser($user, 'language', 'en_US');
         $language   = null !== $lang->data && !is_array($lang->data) ? (string) $lang->data : 'en_US';
-        $groupTitle = (string) trans('firefly.rulegroup_for_bills_title', [], $language);
+        $groupTitle = (string) trans('finsphere.rulegroup_for_bills_title', [], $language);
         $ruleGroup  = $this->ruleGroupRepository->findByTitle($groupTitle);
 
         if (!$ruleGroup instanceof RuleGroup) {
             $ruleGroup = $this->ruleGroupRepository->store([
-                'title'       => (string) trans('firefly.rulegroup_for_bills_title', [], $language),
-                'description' => (string) trans('firefly.rulegroup_for_bills_description', [], $language),
+                'title'       => (string) trans('finsphere.rulegroup_for_bills_title', [], $language),
+                'description' => (string) trans('finsphere.rulegroup_for_bills_description', [], $language),
                 'active'      => true,
             ]);
         }

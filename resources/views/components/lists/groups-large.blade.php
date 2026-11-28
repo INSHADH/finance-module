@@ -26,12 +26,12 @@
             <!-- Single button -->
             <div class="action-menu d-none"> <!-- d-none -->
                 <button class="btn btn-sm btn-outline-secondary dropdown-toggle" type="button" id="top_action_menu" data-bs-toggle="dropdown" aria-expanded="false">
-                    {{ __('firefly.actions') }}<span class="caret"></span>
+                    {{ __('finsphere.actions') }}<span class="caret"></span>
                 </button>
                 <ul class="dropdown-menu" aria-labelledby="top_action_menu">
-                    <li><a href="#" class="dropdown-item mass-edit"><span class="bi bi-pencil"></span> <span class="txt">{{ __('firefly.mass_edit') }}</span></a></li>
-                    <li><a href="#" class="dropdown-item bulk-edit"><span class="bi bi-pencil-square"></span> <span class="txt">{{ __('firefly.bulk_edit') }}</span></a></li>
-                    <li><a href="#" class="dropdown-item mass-delete"><span class="bi bi-trash"></span> <span class="txt">{{ __('firefly.mass_delete') }}</span></a></li>
+                    <li><a href="#" class="dropdown-item mass-edit"><span class="bi bi-pencil"></span> <span class="txt">{{ __('finsphere.mass_edit') }}</span></a></li>
+                    <li><a href="#" class="dropdown-item bulk-edit"><span class="bi bi-pencil-square"></span> <span class="txt">{{ __('finsphere.bulk_edit') }}</span></a></li>
+                    <li><a href="#" class="dropdown-item mass-delete"><span class="bi bi-trash"></span> <span class="txt">{{ __('finsphere.mass_delete') }}</span></a></li>
                 </ul>
             </div>
         </td>
@@ -98,12 +98,12 @@
             @endif
         <td class="top-light-border d-xs-none text-end">
             <div class=""> <!-- d-none ? -->
-                <button class="btn btn-sm btn-outline-secondary dropdown-toggle" type="button" id="group_menu_{{ $group['id'] }}" data-bs-toggle="dropdown" aria-expanded="false">{{ __('firefly.actions') }} <span class="caret"></span></button>
+                <button class="btn btn-sm btn-outline-secondary dropdown-toggle" type="button" id="group_menu_{{ $group['id'] }}" data-bs-toggle="dropdown" aria-expanded="false">{{ __('finsphere.actions') }} <span class="caret"></span></button>
                 <ul class="dropdown-menu" aria-labelledby="group_menu_{{ $group['id'] }}">
-                    <li><a class="dropdown-item" href="{{ route('transactions.edit', [$group['id']]) }}?_from={{ urlencode($FF3_FROM) }}"><span class="bi bi-pencil"></span> {{ __('firefly.edit') }}</a></li>
-                    <li><a class="dropdown-item" href="{{ route('transactions.delete', [$group['id']]) }}?_from={{ urlencode($FF3_FROM) }}"><span class="text-danger bi bi-trash"></span> {{ __('firefly.delete') }}</a></li>
-                    <li><a class="dropdown-item clone-transaction" data-from="{{ $FF3_FROM }}" href="#" data-id="{{ $group['id'] }}"><span class="bi bi-copy"></span> {{ __('firefly.clone') }}</a></li>
-                    <li><a class="dropdown-item clone-transaction-and-edit" data-from="{{ $FF3_FROM }}" href="#" data-id="{{ $group['id'] }}"><span class="bi bi-copy"></span> {{ __('firefly.clone_and_edit') }}</a></li>
+                    <li><a class="dropdown-item" href="{{ route('transactions.edit', [$group['id']]) }}?_from={{ urlencode($FS_FROM) }}"><span class="bi bi-pencil"></span> {{ __('finsphere.edit') }}</a></li>
+                    <li><a class="dropdown-item" href="{{ route('transactions.delete', [$group['id']]) }}?_from={{ urlencode($FS_FROM) }}"><span class="text-danger bi bi-trash"></span> {{ __('finsphere.delete') }}</a></li>
+                    <li><a class="dropdown-item clone-transaction" data-from="{{ $FS_FROM }}" href="#" data-id="{{ $group['id'] }}"><span class="bi bi-copy"></span> {{ __('finsphere.clone') }}</a></li>
+                    <li><a class="dropdown-item clone-transaction-and-edit" data-from="{{ $FS_FROM }}" href="#" data-id="{{ $group['id'] }}"><span class="bi bi-copy"></span> {{ __('finsphere.clone_and_edit') }}</a></li>
                 </ul>
             </div>
         </td>
@@ -165,7 +165,7 @@
         </td>
         <td class="{{ $className }}">
             @if('Cash account' === $transaction['source_account_type'])
-                <span class="text-success">({{ __('firefly.cash') }})</span>
+                <span class="text-success">({{ __('finsphere.cash') }})</span>
             @else
             <a href="{{ route('accounts.show', [$transaction['source_account_id'] ?? 1]) }}"
                title="{{ $transaction['source_account_iban'] ?? $transaction['source_account_name'] }}">{{ $transaction['source_account_name'] }}</a>
@@ -173,7 +173,7 @@
         </td>
         <td class="{{ $className }}">
             @if('Cash account' == $transaction['destination_account_type'])
-                <span class="text-success">({{ __('firefly.cash') }})</span>
+                <span class="text-success">({{ __('finsphere.cash') }})</span>
             @else
                 <a href="{{ route('accounts.show', [$transaction['destination_account_id'] ?? 1]) }}" title="{{ $transaction['destination_account_iban'] ?? $transaction['destination_account_name'] }}">{{ $transaction['destination_account_name'] }}</a>
             @endif
@@ -196,16 +196,16 @@
 
         @if(1 === $group['count'])
         <td class="d-xs-none {{ $className }} text-end">
-                <button class="btn btn-sm btn-outline-secondary dropdown-toggle" type="button" id="journal_menu_{{ $transaction['transaction_journal_id'] }}" data-bs-toggle="dropdown" aria-expanded="false">{{ __('firefly.actions') }} <span class="caret"></span></button>
+                <button class="btn btn-sm btn-outline-secondary dropdown-toggle" type="button" id="journal_menu_{{ $transaction['transaction_journal_id'] }}" data-bs-toggle="dropdown" aria-expanded="false">{{ __('finsphere.actions') }} <span class="caret"></span></button>
                 <ul class="dropdown-menu" aria-labelledby="journal_menu_{{ $transaction['transaction_journal_id'] }}">
-                    <li><a class="dropdown-item" href="{{ route('transactions.edit', [$group['id']]) }}?_from={{ urlencode($FF3_FROM) }}"><span class="bi bi-pencil"></span> {{ __('firefly.edit') }}</a></li>
+                    <li><a class="dropdown-item" href="{{ route('transactions.edit', [$group['id']]) }}?_from={{ urlencode($FS_FROM) }}"><span class="bi bi-pencil"></span> {{ __('finsphere.edit') }}</a></li>
                     @if($transaction['transaction_type_type'] !== 'Opening balance' && $transaction['transaction_type_type'] !== 'Liability credit')
-                        <li><a class="dropdown-item" href="{{ route('transactions.delete', [$group['id']]) }}?_from={{ urlencode($FF3_FROM) }}"><span class="text-danger bi bi-trash"></span> {{ __('firefly.delete') }}</a></li>
+                        <li><a class="dropdown-item" href="{{ route('transactions.delete', [$group['id']]) }}?_from={{ urlencode($FS_FROM) }}"><span class="text-danger bi bi-trash"></span> {{ __('finsphere.delete') }}</a></li>
                     @endif
                     @if($transaction['transaction_type_type'] !== 'Reconciliation' and $transaction['transaction_type_type'] !== 'Opening balance' and $transaction['transaction_type_type'] !== 'Liability credit')
-                        <li><a class="dropdown-item clone-transaction" data-from="{{ $FF3_FROM }}" href="#" data-id="{{ $group['id'] }}"><span class="bi bi-copy"></span> {{ __('firefly.clone') }}</a></li>
-                        <li><a class="dropdown-item clone-transaction-and-edit" data-from="{{ $FF3_FROM }}" href="#" data-id="{{ $group['id'] }}"><span class="bi bi-copy"></span> {{ __('firefly.clone_and_edit') }}</a></li>
-                        <li><a class="dropdown-item" href="{{ route('rules.create-from-journal', [$transaction['transaction_journal_id']]) }}"><span class="bi bi-shuffle"></span> {{ __('firefly.create_rule_from_transaction') }}</a></li>
+                        <li><a class="dropdown-item clone-transaction" data-from="{{ $FS_FROM }}" href="#" data-id="{{ $group['id'] }}"><span class="bi bi-copy"></span> {{ __('finsphere.clone') }}</a></li>
+                        <li><a class="dropdown-item clone-transaction-and-edit" data-from="{{ $FS_FROM }}" href="#" data-id="{{ $group['id'] }}"><span class="bi bi-copy"></span> {{ __('finsphere.clone_and_edit') }}</a></li>
+                        <li><a class="dropdown-item" href="{{ route('rules.create-from-journal', [$transaction['transaction_journal_id']]) }}"><span class="bi bi-shuffle"></span> {{ __('finsphere.create_rule_from_transaction') }}</a></li>
                     @endif
                 </ul>
         </td>
@@ -258,12 +258,12 @@
             <!-- Single button -->
             <div class="action-menu d-none"> <!-- d-none -->
                 <button class="btn btn-sm btn-outline-secondary dropdown-toggle" type="button" id="bottom_action_menu" data-bs-toggle="dropdown" aria-expanded="false">
-                    {{ __('firefly.actions') }}<span class="caret"></span>
+                    {{ __('finsphere.actions') }}<span class="caret"></span>
                 </button>
                 <ul class="dropdown-menu" aria-labelledby="bottom_action_menu">
-                    <li><a href="#" class="dropdown-item mass-edit"><span class="bi bi-pencil"></span> <span class="txt">{{ __('firefly.mass_edit') }}</span></a></li>
-                    <li><a href="#" class="dropdown-item bulk-edit"><span class="bi bi-pencil-square"></span> <span class="txt">{{ __('firefly.bulk_edit') }}</span></a></li>
-                    <li><a href="#" class="dropdown-item mass-delete"><span class="bi bi-trash"></span> <span class="txt">{{ __('firefly.mass_delete') }}</span></a></li>
+                    <li><a href="#" class="dropdown-item mass-edit"><span class="bi bi-pencil"></span> <span class="txt">{{ __('finsphere.mass_edit') }}</span></a></li>
+                    <li><a href="#" class="dropdown-item bulk-edit"><span class="bi bi-pencil-square"></span> <span class="txt">{{ __('finsphere.bulk_edit') }}</span></a></li>
+                    <li><a href="#" class="dropdown-item mass-delete"><span class="bi bi-trash"></span> <span class="txt">{{ __('finsphere.mass_delete') }}</span></a></li>
                 </ul>
             </div>
         </td>

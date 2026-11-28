@@ -50,7 +50,7 @@ class UpgradesJournalMetaData extends Command
     public function handle(): int
     {
         if (!$this->isMigrated()) {
-            $this->friendlyError('Please run firefly-iii:migrate-to-groups first.');
+            $this->friendlyError('Please run finsphere:migrate-to-groups first.');
         }
         if ($this->isExecuted() && true !== $this->option('force')) {
             $this->friendlyInfo('This command has already been executed.');

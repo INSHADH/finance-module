@@ -5,7 +5,7 @@
             <div class="card mb-2">
                 <x-elements.card-header-with-menu :cardTitle="$objectGroup['object_group_title']"
                                                   :route="route('subscriptions.create')"
-                                                  :linkTitle="__('firefly.create_new_bill')"/>
+                                                  :linkTitle="__('finsphere.create_new_bill')"/>
                 <div class="card-body p-0">
                     <table class="table table-valign-middle table-hover table-sm bill-sortable">
                         <thead>
@@ -42,18 +42,18 @@
                                                 <br>
                                                 @if(carbonize($entry['end_date'])->lte($today))
                                                     <span
-                                                        class="text-danger">{{ trans('firefly.bill_end_index_line', ['date' => carbonize($entry['end_date'])->isoFormat($monthAndDayFormat)])  }}</span>
+                                                        class="text-danger">{{ trans('finsphere.bill_end_index_line', ['date' => carbonize($entry['end_date'])->isoFormat($monthAndDayFormat)])  }}</span>
                                                 @else
-                                                    {{ trans('firefly.bill_end_index_line', ['date' => carbonize($entry['end_date'])->isoFormat($monthAndDayFormat)])  }}
+                                                    {{ trans('finsphere.bill_end_index_line', ['date' => carbonize($entry['end_date'])->isoFormat($monthAndDayFormat)])  }}
                                                 @endif
                                             @endif
                                             @if($entry['extension_date'])
                                                 <br>
                                                 @if(carbonize($entry['extension_date'])->lte($today))
                                                     <span
-                                                        class="text-danger">{{ trans('firefly.bill_extension_index_line', ['date' => carbonize($entry['extension_date'])->isoFormat($monthAndDayFormat)])  }}</span>
+                                                        class="text-danger">{{ trans('finsphere.bill_extension_index_line', ['date' => carbonize($entry['extension_date'])->isoFormat($monthAndDayFormat)])  }}</span>
                                                 @else
-                                                    {{ trans('firefly.bill_extension_index_line', ['date' => carbonize($entry['extension_date'])->isoFormat($monthAndDayFormat)])  }}
+                                                    {{ trans('finsphere.bill_extension_index_line', ['date' => carbonize($entry['extension_date'])->isoFormat($monthAndDayFormat)])  }}
                                                 @endif
                                             @endif
 
@@ -63,11 +63,11 @@
                                             <ul class="list-unstyled">
                                                 @foreach($entry['rules'] as $rule)
                                                     <li>
-                                                        <a href="{{ route('rules.edit', [$rule['id']]) }}?_from={{ urlencode($FF3_FROM) }}">
+                                                        <a href="{{ route('rules.edit', [$rule['id']]) }}?_from={{ urlencode($FS_FROM) }}">
                                                             {{ $rule['title'] }}
                                                         </a>
                                                         @if(!$rule['active'])
-                                                            ({{ strtolower(__('firefly.list_inactive_rule')) }})
+                                                            ({{ strtolower(__('finsphere.list_inactive_rule')) }})
                                                         @endif
                                                     </li>
                                                 @endforeach
@@ -93,7 +93,7 @@
                                     --}}
                                     @if(0 === count($entry['paid_dates']) && 0 === count($entry['pay_dates']) && $entry['active'])
                                         <td class="paid_in_period text-muted">
-                                            {{ trans('firefly.not_expected_period') }}
+                                            {{ trans('finsphere.not_expected_period') }}
                                         </td>
                                         <td class="expected_in_period">
                                             @if($entry['next_expected_match'])
@@ -109,7 +109,7 @@
                                     first pay date is in the past.
                                     --}}
                                     @if(0 === count($entry['paid_dates']) && count($entry['pay_dates']) > 0 && $entry['active'])
-                                        @if($entry['next_expected_match_diff'] === __('firefly.not_expected_period'))
+                                        @if($entry['next_expected_match_diff'] === __('finsphere.not_expected_period'))
                                             {{-- terrible code, you should sue me for this. --}}
                                             <td class="paid_in_period text-muted">
                                                 {{ $entry['next_expected_match_diff'] }}
@@ -117,7 +117,7 @@
                                         @else
                                             <td class="paid_in_period text-primary">
                                                {{ $entry['next_expected_match_diff'] }}
-                                                <!-- {{ __('firefly.bill_expected_date', ['date' => $entry['next_expected_match_diff']]) }} -->
+                                                <!-- {{ __('finsphere.bill_expected_date', ['date' => $entry['next_expected_match_diff']]) }} -->
                                             </td>
                                         @endif
                                         <td class="expected_in_period">
@@ -161,19 +161,19 @@
                                         <td class="expected_in_period text-muted">~</td>
                                     @endif
                                     <td class="d-xl-table-cell d-none">
-                                        {{ __('firefly.repeat_freq_' . $entry['repeat_freq']) }}
+                                        {{ __('finsphere.repeat_freq_' . $entry['repeat_freq']) }}
                                         @if($entry['skip'] > 0)
-                                            {{ __('firefly.skips_over') }} {{ $entry['skip'] }}
+                                            {{ __('finsphere.skips_over') }} {{ $entry['skip'] }}
                                         @endif
                                     </td>
                                     <td class="text-end">
                                         <div class="dropdown">
                                             <button class="btn btn-sm btn-outline-secondary dropdown-toggle" type="button" data-bs-toggle="dropdown" aria-expanded="false">
-                                                {{ __('firefly.actions') }}
+                                                {{ __('finsphere.actions') }}
                                             </button>
                                             <ul class="dropdown-menu">
-                                                <li><a class="dropdown-item" href="{{ route('subscriptions.edit',$entry['id']) }}?_from={{ urlencode($FF3_FROM) }}"><span class="bi bi-pencil"></span> {{ __('firefly.edit') }}</a></li>
-                                                <li><a class="dropdown-item text-danger" href="{{ route('subscriptions.delete',$entry['id']) }}?_from={{ urlencode($FF3_FROM) }}"><span class="bi bi-trash"></span> {{ __('firefly.delete') }}</a></li>
+                                                <li><a class="dropdown-item" href="{{ route('subscriptions.edit',$entry['id']) }}?_from={{ urlencode($FS_FROM) }}"><span class="bi bi-pencil"></span> {{ __('finsphere.edit') }}</a></li>
+                                                <li><a class="dropdown-item text-danger" href="{{ route('subscriptions.delete',$entry['id']) }}?_from={{ urlencode($FS_FROM) }}"><span class="bi bi-trash"></span> {{ __('finsphere.delete') }}</a></li>
                                             </ul>
                                         </div>
                                     </td>
@@ -185,8 +185,8 @@
                                         <tr {{-- hide on MD and smaller --}} class="d-lg-table-row d-none">
                                             <td class="d-xl-table-cell d-none">&nbsp;</td> <!-- handle -->
                                             <td colspan="2" class="text-end"> <!-- title -->
-                                                <small>{{ __('firefly.sum') }} ({{ $sum['currency_name'] }})
-                                                    ({{ __('firefly.active_exp_bills_only') }})</small>
+                                                <small>{{ __('finsphere.sum') }} ({{ $sum['currency_name'] }})
+                                                    ({{ __('finsphere.active_exp_bills_only') }})</small>
                                             </td>
                                             <td class="text-end"> <!-- amount -->
                                                 {!! format_amount_by_symbol($sum['avg'], $sum['currency_symbol'], $sum['currency_decimal_places']) !!}
@@ -198,8 +198,8 @@
                                         <tr {{-- hide on MD and smaller --}} class="d-lg-table-row d-none">
                                             <td class="d-xl-table-cell d-none">&nbsp;</td> <!-- handle -->
                                             <td colspan="2" class="text-end"> <!-- title -->
-                                                <small>{{ __('firefly.sum') }} ({{ $sum['currency_name'] }})
-                                                    ({{ __('firefly.left_to_pay_active_bills') }})</small>
+                                                <small>{{ __('finsphere.sum') }} ({{ $sum['currency_name'] }})
+                                                    ({{ __('finsphere.left_to_pay_active_bills') }})</small>
                                             </td>
                                             <td class="text-end"> <!-- amount -->
                                                 {!! format_amount_by_symbol($sum['total_left_to_pay'], $sum['currency_symbol'], $sum['currency_decimal_places']) !!}
@@ -211,9 +211,9 @@
                                         <tr {{-- hide on MD and smaller --}} class="d-lg-table-row d-none">
                                             <td class="d-xl-table-cell d-none">&nbsp;</td> <!-- handle -->
                                             <td colspan="2" class="text-end"> <!-- title -->
-                                                <small>{{ __('firefly.per_period_sum_' . $sum['period']) }}
+                                                <small>{{ __('finsphere.per_period_sum_' . $sum['period']) }}
                                                     ({{ $sum['currency_name'] }})
-                                                    ({{ __('firefly.active_bills_only') }})</small>
+                                                    ({{ __('finsphere.active_bills_only') }})</small>
                                             </td>
                                             <td class="text-end"> <!-- amount -->
                                                 {!!  format_amount_by_symbol($sum['per_period'], $sum['currency_symbol'], $sum['currency_decimal_places']) !!}
@@ -229,7 +229,7 @@
                     </table>
                 </div>
                 <x-elements.card-footer-with-menu :route="route('subscriptions.create')"
-                                                  :linkTitle="__('firefly.create_new_bill')"/>
+                                                  :linkTitle="__('finsphere.create_new_bill')"/>
             </div>
         </div>
     </div>
@@ -238,7 +238,7 @@
 
 @if(count($totals) > 0)
 
-    <h5 class="m-2">{{ __('firefly.totals') }}</h5>
+    <h5 class="m-2">{{ __('finsphere.totals') }}</h5>
 
     <table class="table table-bordered table-sm table-hover mb-2">
         <tbody>
@@ -246,8 +246,8 @@
             @if('0' !== $sum['avg'])
                 <tr>
                     <td class="text-end"> <!-- title -->
-                        <small>{{ __('firefly.sum') }} ({{ $sum['currency_name'] }})
-                            ({{ __('firefly.active_exp_bills_only_total') }})</small>
+                        <small>{{ __('finsphere.sum') }} ({{ $sum['currency_name'] }})
+                            ({{ __('finsphere.active_exp_bills_only_total') }})</small>
                     </td>
                     <td class="text-end"> <!-- amount -->
                         {!! format_amount_by_symbol($sum['avg'], $sum['currency_symbol'], $sum['currency_decimal_places']) !!}
@@ -257,8 +257,8 @@
             @if('0' !== $sum['per_period'])
                 <tr>
                     <td class="text-end"> <!-- title -->
-                        <small>{{ __('firefly.per_period_sum_' . $sum['period']) }} ({{ $sum['currency_name'] }})
-                            ({{ __('firefly.active_bills_only_total') }})</small>
+                        <small>{{ __('finsphere.per_period_sum_' . $sum['period']) }} ({{ $sum['currency_name'] }})
+                            ({{ __('finsphere.active_bills_only_total') }})</small>
                     </td>
                     <td class="text-end"> <!-- amount -->
                         {!! format_amount_by_symbol($sum['per_period'], $sum['currency_symbol'], $sum['currency_decimal_places']) !!}

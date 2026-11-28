@@ -36,7 +36,7 @@ class PermissionSeeder extends Seeder
     public function run(): void
     {
         $roles = [
-            ['name' => 'owner', 'display_name' => 'Site Owner', 'description' => 'User runs this instance of FF3'],
+            ['name' => 'owner', 'display_name' => 'Site Owner', 'description' => 'User runs this instance of FinSphere'],
             ['name' => 'demo', 'display_name' => 'Demo User', 'description' => 'User is a demo user']
         ];
         foreach ($roles as $role) {

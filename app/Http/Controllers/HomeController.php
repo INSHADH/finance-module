@@ -96,7 +96,7 @@ final class HomeController extends Controller
         // Log::debug('dateRange: Received dateRange', ['start' => $stringStart, 'end' => $stringEnd, 'label' => $request->input('label')]);
         // check if the label is "everything" or "Custom range" which will betray
         // a possible problem with the budgets.
-        if ($label === (string) trans('firefly.everything') || $label === (string) trans('firefly.customRange')) {
+        if ($label === (string) trans('finsphere.everything') || $label === (string) trans('finsphere.customRange')) {
             $isCustomRange = true;
 
             // Log::debug('Range is now marked as "custom".');
@@ -105,7 +105,7 @@ final class HomeController extends Controller
         $diff          = $start->diffInDays($end, true) + 1;
 
         if ($diff > 366) {
-            $request->session()->flash('warning', (string) trans('firefly.warning_much_data', ['days' => (int) $diff]));
+            $request->session()->flash('warning', (string) trans('finsphere.warning_much_data', ['days' => (int) $diff]));
         }
 
         $request->session()->put('is_custom_range', $isCustomRange);
@@ -128,7 +128,7 @@ final class HomeController extends Controller
      */
     public function index(AccountRepositoryInterface $repository): mixed
     {
-        $types = config('firefly.accountTypesByIdentifier.asset');
+        $types = config('finsphere.accountTypesByIdentifier.asset');
         $count = $repository->count($types);
         Log::channel('audit')->info('User visits homepage.');
         if (0 === $count) {
@@ -141,10 +141,10 @@ final class HomeController extends Controller
 
     private function indexV1(AccountRepositoryInterface $repository): mixed
     {
-        $types          = config('firefly.accountTypesByIdentifier.asset');
-        $pageTitle      = (string) trans('firefly.main_dashboard_page_title');
+        $types          = config('finsphere.accountTypesByIdentifier.asset');
+        $pageTitle      = (string) trans('finsphere.main_dashboard_page_title');
         $count          = $repository->count($types);
-        $subTitle       = (string) trans('firefly.welcome_back');
+        $subTitle       = (string) trans('finsphere.welcome_back');
         $subTitleIcon   = 'bi-piggy-bank';
         $transactions   = [];
         $frontpage      = Preferences::getFresh(

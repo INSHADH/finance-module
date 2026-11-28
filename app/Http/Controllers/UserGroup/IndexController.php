@@ -52,8 +52,8 @@ final class IndexController extends Controller
      */
     public function index(Request $request)
     {
-        $title         = (string) trans('firefly.administrations_page_title');
-        $subTitle      = (string) trans('firefly.administrations_page_sub_title');
+        $title         = (string) trans('finsphere.administrations_page_title');
+        $subTitle      = (string) trans('finsphere.administrations_page_sub_title');
         $mainTitleIcon = 'bi-book';
         Log::debug(sprintf('Now at %s', __METHOD__));
 

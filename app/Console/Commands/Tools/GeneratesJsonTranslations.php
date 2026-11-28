@@ -2,7 +2,7 @@
 
 /*
  * GeneratesJsonTranslations.php
- * Part of the Finance Module, a modified version of Firefly III.
+ * Part of the Finance Module, a modified version of FinSphere.
  *
  * This program is free software: you can redistribute it and/or modify
  * it under the terms of the GNU Affero General Public License as
@@ -36,7 +36,7 @@ final class GeneratesJsonTranslations extends Command
     use ShowsFriendlyMessages;
 
     protected $description = 'Generate the JSON translation files used by the v3 frontend.';
-    protected $signature   = 'firefly-iii:json-translations';
+    protected $signature   = 'finsphere:json-translations';
 
     public function handle(): int
     {

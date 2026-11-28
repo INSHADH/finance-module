@@ -51,7 +51,7 @@ export function loadSubscriptions(includeInactive) {
                     id: parseInt(current.id),
                     name: current.attributes.active
                         ? current.attributes.name
-                        : current.attributes.name + " (" + i18next.t("firefly.inactive").toLowerCase() + ")",
+                        : current.attributes.name + " (" + i18next.t("finsphere.inactive").toLowerCase() + ")",
                     order: current.attributes.order,
                 };
                 if (!includeInactive && false === current.attributes.active) {

@@ -65,8 +65,8 @@ final class EditController extends Controller
         // translations:
         $this->middleware(function ($request, $next) {
             app('view')->share('mainTitleIcon', 'bi-paint-bucket');
-            app('view')->share('title', (string) trans('firefly.recurrences'));
-            app('view')->share('subTitle', (string) trans('firefly.recurrences'));
+            app('view')->share('title', (string) trans('finsphere.recurrences'));
+            app('view')->share('subTitle', (string) trans('finsphere.recurrences'));
 
             $this->repository     = app(RecurringRepositoryInterface::class);
             $this->budgetRepos    = app(BudgetRepositoryInterface::class);
@@ -122,9 +122,9 @@ final class EditController extends Controller
 
         $repetitionEnd                      = 'forever';
         $repetitionEnds                     = [
-            'forever'    => (string) trans('firefly.repeat_forever'),
-            'until_date' => (string) trans('firefly.repeat_until_date'),
-            'times'      => (string) trans('firefly.repeat_times'),
+            'forever'    => (string) trans('finsphere.repeat_forever'),
+            'until_date' => (string) trans('finsphere.repeat_until_date'),
+            'times'      => (string) trans('finsphere.repeat_times'),
         ];
         if (null !== $recurrence->repeat_until) {
             $repetitionEnd = 'until_date';
@@ -134,10 +134,10 @@ final class EditController extends Controller
         }
 
         $weekendResponses                   = [
-            RecurrenceRepetitionWeekend::WEEKEND_DO_NOTHING->value    => (string) trans('firefly.do_nothing'),
-            RecurrenceRepetitionWeekend::WEEKEND_SKIP_CREATION->value => (string) trans('firefly.skip_transaction'),
-            RecurrenceRepetitionWeekend::WEEKEND_TO_FRIDAY->value     => (string) trans('firefly.jump_to_friday'),
-            RecurrenceRepetitionWeekend::WEEKEND_TO_MONDAY->value     => (string) trans('firefly.jump_to_monday'),
+            RecurrenceRepetitionWeekend::WEEKEND_DO_NOTHING->value    => (string) trans('finsphere.do_nothing'),
+            RecurrenceRepetitionWeekend::WEEKEND_SKIP_CREATION->value => (string) trans('finsphere.skip_transaction'),
+            RecurrenceRepetitionWeekend::WEEKEND_TO_FRIDAY->value     => (string) trans('finsphere.jump_to_friday'),
+            RecurrenceRepetitionWeekend::WEEKEND_TO_MONDAY->value     => (string) trans('finsphere.jump_to_monday'),
         ];
 
         $hasOldInput                        = null !== $request->old('_token');
@@ -187,7 +187,7 @@ final class EditController extends Controller
     {
         $data       = $request->getAll();
         $recurrence = $this->repository->update($recurrence, $data);
-        $request->session()->flash('success', (string) trans('firefly.updated_recurrence', ['title' => $recurrence->title]));
+        $request->session()->flash('success', (string) trans('finsphere.updated_recurrence', ['title' => $recurrence->title]));
         Log::channel('audit')->info(sprintf('Updated recurrence #%d.', $recurrence->id), $data);
 
         // store new attachment(s):
@@ -198,7 +198,7 @@ final class EditController extends Controller
         }
         if (null !== $files && auth()->user()->hasRole('demo')) {
             Log::channel('audit')->warning(sprintf('The demo user is trying to upload attachments in %s.', __METHOD__));
-            session()->flash('info', (string) trans('firefly.no_att_demo_user'));
+            session()->flash('info', (string) trans('finsphere.no_att_demo_user'));
         }
 
         if (count($this->attachments->getMessages()->get('attachments')) > 0) {

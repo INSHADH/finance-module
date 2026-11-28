@@ -1,5 +1,5 @@
 <div class="form-group">
-    <label for="inputDoubleAccounts" class="col-sm-3 control-label">{{ __('firefly.select_expense_revenue') }}</label>
+    <label for="inputDoubleAccounts" class="col-sm-3 control-label">{{ __('finsphere.select_expense_revenue') }}</label>
     <div class="col-sm-9">
         <select id="inputDoubleAccounts" name="double[]" multiple="multiple" class="form-select">
             @foreach($set as $account)

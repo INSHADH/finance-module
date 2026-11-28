@@ -87,7 +87,7 @@ final class PreferencesController extends Controller
             throw new FinSphereException('Please use api/v1/currencies/primary instead.');
         }
 
-        $hiddenPreferences = config('firefly.api_hidden_preference_keys');
+        $hiddenPreferences = config('finsphere.api_hidden_preference_keys');
         if (
             in_array($preference->name, $hiddenPreferences, true)
             || array_any($hiddenPreferences, fn (string $arrayValue) => str_starts_with($preference->name, $arrayValue))
@@ -135,7 +135,7 @@ final class PreferencesController extends Controller
         if ('currencyPreference' === $data['name']) {
             throw new FinSphereException('Please use api/v1/currencies/default instead.');
         }
-        if ('language' === $data['name'] && !in_array($data['data'], array_keys(config('firefly.languages')), true)) {
+        if ('language' === $data['name'] && !in_array($data['data'], array_keys(config('finsphere.languages')), true)) {
             throw new FinSphereException('Invalid language specified.');
         }
         if ('locale' === $data['name'] && 'equal' !== $data['data'] && 0 === preg_match('/^[A-Za-z0-9_.@-]+$/', $data['data'])) {

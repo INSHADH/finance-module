@@ -67,7 +67,7 @@ class RuleRepository implements RuleRepositoryInterface, UserGroupInterface
     public function duplicate(Rule $rule): Rule
     {
         $newRule        = $rule->replicate();
-        $newRule->title = (string) trans('firefly.rule_copy_of', ['title' => $rule->title]);
+        $newRule->title = (string) trans('finsphere.rule_copy_of', ['title' => $rule->title]);
         $newRule->save();
 
         // replicate all triggers

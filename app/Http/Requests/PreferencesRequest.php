@@ -40,7 +40,7 @@ class PreferencesRequest extends FormRequest
      */
     public function rules(): array
     {
-        $validProtocols = AppConfiguration::get('valid_url_protocols', config('firefly.valid_url_protocols'))->data;
+        $validProtocols = AppConfiguration::get('valid_url_protocols', config('finsphere.valid_url_protocols'))->data;
         $rules          = [
             'slack_webhook_url' => ['nullable', sprintf('url:%s', $validProtocols), 'min:1', new IsValidSlackOrDiscordUrl()],
             'ntfy_server'       => ['nullable', sprintf('url:%s', $validProtocols), 'min:1'],

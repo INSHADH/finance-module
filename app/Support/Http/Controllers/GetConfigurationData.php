@@ -112,7 +112,7 @@ trait GetConfigurationData
             $ranges[$index]    = [$customPeriodStart, $customPeriodEnd];
         }
         // then add previous range and next range, but skip this for the lastX and YTD stuff.
-        if (!in_array($viewRange, config('firefly.dynamic_date_ranges', []), true)) {
+        if (!in_array($viewRange, config('finsphere.dynamic_date_ranges', []), true)) {
             $previousDate   = Navigation::subtractPeriod($start, $viewRange);
             $index          = Navigation::periodShow($previousDate, $viewRange);
             $previousStart  = Navigation::startOfPeriod($previousDate, $viewRange);
@@ -134,46 +134,46 @@ trait GetConfigurationData
         $todayEnd       = Navigation::endOfPeriod($todayStart, $viewRange);
 
         if ($todayStart->ne($start) || $todayEnd->ne($end)) {
-            $ranges[ucfirst((string) trans('firefly.today'))] = [$todayStart, $todayEnd];
+            $ranges[ucfirst((string) trans('finsphere.today'))] = [$todayStart, $todayEnd];
         }
 
         // last seven days:
         $seven          = today(config('app.timezone'))->subDays(7);
-        $index          = (string) trans('firefly.last_seven_days');
+        $index          = (string) trans('finsphere.last_seven_days');
         $ranges[$index] = [$seven, new Carbon()];
 
         // last 30 days:
         $thirty         = today(config('app.timezone'))->subDays(30);
-        $index          = (string) trans('firefly.last_thirty_days');
+        $index          = (string) trans('finsphere.last_thirty_days');
         $ranges[$index] = [$thirty, new Carbon()];
 
         // month to date:
         $monthBegin     = today(config('app.timezone'))->startOfMonth();
-        $index          = (string) trans('firefly.month_to_date');
+        $index          = (string) trans('finsphere.month_to_date');
         $ranges[$index] = [$monthBegin, new Carbon()];
 
         // year to date:
         $yearBegin      = today(config('app.timezone'))->startOfYear();
-        $index          = (string) trans('firefly.year_to_date');
+        $index          = (string) trans('finsphere.year_to_date');
         $ranges[$index] = [$yearBegin, new Carbon()];
 
         // previous year:
         $yearBegin      = today(config('app.timezone'))->subYear()->startOfYear();
-        $index          = (string) trans('firefly.previous_year', ['year' => $yearBegin->year]);
+        $index          = (string) trans('finsphere.previous_year', ['year' => $yearBegin->year]);
         $ranges[$index] = [$yearBegin, $yearBegin->clone()->endOfYear()];
 
         // everything
-        $index          = (string) trans('firefly.everything');
+        $index          = (string) trans('finsphere.everything');
         $ranges[$index] = [$first, new Carbon()];
 
         return [
             'title'         => $title,
             'configuration' => [
-                'apply'       => (string) trans('firefly.apply'),
-                'cancel'      => (string) trans('firefly.cancel'),
-                'from'        => (string) trans('firefly.from'),
-                'to'          => (string) trans('firefly.to'),
-                'customRange' => (string) trans('firefly.customRange'),
+                'apply'       => (string) trans('finsphere.apply'),
+                'cancel'      => (string) trans('finsphere.cancel'),
+                'from'        => (string) trans('finsphere.from'),
+                'to'          => (string) trans('finsphere.to'),
+                'customRange' => (string) trans('finsphere.customRange'),
                 'start'       => $start->format('Y-m-d'),
                 'end'         => $end->format('Y-m-d'),
                 'ranges'      => $ranges,
@@ -217,12 +217,12 @@ trait GetConfigurationData
         $now      = Carbon::now()->getTimestamp();
         Log::debug(sprintf('verifyRecurringCronJob: last time is %d ("%s"), now is %d', $lastTime, $config?->data, $now));
         if (0 === $lastTime) {
-            request()->session()->flash('info', trans('firefly.recurring_never_cron'));
+            request()->session()->flash('info', trans('finsphere.recurring_never_cron'));
 
             return;
         }
         if (($now - $lastTime) > 129_600) {
-            request()->session()->flash('warning', trans('firefly.recurring_cron_long_ago'));
+            request()->session()->flash('warning', trans('finsphere.recurring_cron_long_ago'));
         }
     }
 }

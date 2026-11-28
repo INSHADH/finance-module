@@ -4,17 +4,17 @@
         <div class="col-lg-12 col-md-12 col-sm-12 col-xs-12">
             <div class="card mb-2">
                 <div class="card-header">
-                    <h3 class="card-title">{{ trans('firefly.overview_for_link', ['name' => journal_link_translation('name', $linkType->name)]) }}</h3>
+                    <h3 class="card-title">{{ trans('finsphere.overview_for_link', ['name' => journal_link_translation('name', $linkType->name)]) }}</h3>
                 </div>
                 <div class="card-body p-0">
                     <table class="table table-sm table-hover sortable">
                         <thead>
                         <tr>
                             <th>&nbsp;</th>
-                            <th>{{ trans('firefly.inward_transaction') }}</th>
+                            <th>{{ trans('finsphere.inward_transaction') }}</th>
                             <th>&nbsp;</th>
-                            <th>{{ trans('firefly.link_description') }}</th>
-                            <th>{{ trans('firefly.outward_transaction') }}</th>
+                            <th>{{ trans('finsphere.link_description') }}</th>
+                            <th>{{ trans('finsphere.outward_transaction') }}</th>
                             <th>&nbsp;</th>
                         </tr>
                         </thead>
@@ -23,7 +23,7 @@
                             <tr>
                                 <td>
                                     <div class="btn-group btn-group-sm">
-                                        <a href="{{ route('transactions.link.delete', [$link->id]) }}?_from={{ urlencode($FF3_FROM) }}" class="btn btn-danger delete-link" data-id="{{ $link->id }}"><span class="bi bi-trash"></span></a>
+                                        <a href="{{ route('transactions.link.delete', [$link->id]) }}?_from={{ urlencode($FS_FROM) }}" class="btn btn-danger delete-link" data-id="{{ $link->id }}"><span class="bi bi-trash"></span></a>
                                         <a href="#" class="btn btn-outline-secondary switch-link" data-id="{{ $link->id }}"><span
                                                 class="bi bi-arrow-left-right"></span></a>
                                     </div>
@@ -54,7 +54,7 @@
 @endsection
 @section('scripts')
     @vite(['js/pages/generic.js'])
-     <script src="v1/js/lib/bootstrap-sortable.js?v={{ $FF_BUILD_TIME }}" nonce="{{ $JS_NONCE }}"></script>
+     <script src="v1/js/lib/bootstrap-sortable.js?v={{ $FS_BUILD_TIME }}" nonce="{{ $JS_NONCE }}"></script>
     <script nonce="{{ $JS_NONCE }}">
         $('.switch-link').on('click', switchLink);
         var switchLinkUrl = '{{ route('transactions.link.switch') }}';
@@ -84,5 +84,5 @@
 @endsection
 
 @section('styles')
-    <link rel="stylesheet" href="v1/css/bootstrap-sortable.css?v={{ $FF_BUILD_TIME }}" type="text/css" media="all" nonce="{{ $JS_NONCE }}">
+    <link rel="stylesheet" href="v1/css/bootstrap-sortable.css?v={{ $FS_BUILD_TIME }}" type="text/css" media="all" nonce="{{ $JS_NONCE }}">
 @endsection

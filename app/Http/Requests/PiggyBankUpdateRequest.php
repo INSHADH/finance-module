@@ -101,7 +101,7 @@ class PiggyBankUpdateRequest extends FormRequest
             $currency = $this->getCurrencyFromData($data);
             if (array_key_exists('accounts', $data) && is_array($data['accounts'])) {
                 $repository = app(AccountRepositoryInterface::class);
-                $types      = config('firefly.piggy_bank_account_types');
+                $types      = config('finsphere.piggy_bank_account_types');
                 foreach ($data['accounts'] as $value) {
                     $accountId = (int) $value;
                     $account   = $repository->find($accountId);

@@ -195,7 +195,7 @@ class CategoryRepository implements CategoryRepositoryInterface, UserGroupInterf
         $query   = $this->user->categories()->with(['attachments']);
 
         // add sort parameters
-        $allowed = config('firefly.allowed_db_sort_parameters.Category', []);
+        $allowed = config('finsphere.allowed_db_sort_parameters.Category', []);
         $sorted  = 0;
         if (0 !== count($sort)) {
             foreach ($sort as $param) {
@@ -208,7 +208,7 @@ class CategoryRepository implements CategoryRepositoryInterface, UserGroupInterf
         }
 
         // add filter parameters.
-        $allowed = config('firefly.allowed_filter_parameters.Category', []);
+        $allowed = config('finsphere.allowed_filter_parameters.Category', []);
         if (0 !== count($filter)) {
             foreach ($filter as $field => $search) {
                 if ('object_group_id' === $field) {

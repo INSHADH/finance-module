@@ -47,7 +47,7 @@ class ResetsErrorMailLimit extends Command
      *
      * @var string
      */
-    protected $signature   = 'firefly-iii:reset-error-mail-limit';
+    protected $signature   = 'finsphere:reset-error-mail-limit';
 
     /**
      * Execute the console command.

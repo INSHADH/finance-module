@@ -29,18 +29,18 @@ export default class {
         // console.log('Convert to primary?', this.convertToPrimary);
 
         // some translations:
-        this.translations.all_money = i18next.t("firefly.all_money");
-        this.translations.category = i18next.t("firefly.category");
-        this.translations.in = i18next.t("firefly.money_flowing_in");
-        this.translations.out = i18next.t("firefly.money_flowing_out");
-        this.translations.unknown_category = i18next.t("firefly.unknown_category_plain");
-        this.translations.unknown_source = i18next.t("firefly.unknown_source_plain");
-        this.translations.unknown_dest = i18next.t("firefly.unknown_dest_plain");
-        this.translations.unknown_account = i18next.t("firefly.unknown_any_plain");
-        this.translations.unknown_budget = i18next.t("firefly.unknown_budget_plain");
-        this.translations.expense_account = i18next.t("firefly.expense_account");
-        this.translations.revenue_account = i18next.t("firefly.revenue_account");
-        this.translations.budget = i18next.t("firefly.budget");
+        this.translations.all_money = i18next.t("finsphere.all_money");
+        this.translations.category = i18next.t("finsphere.category");
+        this.translations.in = i18next.t("finsphere.money_flowing_in");
+        this.translations.out = i18next.t("finsphere.money_flowing_out");
+        this.translations.unknown_category = i18next.t("finsphere.unknown_category_plain");
+        this.translations.unknown_source = i18next.t("finsphere.unknown_source_plain");
+        this.translations.unknown_dest = i18next.t("finsphere.unknown_dest_plain");
+        this.translations.unknown_account = i18next.t("finsphere.unknown_any_plain");
+        this.translations.unknown_budget = i18next.t("finsphere.unknown_budget_plain");
+        this.translations.expense_account = i18next.t("finsphere.expense_account");
+        this.translations.revenue_account = i18next.t("finsphere.revenue_account");
+        this.translations.budget = i18next.t("finsphere.budget");
     }
 
     loadChart() {

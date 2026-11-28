@@ -46,7 +46,7 @@ class ScansAttachments extends Command
 
     protected $description = 'Rescan all attachments and re-set the correct MD5 hash and mime.';
 
-    protected $signature   = 'firefly-iii:scan-attachments';
+    protected $signature   = 'finsphere:scan-attachments';
 
     /**
      * Execute the console command.

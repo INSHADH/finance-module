@@ -31,7 +31,7 @@ export function loadTriggers() {
                 if (Object.hasOwn(response.data.data.value, key)) {
                     result.push({
                         id: key,
-                        name: i18next.t("firefly.webhook_trigger_" + key),
+                        name: i18next.t("finsphere.webhook_trigger_" + key),
                     });
                 }
             }

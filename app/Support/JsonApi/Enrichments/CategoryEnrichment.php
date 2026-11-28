@@ -230,7 +230,7 @@ class CategoryEnrichment implements EnrichmentInterface
 
     private function sortData(): void
     {
-        $dbParams = config('firefly.allowed_db_sort_parameters.Category', []);
+        $dbParams = config('finsphere.allowed_db_sort_parameters.Category', []);
 
         /** @var array $parameter */
         foreach ($this->sort as $parameter) {

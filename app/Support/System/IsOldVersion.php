@@ -66,13 +66,13 @@ trait IsOldVersion
     }
 
     /**
-     * Check if the "firefly_version" variable is correct.
+     * Check if the "finsphere_version" variable is correct.
      */
     protected function isOldVersionInstalled(): bool
     {
         // version compare thing.
-        $configBuildTime = (int) config('firefly.build_time');
-        $dbBuildTime     = (int) AppConfiguration::getFresh('ff3_build_time', 123)->data;
+        $configBuildTime = (int) config('finsphere.build_time');
+        $dbBuildTime     = (int) AppConfiguration::getFresh('finsphere_build_time', 123)->data;
         $configTime      = Carbon::createFromTimestamp($configBuildTime, config('app.timezone'));
         $dbTime          = Carbon::createFromTimestamp($dbBuildTime, config('app.timezone'));
         if ($dbBuildTime < $configBuildTime) {

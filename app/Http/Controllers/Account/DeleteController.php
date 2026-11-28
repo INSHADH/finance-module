@@ -52,7 +52,7 @@ final class DeleteController extends Controller
         // translations:
         $this->middleware(function ($request, $next) {
             app('view')->share('mainTitleIcon', 'bi-credit-card');
-            app('view')->share('title', (string) trans('firefly.accounts'));
+            app('view')->share('title', (string) trans('finsphere.accounts'));
 
             $this->repository = app(AccountRepositoryInterface::class);
 
@@ -71,8 +71,8 @@ final class DeleteController extends Controller
             return $this->redirectAccountToAccount($account);
         }
 
-        $typeName    = config(sprintf('firefly.shortNamesByFullName.%s', $account->accountType->type));
-        $subTitle    = (string) trans(sprintf('firefly.delete_%s_account', $typeName), ['name' => $account->name]);
+        $typeName    = config(sprintf('finsphere.shortNamesByFullName.%s', $account->accountType->type));
+        $subTitle    = (string) trans(sprintf('finsphere.delete_%s_account', $typeName), ['name' => $account->name]);
         $accountList = app('expandedform')->makeSelectListWithEmpty($this->repository->getAccountsByType([$account->accountType->type]));
         $objectType  = $typeName;
         unset($accountList[$account->id]);
@@ -93,13 +93,13 @@ final class DeleteController extends Controller
         }
 
         $type     = $account->accountType->type;
-        $typeName = config(sprintf('firefly.shortNamesByFullName.%s', $type));
+        $typeName = config(sprintf('finsphere.shortNamesByFullName.%s', $type));
         $name     = $account->name;
         $moveTo   = $this->repository->find((int) $request->input('move_account_before_delete'));
 
         $this->repository->destroy($account, $moveTo);
 
-        $request->session()->flash('success', (string) trans(sprintf('firefly.%s_deleted', $typeName), ['name' => $name]));
+        $request->session()->flash('success', (string) trans(sprintf('finsphere.%s_deleted', $typeName), ['name' => $name]));
         Preferences::mark();
 
         return redirect($this->getPreviousUrl('accounts.delete.url'));

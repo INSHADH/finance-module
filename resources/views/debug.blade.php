@@ -1,17 +1,17 @@
 @extends('layout.v3.debug')
 @section('content')
 <p>
-    {!! trans('firefly.debug_submit_instructions') !!}
+    {!! trans('finsphere.debug_submit_instructions') !!}
 </p>
 <p>
-    {{ __('firefly.debug_no_private') }}
+    {{ __('finsphere.debug_no_private') }}
 </p>
 <p>
-    {{ trans('firefly.debug_pretty_table') }}
+    {{ trans('finsphere.debug_pretty_table') }}
 </p>
 <label for="debug_info"></label>
 <textarea rows="30" class="form-control" name="debug_info" id="debug_info">
-Debug information generated at {{ $now }} for Finance Module version **{{ !$FF_IS_DEVELOP ? 'v' : '' }}{{ $FF_VERSION }}**.
+Debug information generated at {{ $now }} for Finance Module version **{{ !$FS_IS_DEVELOP ? 'v' : '' }}{{ $FS_VERSION }}**.
 
 {{ $table }}
 </textarea>
@@ -24,11 +24,11 @@ Debug information generated at {{ $now }} for Finance Module version **{{ !$FF_I
 </script>
 
 <p>
-    <a href="{{ route('index') }}">{{ trans('firefly.back_to_index') }}</a>
+    <a href="{{ route('index') }}">{{ trans('finsphere.back_to_index') }}</a>
 </p>
 
 <p class="text-danger">
-    {!! trans('firefly.debug_additional_data') !!}
+    {!! trans('finsphere.debug_additional_data') !!}
 </p>
 
 <textarea rows="30" class="form-control" name="log_info">
@@ -38,6 +38,6 @@ Debug information generated at {{ $now }} for Finance Module version **{{ !$FF_I
 </textarea>
 
 <p>
-    <a href="{{ route('index') }}">{{ trans('firefly.back_to_index') }}</a>
+    <a href="{{ route('index') }}">{{ trans('finsphere.back_to_index') }}</a>
 </p>
 @endsection

@@ -45,14 +45,14 @@ class RecalculatesRunningBalance extends Command
      *
      * @var string
      */
-    protected $signature   = 'firefly-iii:refresh-running-balance {--F|force : Force the execution of this command.}';
+    protected $signature   = 'finsphere:refresh-running-balance {--F|force : Force the execution of this command.}';
 
     /**
      * Execute the console command.
      */
     public function handle(): int
     {
-        if (true === AppConfiguration::get('use_running_balance', config('firefly.feature_flags.running_balance_column'))->data) {
+        if (true === AppConfiguration::get('use_running_balance', config('finsphere.feature_flags.running_balance_column'))->data) {
             $this->friendlyInfo('Will recalculate account balances. This may take a LONG time. Please be patient.');
             $this->correctBalanceAmounts($this->option('force'));
             $this->friendlyInfo('Done recalculating account balances.');

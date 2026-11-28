@@ -7,7 +7,7 @@
                 <div class="card card-danger card-outline">
                     <div class="card-header">
                         <h3 class="card-title">
-                            {!! trans('firefly.delete_journal_link', ['source' => e($link->source->description), 'destination' => e($link->destination->description), 'source_link' => route('transactions.show', [$link->source_id]) , 'destination_link' => route('transactions.show',[$link->destination_id])]) !!}
+                            {!! trans('finsphere.delete_journal_link', ['source' => e($link->source->description), 'destination' => e($link->destination->description), 'source_link' => route('transactions.show', [$link->source_id]) , 'destination_link' => route('transactions.show',[$link->destination_id])]) !!}
                         </h3>
                     </div>
                     <div class="card-body">

@@ -48,7 +48,7 @@ final class CreateController extends Controller
         parent::__construct();
 
         $this->middleware(function ($request, $next) {
-            app('view')->share('title', (string) trans('firefly.rules'));
+            app('view')->share('title', (string) trans('finsphere.rules'));
             app('view')->share('mainTitleIcon', 'bi-shuffle');
 
             $this->repository = app(RuleGroupRepositoryInterface::class);
@@ -65,7 +65,7 @@ final class CreateController extends Controller
     public function create(): Factory|\Illuminate\Contracts\View\View
     {
         $subTitleIcon = 'bi-copy';
-        $subTitle     = (string) trans('firefly.make_new_rule_group');
+        $subTitle     = (string) trans('finsphere.make_new_rule_group');
 
         // put previous url in session if not redirect from store (not "create another").
         if (true !== session('rule-groups.create.fromStore')) {
@@ -86,7 +86,7 @@ final class CreateController extends Controller
         $data      = $request->getRuleGroupData();
         $ruleGroup = $this->repository->store($data);
 
-        session()->flash('success', (string) trans('firefly.created_new_rule_group', ['title' => $ruleGroup->title]));
+        session()->flash('success', (string) trans('finsphere.created_new_rule_group', ['title' => $ruleGroup->title]));
         Preferences::mark();
 
         $redirect  = redirect($this->getPreviousUrl('rule-groups.create.url'));

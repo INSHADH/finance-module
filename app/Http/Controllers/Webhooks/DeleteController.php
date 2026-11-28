@@ -48,8 +48,8 @@ final class DeleteController extends Controller
         $this->middleware(static function ($request, $next) {
             app('view')->share('mainTitleIcon', 'bi-lightning');
             app('view')->share('subTitleIcon', 'bi-trash');
-            app('view')->share('title', (string) trans('firefly.webhooks'));
-            app('view')->share('subTitle', (string) trans('firefly.delete_webhook'));
+            app('view')->share('title', (string) trans('finsphere.webhooks'));
+            app('view')->share('subTitle', (string) trans('finsphere.delete_webhook'));
 
             return $next($request);
         });
@@ -57,13 +57,13 @@ final class DeleteController extends Controller
 
     public function index(Webhook $webhook): Factory|View
     {
-        if (false === AppConfiguration::get('allow_webhooks', config('firefly.allow_webhooks'))->data) {
+        if (false === AppConfiguration::get('allow_webhooks', config('finsphere.allow_webhooks'))->data) {
             Log::channel('audit')->warning('User visits webhook delete page, but webhooks are DISABLED.');
 
             throw new NotFoundHttpException('Webhooks are not enabled.');
         }
         Log::channel('audit')->info('User visits webhook delete page.');
-        $subTitle = (string) trans('firefly.delete_webhook', ['title' => $webhook->title]);
+        $subTitle = (string) trans('finsphere.delete_webhook', ['title' => $webhook->title]);
         $this->rememberPreviousUrl('webhooks.delete.url');
 
         return view('webhooks.delete', ['webhook' => $webhook, 'subTitle' => $subTitle]);

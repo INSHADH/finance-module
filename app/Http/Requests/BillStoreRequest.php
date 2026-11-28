@@ -76,7 +76,7 @@ class BillStoreRequest extends FormRequest
             'notes'                   => ['min:1', 'max:32768', 'nullable'],
             'bill_end_date'           => ['nullable', 'date'],
             'extension_date'          => ['nullable', 'date'],
-            'repeat_freq'             => sprintf('required|in:%s', implode(',', config('firefly.bill_periods'))),
+            'repeat_freq'             => sprintf('required|in:%s', implode(',', config('finsphere.bill_periods'))),
             'skip'                    => ['required', 'integer', 'gte:0', 'lte:31'],
             'active'                  => 'boolean',
         ];

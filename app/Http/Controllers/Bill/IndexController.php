@@ -58,7 +58,7 @@ final class IndexController extends Controller
         parent::__construct();
 
         $this->middleware(function ($request, $next) {
-            app('view')->share('title', (string) trans('firefly.bills'));
+            app('view')->share('title', (string) trans('finsphere.bills'));
             app('view')->share('mainTitleIcon', 'bi-calendar');
             $this->repository = app(BillRepositoryInterface::class);
 
@@ -113,7 +113,7 @@ final class IndexController extends Controller
         $rules       = $this->repository->getRulesForBills($collection);
 
         // make bill groups:
-        $bills       = [0 => ['object_group_id' => 0, 'object_group_title' => (string) trans('firefly.default_group_title_name'), 'bills' => []]]; // the index is the order, not the ID.
+        $bills       = [0 => ['object_group_id' => 0, 'object_group_title' => (string) trans('finsphere.default_group_title_name'), 'bills' => []]]; // the index is the order, not the ID.
 
         /** @var Bill $bill */
         foreach ($collection as $bill) {

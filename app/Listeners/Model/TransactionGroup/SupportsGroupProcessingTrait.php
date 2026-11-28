@@ -88,7 +88,7 @@ trait SupportsGroupProcessingTrait
     protected function recalculateRunningBalance(TransactionGroupEventObjects $objects): void
     {
         Log::debug('Now in recalculateRunningBalance');
-        if (false === AppConfiguration::get('use_running_balance', config('firefly.feature_flags.running_balance_column'))->data) {
+        if (false === AppConfiguration::get('use_running_balance', config('finsphere.feature_flags.running_balance_column'))->data) {
             Log::debug('Running balance is disabled.');
 
             return;

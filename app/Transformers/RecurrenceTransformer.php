@@ -39,7 +39,7 @@ class RecurrenceTransformer extends AbstractTransformer
     {
         Log::debug('Now in Recurrence::transform()');
 
-        $shortType = (string) config(sprintf('firefly.transactionTypesToShort.%s', $recurrence->transactionType->type));
+        $shortType = (string) config(sprintf('finsphere.transactionTypesToShort.%s', $recurrence->transactionType->type));
         $reps      = 0 === (int) $recurrence->repetitions ? null : (int) $recurrence->repetitions;
         Log::debug('Get basic data.');
 

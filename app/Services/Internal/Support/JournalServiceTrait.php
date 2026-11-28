@@ -63,7 +63,7 @@ trait JournalServiceTrait
 
         // expected type of source account, in order of preference
         /** @var array $array */
-        $array         = config('firefly.expected_source_types');
+        $array         = config('finsphere.expected_source_types');
         $expectedTypes = $array[$direction];
         unset($array);
 
@@ -451,7 +451,7 @@ trait JournalServiceTrait
     private function getCreatableType(array $types): ?string
     {
         $result = null;
-        $list   = config('firefly.dynamic_creation_allowed');
+        $list   = config('finsphere.dynamic_creation_allowed');
 
         /** @var string $type */
         foreach ($types as $type) {

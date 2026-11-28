@@ -147,7 +147,7 @@ class AccountBalanceCalculator
         foreach ($groups->sortKeys() as $key => $rows) {
             [$accountId, $currencyId] = array_map('intval', explode('-', $key));
             Log::debug(sprintf('Processing group for account #%d and currency #%d with %d transaction(s)', $accountId, $currencyId, $rows->count()));
-            $lock                     = Cache::lock(sprintf('ff3-running-balance-%d-%d', $accountId, $currencyId), 600);
+            $lock                     = Cache::lock(sprintf('finsphere-running-balance-%d-%d', $accountId, $currencyId), 600);
 
             try {
                 $lock->block(30);
@@ -215,7 +215,7 @@ class AccountBalanceCalculator
 
     public static function recalculateForJournal(TransactionJournal $transactionJournal): void
     {
-        if (false === AppConfiguration::get('use_running_balance', config('firefly.feature_flags.running_balance_column'))->data) {
+        if (false === AppConfiguration::get('use_running_balance', config('finsphere.feature_flags.running_balance_column'))->data) {
             return;
         }
         Log::debug(__METHOD__);

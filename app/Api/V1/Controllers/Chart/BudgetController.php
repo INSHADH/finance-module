@@ -403,7 +403,7 @@ final class BudgetController extends Controller
                 }
 
                 $current             = [
-                    'label'                           => sprintf('%s %s', $budget->name, trans('firefly.spent_outside_chart')),
+                    'label'                           => sprintf('%s %s', $budget->name, trans('finsphere.spent_outside_chart')),
                     'currency_id'                     => (string) $row['currency_id'],
                     'currency_name'                   => $row['currency_name'],
                     'currency_code'                   => $row['currency_code'],

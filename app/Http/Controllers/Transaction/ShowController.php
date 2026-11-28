@@ -60,7 +60,7 @@ final class ShowController extends Controller
             $this->repository    = app(TransactionGroupRepositoryInterface::class);
             $this->aleRepository = app(ALERepositoryInterface::class);
 
-            app('view')->share('title', (string) trans('firefly.transactions'));
+            app('view')->share('title', (string) trans('finsphere.transactions'));
             app('view')->share('mainTitleIcon', 'bi-shuffle');
 
             return $next($request);
@@ -113,7 +113,7 @@ final class ShowController extends Controller
         if (null === $first) {
             throw new FinSphereException('This transaction is broken :(.');
         }
-        $type                          = (string) trans(sprintf('firefly.%s', $first['transaction_type_type']));
+        $type                          = (string) trans(sprintf('finsphere.%s', $first['transaction_type_type']));
         $title                         = 1 === $splits ? $first['description'] : $selectedGroup['title'];
         $subTitle                      = sprintf('%s: "%s"', $type, $title);
 

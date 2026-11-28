@@ -80,7 +80,7 @@ let show = function () {
                 new Post()
                     .triggerTransaction(this.id, journalId)
                     .then(() => {
-                        this.success_message = i18next.t("firefly.webhook_was_triggered");
+                        this.success_message = i18next.t("finsphere.webhook_was_triggered");
                         this.getWebhook();
                         this.loading = false;
                         this.disabledTrigger = false;
@@ -88,7 +88,7 @@ let show = function () {
                     .catch((e) => {
                         this.getWebhook();
                         this.loading = false;
-                        this.error_message = i18next.t("firefly.webhook_triggered_error") + " " + e;
+                        this.error_message = i18next.t("finsphere.webhook_triggered_error") + " " + e;
                         this.disabledTrigger = false;
                     });
 
@@ -192,7 +192,7 @@ function loadPage(comps) {
 }
 
 // wait for load until bootstrapped event is received.
-document.addEventListener("firefly-iii-bootstrapped", () => {
+document.addEventListener("finsphere-bootstrapped", () => {
     console.log("Loaded through event listener.");
     loadPage(comps);
 });

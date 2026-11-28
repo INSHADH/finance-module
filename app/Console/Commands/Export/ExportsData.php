@@ -50,7 +50,7 @@ class ExportsData extends Command
 
     protected $description = 'Command to export data from Finance Module.';
 
-    protected $signature   = 'firefly-iii:export-data
+    protected $signature   = 'finsphere:export-data
     {--user=1 : The user ID that the export should run for.}
     {--token= : The user\'s access token.}
     {--start= : First transaction to export. Defaults to your very first transaction. Only applies to transaction export.}

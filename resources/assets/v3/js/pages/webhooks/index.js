@@ -83,7 +83,7 @@ let index = function () {
                 .then((response) => {
                     for (let key in response.data.data.value) {
                         if (Object.hasOwn(response.data.data.value, key)) {
-                            this.triggers[key] = i18next.t("firefly.webhook_trigger_" + key);
+                            this.triggers[key] = i18next.t("finsphere.webhook_trigger_" + key);
                         }
                     }
                 })
@@ -93,7 +93,7 @@ let index = function () {
                         .then((response) => {
                             for (let key in response.data.data.value) {
                                 if (Object.hasOwn(response.data.data.value, key)) {
-                                    this.responses[key] = i18next.t("firefly.webhook_response_" + key);
+                                    this.responses[key] = i18next.t("finsphere.webhook_response_" + key);
                                 }
                             }
                         })
@@ -103,7 +103,7 @@ let index = function () {
                                 .then((response) => {
                                     for (let key in response.data.data.value) {
                                         if (Object.hasOwn(response.data.data.value, key)) {
-                                            this.deliveries[key] = i18next.t("firefly.webhook_delivery_" + key);
+                                            this.deliveries[key] = i18next.t("finsphere.webhook_delivery_" + key);
                                         }
                                     }
                                 })
@@ -133,7 +133,7 @@ function loadPage(comps) {
 }
 
 // wait for load until bootstrapped event is received.
-document.addEventListener("firefly-iii-bootstrapped", () => {
+document.addEventListener("finsphere-bootstrapped", () => {
     console.log("Loaded through event listener.");
     loadPage(comps);
 });

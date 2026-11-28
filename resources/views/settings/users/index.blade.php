@@ -7,17 +7,17 @@
                     <input type="hidden" name="_token" value="{{ csrf_token() }}"/>
                     <div class="card mb-2">
                         <div class="card-header">
-                            <h3 class="card-title">{{ __('firefly.invite_new_user_title') }}</h3>
+                            <h3 class="card-title">{{ __('finsphere.invite_new_user_title') }}</h3>
                         </div>
                         <div class="card-body">
                             <p>
-                                {{ __('firefly.invite_new_user_text') }}
+                                {{ __('finsphere.invite_new_user_text') }}
                             </p>
-                            {!! ExpandedForm::text('invited_user',null, ['type' => 'email', 'label' => __('firefly.invited_user_mail')]) !!}
+                            {!! ExpandedForm::text('invited_user',null, ['type' => 'email', 'label' => __('finsphere.invited_user_mail')]) !!}
                         </div>
                         <div class="card-footer text-end">
                             <button type="submit" class="btn btn-success">
-                                {{ __('firefly.invite_user') }}
+                                {{ __('finsphere.invite_user') }}
                             </button>
                         </div>
                     </div>
@@ -29,7 +29,7 @@
         <div class="col-lg-12 col-md-12 col-sm-12 col-xs-12">
             <div class="card mb-2">
                 <div class="card-header">
-                    <h3 class="card-title">{{ __('firefly.all_users') }}</h3>
+                    <h3 class="card-title">{{ __('finsphere.all_users') }}</h3>
                 </div>
                 <div class="card-body p-0">
                     <table class="table table-responsive table-sm sortable" aria-label="Table">
@@ -50,9 +50,9 @@
                             <tr>
                                 <td class="hidden-xs" data-value="{{ $user->id }}">
                                     <div class="btn-group btn-group-sm">
-                                        <a class="btn btn-outline-secondary" href="{{ route('settings.users.edit',$user->id) }}?_from={{ urlencode($FF3_FROM) }}"><span
+                                        <a class="btn btn-outline-secondary" href="{{ route('settings.users.edit',$user->id) }}?_from={{ urlencode($FS_FROM) }}"><span
                                                 class="bi bi-pencil"></span></a>
-                                        <a class="btn btn-danger" href="{{ route('settings.users.delete',$user->id) }}?_from={{ urlencode($FF3_FROM) }}"><span
+                                        <a class="btn btn-danger" href="{{ route('settings.users.delete',$user->id) }}?_from={{ urlencode($FS_FROM) }}"><span
                                                 class="bi bi-trash"></span></a>
                                     </div>
                                 </td>
@@ -84,10 +84,10 @@
                                 <td data-value="{{ $user->blocked ? '1' : '0' }}">
                                     @if($user->blocked)
                                         <small class="text-danger"><span class="bi bi-check"
-                                                                         title="{{ __('firefly.yes') }}"></span></small>
+                                                                         title="{{ __('finsphere.yes') }}"></span></small>
                                     @else
                                         <small class="text-success"><span class="bi bi-x"
-                                                                          title="{{ __('firefly.no') }}"></span></small>
+                                                                          title="{{ __('finsphere.no') }}"></span></small>
                                     @endif
                                 </td>
                                 <td class="hidden-xs">
@@ -114,7 +114,7 @@
             <div class="col-lg-12 col-md-12 col-sm-12 col-xs-12">
                 <div class="card mb-2">
                     <div class="card-header">
-                        <h3 class="card-title">{{ __('firefly.all_invited_users') }}</h3>
+                        <h3 class="card-title">{{ __('finsphere.all_invited_users') }}</h3>
                     </div>
                     <div class="card-body p-0">
                         <table class="table table-responsive table-sm sortable">
@@ -153,7 +153,7 @@
                                     </td>
                                     <td>
                                         @if($invitee->redeemed)
-                                            <em><s>{{ __('firefly.code_already_used') }}</s></em>
+                                            <em><s>{{ __('finsphere.code_already_used') }}</s></em>
                                         @else
                                             <input type="text" class="form-control" readonly value="{{ route('invite', [$invitee->invite_code]) }}">
                                         @endif
@@ -170,11 +170,11 @@
     @endif
 @endsection
 @section('styles')
-    <link rel="stylesheet" href="v1/css/bootstrap-sortable.css?v={{ $FF_BUILD_TIME }}" type="text/css" media="all"
+    <link rel="stylesheet" href="v1/css/bootstrap-sortable.css?v={{ $FS_BUILD_TIME }}" type="text/css" media="all"
           nonce="{{ $JS_NONCE }}">
 @endsection
 @section('scripts')
     @vite(['js/pages/generic.js'])
-     <script src="v1/js/lib/bootstrap-sortable.js?v={{ $FF_BUILD_TIME }}" nonce="{{ $JS_NONCE }}"></script>
-     <script src="v1/js/ff/admin/users.js?v={{ $FF_BUILD_TIME }}" nonce="{{ $JS_NONCE }}"></script>
+     <script src="v1/js/lib/bootstrap-sortable.js?v={{ $FS_BUILD_TIME }}" nonce="{{ $JS_NONCE }}"></script>
+     <script src="v1/js/fs/admin/users.js?v={{ $FS_BUILD_TIME }}" nonce="{{ $JS_NONCE }}"></script>
 @endsection

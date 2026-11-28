@@ -76,7 +76,7 @@ trait RuleManagement
         $triggers        = [];
         foreach ($operators as $key => $operator) {
             if ('user_action' !== $key && false === $operator['alias']) {
-                $triggers[$key] = (string) trans(sprintf('firefly.rule_trigger_%s_choice', $key));
+                $triggers[$key] = (string) trans(sprintf('finsphere.rule_trigger_%s_choice', $key));
             }
         }
         asort($triggers);
@@ -119,7 +119,7 @@ trait RuleManagement
         $triggers        = [];
         foreach ($operators as $key => $operator) {
             if ('user_action' !== $key && false === $operator['alias']) {
-                $triggers[$key] = (string) trans(sprintf('firefly.rule_trigger_%s_choice', $key));
+                $triggers[$key] = (string) trans(sprintf('finsphere.rule_trigger_%s_choice', $key));
             }
         }
         asort($triggers);
@@ -156,8 +156,8 @@ trait RuleManagement
         $repository = app(RuleGroupRepositoryInterface::class);
         if (0 === $repository->count()) {
             $data = [
-                'title'       => (string) trans('firefly.default_rule_group_name'),
-                'description' => (string) trans('firefly.default_rule_group_description'),
+                'title'       => (string) trans('finsphere.default_rule_group_name'),
+                'description' => (string) trans('finsphere.default_rule_group_description'),
                 'active'      => true,
             ];
 

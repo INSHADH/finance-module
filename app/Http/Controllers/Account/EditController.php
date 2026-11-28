@@ -60,7 +60,7 @@ final class EditController extends Controller
         // translations:
         $this->middleware(function ($request, $next) {
             app('view')->share('mainTitleIcon', 'bi-credit-card');
-            app('view')->share('title', (string) trans('firefly.accounts'));
+            app('view')->share('title', (string) trans('finsphere.accounts'));
 
             $this->repository  = app(AccountRepositoryInterface::class);
             $this->attachments = app(AttachmentHelperInterface::class);
@@ -85,15 +85,15 @@ final class EditController extends Controller
             return $this->redirectAccountToAccount($account);
         }
         $from                 = $request->input('_from', '');
-        $objectType           = config('firefly.shortNamesByFullName')[$account->accountType->type];
-        $subTitle             = (string) trans(sprintf('firefly.edit_%s_account', $objectType), ['name' => $account->name]);
-        $subTitleIcon         = config(sprintf('firefly.subIconsByIdentifier.%s', $objectType));
+        $objectType           = config('finsphere.shortNamesByFullName')[$account->accountType->type];
+        $subTitle             = (string) trans(sprintf('finsphere.edit_%s_account', $objectType), ['name' => $account->name]);
+        $subTitleIcon         = config(sprintf('finsphere.subIconsByIdentifier.%s', $objectType));
         $roles                = $this->getRoles();
         $liabilityTypes       = $this->getLiabilityTypes();
         $location             = $repository->getLocation($account);
-        $latitude             = $location instanceof Location ? $location->latitude : config('firefly.default_location.latitude');
-        $longitude            = $location instanceof Location ? $location->longitude : config('firefly.default_location.longitude');
-        $zoomLevel            = $location instanceof Location ? $location->zoom_level : config('firefly.default_location.zoom_level');
+        $latitude             = $location instanceof Location ? $location->latitude : config('finsphere.default_location.latitude');
+        $longitude            = $location instanceof Location ? $location->longitude : config('finsphere.default_location.longitude');
+        $zoomLevel            = $location instanceof Location ? $location->zoom_level : config('finsphere.default_location.zoom_level');
         $canEditCurrency      = 0 === $account->piggyBanks()->count();
         $hasLocation          = $location instanceof Location;
         $locations            = [
@@ -105,12 +105,12 @@ final class EditController extends Controller
             ],
         ];
 
-        $liabilityDirections  = ['debit' => trans('firefly.liability_direction_debit'), 'credit' => trans('firefly.liability_direction_credit')];
+        $liabilityDirections  = ['debit' => trans('finsphere.liability_direction_debit'), 'credit' => trans('finsphere.liability_direction_credit')];
 
         // interest calculation periods:
         $interestPeriods      = [];
-        foreach (config('firefly.interest_periods') as $period) {
-            $interestPeriods[$period] = trans(sprintf('firefly.interest_calc_%s', $period));
+        foreach (config('finsphere.interest_periods') as $period) {
+            $interestPeriods[$period] = trans(sprintf('finsphere.interest_calc_%s', $period));
         }
 
         $openingBalanceAmount = (string) $repository->getOpeningBalanceAmount($account, false);
@@ -191,7 +191,7 @@ final class EditController extends Controller
         $data     = $request->getAccountData();
         $this->repository->update($account, $data);
         Log::channel('audit')->info(sprintf('Updated account #%d.', $account->id), $data);
-        $request->session()->flash('success', (string) trans('firefly.updated_account', ['name' => $account->name]));
+        $request->session()->flash('success', (string) trans('finsphere.updated_account', ['name' => $account->name]));
 
         // store new attachment(s):
         /** @var null|array $files */
@@ -201,7 +201,7 @@ final class EditController extends Controller
         }
         if (null !== $files && auth()->user()->hasRole('demo')) {
             Log::channel('audit')->warning(sprintf('The demo user is trying to upload attachments in %s.', __METHOD__));
-            session()->flash('info', (string) trans('firefly.no_att_demo_user'));
+            session()->flash('info', (string) trans('finsphere.no_att_demo_user'));
         }
 
         if (count($this->attachments->getMessages()->get('attachments')) > 0) {

@@ -93,10 +93,10 @@ class RuleFormRequest extends FormRequest
     public function rules(): array
     {
         $validTriggers   = $this->getTriggers();
-        $validActions    = array_keys(config('firefly.rule-actions'));
+        $validActions    = array_keys(config('finsphere.rule-actions'));
 
         // some actions require text (aka context):
-        $contextActions  = implode(',', config('firefly.context-rule-actions'));
+        $contextActions  = implode(',', config('finsphere.context-rule-actions'));
 
         // some triggers require text (aka context):
         $contextTriggers = implode(',', $this->getTriggersWithContext());

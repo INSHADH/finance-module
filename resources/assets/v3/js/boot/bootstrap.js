@@ -86,7 +86,7 @@ console.log("Ready with bootstrap for this page.");
 
 // need the language to be loaded first, so continue only once we have it.
 await loadTranslations(replacedLanguage, replacedLocale);
-const event = new Event("firefly-iii-bootstrapped");
+const event = new Event("finsphere-bootstrapped");
 document.dispatchEvent(event);
 window.bootstrapped = true;
 
@@ -129,20 +129,20 @@ function loadTour() {
                 let buttons = [];
                 if (i > 0) {
                     buttons.push({
-                        text: i18next.t("firefly.intro_prev_label"),
+                        text: i18next.t("finsphere.intro_prev_label"),
                         action: tour.back,
                     });
                 }
                 if (i < hints.length - 1) {
                     buttons.push({
-                        text: i18next.t("firefly.intro_next_label"),
+                        text: i18next.t("finsphere.intro_next_label"),
                         action: tour.next,
                     });
                 }
                 if (i === hints.length - 1) {
                     // console.log("Add complete");
                     buttons.push({
-                        text: i18next.t("firefly.intro_done_label"),
+                        text: i18next.t("finsphere.intro_done_label"),
                         action: tour.complete,
                     });
                 }

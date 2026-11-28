@@ -45,7 +45,7 @@ class UpgradesDatabase extends Command
     use ShowsFriendlyMessages;
 
     protected $description = 'Upgrades the database to the latest version.';
-    protected $signature   = 'firefly-iii:upgrade-database {--F|force : Force all upgrades.}';
+    protected $signature   = 'finsphere:upgrade-database {--F|force : Force all upgrades.}';
 
     /**
      * Execute the console command.
@@ -78,7 +78,7 @@ class UpgradesDatabase extends Command
             'upgrade:620-piggy-banks',
             'upgrade:620-pc-amounts',
             'upgrade:640-upgrade-webhooks',
-            'firefly-iii:correct-database',
+            'finsphere:correct-database',
         ];
         $args     = [];
         if ($this->option('force')) {
@@ -93,8 +93,8 @@ class UpgradesDatabase extends Command
             $moment = date('H:i:s');
             $this->friendlyLine(sprintf('[%s] Command %s took %.4f seconds.', $moment, $command, $time));
         }
-        // index will set FF3 version.
-        AppConfiguration::set('ff3_build_time', (int) config('firefly.build_time'));
+        // index will set FinSphere version.
+        AppConfiguration::set('finsphere_build_time', (int) config('finsphere.build_time'));
         $this->generateInstallationId();
 
         return 0;
@@ -102,7 +102,7 @@ class UpgradesDatabase extends Command
 
     private function callInitialCommands(): void
     {
-        $this->call('firefly-iii:verify-database-connection');
+        $this->call('finsphere:verify-database-connection');
         $this->call('migrate', ['--seed' => true, '--force' => true, '--no-interaction' => true]);
         $this->call('upgrade:600-pgsql-sequences');
         $this->call('upgrade:480-decrypt-all');

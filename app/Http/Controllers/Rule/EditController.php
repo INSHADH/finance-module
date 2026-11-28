@@ -59,7 +59,7 @@ final class EditController extends Controller
         parent::__construct();
 
         $this->middleware(function ($request, $next) {
-            app('view')->share('title', (string) trans('firefly.rules'));
+            app('view')->share('title', (string) trans('finsphere.rules'));
             app('view')->share('mainTitleIcon', 'bi-shuffle');
 
             $this->ruleRepos = app(RuleRepositoryInterface::class);
@@ -91,13 +91,13 @@ final class EditController extends Controller
             $excludedWords = $search->getExcludedWords();
             $operators     = $search->getOperators()->toArray();
             if (count($words) > 0) {
-                session()->flash('warning', trans('firefly.rule_from_search_words', ['string' => implode('', $words)]));
+                session()->flash('warning', trans('finsphere.rule_from_search_words', ['string' => implode('', $words)]));
                 foreach ($words as $word) {
                     $operators[] = ['type' => 'description_contains', 'value' => $word];
                 }
             }
             if (count($excludedWords) > 0) {
-                session()->flash('warning', trans('firefly.rule_from_search_words', ['string' => implode('', $excludedWords)]));
+                session()->flash('warning', trans('finsphere.rule_from_search_words', ['string' => implode('', $excludedWords)]));
                 foreach ($excludedWords as $excludedWord) {
                     $operators[] = ['type' => '-description_contains', 'value' => $excludedWord];
                 }
@@ -129,7 +129,7 @@ final class EditController extends Controller
 
         // get rule trigger for update / store-journal:
         $primaryTrigger = $this->ruleRepos->getPrimaryTrigger($rule);
-        $subTitle       = (string) trans('firefly.edit_rule', ['nr' => $rule->order, 'title' => $rule->title]);
+        $subTitle       = (string) trans('finsphere.edit_rule', ['nr' => $rule->order, 'title' => $rule->title]);
 
         // put previous url in session if not redirect from store (not "return_to_edit").
         if (true !== session('rules.edit.fromUpdate')) {
@@ -161,7 +161,7 @@ final class EditController extends Controller
 
         $this->ruleRepos->update($rule, $data);
 
-        session()->flash('success', (string) trans('firefly.updated_rule', ['title' => $rule->title]));
+        session()->flash('success', (string) trans('finsphere.updated_rule', ['title' => $rule->title]));
         Preferences::mark();
         $redirect = redirect($this->getPreviousUrl('rules.edit.url'));
 
@@ -189,7 +189,7 @@ final class EditController extends Controller
         $triggers        = [];
         foreach ($operators as $key => $operator) {
             if ('user_action' !== $key && false === $operator['alias']) {
-                $triggers[$key] = (string) trans(sprintf('firefly.rule_trigger_%s_choice', $key));
+                $triggers[$key] = (string) trans(sprintf('finsphere.rule_trigger_%s_choice', $key));
             }
         }
         asort($triggers);

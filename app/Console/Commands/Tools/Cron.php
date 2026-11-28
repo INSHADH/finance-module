@@ -47,7 +47,7 @@ class Cron extends Command
 
     protected $description = 'Runs all Finance Module cron-job related commands. Configure a cron job according to the official Finance Module documentation.';
 
-    protected $signature   = 'firefly-iii:cron
+    protected $signature   = 'finsphere:cron
         {--F|force : Force the cron job(s) to execute.}
         {--date= : Set the date in YYYY-MM-DD to make Finance Module think that\'s the current date.}
         {--check-version : Check if there is a new Finance Module version. Other tasks will be skipped unless also requested.}

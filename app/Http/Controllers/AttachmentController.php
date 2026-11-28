@@ -51,7 +51,7 @@ final class AttachmentController extends Controller
         // translations:
         $this->middleware(function ($request, $next) {
             app('view')->share('mainTitleIcon', 'bi-paperclip');
-            app('view')->share('title', (string) trans('firefly.attachments'));
+            app('view')->share('title', (string) trans('finsphere.attachments'));
             $this->repository = app(AttachmentRepositoryInterface::class);
 
             return $next($request);
@@ -65,7 +65,7 @@ final class AttachmentController extends Controller
      */
     public function delete(Attachment $attachment): Factory|\Illuminate\Contracts\View\View
     {
-        $subTitle = (string) trans('firefly.delete_attachment', ['name' => $attachment->filename]);
+        $subTitle = (string) trans('finsphere.delete_attachment', ['name' => $attachment->filename]);
 
         // put previous url in session
         $this->rememberPreviousUrl('attachments.delete.url');
@@ -82,7 +82,7 @@ final class AttachmentController extends Controller
 
         $this->repository->destroy($attachment);
 
-        $request->session()->flash('success', (string) trans('firefly.attachment_deleted', ['name' => $name]));
+        $request->session()->flash('success', (string) trans('finsphere.attachment_deleted', ['name' => $name]));
         Preferences::mark();
 
         return redirect($this->getPreviousUrl('attachments.delete.url'));
@@ -130,7 +130,7 @@ final class AttachmentController extends Controller
     public function edit(Request $request, Attachment $attachment): Factory|\Illuminate\Contracts\View\View
     {
         $subTitleIcon = 'bi-pencil';
-        $subTitle     = (string) trans('firefly.edit_attachment', ['name' => $attachment->filename]);
+        $subTitle     = (string) trans('finsphere.edit_attachment', ['name' => $attachment->filename]);
 
         // put previous url in session if not redirect from store (not "return_to_edit").
         if (true !== session('attachments.edit.fromUpdate')) {
@@ -168,7 +168,7 @@ final class AttachmentController extends Controller
         $data     = $request->getAttachmentData();
         $this->repository->update($attachment, $data);
 
-        $request->session()->flash('success', (string) trans('firefly.attachment_updated', ['name' => $attachment->filename]));
+        $request->session()->flash('success', (string) trans('finsphere.attachment_updated', ['name' => $attachment->filename]));
         Preferences::mark();
 
         $redirect = redirect($this->getPreviousUrl('attachments.edit.url'));

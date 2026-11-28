@@ -74,7 +74,7 @@ final class ConvertController extends Controller
         // some useful repositories:
         $this->middleware(function ($request, $next) {
             $this->accountRepository = app(AccountRepositoryInterface::class);
-            app('view')->share('title', (string) trans('firefly.transactions'));
+            app('view')->share('title', (string) trans('finsphere.transactions'));
             app('view')->share('mainTitleIcon', 'bi-shuffle');
 
             return $next($request);
@@ -103,7 +103,7 @@ final class ConvertController extends Controller
 
         $groupTitle           = $group->title ?? $first->description;
         $groupArray           = $transformer->transformObject($group);
-        $subTitle             = (string) trans('firefly.convert_to_'.$destinationType->type, ['description' => $groupTitle]);
+        $subTitle             = (string) trans('finsphere.convert_to_'.$destinationType->type, ['description' => $groupTitle]);
         $subTitleIcon         = 'bi-shuffle';
 
         // get a list of asset accounts and liabilities and stuff, in various combinations:
@@ -117,7 +117,7 @@ final class ConvertController extends Controller
 
         if ($sourceType->type === $destinationType->type) { // cannot convert to its own type.
             Log::debug('This is already a transaction of the expected type..');
-            session()->flash('info', (string) trans('firefly.convert_is_already_type_'.$destinationType->type));
+            session()->flash('info', (string) trans('finsphere.convert_is_already_type_'.$destinationType->type));
 
             return redirect(route('transactions.show', [$group->id]));
         }
@@ -164,7 +164,7 @@ final class ConvertController extends Controller
         // correct transfers:
         $group->refresh();
 
-        session()->flash('success', (string) trans('firefly.converted_to_'.$destinationType->type));
+        session()->flash('success', (string) trans('finsphere.converted_to_'.$destinationType->type));
         $flags   = new TransactionGroupEventFlags();
         $objects = TransactionGroupEventObjects::collectFromTransactionGroup($group);
         event(new UpdatedSingleTransactionGroup($flags, $objects));
@@ -197,10 +197,10 @@ final class ConvertController extends Controller
         $validDestination  = $validator->validateDestination(['id' => $destinationId, 'name' => $destinationName]);
 
         if (false === $validSource) {
-            throw new FinSphereException(sprintf(trans('firefly.convert_invalid_source'), $journal->id));
+            throw new FinSphereException(sprintf(trans('finsphere.convert_invalid_source'), $journal->id));
         }
         if (false === $validDestination) {
-            throw new FinSphereException(sprintf(trans('firefly.convert_invalid_destination'), $journal->id));
+            throw new FinSphereException(sprintf(trans('finsphere.convert_invalid_destination'), $journal->id));
         }
 
         // TODO typeOverrule: the account validator may have another opinion on the transaction type.
@@ -285,7 +285,7 @@ final class ConvertController extends Controller
                 $role = 'no_account_type';
             }
 
-            $key                         = (string) trans(sprintf('firefly.opt_group_%s', $role));
+            $key                         = (string) trans(sprintf('finsphere.opt_group_%s', $role));
             $grouped[$key][$account->id] = sprintf('%s (%s)', $account->name, Amount::formatAnything($currency, $balance, false));
         }
 
@@ -315,7 +315,7 @@ final class ConvertController extends Controller
             $balance                     = Steam::accountsBalancesOptimized(new Collection()->push($account), $date)[$account->id]['balance'] ?? '0';
             $currency                    = $this->accountRepository->getAccountCurrency($account) ?? $this->primaryCurrency;
             $role                        = sprintf('l_%s', $account->accountType->type);
-            $key                         = (string) trans(sprintf('firefly.opt_group_%s', $role));
+            $key                         = (string) trans(sprintf('finsphere.opt_group_%s', $role));
             $grouped[$key][$account->id] = sprintf('%s (%s)', $account->name, Amount::formatAnything($currency, $balance, false));
         }
 
@@ -350,13 +350,13 @@ final class ConvertController extends Controller
             }
             if (AccountTypeEnum::CASH->value === $account->accountType->type) {
                 $role = 'cash_account';
-                $name = sprintf('(%s)', trans('firefly.cash'));
+                $name = sprintf('(%s)', trans('finsphere.cash'));
             }
             if (AccountTypeEnum::REVENUE->value === $account->accountType->type) {
                 $role = 'revenue_account';
             }
 
-            $key                         = (string) trans('firefly.opt_group_'.$role);
+            $key                         = (string) trans('finsphere.opt_group_'.$role);
             $grouped[$key][$account->id] = $name;
         }
 
@@ -391,13 +391,13 @@ final class ConvertController extends Controller
             }
             if (AccountTypeEnum::CASH->value === $account->accountType->type) {
                 $role = 'cash_account';
-                $name = sprintf('(%s)', trans('firefly.cash'));
+                $name = sprintf('(%s)', trans('finsphere.cash'));
             }
             if (AccountTypeEnum::EXPENSE->value === $account->accountType->type) {
                 $role = 'expense_account';
             }
 
-            $key                         = (string) trans('firefly.opt_group_'.$role);
+            $key                         = (string) trans('finsphere.opt_group_'.$role);
             $grouped[$key][$account->id] = $name;
         }
 

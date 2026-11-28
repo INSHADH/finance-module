@@ -124,7 +124,7 @@ final class DebugController extends Controller
 
         // also do some recalculations.
         Artisan::call('correction:recalculates-liabilities');
-        if (true === AppConfiguration::get('use_running_balance', config('firefly.feature_flags.running_balance_column'))->data) {
+        if (true === AppConfiguration::get('use_running_balance', config('finsphere.feature_flags.running_balance_column'))->data) {
             AccountBalanceCalculator::recalculateAll(false);
         }
 
@@ -324,8 +324,8 @@ final class DebugController extends Controller
         return [
             'debug'              => var_export(config('app.debug'), return: true),
             'audit_log_channel'  => implode(', ', config('logging.channels.audit.channels')),
-            'default_language'   => (string) config('firefly.default_language'),
-            'default_locale'     => (string) config('firefly.default_locale'),
+            'default_language'   => (string) config('finsphere.default_language'),
+            'default_locale'     => (string) config('finsphere.default_locale'),
             'remote_header'      => 'remote_user_guard' === $userGuard ? config('auth.guard_header') : 'N/A',
             'remote_mail_header' => 'remote_user_guard' === $userGuard ? config('auth.guard_email') : 'N/A',
             // 'stateful_domains'   => implode(', ', config('sanctum.stateful')),
@@ -341,11 +341,11 @@ final class DebugController extends Controller
     private function getBuildInfo(): array
     {
         $return = [
-            'is_docker'       => config('firefly.is_docker'),
+            'is_docker'       => config('finsphere.is_docker'),
             'build'           => '(unknown)',
             'build_date'      => '(unknown)',
-            'base_build'      => config('firefly.base_image_build'),
-            'base_build_date' => config('firefly.base_image_date'),
+            'base_build'      => config('finsphere.base_image_build'),
+            'base_build_date' => config('finsphere.base_image_date'),
         ];
 
         try {
@@ -476,8 +476,8 @@ final class DebugController extends Controller
         return [
             'php_version'     => PHP_VERSION,
             'php_os'          => PHP_OS,
-            'build_time'      => config('firefly.build_time'),
-            'build_time_nice' => Carbon::parse(config('firefly.build_time'), 'Europe/Amsterdam')->setTimezone('Europe/Amsterdam')->format('Y-m-d H:i:s e'),
+            'build_time'      => config('finsphere.build_time'),
+            'build_time_nice' => Carbon::parse(config('finsphere.build_time'), 'Europe/Amsterdam')->setTimezone('Europe/Amsterdam')->format('Y-m-d H:i:s e'),
             'uname'           => php_uname('m'),
             'installation_id' => AppConfiguration::get('installation_id', '(no ID)')->data,
             'interface'       => PHP_SAPI,

@@ -57,7 +57,7 @@ final class BulkController extends Controller
 
         $this->middleware(function ($request, $next) {
             $this->repository = app(JournalRepositoryInterface::class);
-            app('view')->share('title', (string) trans('firefly.transactions'));
+            app('view')->share('title', (string) trans('finsphere.transactions'));
             app('view')->share('mainTitleIcon', 'bi-shuffle');
 
             return $next($request);
@@ -73,7 +73,7 @@ final class BulkController extends Controller
      */
     public function edit(array $journals): Factory|\Illuminate\Contracts\View\View
     {
-        $subTitle    = (string) trans('firefly.mass_bulk_journals');
+        $subTitle    = (string) trans('finsphere.mass_bulk_journals');
 
         $this->rememberPreviousUrl('transactions.bulk-edit.url');
 
@@ -129,7 +129,7 @@ final class BulkController extends Controller
         event(new WebhookMessagesRequestSending());
 
         Preferences::mark();
-        $request->session()->flash('success', trans_choice('firefly.mass_edited_transactions_success', $count));
+        $request->session()->flash('success', trans_choice('finsphere.mass_edited_transactions_success', $count));
 
         $flags                  = new TransactionGroupEventFlags();
         $flags->skipUnify       = true;

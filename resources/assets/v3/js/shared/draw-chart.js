@@ -249,16 +249,16 @@ function drawMultiCurrencyStackedColumnChart(url, holder, anonymous, colorData) 
                     string = formatMoney("0", tooltipItem.dataset.currency_code);
                 }
                 if (tooltipItem.dataset.label.startsWith("budgeted")) {
-                    return i18next.t("firefly.budgeted") + ": " + string;
+                    return i18next.t("finsphere.budgeted") + ": " + string;
                 }
                 if (tooltipItem.dataset.label.startsWith("spent")) {
-                    return i18next.t("firefly.spent") + ": " + string;
+                    return i18next.t("finsphere.spent") + ": " + string;
                 }
                 if (tooltipItem.dataset.label.startsWith("overspent")) {
-                    return i18next.t("firefly.overspent") + ": " + string;
+                    return i18next.t("finsphere.overspent") + ": " + string;
                 }
                 if (tooltipItem.dataset.label.startsWith("left")) {
-                    return i18next.t("firefly.left") + ": " + string;
+                    return i18next.t("finsphere.left") + ": " + string;
                 }
                 return tooltipItem.dataset.label + ": " + string;
             };
@@ -272,7 +272,7 @@ function drawMultiCurrencyStackedColumnChart(url, holder, anonymous, colorData) 
                 let el = document.getElementById(holder).parentElement;
                 el.innerHTML = "";
                 el.classList.add("general-chart-error");
-                el.innerText = i18next.t("firefly.no_data_for_chart");
+                el.innerText = i18next.t("finsphere.no_data_for_chart");
                 return;
             }
 
@@ -295,7 +295,7 @@ function drawMultiCurrencyStackedColumnChart(url, holder, anonymous, colorData) 
             let el = document.getElementById(holder).parentElement;
             el.innerHTML = "";
             el.classList.add("general-chart-error");
-            el.innerText = i18next.t("firefly.could_not_load_chart") + " " + error;
+            el.innerText = i18next.t("finsphere.could_not_load_chart") + " " + error;
         });
 }
 
@@ -424,7 +424,7 @@ function drawMultiCurrencyLineChart(url, holder, anonymous, drawTodayMarker, col
                 let el = document.getElementById(holder).parentElement;
                 el.innerHTML = "";
                 el.classList.add("general-chart-error");
-                el.innerText = i18next.t("firefly.no_data_for_chart");
+                el.innerText = i18next.t("finsphere.no_data_for_chart");
                 return;
             }
 
@@ -441,7 +441,7 @@ function drawMultiCurrencyLineChart(url, holder, anonymous, drawTodayMarker, col
                     i18next.t("config.month_and_day_fns", { lng: locale }),
                     locale,
                 );
-                let today = i18next.t("firefly.today", { lng: language });
+                let today = i18next.t("finsphere.today", { lng: language });
                 let xAdjust = 0;
                 if (drawTodayIndex < 3) {
                     xAdjust = today.length * 4;
@@ -485,7 +485,7 @@ function drawMultiCurrencyLineChart(url, holder, anonymous, drawTodayMarker, col
             let el = document.getElementById(holder).parentElement;
             el.innerHTML = "";
             el.classList.add("general-chart-error");
-            el.innerText = i18next.t("firefly.could_not_load_chart") + " " + error;
+            el.innerText = i18next.t("finsphere.could_not_load_chart") + " " + error;
         });
 }
 
@@ -528,7 +528,7 @@ function drawSingleCurrencyLineChart(url, holder, anonymous) {
                 let el = document.getElementById(holder).parentElement;
                 el.innerHTML = "";
                 el.classList.add("general-chart-error");
-                el.innerText = i18next.t("firefly.no_data_for_chart");
+                el.innerText = i18next.t("finsphere.no_data_for_chart");
                 return;
             }
 
@@ -549,7 +549,7 @@ function drawSingleCurrencyLineChart(url, holder, anonymous) {
             let el = document.getElementById(holder).parentElement;
             el.innerHTML = "";
             el.classList.add("general-chart-error");
-            el.innerText = i18next.t("firefly.could_not_load_chart") + " " + error;
+            el.innerText = i18next.t("finsphere.could_not_load_chart") + " " + error;
         });
 }
 

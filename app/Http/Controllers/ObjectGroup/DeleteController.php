@@ -48,7 +48,7 @@ final class DeleteController extends Controller
 
         $this->middleware(function ($request, $next) {
             app('view')->share('mainTitleIcon', 'bi-envelope');
-            app('view')->share('title', (string) trans('firefly.object_groups_page_title'));
+            app('view')->share('title', (string) trans('finsphere.object_groups_page_title'));
 
             $this->repository = app(ObjectGroupRepositoryInterface::class);
 
@@ -61,7 +61,7 @@ final class DeleteController extends Controller
      */
     public function delete(ObjectGroup $objectGroup): Factory|View
     {
-        $subTitle   = (string) trans('firefly.delete_object_group', ['title' => $objectGroup->title]);
+        $subTitle   = (string) trans('finsphere.delete_object_group', ['title' => $objectGroup->title]);
         $piggyBanks = $objectGroup->piggyBanks()->count();
 
         // put previous url in session
@@ -75,7 +75,7 @@ final class DeleteController extends Controller
      */
     public function destroy(ObjectGroup $objectGroup): RedirectResponse
     {
-        session()->flash('success', (string) trans('firefly.deleted_object_group', ['title' => $objectGroup->title]));
+        session()->flash('success', (string) trans('finsphere.deleted_object_group', ['title' => $objectGroup->title]));
         Preferences::mark();
         $this->repository->destroy($objectGroup);
 

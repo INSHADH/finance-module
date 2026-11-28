@@ -17,36 +17,36 @@
                                     @if($ruleGroup->active)
                                         {{ $ruleGroup->title }}
                                     @else
-                                        <s>{{ $ruleGroup->title }}</s> ({{ strtolower(__('firefly.inactive')) }})
+                                        <s>{{ $ruleGroup->title }}</s> ({{ strtolower(__('finsphere.inactive')) }})
                                     @endif
                                 </h3>
                             </div>
                             <div class="col text-end">
                                 <div class="btn-group">
-                                    <a href="{{ route('rules.create', $ruleGroup->id) }}?_from={{ urlencode($FF3_FROM) }}" class="btn btn-sm btn-outline-success">
-                                        <span class="bi bi-plus-circle"></span> {{ __('firefly.new_rule') }}
+                                    <a href="{{ route('rules.create', $ruleGroup->id) }}?_from={{ urlencode($FS_FROM) }}" class="btn btn-sm btn-outline-success">
+                                        <span class="bi bi-plus-circle"></span> {{ __('finsphere.new_rule') }}
                                     </a>
                                 <div class="btn-group">
                                     <button class="btn btn-sm btn-outline-secondary dropdown-toggle" type="button" id="card_header_{{ $ruleGroup->id }}" data-bs-toggle="dropdown" aria-expanded="false">
                                         <span class="bi bi-list"></span>
                                     </button>
                                     <ul class="dropdown-menu" aria-labelledby="card_header_{{ $ruleGroup->id }}">
-                                        <li><a class="dropdown-item" href="{{ route('rule-groups.edit',$ruleGroup->id) }}?_from={{ urlencode($FF3_FROM) }}"><span class="bi bi-pencil"></span> {{ __('firefly.edit') }}</a></li>
-                                        <li><a class="dropdown-item" href="{{ route('rule-groups.delete',$ruleGroup->id) }}?_from={{ urlencode($FF3_FROM) }}"><span class="bi bi-trash"></span> {{ __('firefly.delete') }}</a></li>
+                                        <li><a class="dropdown-item" href="{{ route('rule-groups.edit',$ruleGroup->id) }}?_from={{ urlencode($FS_FROM) }}"><span class="bi bi-pencil"></span> {{ __('finsphere.edit') }}</a></li>
+                                        <li><a class="dropdown-item" href="{{ route('rule-groups.delete',$ruleGroup->id) }}?_from={{ urlencode($FS_FROM) }}"><span class="bi bi-trash"></span> {{ __('finsphere.delete') }}</a></li>
                                         <li><a class="dropdown-item" href="{{ route('rule-groups.select-transactions',$ruleGroup->id) }}"><span
-                                                    class="bi bi-power"></span> {{ trans('firefly.apply_rule_group_selection', ['title' => $ruleGroup->title]) }}
+                                                    class="bi bi-power"></span> {{ trans('finsphere.apply_rule_group_selection', ['title' => $ruleGroup->title]) }}
                                             </a></li>
 
-                                        <li><a class="dropdown-item" href="{{ route('rule-groups.create') }}?_from={{ urlencode($FF3_FROM) }}"><em class="bi bi-plus-circle"></em> {{ __('firefly.new_rule_group') }}</a></li>
-                                        <li><a href="{{ route('rules.create', $ruleGroup->id) }}?_from={{ urlencode($FF3_FROM) }}" class="dropdown-item new_rule"><em class="bi bi-plus-circle"></em> {{ __('firefly.new_rule') }}</a></li>
+                                        <li><a class="dropdown-item" href="{{ route('rule-groups.create') }}?_from={{ urlencode($FS_FROM) }}"><em class="bi bi-plus-circle"></em> {{ __('finsphere.new_rule_group') }}</a></li>
+                                        <li><a href="{{ route('rules.create', $ruleGroup->id) }}?_from={{ urlencode($FS_FROM) }}" class="dropdown-item new_rule"><em class="bi bi-plus-circle"></em> {{ __('finsphere.new_rule') }}</a></li>
 
                                         @if($ruleGroup->order > 1)
                                             <li><a href="#" class="dropdown-item move-group" data-direction="up" data-id="{{ $ruleGroup->id }}"><span
-                                                        class="bi bi-arrow-up"></span> {{ __('firefly.move_rule_group_up') }}</a></li>
+                                                        class="bi bi-arrow-up"></span> {{ __('finsphere.move_rule_group_up') }}</a></li>
                                         @endif
                                         @if($ruleGroup->order < count($ruleGroups))
                                             <li><a href="#" class="dropdown-item move-group" data-direction="down" data-id="{{ $ruleGroup->id }}"><span
-                                                        class="bi bi-arrow-down"></span> {{ __('firefly.move_rule_group_down') }}
+                                                        class="bi bi-arrow-down"></span> {{ __('finsphere.move_rule_group_down') }}
                                                 </a></li>
                                         @endif
                                     </ul>
@@ -71,9 +71,9 @@
                                 <thead>
                                 <tr>
                                     <th class="w-5">&nbsp;</th>
-                                    <th class="w-25">{{ __('firefly.rule_name') }}</th>
-                                    <th class="w-25 d-xs-none">{{ __('firefly.rule_triggers') }}</th>
-                                    <th class="w-25 d-xs-none">{{ __('firefly.rule_actions') }}</th>
+                                    <th class="w-25">{{ __('finsphere.rule_name') }}</th>
+                                    <th class="w-25 d-xs-none">{{ __('finsphere.rule_triggers') }}</th>
+                                    <th class="w-25 d-xs-none">{{ __('finsphere.rule_actions') }}</th>
                                     <th class="w-20">&nbsp;</th>
                                 </tr>
                                 </thead>
@@ -90,7 +90,7 @@
                                             @if($rule->active)
                                                 {{ $rule->title }}
                                             @else
-                                                <s>{{ $rule->title }}</s> ({{ strtolower(__('firefly.inactive')) }})
+                                                <s>{{ $rule->title }}</s> ({{ strtolower(__('finsphere.inactive')) }})
                                             @endif
                                                 @if($rule->stop_processing)
                                                 <span class="bi bi-stop-circle"></span>
@@ -103,7 +103,7 @@
                                                    "
                                                 ><br/>{!! parse_markdown($rule->description ?? '') !!}</small>
                                                @endif
-                                            <small>(@if($rule->strict)<span class="text-danger">{{ __('firefly.rule_is_strict') }}</span>@else<span class="text-success">{{ __('firefly.rule_is_not_strict') }}</span>@endif&ZeroWidthSpace;)</small>
+                                            <small>(@if($rule->strict)<span class="text-danger">{{ __('finsphere.rule_is_strict') }}</span>@else<span class="text-success">{{ __('finsphere.rule_is_not_strict') }}</span>@endif&ZeroWidthSpace;)</small>
                                         </td>
                                         <td class="d-xs-none">
                                             @if($rule->ruleTriggers->count() > 0)
@@ -115,7 +115,7 @@
                                                                     class="text-muted"
                                                                 @endif
                                                                 data-id="{{ $trigger->id }}">
-                                                                {{ trans(('firefly.rule_trigger_' . get_root_search_operator($trigger->trigger_type)), ['trigger_value' => $trigger->trigger_value]) }}
+                                                                {{ trans(('finsphere.rule_trigger_' . get_root_search_operator($trigger->trigger_type)), ['trigger_value' => $trigger->trigger_value]) }}
                                                                 @if($trigger->stop_processing)
                                                                     <span class="bi bi-stop-circle"></span>
                                                                 @endif
@@ -124,7 +124,7 @@
                                                     @endforeach
                                                 </ul>
                                                 <ul class="small rule-triggers-show d-none pointer" data-id="{{ $rule->id }}">
-                                                    <li data-id="{{ $rule->id }}">{{ __('firefly.show_triggers') }}</li>
+                                                    <li data-id="{{ $rule->id }}">{{ __('finsphere.show_triggers') }}</li>
                                                 </ul>
                                             @endif
                                         </td>
@@ -136,7 +136,7 @@
                                                             @if(!$rule->active)
                                                                 class="text-muted"
                                                             @endif
-                                                            data-id="{{ $action->id }}">{{ trans(('firefly.rule_action_' . $action->action_type), ['action_value' => $action->action_value]) }}
+                                                            data-id="{{ $action->id }}">{{ trans(('finsphere.rule_action_' . $action->action_type), ['action_value' => $action->action_value]) }}
                                                             @if($action->stop_processing)
                                                                 <span class="bi bi-stop-circle"></span>
                                                             @endif
@@ -144,23 +144,23 @@
                                                     @endforeach
                                                 </ul>
                                                 <ul class="small rule-actions-show d-none pointer" data-id="{{ $rule->id }}">
-                                                    <li>{{ __('firefly.show_actions') }}</li>
+                                                    <li>{{ __('finsphere.show_actions') }}</li>
                                                 </ul>
                                             @endif
                                         </td>
                                         <td class="text-end">
                                             <div class="dropdown">
                                                 <button class="btn btn-sm btn-outline-secondary dropdown-toggle" type="button" data-bs-toggle="dropdown" aria-expanded="false">
-                                                    {{ __('firefly.actions') }}
+                                                    {{ __('finsphere.actions') }}
                                                 </button>
                                                 <ul class="dropdown-menu">
-                                                    <li><a class="dropdown-item" title="{{ __('firefly.edit') }}" href="{{ route('rules.edit', $rule->id) }}?_from={{ urlencode($FF3_FROM) }}"><span class="bi bi-pencil"></span> {{ __('firefly.edit') }} </a></li>
-                                                    <li><a class="dropdown-item text-danger" title="{{ __('firefly.delete') }}" href="{{ route('rules.delete', $rule->id) }}?_from={{ urlencode($FF3_FROM) }}"><span class="bi bi-trash"></span> {{ __('firefly.delete') }}</a></li>
-                                                    <li><a class="dropdown-item @if(false === $rule->strict) test_rule_triggers @endif" data-id="{{ $rule->id }}" href="{{ route('rules.search',$rule->id) }}?_from={{ urlencode($FF3_FROM) }}"><span data-id="{{ $rule->id }}" class="bi bi-flask"></span> {{ __('firefly.test_rule_triggers') }}</a></li>
+                                                    <li><a class="dropdown-item" title="{{ __('finsphere.edit') }}" href="{{ route('rules.edit', $rule->id) }}?_from={{ urlencode($FS_FROM) }}"><span class="bi bi-pencil"></span> {{ __('finsphere.edit') }} </a></li>
+                                                    <li><a class="dropdown-item text-danger" title="{{ __('finsphere.delete') }}" href="{{ route('rules.delete', $rule->id) }}?_from={{ urlencode($FS_FROM) }}"><span class="bi bi-trash"></span> {{ __('finsphere.delete') }}</a></li>
+                                                    <li><a class="dropdown-item @if(false === $rule->strict) test_rule_triggers @endif" data-id="{{ $rule->id }}" href="{{ route('rules.search',$rule->id) }}?_from={{ urlencode($FS_FROM) }}"><span data-id="{{ $rule->id }}" class="bi bi-flask"></span> {{ __('finsphere.test_rule_triggers') }}</a></li>
                                                     @if($rule->active)
-                                                        <li><a class="dropdown-item" href="{{ route('rules.select-transactions',$rule->id) }}?_from={{ urlencode($FF3_FROM) }}"><span class="bi bi-power"></span> {{ trans('firefly.apply_rule_selection', ['title' => $rule->title]) }}</a></li>
+                                                        <li><a class="dropdown-item" href="{{ route('rules.select-transactions',$rule->id) }}?_from={{ urlencode($FS_FROM) }}"><span class="bi bi-power"></span> {{ trans('finsphere.apply_rule_selection', ['title' => $rule->title]) }}</a></li>
                                                     @endif
-                                                    <li><a class="dropdown-item duplicate-rule" data-id="{{ $rule->id }}" title="{{ trans('firefly.duplicate_rule', ['title' => $rule->title]) }}"><span class="bi bi-copy"></span> {{ trans('firefly.duplicate_rule', ['title' => $rule->title]) }}</a></li>
+                                                    <li><a class="dropdown-item duplicate-rule" data-id="{{ $rule->id }}" title="{{ trans('finsphere.duplicate_rule', ['title' => $rule->title]) }}"><span class="bi bi-copy"></span> {{ trans('finsphere.duplicate_rule', ['title' => $rule->title]) }}</a></li>
                                                 </ul>
                                             </div>
                                         </td>
@@ -170,7 +170,7 @@
                             </table>
                         @else
                             <p>
-                                <em>{{ __('firefly.no_rules_in_group') }}</em>
+                                <em>{{ __('finsphere.no_rules_in_group') }}</em>
                             </p>
                         @endif
                     </div>
@@ -189,6 +189,6 @@
         var moveRuleGroupUrl = '{{ route('rule-groups.move') }}';
         var duplicateRuleUrl = '{{ route('rules.duplicate') }}';
     </script>
-     <script src="v1/js/lib/jquery-ui.min.js?v={{ $FF_BUILD_TIME }}" nonce="{{ $JS_NONCE }}"></script>
-     <script src="v1/js/ff/rules/index.js?v={{ $FF_BUILD_TIME }}" nonce="{{ $JS_NONCE }}"></script>
+     <script src="v1/js/lib/jquery-ui.min.js?v={{ $FS_BUILD_TIME }}" nonce="{{ $JS_NONCE }}"></script>
+     <script src="v1/js/fs/rules/index.js?v={{ $FS_BUILD_TIME }}" nonce="{{ $JS_NONCE }}"></script>
 @endsection

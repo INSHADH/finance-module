@@ -87,7 +87,7 @@ class TransactionJournalFactory
      */
     public function __construct()
     {
-        $this->fields             = config('firefly.journal_meta_fields');
+        $this->fields             = config('finsphere.journal_meta_fields');
         $this->currencyRepository = app(CurrencyRepositoryInterface::class);
         $this->typeRepository     = app(TransactionTypeRepositoryInterface::class);
         $this->billRepository     = app(BillRepositoryInterface::class);

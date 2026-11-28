@@ -65,10 +65,10 @@ final class NewUserController extends Controller
      */
     public function index(): Factory|\Illuminate\Contracts\View\View|Redirector|RedirectResponse
     {
-        app('view')->share('title', (string) trans('firefly.welcome'));
+        app('view')->share('title', (string) trans('finsphere.welcome'));
         app('view')->share('mainTitleIcon', 'bi-fire');
 
-        $types     = config('firefly.accountTypesByIdentifier.asset');
+        $types     = config('finsphere.accountTypesByIdentifier.asset');
         $count     = $this->repository->count($types);
 
         $languages = [];
@@ -76,7 +76,7 @@ final class NewUserController extends Controller
         if ($count > 0) {
             return redirect(route('index'));
         }
-        $language  = config('firefly.default_language') ?? config('firefly.default_preferences.language');
+        $language  = config('finsphere.default_language') ?? config('finsphere.default_preferences.language');
 
         return view('new-user.index', ['languages' => $languages, 'language' => $language]);
     }
@@ -87,7 +87,7 @@ final class NewUserController extends Controller
     public function submit(NewUserFormRequest $request, CurrencyRepositoryInterface $currencyRepository): RedirectResponse
     {
         $language      = $request->convertString('language');
-        if (!array_key_exists($language, config('firefly.languages'))) {
+        if (!array_key_exists($language, config('finsphere.languages'))) {
             $language = 'en_US';
         }
 
@@ -130,7 +130,7 @@ final class NewUserController extends Controller
         ];
         Preferences::set('transaction_journal_optional_fields', $visibleFields);
 
-        session()->flash('success', (string) trans('firefly.stored_new_accounts_new_user'));
+        session()->flash('success', (string) trans('finsphere.stored_new_accounts_new_user'));
         Preferences::mark();
 
         return redirect(route('index'));

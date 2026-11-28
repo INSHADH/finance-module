@@ -2,10 +2,10 @@
     <div class="modal-content">
         <div class="modal-header">
             <h5 class="modal-title">
-                {{ trans('firefly.set_budget_limit_title',
+                {{ trans('finsphere.set_budget_limit_title',
                     ['start' => $start->isoFormat($monthAndDayFormat), 'end' => $end->isoFormat($monthAndDayFormat), 'budget' => $budget->name]) }}
             </h5>
-                <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="{{ __('firefly.close') }}"></button>
+                <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="{{ __('finsphere.close') }}"></button>
         </div>
 
         <form class="inline" id="income" action="{{ route('budget-limits.store') }}" method="POST">
@@ -25,13 +25,13 @@
                     <input step="any" class="form-control" id="amount" value="" autocomplete="off" name="amount" type="number"/>
                 </div>
                 <div class="form-group mb-2">
-                    <textarea name="notes" class="form-control" rows="3" placeholder="{{ __('firefly.notes') }}"></textarea>
-                    <span class="help-block">{!! trans('firefly.field_supports_markdown')!!} </span>
+                    <textarea name="notes" class="form-control" rows="3" placeholder="{{ __('finsphere.notes') }}"></textarea>
+                    <span class="help-block">{!! trans('finsphere.field_supports_markdown')!!} </span>
                 </div>
             </div>
             <div class="modal-footer">
-                <button type="button" class="btn btn-outline-secondary" data-bs-dismiss="modal">{{ __('firefly.close') }}</button>
-                <button type="submit" class="btn btn-primary">{{ __('firefly.set_budget_limit') }}</button>
+                <button type="button" class="btn btn-outline-secondary" data-bs-dismiss="modal">{{ __('finsphere.close') }}</button>
+                <button type="submit" class="btn btn-primary">{{ __('finsphere.set_budget_limit') }}</button>
             </div>
         </form>
     </div>

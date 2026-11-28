@@ -56,7 +56,7 @@ class CreditRecalculateService
 
     public function recalculate(): void
     {
-        if (true !== config('firefly.feature_flags.handle_debts')) {
+        if (true !== config('finsphere.feature_flags.handle_debts')) {
             return;
         }
         if ($this->group instanceof TransactionGroup && !$this->account instanceof Account) {
@@ -103,7 +103,7 @@ class CreditRecalculateService
     private function collectFromJournals(Collection $transactionJournals): void
     {
         Log::debug('Now in collectFromJournals()');
-        $valid    = config('firefly.valid_liabilities');
+        $valid    = config('finsphere.valid_liabilities');
         $accounts = Account::leftJoin('transactions', 'transactions.account_id', 'accounts.id')
             ->leftJoin('transaction_journals', 'transaction_journals.id', 'transactions.transaction_journal_id')
             ->leftJoin('account_types', 'account_types.id', 'accounts.account_type_id')
@@ -219,7 +219,7 @@ class CreditRecalculateService
 
     private function processAccount(): void
     {
-        $valid = config('firefly.valid_liabilities');
+        $valid = config('finsphere.valid_liabilities');
         if (in_array($this->account->accountType->type, $valid, true)) {
             $this->work[] = $this->account;
         }
@@ -227,7 +227,7 @@ class CreditRecalculateService
 
     private function processAccounts(): void
     {
-        $valid = config('firefly.valid_liabilities');
+        $valid = config('finsphere.valid_liabilities');
 
         /** @var Account $account */
         foreach ($this->accounts as $account) {

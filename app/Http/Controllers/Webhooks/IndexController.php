@@ -43,7 +43,7 @@ final class IndexController extends Controller
         // translations:
         $this->middleware(static function ($request, $next) {
             app('view')->share('mainTitleIcon', 'bi-lightning');
-            app('view')->share('title', (string) trans('firefly.webhooks'));
+            app('view')->share('title', (string) trans('finsphere.webhooks'));
 
             return $next($request);
         });
@@ -54,7 +54,7 @@ final class IndexController extends Controller
      */
     public function index(): Factory|\Illuminate\Contracts\View\View
     {
-        if (false === AppConfiguration::get('allow_webhooks', config('firefly.allow_webhooks'))->data) {
+        if (false === AppConfiguration::get('allow_webhooks', config('finsphere.allow_webhooks'))->data) {
             Log::channel('audit')->warning('User visits webhook index page, but webhooks are DISABLED.');
 
             throw new NotFoundHttpException('Webhooks are not enabled.');

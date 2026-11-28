@@ -4,12 +4,12 @@
     <div class="modal-dialog modal-lg">
         <div class="modal-content">
             <div class="modal-header">
-                <h5 class="modal-title">{{ __('firefly.link_to_other_transaction') }}</h5>
+                <h5 class="modal-title">{{ __('finsphere.link_to_other_transaction') }}</h5>
             </div>
             <div class="modal-body" id="helpBody">
-                <p>{{ __('firefly.select_transaction_to_link') }}</p>
+                <p>{{ __('finsphere.select_transaction_to_link') }}</p>
                 <div class="form-group">
-                    <label for="link_type" class="col-sm-4 control-label">{{ __('firefly.this_transaction') }}</label>
+                    <label for="link_type" class="col-sm-4 control-label">{{ __('finsphere.this_transaction') }}</label>
                     <div class="col-sm-8">
                         <select id="link_type" class="form-select" name="link_type">
                             @foreach($linkTypes as $linkType)
@@ -22,20 +22,20 @@
                     </div>
                 </div>
                 <div class="form-group" id="journal-selection">
-                    <label for="selected" class="col-sm-4 control-label">{{ __('firefly.selected_transaction') }}</label>
+                    <label for="selected" class="col-sm-4 control-label">{{ __('finsphere.selected_transaction') }}</label>
                     <div class="col-sm-8">
                         <p class="form-control-static" id="selected-journal">
                         </p>
                     </div>
                 </div>
                 <div class="form-group" id="journal-selector">
-                    <label for="link_other" class="col-sm-4 control-label">{{ __('firefly.transaction') }}</label>
+                    <label for="link_other" class="col-sm-4 control-label">{{ __('finsphere.transaction') }}</label>
                     <div class="col-sm-8">
                         <input type="text" name="link_other" autocomplete="off" id="link_other" value="" class="form-control link-journal">
                     </div>
                 </div>
                 <div class="form-group">
-                    <label for="notes" class="col-sm-4 control-label">{{ __('firefly.link_notes') }}</label>
+                    <label for="notes" class="col-sm-4 control-label">{{ __('finsphere.link_notes') }}</label>
                     <div class="col-sm-8">
                         <textarea id="notes" name="notes" class="form-control"></textarea>
                     </div>
@@ -44,8 +44,8 @@
 
             </div>
             <div class="modal-footer">
-                <button type="button" class="btn btn-outline-secondary" data-bs-dismiss="modal">{{ __('firefly.close') }}</button>
-                <button type="submit" class="btn btn-primary">{{ __('firefly.submit') }}</button>
+                <button type="button" class="btn btn-outline-secondary" data-bs-dismiss="modal">{{ __('finsphere.close') }}</button>
+                <button type="submit" class="btn btn-primary">{{ __('finsphere.submit') }}</button>
             </div>
         </div>
     </div>

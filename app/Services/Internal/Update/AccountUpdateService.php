@@ -62,10 +62,10 @@ class AccountUpdateService
      */
     public function __construct()
     {
-        $this->canHaveOpeningBalance = config('firefly.can_have_opening_balance');
-        $this->validAssetFields      = config('firefly.valid_asset_fields');
-        $this->validCCFields         = config('firefly.valid_cc_fields');
-        $this->validFields           = config('firefly.valid_account_fields');
+        $this->canHaveOpeningBalance = config('finsphere.can_have_opening_balance');
+        $this->validAssetFields      = config('finsphere.valid_asset_fields');
+        $this->validCCFields         = config('finsphere.valid_cc_fields');
+        $this->validFields           = config('finsphere.valid_account_fields');
         $this->accountRepository     = app(AccountRepositoryInterface::class);
     }
 
@@ -267,7 +267,7 @@ class AccountUpdateService
         if ($this->isLiability($account) && array_key_exists('account_type_id', $data)) {
             $type = AccountType::find((int) $data['account_type_id']);
 
-            if (null !== $type && in_array($type->type, config('firefly.valid_liabilities'), true)) {
+            if (null !== $type && in_array($type->type, config('finsphere.valid_liabilities'), true)) {
                 $account->account_type_id = $type->id;
             }
         }
@@ -300,9 +300,9 @@ class AccountUpdateService
                     $location->locatable()->associate($account);
                 }
 
-                $location->latitude   = $data['latitude'] ?? config('firefly.default_location.latitude');
-                $location->longitude  = $data['longitude'] ?? config('firefly.default_location.longitude');
-                $location->zoom_level = $data['zoom_level'] ?? config('firefly.default_location.zoom_level');
+                $location->latitude   = $data['latitude'] ?? config('finsphere.default_location.latitude');
+                $location->longitude  = $data['longitude'] ?? config('finsphere.default_location.longitude');
+                $location->zoom_level = $data['zoom_level'] ?? config('finsphere.default_location.zoom_level');
                 $location->save();
             }
         }

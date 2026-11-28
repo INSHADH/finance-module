@@ -67,7 +67,7 @@ final class RegisterController extends Controller
         parent::__construct();
         $this->middleware('guest');
 
-        if ('web' !== config('firefly.authentication_guard')) {
+        if ('web' !== config('finsphere.authentication_guard')) {
             throw new FinSphereException('Using external identity provider. Cannot continue.');
         }
     }
@@ -91,7 +91,7 @@ final class RegisterController extends Controller
 
         $this->guard()->login($user);
 
-        session()->flash('success', (string) trans('firefly.registered'));
+        session()->flash('success', (string) trans('finsphere.registered'));
 
         $this->registered($request, $user);
 
@@ -113,8 +113,8 @@ final class RegisterController extends Controller
      */
     public function showInviteForm(Request $request, string $code): Factory|\Illuminate\Contracts\View\View
     {
-        $isDemoSite        = AppConfiguration::get('is_demo_site', config('firefly.configuration.is_demo_site'))->data;
-        $pageTitle         = (string) trans('firefly.register_page_title');
+        $isDemoSite        = AppConfiguration::get('is_demo_site', config('finsphere.configuration.is_demo_site'))->data;
+        $pageTitle         = (string) trans('finsphere.register_page_title');
         $repository        = app(UserRepositoryInterface::class);
         $allowRegistration = $this->allowedToRegister();
         $inviteCode        = $code;
@@ -147,8 +147,8 @@ final class RegisterController extends Controller
      */
     public function showRegistrationForm(?Request $request = null): Factory|\Illuminate\Contracts\View\View
     {
-        $isDemoSite        = AppConfiguration::get('is_demo_site', config('firefly.configuration.is_demo_site'))->data;
-        $pageTitle         = (string) trans('firefly.register_page_title');
+        $isDemoSite        = AppConfiguration::get('is_demo_site', config('finsphere.configuration.is_demo_site'))->data;
+        $pageTitle         = (string) trans('finsphere.register_page_title');
         $allowRegistration = $this->allowedToRegister();
 
         if (false === $allowRegistration) {
@@ -171,7 +171,7 @@ final class RegisterController extends Controller
         $allowRegistration = true;
 
         try {
-            $singleUserMode = AppConfiguration::get('single_user_mode', config('firefly.configuration.single_user_mode'))->data;
+            $singleUserMode = AppConfiguration::get('single_user_mode', config('finsphere.configuration.single_user_mode'))->data;
         } catch (ContainerExceptionInterface|NotFoundExceptionInterface) {
             $singleUserMode = true;
         }

@@ -52,7 +52,7 @@ final class CreateController extends Controller
     {
         parent::__construct();
         $this->middleware(function ($request, $next) {
-            app('view')->share('title', (string) trans('firefly.budgets'));
+            app('view')->share('title', (string) trans('finsphere.budgets'));
             app('view')->share('mainTitleIcon', 'bi-pie-chart');
             $this->repository  = app(BudgetRepositoryInterface::class);
             $this->attachments = app(AttachmentHelperInterface::class);
@@ -72,18 +72,18 @@ final class CreateController extends Controller
 
         // auto budget types
         $autoBudgetTypes   = [
-            0                                           => (string) trans('firefly.auto_budget_none'),
-            AutoBudgetType::AUTO_BUDGET_RESET->value    => (string) trans('firefly.auto_budget_reset'),
-            AutoBudgetType::AUTO_BUDGET_ROLLOVER->value => (string) trans('firefly.auto_budget_rollover'),
-            AutoBudgetType::AUTO_BUDGET_ADJUSTED->value => (string) trans('firefly.auto_budget_adjusted'),
+            0                                           => (string) trans('finsphere.auto_budget_none'),
+            AutoBudgetType::AUTO_BUDGET_RESET->value    => (string) trans('finsphere.auto_budget_reset'),
+            AutoBudgetType::AUTO_BUDGET_ROLLOVER->value => (string) trans('finsphere.auto_budget_rollover'),
+            AutoBudgetType::AUTO_BUDGET_ADJUSTED->value => (string) trans('finsphere.auto_budget_adjusted'),
         ];
         $autoBudgetPeriods = [
-            'daily'     => (string) trans('firefly.auto_budget_period_daily'),
-            'weekly'    => (string) trans('firefly.auto_budget_period_weekly'),
-            'monthly'   => (string) trans('firefly.auto_budget_period_monthly'),
-            'quarterly' => (string) trans('firefly.auto_budget_period_quarterly'),
-            'half_year' => (string) trans('firefly.auto_budget_period_half_year'),
-            'yearly'    => (string) trans('firefly.auto_budget_period_yearly'),
+            'daily'     => (string) trans('finsphere.auto_budget_period_daily'),
+            'weekly'    => (string) trans('finsphere.auto_budget_period_weekly'),
+            'monthly'   => (string) trans('finsphere.auto_budget_period_monthly'),
+            'quarterly' => (string) trans('finsphere.auto_budget_period_quarterly'),
+            'half_year' => (string) trans('finsphere.auto_budget_period_half_year'),
+            'yearly'    => (string) trans('finsphere.auto_budget_period_yearly'),
         ];
 
         $preFilled         = [
@@ -98,7 +98,7 @@ final class CreateController extends Controller
             $this->rememberPreviousUrl('budgets.create.url');
         }
         $request->session()->forget('budgets.create.fromStore');
-        $subTitle          = (string) trans('firefly.create_new_budget');
+        $subTitle          = (string) trans('finsphere.create_new_budget');
 
         return view('budgets.create', ['subTitle' => $subTitle, 'autoBudgetTypes' => $autoBudgetTypes, 'autoBudgetPeriods' => $autoBudgetPeriods]);
     }
@@ -114,7 +114,7 @@ final class CreateController extends Controller
 
         $budget   = $this->repository->store($data);
         $this->repository->cleanupBudgets();
-        $request->session()->flash('success', (string) trans('firefly.stored_new_budget', ['name' => $budget->name]));
+        $request->session()->flash('success', (string) trans('finsphere.stored_new_budget', ['name' => $budget->name]));
         Preferences::mark();
 
         Log::channel('audit')->info('Stored new budget.', $data);
@@ -127,7 +127,7 @@ final class CreateController extends Controller
         }
         if (null !== $files && auth()->user()->hasRole('demo')) {
             Log::channel('audit')->warning(sprintf('The demo user is trying to upload attachments in %s.', __METHOD__));
-            session()->flash('info', (string) trans('firefly.no_att_demo_user'));
+            session()->flash('info', (string) trans('finsphere.no_att_demo_user'));
         }
 
         if (count($this->attachments->getMessages()->get('attachments')) > 0) {

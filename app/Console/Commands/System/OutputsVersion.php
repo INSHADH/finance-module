@@ -30,14 +30,14 @@ class OutputsVersion extends Command
 {
     protected $description = 'Outputs the Finance Module version';
 
-    protected $signature   = 'firefly-iii:output-version';
+    protected $signature   = 'finsphere:output-version';
 
     /**
      * Execute the console command.
      */
     public function handle(): int
     {
-        echo config('firefly.version');
+        echo config('finsphere.version');
 
         return 0;
     }

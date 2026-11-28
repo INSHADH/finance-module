@@ -52,7 +52,7 @@ final class DeleteController extends Controller
 
         // translations:
         $this->middleware(function ($request, $next) {
-            app('view')->share('title', (string) trans('firefly.transactions'));
+            app('view')->share('title', (string) trans('finsphere.transactions'));
             app('view')->share('mainTitleIcon', 'bi-shuffle');
 
             $this->repository = app(TransactionGroupRepositoryInterface::class);
@@ -77,7 +77,7 @@ final class DeleteController extends Controller
             throw new NotFoundHttpException();
         }
         $objectType = strtolower($journal->transaction_type_type ?? $journal->transactionType->type);
-        $subTitle   = (string) trans('firefly.delete_'.$objectType, ['description' => $group->title ?? $journal->description]);
+        $subTitle   = (string) trans('finsphere.delete_'.$objectType, ['description' => $group->title ?? $journal->description]);
         $previous   = Steam::getSafePreviousUrl();
         // put previous url in session
         Log::debug('Will try to remember previous URL');
@@ -107,7 +107,7 @@ final class DeleteController extends Controller
             throw new NotFoundHttpException();
         }
         $objectType = strtolower($journal->transaction_type_type ?? $journal->transactionType->type);
-        session()->flash('success', (string) trans('firefly.deleted_'.strtolower($objectType), ['description' => $group->title ?? $journal->description]));
+        session()->flash('success', (string) trans('finsphere.deleted_'.strtolower($objectType), ['description' => $group->title ?? $journal->description]));
         $this->repository->destroy($group);
         Preferences::mark();
 

@@ -12,11 +12,11 @@
             <div class="col-lg-6 col-md-6 col-sm-12">
                 <div class="card mb-2">
                     <div class="card-header">
-                        <h3 class="card-title">{{ __('firefly.mandatoryFields') }}</h3>
+                        <h3 class="card-title">{{ __('finsphere.mandatoryFields') }}</h3>
                     </div>
                     <div class="card-body">
                         @if($canEditDetails)
-                            {!! ExpandedForm::text('email',$user->email,['helpText' => trans('firefly.admin_update_email')]) !!}
+                            {!! ExpandedForm::text('email',$user->email,['helpText' => trans('finsphere.admin_update_email')]) !!}
                             {!! ExpandedForm::password('password', null) !!}
                             {!! ExpandedForm::password('password_confirmation', null) !!}
                         @else
@@ -38,14 +38,14 @@
                 {{-- panel for options --}}
                 <div class="card mb-2">
                     <div class="card-header">
-                        <h3 class="card-title">{{ __('firefly.options') }}</h3>
+                        <h3 class="card-title">{{ __('finsphere.options') }}</h3>
                     </div>
                     <div class="card-body">
                         {!! ExpandedForm::optionsList('update','user') !!}
                     </div>
                     <div class="card-footer text-end">
                         <button type="submit" class="btn btn-success">
-                            {{ __('firefly.update_user') }}
+                            {{ __('finsphere.update_user') }}
                         </button>
                     </div>
                 </div>

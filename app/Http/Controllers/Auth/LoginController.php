@@ -160,13 +160,13 @@ final class LoginController extends Controller
      */
     public function logout(Request $request): RedirectResponse|Response
     {
-        $authGuard  = (string) config('firefly.authentication_guard');
-        $logoutUrl  = (string) config('firefly.custom_logout_url');
+        $authGuard  = (string) config('finsphere.authentication_guard');
+        $logoutUrl  = (string) config('finsphere.custom_logout_url');
         if ('remote_user_guard' === $authGuard && '' !== $logoutUrl) {
             return redirect($logoutUrl);
         }
         if ('remote_user_guard' === $authGuard) {
-            session()->flash('error', trans('firefly.cant_logout_guard'));
+            session()->flash('error', trans('finsphere.cant_logout_guard'));
         }
 
         // also logout current 2FA tokens.
@@ -201,14 +201,14 @@ final class LoginController extends Controller
 
         $count             = DB::table('users')->count();
         $guard             = config('auth.defaults.guard');
-        $title             = (string) trans('firefly.login_page_title');
+        $title             = (string) trans('finsphere.login_page_title');
 
         if (0 === $count && 'web' === $guard) {
             return redirect(route('register'));
         }
 
         // is allowed to register, etc.
-        $singleUserMode    = AppConfiguration::get('single_user_mode', config('firefly.configuration.single_user_mode'))->data;
+        $singleUserMode    = AppConfiguration::get('single_user_mode', config('finsphere.configuration.single_user_mode'))->data;
         $allowRegistration = true;
         $allowReset        = true;
         if (true === $singleUserMode && $count > 0) {

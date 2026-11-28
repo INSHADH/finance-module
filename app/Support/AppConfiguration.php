@@ -41,7 +41,7 @@ class AppConfiguration
 {
     public function delete(string $name): void
     {
-        $fullName = 'ff3-config-'.$name;
+        $fullName = 'finsphere-config-'.$name;
         if (Cache::has($fullName)) {
             Cache::forget($fullName);
         }
@@ -55,7 +55,7 @@ class AppConfiguration
      */
     public function get(string $name, mixed $default = null): ?Configuration
     {
-        $fullName = 'ff3-config-'.$name;
+        $fullName = 'finsphere-config-'.$name;
         if (Cache::has($fullName)) {
             return Cache::get($fullName);
         }
@@ -163,13 +163,13 @@ class AppConfiguration
             $item->name = $name;
             $item->data = $value;
             $item->save();
-            Cache::forget('ff3-config-'.$name);
+            Cache::forget('finsphere-config-'.$name);
 
             return $item;
         }
         $config->data = $value;
         $config->save();
-        Cache::forget('ff3-config-'.$name);
+        Cache::forget('finsphere-config-'.$name);
 
         return $config;
     }

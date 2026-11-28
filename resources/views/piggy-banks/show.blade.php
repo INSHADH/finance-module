@@ -5,7 +5,7 @@
             <div class="col-lg-8 col-md-8 col-sm-6">
                 <div class="card mb-2" id="piggyChart">
                     <div class="card-header">
-                        <h3 class="card-title">{{ __('firefly.events') }}</h3>
+                        <h3 class="card-title">{{ __('finsphere.events') }}</h3>
                     </div>
                     <div class="card-body">
                         <canvas id="piggy-bank-history" class="wide-chart" height="400" width="100%"></canvas>
@@ -17,7 +17,7 @@
                     <div class="card-header">
                         <div class="row">
                             <div class="col">
-                                <h3 class="card-title">{{ __('firefly.details') }}</h3>
+                                <h3 class="card-title">{{ __('finsphere.details') }}</h3>
                             </div>
                             <div class="col text-end">
                                 <div class="dropdown">
@@ -27,11 +27,11 @@
                                     </button>
                                     <ul class="dropdown-menu" aria-labelledby="card_header_menu">
                                         <li><a class="dropdown-item"
-                                               href="{{ route('piggy-banks.edit', $piggy['id']) }}?_from={{ urlencode($FF3_FROM) }}"><span
-                                                    class="bi bi-pencil"></span> {{ __('firefly.edit') }}</a></li>
+                                               href="{{ route('piggy-banks.edit', $piggy['id']) }}?_from={{ urlencode($FS_FROM) }}"><span
+                                                    class="bi bi-pencil"></span> {{ __('finsphere.edit') }}</a></li>
                                         <li><a class="dropdown-item"
-                                               href="{{ route('piggy-banks.delete', $piggy['id']) }}?_from={{ urlencode($FF3_FROM) }}"><span
-                                                    class="bi bi-trash"></span> {{ __('firefly.delete') }}</a></li>
+                                               href="{{ route('piggy-banks.delete', $piggy['id']) }}?_from={{ urlencode($FS_FROM) }}"><span
+                                                    class="bi bi-trash"></span> {{ __('finsphere.delete') }}</a></li>
                                     </ul>
                                 </div>
                             </div>
@@ -40,7 +40,7 @@
                     <div class="card-body p-0">
                         <table class="table table-responsive table-hover table-sm" id="piggyDetails">
                             <tr>
-                                <td class="forty">{{ __('firefly.saveOnAccounts') }}</td>
+                                <td class="forty">{{ __('finsphere.saveOnAccounts') }}</td>
                                 <td>
                                     @foreach($piggy['accounts'] as $account)
                                         <a href="{{ route('accounts.show', [$account['account_id']]) }}">{{ $account['name'] }}</a>
@@ -50,13 +50,13 @@
                             </tr>
                             @if('' !== (string)$piggy['object_group_title'])
                                 <tr>
-                                    <td class="forty">{{ __('firefly.object_group') }}</td>
+                                    <td class="forty">{{ __('finsphere.object_group') }}</td>
                                     <td>{{ $piggy['object_group_title'] }}</a></td>
                                 </tr>
                             @endif
                             @if(null !== $piggy['target_amount'])
                                 <tr>
-                                    <td>{{ __('firefly.target_amount') }}</td>
+                                    <td>{{ __('finsphere.target_amount') }}</td>
                                     <td>
                                         {!! format_amount_by_symbol($piggy['target_amount'], $piggy['currency_symbol'], $piggy['currency_decimal_places']) !!}
                                     </td>
@@ -65,7 +65,7 @@
                             @foreach($piggy['accounts'] as $account)
                                 <tr>
                                     <td>
-                                        {{ __('firefly.saved_so_far') }}
+                                        {{ __('finsphere.saved_so_far') }}
                                         (<a href="{{ route('accounts.show', $account['account_id']) }}">{{ $account['name'] }}</a>)
                                     </td>
                                     <td>
@@ -75,42 +75,42 @@
 
                             @endforeach
                             <tr>
-                                <td>{{ __('firefly.saved_so_far_total') }}</td>
+                                <td>{{ __('finsphere.saved_so_far_total') }}</td>
                                 <td>
                                     {!! format_amount_by_symbol($piggy['current_amount'], $piggy['currency_symbol'], $piggy['currency_decimal_places']) !!}
                                 </td>
                             </tr>
                             @if(null !== $piggy['left_to_save'])
                                 <tr>
-                                    <td>{{ __('firefly.left_to_save') }}</td>
+                                    <td>{{ __('finsphere.left_to_save') }}</td>
                                     <td>
                                         {!! format_amount_by_symbol($piggy['left_to_save'], $piggy['currency_symbol'], $piggy['currency_decimal_places']) !!}
                                     </td>
                                 </tr>
                             @endif
                             <tr>
-                                <td>{{ __('firefly.start_date') }}</td>
+                                <td>{{ __('finsphere.start_date') }}</td>
                                 <td>
                                     @if(null !== $piggyBank->start_date)
                                         {{ $piggyBank->start_date->isoFormat($monthAndDayFormat) }}
                                     @else
-                                        <em>{{ __('firefly.no_start_date') }}</em>
+                                        <em>{{ __('finsphere.no_start_date') }}</em>
                                     @endif
                                 </td>
                             </tr>
                             <tr>
-                                <td>{{ __('firefly.target_date') }}</td>
+                                <td>{{ __('finsphere.target_date') }}</td>
                                 <td>
                                     @if(null !== $piggyBank->target_date)
                                         {{ $piggyBank->target_date->isoFormat($monthAndDayFormat) }}
                                     @else
-                                        <em>{{ __('firefly.no_target_date') }}</em>
+                                        <em>{{ __('finsphere.no_target_date') }}</em>
                                     @endif
                                 </td>
                             </tr>
                             @if(null !== $piggyBank->target_date && null !== $piggy['save_per_month'])
                                 <tr>
-                                    <td>{{ __('firefly.suggested_amount') }}</td>
+                                    <td>{{ __('finsphere.suggested_amount') }}</td>
                                     <td>
                                         {!! format_amount_by_symbol($piggy['save_per_month'], $piggy['currency_symbol'], $piggy['currency_decimal_places']) !!}
                                     </td>
@@ -121,9 +121,9 @@
                 </div>
                 <div class="card mb-2">
                     <div class="card-header">
-                        <h3 class="card-title">{{ __('firefly.event_history') }}
+                        <h3 class="card-title">{{ __('finsphere.event_history') }}
                             <small>(<a @click.prevent="confirmHistoryRemoval"
-                                class="confirm-history-delete reset-link" href="#">{{ __('firefly.reset_history') }}</a>)</small>
+                                class="confirm-history-delete reset-link" href="#">{{ __('finsphere.reset_history') }}</a>)</small>
                         </h3>
                     </div>
                     <div class="card-body p-0" id="piggyEvents">
@@ -152,7 +152,7 @@
                     <div class="card mb-2">
                         <div class="card-header">
                             <h3 class="card-title">
-                                {{ __('firefly.attachments') }}
+                                {{ __('finsphere.attachments') }}
                             </h3>
                         </div>
                         <div class="card-body p-0">
@@ -172,14 +172,14 @@
     @vite(['js/pages/piggy-banks/show.js'])
      <script nonce="{{ $JS_NONCE }}">
         var piggyBankID = {{ $piggyBank->id }};
-        var confirmText = '{{__('firefly.reset_history_confirm') }}';
+        var confirmText = '{{__('finsphere.reset_history_confirm') }}';
     </script>
 
-     <script src="v1/js/lib/Chart.bundle.min.js?v={{ $FF_BUILD_TIME }}"
+     <script src="v1/js/lib/Chart.bundle.min.js?v={{ $FS_BUILD_TIME }}"
             nonce="{{ $JS_NONCE }}"></script>
-     <script src="v1/js/ff/charts.defaults.js?v={{ $FF_BUILD_TIME }}"
+     <script src="v1/js/fs/charts.defaults.js?v={{ $FS_BUILD_TIME }}"
             nonce="{{ $JS_NONCE }}"></script>
-     <script src="v1/js/ff/charts.js?v={{ $FF_BUILD_TIME }}" nonce="{{ $JS_NONCE }}"></script>
-     <script src="v1/js/ff/piggy-banks/show.js?v={{ $FF_BUILD_TIME }}"
+     <script src="v1/js/fs/charts.js?v={{ $FS_BUILD_TIME }}" nonce="{{ $JS_NONCE }}"></script>
+     <script src="v1/js/fs/piggy-banks/show.js?v={{ $FS_BUILD_TIME }}"
             nonce="{{ $JS_NONCE }}"></script>
 @endsection

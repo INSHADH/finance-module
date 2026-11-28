@@ -303,8 +303,8 @@ final class BudgetController extends Controller
                     // #12223
                     // must also be of the same type to be skipped
                     if (
-                        in_array($journal['source_account_type'], config('firefly.valid_currency_account_types'), true)
-                        && in_array($journal['destination_account_type'], config('firefly.valid_currency_account_types'), true)
+                        in_array($journal['source_account_type'], config('finsphere.valid_currency_account_types'), true)
+                        && in_array($journal['destination_account_type'], config('finsphere.valid_currency_account_types'), true)
                         && $journal['source_account_type'] === $journal['destination_account_type']
                     ) {
                         continue;

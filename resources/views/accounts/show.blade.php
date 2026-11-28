@@ -10,7 +10,7 @@
                             <h3 class="card-title">
                                 @if($balances['balance'])
                                     <span title="balance ({{ $now->toW3cString() }})">
-                        {!! trans('firefly.chart_account_in_period', [
+                        {!! trans('finsphere.chart_account_in_period', [
                                 'balance' => format_amount_by_symbol($balances['balance'], $currency->symbol, $currency->decimal_places, true),
                                 'name' => e($account->name),
                                 'start' => $start->isoFormat($monthAndDayFormat),
@@ -18,7 +18,7 @@
                                 </span>
                                 @elseif($balances['pc_balance'])
                                     <span title="pc_balance ({{ $now->toW3cString() }})">
-                            {!!  trans('firefly.chart_account_in_period', [
+                            {!!  trans('finsphere.chart_account_in_period', [
                                 'balance' => format_amount_by_symbol($balances['pc_balance'], $primaryCurrency->symbol, $primaryCurrency->decimal_places, true),
                                 'name' => e($account->name),
                                 'start' => $start->isoFormat($monthAndDayFormat),
@@ -31,7 +31,7 @@
                         <div class="col text-end">
                             <div class="btn-group">
                             <a href="{{ route('transactions.create', ['withdrawal']) }}?source={{ $account->id }}" class="btn btn-sm btn-outline-success">
-                                <span class="bi bi-plus-circle"></span> {{ __('firefly.create_new_transaction') }}
+                                <span class="bi bi-plus-circle"></span> {{ __('finsphere.create_new_transaction') }}
                             </a>
                             <div class="btn-group">
                                 <button class="btn btn-sm btn-outline-secondary dropdown-toggle" type="button" id="card_header_menu" data-bs-toggle="dropdown" aria-expanded="false">
@@ -39,11 +39,11 @@
                                 </button>
                                 <ul class="dropdown-menu" aria-labelledby="card_header_menu">
                                         <li><a class="dropdown-item" href="{{ route('accounts.edit', [$account->id]) }}?_from={{ urlencode('/accounts/show/' . $account->id) }}"><span
-                                                    class="bi bi-pencil"></span> {{ __('firefly.edit') }}</a></li>
+                                                    class="bi bi-pencil"></span> {{ __('finsphere.edit') }}</a></li>
                                         <li><a class="dropdown-item" href="{{ route('accounts.delete', [$account->id]) }}?_from={{ urlencode('/accounts/show/' . $account->id) }}"><span
-                                                    class="bi bi-trash"></span> {{ __('firefly.delete') }}</a></li>
+                                                    class="bi bi-trash"></span> {{ __('finsphere.delete') }}</a></li>
                                         <li>
-                                            <a class="dropdown-item" href="{{ route('accounts.reconcile', [$account->id]) }}"><span class="bi bi-check"></span> {{ __('firefly.reconcile_this_account') }}</a>
+                                            <a class="dropdown-item" href="{{ route('accounts.reconcile', [$account->id]) }}"><span class="bi bi-check"></span> {{ __('finsphere.reconcile_this_account') }}</a>
                                         </li>
                                     </ul>
                                 </div>
@@ -64,7 +64,7 @@
                 <div class="card mb-2">
                     <div class="card-header">
                         <h3 class="card-title">
-                            {{ __('firefly.attachments') }}
+                            {{ __('finsphere.attachments') }}
                         </h3>
                     </div>
                     <div class="card-body p-0">
@@ -93,7 +93,7 @@
             <div class="col-lg-4 col-md-6 col-sm-12 col-xs-12">
                 <div class="card mb-2">
                     <div class="card-header">
-                        <h3 class="card-title">{{ __('firefly.expenses_by_category') }}</h3>
+                        <h3 class="card-title">{{ __('finsphere.expenses_by_category') }}</h3>
                     </div>
                     <div class="card-body">
                         <div class="center-chart">
@@ -105,7 +105,7 @@
             <div class="col-lg-4 col-md-6 col-sm-12 col-xs-12">
                 <div class="card mb-2">
                     <div class="card-header">
-                        <h3 class="card-title">{{ __('firefly.expenses_by_budget') }}</h3>
+                        <h3 class="card-title">{{ __('finsphere.expenses_by_budget') }}</h3>
                     </div>
                     <div class="card-body">
                         <div class="center-chart">
@@ -117,7 +117,7 @@
             <div class="col-lg-4 col-md-6 col-sm-12 col-xs-12">
                 <div class="card mb-2">
                     <div class="card-header">
-                        <h3 class="card-title">{{ __('firefly.income_by_category') }}</h3>
+                        <h3 class="card-title">{{ __('finsphere.income_by_category') }}</h3>
                     </div>
                     <div class="card-body">
                         <div class="center-chart">
@@ -134,7 +134,7 @@
             <div class="col-lg-6">
                 <div class="card mb-2">
                     <div class="card-header">
-                        <h3 class="card-title">{{ __('firefly.location') }}</h3>
+                        <h3 class="card-title">{{ __('finsphere.location') }}</h3>
                     </div>
                     <div class="card-body">
                         <div id="location_map" class="map-size"></div>
@@ -146,7 +146,7 @@
             <div class="col-lg-6">
                 <div class="card mb-2">
                     <div class="card-header">
-                        <h3 class="card-title">{{ __('firefly.notes') }}</h3>
+                        <h3 class="card-title">{{ __('finsphere.notes') }}</h3>
                     </div>
                     <div class="card-body">
                         {!! parse_markdown($account->notes->first()->text) !!}
@@ -160,7 +160,7 @@
         <div class="@if(count($periods) > 0)col-lg-10 col-md-8 col-sm-12 @else col-lg-12 col-md-12 col-sm-12 @endif ">
             <div class="card mb-2">
                 <div class="card-header">
-                    <h3 class="card-title">{{ __('firefly.transactions') }}
+                    <h3 class="card-title">{{ __('finsphere.transactions') }}
                         @if($balances['balance'])
                             ({!! format_amount_by_symbol($balances['balance'], $currency->symbol, $currency->decimal_places, true)  !!})
                         @elseif($balances['pc_balance'])
@@ -185,11 +185,11 @@
                         <span class="bi bi-calendar"></span>
                         @if(count($periods) > 0)
                             <a href="{{ route('accounts.show.all', [$account->id]) }}">
-                                {{ __('firefly.show_all_no_filter') }}
+                                {{ __('finsphere.show_all_no_filter') }}
                             </a>
                         @else
                             <a href="{{ route('accounts.show', [$account->id]) }}">
-                                {{ __('firefly.show_the_current_period_and_overview') }}
+                                {{ __('finsphere.show_the_current_period_and_overview') }}
                             </a>
                         @endif
                     </p>
@@ -240,25 +240,25 @@
 
     </script>
     @if($location)
-        <script src="v1/lib/leaflet/leaflet.js?v={{ $FF_BUILD_TIME }}" nonce="{{ $JS_NONCE }}"></script>
+        <script src="v1/lib/leaflet/leaflet.js?v={{ $FS_BUILD_TIME }}" nonce="{{ $JS_NONCE }}"></script>
     @endif
-     <script src="v1/js/lib/Chart.bundle.min.js?v={{ $FF_BUILD_TIME }}"
+     <script src="v1/js/lib/Chart.bundle.min.js?v={{ $FS_BUILD_TIME }}"
             nonce="{{ $JS_NONCE }}"></script>
-     <script src="v1/js/lib/chartjs-plugin-annotation.min.js?v={{ $FF_BUILD_TIME }}"
+     <script src="v1/js/lib/chartjs-plugin-annotation.min.js?v={{ $FS_BUILD_TIME }}"
             nonce="{{ $JS_NONCE }}"></script>
-     <script src="v1/js/ff/charts.defaults.js?v={{ $FF_BUILD_TIME }}" nonce="{{ $JS_NONCE }}"></script>
-     <script src="v1/js/ff/charts.js?v={{ $FF_BUILD_TIME }}" nonce="{{ $JS_NONCE }}"></script>
+     <script src="v1/js/fs/charts.defaults.js?v={{ $FS_BUILD_TIME }}" nonce="{{ $JS_NONCE }}"></script>
+     <script src="v1/js/fs/charts.js?v={{ $FS_BUILD_TIME }}" nonce="{{ $JS_NONCE }}"></script>
 
-    <script src="v1/js/lib/jquery-ui.min.js?v={{ $FF_BUILD_TIME }}" type="text/javascript" nonce="{{ $JS_NONCE }}"></script>
-    <script src="v1/js/lib/jquery.color-2.1.2.min.js?v={{ $FF_BUILD_TIME }}" type="text/javascript"
+    <script src="v1/js/lib/jquery-ui.min.js?v={{ $FS_BUILD_TIME }}" type="text/javascript" nonce="{{ $JS_NONCE }}"></script>
+    <script src="v1/js/lib/jquery.color-2.1.2.min.js?v={{ $FS_BUILD_TIME }}" type="text/javascript"
             nonce="{{ $JS_NONCE }}"></script>
-    <script src="v1/js/ff/accounts/show.js?v={{ $FF_BUILD_TIME }}" type="text/javascript" nonce="{{ $JS_NONCE }}"></script>
+    <script src="v1/js/fs/accounts/show.js?v={{ $FS_BUILD_TIME }}" type="text/javascript" nonce="{{ $JS_NONCE }}"></script>
     {{--  required for groups.twig --}}
-     <script src="v1/js/ff/list/groups.js?v={{ $FF_BUILD_TIME }}" nonce="{{ $JS_NONCE }}"></script>
+     <script src="v1/js/fs/list/groups.js?v={{ $FS_BUILD_TIME }}" nonce="{{ $JS_NONCE }}"></script>
 @endsection
 
 @section('styles')
     @if($location)
-        <link rel="stylesheet" href="v1/lib/leaflet/leaflet.css?v={{ $FF_BUILD_TIME }}" nonce="{{ $JS_NONCE }}">
+        <link rel="stylesheet" href="v1/lib/leaflet/leaflet.css?v={{ $FS_BUILD_TIME }}" nonce="{{ $JS_NONCE }}">
     @endif
 @endsection

@@ -34,7 +34,7 @@ class CallsLaravelPassportKeys extends Command
     use ShowsFriendlyMessages;
 
     protected $description = 'Calls the Laravel "passport:keys" but doesn\'t exit 1.';
-    protected $signature   = 'firefly-iii:laravel-passport-keys';
+    protected $signature   = 'finsphere:laravel-passport-keys';
 
     /**
      * Execute the console command.

@@ -3,7 +3,7 @@
     <!-- set location data high up -->
      <script nonce="{{ $JS_NONCE }}">
         var locations = {!! json_encode($locations) !!};
-        var mapboxToken = "{{ config('firefly.mapbox_api_key') }}";
+        var mapboxToken = "{{ config('finsphere.mapbox_api_key') }}";
     </script>
 
     <form method="post" action="{{ route('accounts.update',$account->id) }}" class="form-horizontal" x-data="edit"
@@ -18,23 +18,23 @@
             <div class="col-lg-6 col-md-6 col-sm-12 col-xs-12">
                 <div class="card mb-2">
                     <div class="card-header">
-                        <h3 class="card-title">{{ __('firefly.mandatoryFields') }}</h3>
+                        <h3 class="card-title">{{ __('finsphere.mandatoryFields') }}</h3>
                     </div>
                     <div class="card-body">
                         {!! ExpandedForm::text('name', $account->name) !!}
                         @if($canEditCurrency && (in_array($account->accountType->type, ['Default account','Asset account'],true) || 'liabilities' === $objectType))
-                            {!! CurrencyForm::currencyList('currency_id', null, ['helpText' => __('firefly.account_default_currency')]) !!}
+                            {!! CurrencyForm::currencyList('currency_id', null, ['helpText' => __('finsphere.account_default_currency')]) !!}
                         @endif
                         @if(!$canEditCurrency && (in_array($account->accountType->type, ['Default account','Asset account'],true) || 'liabilities' === $objectType))
                             <input type="hidden" name="currency_id" value="{{ $currency->id }}"/>
-                            {!! ExpandedForm::staticText('currency_id', trans('firefly.account_locked_currency', ['name' => $currency->name])) !!}
+                            {!! ExpandedForm::staticText('currency_id', trans('finsphere.account_locked_currency', ['name' => $currency->name])) !!}
                         @endif
 
                         @if('liabilities' === $objectType)
                             {!! ExpandedForm::select('liability_type_id', $liabilityTypes) !!}
-                            {!! ExpandedForm::amountNoCurrency('opening_balance', null, ['label' => __('firefly.debt_start_amount')]) !!}
+                            {!! ExpandedForm::amountNoCurrency('opening_balance', null, ['label' => __('finsphere.debt_start_amount')]) !!}
                             {!! ExpandedForm::select('liability_direction', $liabilityDirections) !!}
-                            {!! ExpandedForm::date('opening_balance_date', $preFilled['opening_balance_date'], ['label' => __('firefly.debt_start_date')]) !!}
+                            {!! ExpandedForm::date('opening_balance_date', $preFilled['opening_balance_date'], ['label' => __('finsphere.debt_start_date')]) !!}
                             {!! ExpandedForm::percentage('interest') !!}
                             {!! ExpandedForm::select('interest_period', $interestPeriods) !!}
                         @endif
@@ -45,7 +45,7 @@
             <div class="col-lg-6 col-md-6 col-sm-12 col-xs-12">
                 <div class="card mb-2">
                     <div class="card-header">
-                        <h3 class="card-title">{{ __('firefly.optionalFields') }}</h3>
+                        <h3 class="card-title">{{ __('finsphere.optionalFields') }}</h3>
                     </div>
                     <div class="card-body">
                         {!! ExpandedForm::text('iban', $account->iban) !!}
@@ -65,9 +65,9 @@
                         @if($showNetWorth)
                             {!! ExpandedForm::checkbox('include_net_worth', 1) !!}
                         @endif
-                        {!! ExpandedForm::textarea('notes', $preFilled['notes'],['helpText' => trans('firefly.field_supports_markdown')]) !!}
+                        {!! ExpandedForm::textarea('notes', $preFilled['notes'],['helpText' => trans('finsphere.field_supports_markdown')]) !!}
                         {!! ExpandedForm::checkbox('active', 1) !!}
-                        {!! ExpandedForm::file('attachments[]', ['multiple' => 'multiple','helpText' => trans('firefly.upload_max_file_size', ['size' => $uploadSize ?? $filesize])]) !!}
+                        {!! ExpandedForm::file('attachments[]', ['multiple' => 'multiple','helpText' => trans('finsphere.upload_max_file_size', ['size' => $uploadSize ?? $filesize])]) !!}
                         {!! ExpandedForm::objectGroup() !!}
 
                     </div>
@@ -76,11 +76,11 @@
                 @if('ccAsset' === $preFilled['account_role'])
                     <div class="card mb-2">
                         <div class="card-header">
-                            <h3 class="card-title">{{ __('firefly.credit_card_options') }}</h3>
+                            <h3 class="card-title">{{ __('finsphere.credit_card_options') }}</h3>
                         </div>
                         <div class="card-body">
-                            {!! ExpandedForm::select('cc_type',Config::get('firefly.ccTypes')) !!}
-                            {!! ExpandedForm::date('cc_monthly_payment_date',null,['helpText' => trans('firefly.cc_monthly_payment_date_help')]) !!}
+                            {!! ExpandedForm::select('cc_type',Config::get('finsphere.ccTypes')) !!}
+                            {!! ExpandedForm::date('cc_monthly_payment_date',null,['helpText' => trans('finsphere.cc_monthly_payment_date_help')]) !!}
                         </div>
                     </div>
                 @endif
@@ -90,14 +90,14 @@
             <div class="col-lg-6 col-md-6 col-sm-12">
                 <div class="card mb-2">
                     <div class="card-header">
-                        <h3 class="card-title">{{ __('firefly.options') }}</h3>
+                        <h3 class="card-title">{{ __('finsphere.options') }}</h3>
                     </div>
                     <div class="card-body">
                         {!! ExpandedForm::optionsList('update','account') !!}
                     </div>
                     <div class="card-footer text-end">
                         <button type="submit" class="btn btn-success">
-                            {{ __('firefly.update_' . $objectType . '_account') }}
+                            {{ __('finsphere.update_' . $objectType . '_account') }}
                         </button>
                     </div>
                 </div>
@@ -108,6 +108,6 @@
 @section('scripts')
     @vite(['js/pages/accounts/edit.js'])
     {{-- auto complete for object groups --}}
-    <script src="v1/js/lib/bootstrap-simple-autocomplete.js?v={{ $FF_BUILD_TIME }}" nonce="{{ $JS_NONCE }}"></script>
-    <script src="v1/js/ff/object-groups/ac.js?v={{ $FF_BUILD_TIME }}" nonce="{{ $JS_NONCE }}"></script>
+    <script src="v1/js/lib/bootstrap-simple-autocomplete.js?v={{ $FS_BUILD_TIME }}" nonce="{{ $JS_NONCE }}"></script>
+    <script src="v1/js/fs/object-groups/ac.js?v={{ $FS_BUILD_TIME }}" nonce="{{ $JS_NONCE }}"></script>
 @endsection

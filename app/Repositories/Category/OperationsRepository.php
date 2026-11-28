@@ -210,7 +210,7 @@ class OperationsRepository implements OperationsRepositoryInterface, UserGroupIn
 
             // catch "no category" entries.
             if (0 === $categoryId) {
-                $categoryName = (string) trans('firefly.no_category');
+                $categoryName = (string) trans('finsphere.no_category');
             }
 
             // info about the currency:

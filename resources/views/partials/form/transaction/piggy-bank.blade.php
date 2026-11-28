@@ -2,13 +2,13 @@
     <div class="row mb-2">
         <label :for="'piggy_bank_id_' + index"
                class="col-sm-1 col-form-label d-none d-sm-block">
-            <em title="{{ __('firefly.piggy_bank') }}" class="bi bi-piggy-bank"></em>
+            <em title="{{ __('finsphere.piggy_bank') }}" class="bi bi-piggy-bank"></em>
         </label>
         <div class="col-sm-10">
             <template x-if="formStates.loadingPiggyBanks">
                 <span class="form-control-plaintext">
                     <div class="spinner-border spinner-border-sm text-primary" role="status">
-                        <span class="visually-hidden">{{ __('firefly.thinking') }}</span>
+                        <span class="visually-hidden">{{ __('finsphere.thinking') }}</span>
                     </div>
                 </span>
             </template>

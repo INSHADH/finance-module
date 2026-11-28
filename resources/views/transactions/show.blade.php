@@ -4,10 +4,10 @@
         <template x-if="loading">
             <div class="alert alert-info alert-dismissible fade show" role="alert">
                 <div class="spinner-border spinner-border-sm" role="status">
-                    <span class="visually-hidden">{{ __('firefly.thinking') }}</span>
+                    <span class="visually-hidden">{{ __('finsphere.thinking') }}</span>
                 </div>
-                <span x-text="i18next.t('firefly.wait_loading_page')"></span>
-                <button type="button" class="btn-close" data-bs-dismiss="alert" aria-label="{{ __('firefly.close') }}"></button>
+                <span x-text="i18next.t('finsphere.wait_loading_page')"></span>
+                <button type="button" class="btn-close" data-bs-dismiss="alert" aria-label="{{ __('finsphere.close') }}"></button>
             </div>
         </template>
     <div class="row">
@@ -16,17 +16,17 @@
                 <div class="card-header">
                     <div class="row">
                         <div class="col">
-                            <h3 class="card-title">{{ __('firefly.transaction_journal_information') }}</h3>
+                            <h3 class="card-title">{{ __('finsphere.transaction_journal_information') }}</h3>
                         </div>
                         <div class="col text-end">
-                            <button class="btn btn-sm btn-outline-secondary dropdown-toggle" type="button" id="card_header_menu" data-bs-toggle="dropdown" aria-expanded="false">{{ __('firefly.actions') }} <span class="caret"></span></button>
+                            <button class="btn btn-sm btn-outline-secondary dropdown-toggle" type="button" id="card_header_menu" data-bs-toggle="dropdown" aria-expanded="false">{{ __('finsphere.actions') }} <span class="caret"></span></button>
                             <ul class="dropdown-menu journal-options" aria-labelledby="card_header_menu">
                                     {{-- edit + delete --}}
-                                    <li><a class="dropdown-item" href="{{ route('transactions.edit', [$transactionGroup->id]) }}?_from={{ urlencode($FF3_FROM) }}"><span
-                                                class="bi bi-pencil"></span> {{ __('firefly.edit') }}</a></li>
+                                    <li><a class="dropdown-item" href="{{ route('transactions.edit', [$transactionGroup->id]) }}?_from={{ urlencode($FS_FROM) }}"><span
+                                                class="bi bi-pencil"></span> {{ __('finsphere.edit') }}</a></li>
                                     @if($groupArray['transactions'][0]['type'] !== 'reconciliation' && $groupArray['transactions'][0]['type'] !== 'opening balance' && $groupArray['transactions'][0]['type'] !== 'liability credit')
-                                        <li><a class="dropdown-item" href="{{ route('transactions.delete', [$transactionGroup->id]) }}?_from={{ urlencode($FF3_FROM) }}"><span
-                                                    class="bi bi-trash"></span> {{ __('firefly.delete') }}</a></li>
+                                        <li><a class="dropdown-item" href="{{ route('transactions.delete', [$transactionGroup->id]) }}?_from={{ urlencode($FS_FROM) }}"><span
+                                                    class="bi bi-trash"></span> {{ __('finsphere.delete') }}</a></li>
                                     @endif
                                     @if($groupArray['transactions'][0]['type'] !== 'reconciliation' && $groupArray['transactions'][0]['type'] !== 'opening balance' && $groupArray['transactions'][0]['type'] !== 'liability credit')
                                         <li role="separator" class="divider"></li>
@@ -35,29 +35,29 @@
                                         @if($groupArray['transactions'][0]['type'] !== 'withdrawal')
                                             <li>
                                                 <a class="dropdown-item" href="{{ route('transactions.convert.index', ['withdrawal', $transactionGroup->id]) }}"><span
-                                                        class="bi bi-arrow-left-right"></span> {{ __('firefly.convert_to_withdrawal') }}</a></li>
+                                                        class="bi bi-arrow-left-right"></span> {{ __('finsphere.convert_to_withdrawal') }}</a></li>
                                         @endif
 
                                         @if($groupArray['transactions'][0]['type'] !== 'deposit')
                                             <li>
                                                 <a class="dropdown-item" href="{{ route('transactions.convert.index', ['deposit', $transactionGroup->id]) }}"><span
-                                                        class="bi bi-arrow-left-right"></span> {{ __('firefly.convert_to_deposit') }}</a></li>
+                                                        class="bi bi-arrow-left-right"></span> {{ __('finsphere.convert_to_deposit') }}</a></li>
                                         @endif
 
                                         @if($groupArray['transactions'][0]['type'] !== 'transfer')
                                             <li>
                                                 <a class="dropdown-item" href="{{ route('transactions.convert.index', ['transfer', $transactionGroup->id]) }}"><span
-                                                        class="bi bi-arrow-left-right"></span> {{ __('firefly.convert_to_transfer') }}</a></li>
+                                                        class="bi bi-arrow-left-right"></span> {{ __('finsphere.convert_to_transfer') }}</a></li>
                                         @endif
 
 
                                         {{--  clone --}}
                                         @if($groupArray['transactions'][0]['type'] !== 'opening balance' && $groupArray['transactions'][0]['type'] !== 'reconciliation')
                                             <li role="separator" class="divider"></li>
-                                            <li><a class="dropdown-item clone-transaction" data-from="{{ $FF3_FROM }}" href="#" data-id="{{ $transactionGroup->id }}"><span
-                                                        class="bi bi-copy"></span> {{ __('firefly.clone') }}</a></li>
-                                            <li><a class="dropdown-item clone-transaction-and-edit" data-from="{{ $FF3_FROM }}" href="#" data-id="{{ $transactionGroup->id }}"><span
-                                                        class="bi bi-copy"></span> {{ __('firefly.clone_and_edit') }}</a></li>
+                                            <li><a class="dropdown-item clone-transaction" data-from="{{ $FS_FROM }}" href="#" data-id="{{ $transactionGroup->id }}"><span
+                                                        class="bi bi-copy"></span> {{ __('finsphere.clone') }}</a></li>
+                                            <li><a class="dropdown-item clone-transaction-and-edit" data-from="{{ $FS_FROM }}" href="#" data-id="{{ $transactionGroup->id }}"><span
+                                                        class="bi bi-copy"></span> {{ __('finsphere.clone_and_edit') }}</a></li>
                                         @endif
                                     @endif
 
@@ -74,7 +74,7 @@
                         </tr>
                         <tr>
                             <td class="forty">{{ trans('list.type') }}</td>
-                            <td><span x-text="i18next.t('firefly.' + (group.transactions[0] ? group.transactions[0].type : ''))"></span></td>
+                            <td><span x-text="i18next.t('finsphere.' + (group.transactions[0] ? group.transactions[0].type : ''))"></span></td>
                         </tr>
                         <tr>
                             <td>{{ trans('list.description') }}</td>
@@ -103,7 +103,7 @@
                 <div class="card mb-2">
                     <div class="card-header">
                         <h3 class="card-title">
-                            {{ __('firefly.audit_log_entries') }}
+                            {{ __('finsphere.audit_log_entries') }}
                         </h3>
                     </div>
                     <div class="card-body p-0">
@@ -116,7 +116,7 @@
         <div class="col-lg-6">
             <div class="card mb-2">
                 <div class="card-header">
-                    <h3 class="card-title">{{ __('firefly.transaction_journal_meta') }}</h3>
+                    <h3 class="card-title">{{ __('finsphere.transaction_journal_meta') }}</h3>
                 </div>
                 <div class="card-body p-0">
                     <table class="table table-sm table-hover">
@@ -124,12 +124,12 @@
                         @if($first['transaction_type_type'] !== 'Withdrawal' || $splits === 1)
                             <tr>
                                 <td class="forty">
-                                    {{ trans_choice('firefly.source_accounts', count($accounts['source'])) }}
+                                    {{ trans_choice('finsphere.source_accounts', count($accounts['source'])) }}
                                 </td>
                                 <td>
                                     @foreach($accounts['source'] as $account)
                                         @if('Cash account' === $account['type'])
-                                            <span class="text-success">({{ __('firefly.cash') }})</span>
+                                            <span class="text-success">({{ __('finsphere.cash') }})</span>
                                         @else
                                             <a href="{{ route('accounts.show',$account['id']) }}"
                                                title="{{ $account['iban'] ?? $account['name'] }}">
@@ -142,13 +142,13 @@
                         @if('Deposit' === $first['transaction_type_type'] || 1 === $splits)
                             <tr>
                                 <td>
-                                    {{ trans_choice('firefly.destination_accounts', count($accounts['destination'] )) }}
+                                    {{ trans_choice('finsphere.destination_accounts', count($accounts['destination'] )) }}
 
                                 </td>
                                 <td>
                                     @foreach($accounts['destination'] as $account)
                                         @if('Cash account' === $account['type'])
-                                            <span class="text-success">({{ __('firefly.cash') }})</span>
+                                            <span class="text-success">({{ __('finsphere.cash') }})</span>
                                         @else
                                             <a href="{{ route('accounts.show',$account['id']) }}" title="{{ $account['iban'] ?? $account['name'] }}">{{ $account['name'] }}</a>&ZeroWidthSpace;@endif&ZeroWidthSpace;@if($loop->index !==count($accounts['source'])-1),@endif
                                     @endforeach
@@ -156,7 +156,7 @@
                             </tr>
                         @endif
                         <tr>
-                            <td class="thirty">{{ __('firefly.total_amount') }}</td>
+                            <td class="thirty">{{ __('finsphere.total_amount') }}</td>
                             <td>
                                 @foreach($amounts as $amount)
                                     @if($first['transaction_type_type'] === 'Withdrawal')
@@ -190,7 +190,7 @@
     @if($splits > 1)
         <div class="row">
             <div class="col-lg-12">
-                <h3>{{ __('firefly.splits') }}</h3>
+                <h3>{{ __('finsphere.splits') }}</h3>
             </div>
         </div>
     @endif
@@ -222,18 +222,18 @@
                                 </h3>
                             </div>
                             <div class="col text-end">
-                                <button class="btn btn-sm btn-outline-secondary dropdown-toggle" type="button" id="menu_journal_{{ $journal['transaction_journal_id'] }}" data-bs-toggle="dropdown" aria-expanded="false">{{ __('firefly.actions') }} <span class="caret"></span></button>
+                                <button class="btn btn-sm btn-outline-secondary dropdown-toggle" type="button" id="menu_journal_{{ $journal['transaction_journal_id'] }}" data-bs-toggle="dropdown" aria-expanded="false">{{ __('finsphere.actions') }} <span class="caret"></span></button>
                                 <ul class="dropdown-menu journal-options" aria-labelledby="menu_journal_{{ $journal['transaction_journal_id'] }}">
                                         {{-- edit + delete --}}
-                                        <li><a class="dropdown-item" href="{{ route('transactions.edit', [$transactionGroup->id]) }}?_from={{ urlencode($FF3_FROM) }}"><span
-                                                    class="bi bi-pencil"></span> {{ __('firefly.edit') }}</a></li>
+                                        <li><a class="dropdown-item" href="{{ route('transactions.edit', [$transactionGroup->id]) }}?_from={{ urlencode($FS_FROM) }}"><span
+                                                    class="bi bi-pencil"></span> {{ __('finsphere.edit') }}</a></li>
                                         @if($groupArray['transactions'][0]['type'] !== 'reconciliation' && $groupArray['transactions'][0]['type'] !== 'opening balance' && $groupArray['transactions'][0]['type'] !== 'liability credit')
-                                            <li><a class="dropdown-item" href="{{ route('transactions.delete', [$transactionGroup->id]) }}?_from={{ urlencode($FF3_FROM) }}"><span
-                                                        class="bi bi-trash"></span> {{ __('firefly.delete') }}</a></li>
+                                            <li><a class="dropdown-item" href="{{ route('transactions.delete', [$transactionGroup->id]) }}?_from={{ urlencode($FS_FROM) }}"><span
+                                                        class="bi bi-trash"></span> {{ __('finsphere.delete') }}</a></li>
                                         @endif
                                         @if($journal['reconciled'])
                                             <li><a class="dropdown-item reconcile-button" href="{{ route('transactions.unreconcile', [$journal['transaction_journal_id']]) }}"><span
-                                                        class="bi bi-clock-history"></span> {{ __('firefly.unreconcile') }}</a></li>
+                                                        class="bi bi-clock-history"></span> {{ __('finsphere.unreconcile') }}</a></li>
                                         @endif
                                         @if($groupArray['transactions'][0]['type'] !== 'reconciliation' && $groupArray['transactions'][0]['type'] !== 'opening balance' && $groupArray['transactions'][0]['type'] !== 'liability credit')
                                             <li role="separator" class="divider"></li>
@@ -242,20 +242,20 @@
                                             @if($groupArray['transactions'][0]['type'] !== 'withdrawal')
                                                 <li>
                                                     <a class="dropdown-item" href="{{ route('transactions.convert.index', ['withdrawal', $transactionGroup->id]) }}"><span
-                                                            class="bi bi-arrow-left-right"></span> {{ __('firefly.convert_to_withdrawal') }}</a>
+                                                            class="bi bi-arrow-left-right"></span> {{ __('finsphere.convert_to_withdrawal') }}</a>
                                                 </li>
                                             @endif
 
                                             @if($groupArray['transactions'][0]['type'] !== 'deposit')
                                                 <li>
                                                     <a class="dropdown-item" href="{{ route('transactions.convert.index', ['deposit', $transactionGroup->id]) }}"><span
-                                                            class="bi bi-arrow-left-right"></span> {{ __('firefly.convert_to_deposit') }}</a></li>
+                                                            class="bi bi-arrow-left-right"></span> {{ __('finsphere.convert_to_deposit') }}</a></li>
                                             @endif
 
                                             @if($groupArray['transactions'][0]['type'] !== 'transfer')
                                                 <li>
                                                     <a class="dropdown-item" href="{{ route('transactions.convert.index', ['transfer', $transactionGroup->id]) }}"><span
-                                                            class="bi bi-arrow-left-right"></span> {{ __('firefly.convert_to_transfer') }}</a>
+                                                            class="bi bi-arrow-left-right"></span> {{ __('finsphere.convert_to_transfer') }}</a>
                                                 </li>
                                             @endif
 
@@ -263,19 +263,19 @@
                                             @if($groupArray['transactions'][0]['type'] !== 'opening balance' && $groupArray['transactions'][0]['type'] !== 'reconciliation')
                                                 <li role="separator" class="divider"></li>
                                                 <li><a class="dropdown-item clone-transaction" href="#" data-id="{{ $transactionGroup->id }}"><span
-                                                            class="bi bi-copy"></span> {{ __('firefly.clone') }}</a></li>
+                                                            class="bi bi-copy"></span> {{ __('finsphere.clone') }}</a></li>
                                                 <li><a class="dropdown-item clone-transaction-and-edit" href="#" data-id="{{ $transactionGroup->id }}"><span
-                                                            class="bi bi-copy"></span> {{ __('firefly.clone_and_edit') }}</a></li>
+                                                            class="bi bi-copy"></span> {{ __('finsphere.clone_and_edit') }}</a></li>
                                             @endif
 
                                             <li role="separator" class="divider"></li>
                                             <li>
                                                 <a class="dropdown-item" href="{{ route('rules.create-from-journal', [$journal['transaction_journal_id']]) }}"><span
-                                                        class="bi bi-shuffle"></span>{{ __('firefly.create_rule_from_transaction') }}
+                                                        class="bi bi-shuffle"></span>{{ __('finsphere.create_rule_from_transaction') }}
                                                 </a></li>
                                             <li>
                                                 <a class="dropdown-item" href="{{ route('recurring.create-from-journal', [$journal['transaction_journal_id']]) }}"><span
-                                                        class="bi bi-paint-bucket"></span>{{ __('firefly.create_recurring_from_transaction') }}
+                                                        class="bi bi-paint-bucket"></span>{{ __('finsphere.create_recurring_from_transaction') }}
                                                 </a></li>
                                         @endif
                                     </ul>
@@ -287,7 +287,7 @@
                             <tr>
                                 <td colspan="2">
                                     @if('Cash account' === $journal['source_account_type'])
-                                        <span class="text-success">({{ __('firefly.cash') }})</span>
+                                        <span class="text-success">({{ __('finsphere.cash') }})</span>
                                     @else
                                         <a href="{{ route('accounts.show', $journal['source_account_id']) }}"
                                            title="{{ $journal['source_iban'] ?? $journal['source_account_name'] }}">{{ $journal['source_account_name'] }}</a> &rarr;
@@ -349,7 +349,7 @@
 
                                     &rarr;
                                     @if('Cash account' === $journal['destination_account_type'])
-                                        <span class="text-success">({{ __('firefly.cash') }})</span>
+                                        <span class="text-success">({{ __('finsphere.cash') }})</span>
                                     @else
                                         <a href="{{ route('accounts.show', $journal['destination_account_id']) }}"
                                            title="{{ $journal['destination_iban'] ?? $journal['destination_account_name'] }}">{{ $journal['destination_account_name'] }}</a>
@@ -357,13 +357,13 @@
                                 </td>
                             </tr>
                             <tr>
-                                <td class="w-30">{{ __('firefly.transaction_journal_id') }}</td>
+                                <td class="w-30">{{ __('finsphere.transaction_journal_id') }}</td>
                                 <td>#{{ $journal['transaction_journal_id'] }}
                             </td>
                             </tr>
                             @if(null !== $journal['category_id'])
                                 <tr>
-                                    <td class="w-30">{{ __('firefly.category') }}</td>
+                                    <td class="w-30">{{ __('finsphere.category') }}</td>
                                     <td>
                                         <a href="{{ route('categories.show', [$journal['category_id']]) }}">{{ $journal['category_name'] }}</a>
                                     </td>
@@ -371,7 +371,7 @@
                             @endif
                             @if(null !== $journal['budget_id'] && $first['transaction_type_type'] === 'Withdrawal')
                                 <tr>
-                                    <td class="w-30">{{ __('firefly.budget') }}</td>
+                                    <td class="w-30">{{ __('finsphere.budget') }}</td>
                                     <td>
                                         <a href="{{ route('budgets.show', [$journal['budget_id']]) }}">{{ $journal['budget_name'] }}</a>
                                     </td>
@@ -379,7 +379,7 @@
                             @endif
                             @if(null !== $journal['bill_id'] && $first['transaction_type_type'] === 'Withdrawal')
                                 <tr>
-                                    <td class="w-30">{{ __('firefly.bill') }}</td>
+                                    <td class="w-30">{{ __('finsphere.bill') }}</td>
                                     <td>
                                         <a href="{{ route('subscriptions.show', [$journal['bill_id']]) }}">{{ $journal['bill_name'] }}</a>
                                     </td>
@@ -387,7 +387,7 @@
                             @endif
                             @if(true === get_app_configuration('enable_external_map', false) && null !== $journal['location']['latitude'])
                                 <tr>
-                                    <td class="w-30"> {{ __('firefly.location') }}</td>
+                                    <td class="w-30"> {{ __('finsphere.location') }}</td>
                                     <td>
                                         <div class="map-box" style="height:250px;"  data-journal-id="{{ $journal['transaction_journal_id'] }}" data-zoom-level="{{ $journal['location']['zoom_level'] }}" data-latitude="{{ $journal['location']['latitude'] }}" data-longitude="{{ $journal['location']['longitude'] }}" id="map_index_{{ $journal['transaction_journal_id'] }}">
 
@@ -442,12 +442,12 @@
                                 @endif
                                 <tr>
                                     <td class="forty">{{ trans('list.recurring_transaction') }}</td>
-                                    <td>{{ trans('firefly.recurring_info', ['total' => $recurringTotal, 'count' => journal_get_meta_field($journal['transaction_journal_id'], 'recurring_count')]) }}</td>
+                                    <td>{{ trans('finsphere.recurring_info', ['total' => $recurringTotal, 'count' => journal_get_meta_field($journal['transaction_journal_id'], 'recurring_count')]) }}</td>
                                 </tr>
                             @endif
                             @if(count($journal['tags']) > 0)
                                 <tr>
-                                    <td class="forty">{{ __('firefly.tags') }}</td>
+                                    <td class="forty">{{ __('finsphere.tags') }}</td>
                                     <td>
                                         @foreach($journal['tags'] as $tag)
                                             @if(null !== $tag['id'] && '' !== $tag['id'])
@@ -466,7 +466,7 @@
                     <div class="card mb-2">
                         <div class="card-header">
                             <h3 class="card-title">
-                                {{ __('firefly.journal_links') }}
+                                {{ __('finsphere.journal_links') }}
                             </h3>
                         </div>
                         <div class="card-body p-0">
@@ -477,7 +477,7 @@
                                             <div class="btn-group btn-group-sm">
                                                 <a href="#" class="btn btn-outline-secondary switch-link" data-id="{{ $link['id'] }}"><span
                                                         class="bi bi-arrow-left-right"></span></a>
-                                                <a href="{{ route('transactions.link.delete', [$link['id']]) }}?_from={{ urlencode($FF3_FROM) }}"
+                                                <a href="{{ route('transactions.link.delete', [$link['id']]) }}?_from={{ urlencode($FS_FROM) }}"
                                                    class="btn btn-danger"><span class="bi bi-trash"></span></a>
                                             </div>
                                         </td>
@@ -485,7 +485,7 @@
                                             @if($link['editable'])
                                                 {{ $link['link'] }}
                                             @else
-                                                {{ trans('firefly.' . $link['link']) }}
+                                                {{ trans('finsphere.' . $link['link']) }}
                                             @endif
                                             "<a href="{{ route('transactions.show', $link['group']) }}"
                                                 title="{{ $link['description'] }}">{{ $link['description'] }}</a>"
@@ -509,7 +509,7 @@
                 @if(array_key_exists($journal['transaction_journal_id'], $attachments) && count($attachments[$journal['transaction_journal_id']]) > 0)
                     <div class="card mb-2">
                         <div class="card-header">
-                            <h3 class="card-title">{{ __('firefly.attachments') }}</h3>
+                            <h3 class="card-title">{{ __('finsphere.attachments') }}</h3>
                         </div>
                         <div class="card-body p-0">
                             <x-lists.attachments :attachments="$attachments[$journal['transaction_journal_id']]" />
@@ -521,7 +521,7 @@
                 @if(array_key_exists($journal['transaction_journal_id'], $events) && count($events[$journal['transaction_journal_id']]) > 0)
                     <div class="card mb-2">
                         <div class="card-header">
-                            <h3 class="card-title">{{ __('firefly.piggy_events') }}</h3>
+                            <h3 class="card-title">{{ __('finsphere.piggy_events') }}</h3>
                         </div>
                         <div class="card-body p-0">
                             <table class="table table-hover table-sm">
@@ -541,7 +541,7 @@
                     <div class="card mb-2">
                         <div class="card-header">
                             <h3 class="card-title">
-                                {{ __('firefly.audit_log_entries') }}
+                                {{ __('finsphere.audit_log_entries') }}
                             </h3>
                         </div>
                         <div class="card-body p-0">
@@ -569,9 +569,9 @@
     @vite(['js/pages/transactions/show.js'])
 
     {{-- new auto complete --}}
-     <script src="v1/js/lib/bootstrap-simple-autocomplete.js?v={{ $FF_BUILD_TIME }}"
+     <script src="v1/js/lib/bootstrap-simple-autocomplete.js?v={{ $FS_BUILD_TIME }}"
             nonce="{{ $JS_NONCE }}"></script>
-     <script src="v1/js/ff/transactions/show.js?v={{ $FF_BUILD_TIME }}"
+     <script src="v1/js/fs/transactions/show.js?v={{ $FS_BUILD_TIME }}"
             nonce="{{ $JS_NONCE }}"></script>
 @endsection
 

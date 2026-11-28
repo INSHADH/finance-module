@@ -68,7 +68,7 @@ export function addAllAutocompleteToForm() {
             return (
                 item.name_with_balance +
                 '<br><small class="text-muted">' +
-                i18next.t("firefly.account_type_" + item.type) +
+                i18next.t("finsphere.account_type_" + item.type) +
                 "</small>"
             );
         };
@@ -86,7 +86,7 @@ export function addAllAutocompleteToForm() {
             queryParam: "query",
             allowNew: true,
             //serverDataKey: 'data',
-            notFoundMessage: i18next.t("firefly.nothing_found"),
+            notFoundMessage: i18next.t("finsphere.nothing_found"),
             noCache: true,
             fetchOptions: {
                 headers: {

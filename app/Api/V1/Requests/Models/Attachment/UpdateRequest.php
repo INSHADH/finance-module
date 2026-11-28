@@ -60,7 +60,7 @@ class UpdateRequest extends FormRequest
      */
     public function rules(): array
     {
-        $models = config('firefly.valid_attachment_models');
+        $models = config('finsphere.valid_attachment_models');
         $models = array_map(static fn (string $className): string => str_replace('FinSphere\Models\\', '', $className), $models);
         $models = implode(',', $models);
         $model  = $this->convertString('attachable_type');

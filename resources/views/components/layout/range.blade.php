@@ -29,26 +29,26 @@
             <a href="#" class="dropdown-item daterange-today" @click="changeDateRange">today</a>
         </li>
         <li>
-            <a href="#" class="dropdown-item daterange-7d" @click="changeDateRange">{{ __('firefly.last_seven_days') }}</a>
+            <a href="#" class="dropdown-item daterange-7d" @click="changeDateRange">{{ __('finsphere.last_seven_days') }}</a>
         </li>
         <li>
             <a href="#" class="dropdown-item daterange-30d" @click="changeDateRange">
-                {{ __('firefly.last_thirty_days') }}
+                {{ __('finsphere.last_thirty_days') }}
             </a>
         </li>
         <li>
             <a href="#" class="dropdown-item daterange-mtd" @click="changeDateRange">
-                {{ __('firefly.month_to_date') }}
+                {{ __('finsphere.month_to_date') }}
             </a>
         </li>
         <li>
             <a href="#" class="dropdown-item daterange-ytd" @click="changeDateRange">
-                {{ __('firefly.year_to_date') }}
+                {{ __('finsphere.year_to_date') }}
             </a>
         </li>
         <li>
             <a href="#" class="dropdown-item" data-bs-toggle="modal" data-bs-target="#customDateRangeModal">
-                {{ __('firefly.customRange') }}
+                {{ __('finsphere.customRange') }}
             </a>
         </li>
     </ul>

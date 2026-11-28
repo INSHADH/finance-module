@@ -50,7 +50,7 @@ final class EditController extends Controller
         parent::__construct();
 
         $this->middleware(function ($request, $next) {
-            app('view')->share('title', (string) trans('firefly.rules'));
+            app('view')->share('title', (string) trans('finsphere.rules'));
             app('view')->share('mainTitleIcon', 'bi-shuffle');
 
             $this->repository = app(RuleGroupRepositoryInterface::class);
@@ -66,7 +66,7 @@ final class EditController extends Controller
      */
     public function edit(Request $request, RuleGroup $ruleGroup): Factory|\Illuminate\Contracts\View\View
     {
-        $subTitle    = (string) trans('firefly.edit_rule_group', ['title' => $ruleGroup->title]);
+        $subTitle    = (string) trans('finsphere.edit_rule_group', ['title' => $ruleGroup->title]);
 
         $hasOldInput = null !== $request->old('_token');
         $preFilled   = ['active' => $hasOldInput ? (bool) $request->old('active') : $ruleGroup->active];
@@ -124,7 +124,7 @@ final class EditController extends Controller
 
         $this->repository->update($ruleGroup, $data);
 
-        session()->flash('success', (string) trans('firefly.updated_rule_group', ['title' => $ruleGroup->title]));
+        session()->flash('success', (string) trans('finsphere.updated_rule_group', ['title' => $ruleGroup->title]));
         Preferences::mark();
         $redirect = redirect($this->getPreviousUrl('rule-groups.edit.url'));
         if (1 === (int) $request->input('return_to_edit')) {

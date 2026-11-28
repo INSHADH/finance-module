@@ -16,13 +16,13 @@
                             <div class="card-header">
                                 <div class="row">
                                     <div class="col">
-                                        <h3 class="card-title">{{ 'no-date' === $period ? __('firefly.without_date') : $period }}</h3>
+                                        <h3 class="card-title">{{ 'no-date' === $period ? __('finsphere.without_date') : $period }}</h3>
                                     </div>
                                         <div class="col text-end" role="group">
                                             <div class="btn-group">
-                                                <button type="button" data-period="{{$period}}" class="btn btn-outline-secondary btn-sm select-all"><span data-period="{{$period}}" class="checkbox-icon bi bi-check-square"></span> <span data-period="{{$period}}" class="select-all-text">{{ __('firefly.multi_select_select_all') }}</span></button>
+                                                <button type="button" data-period="{{$period}}" class="btn btn-outline-secondary btn-sm select-all"><span data-period="{{$period}}" class="checkbox-icon bi bi-check-square"></span> <span data-period="{{$period}}" class="select-all-text">{{ __('finsphere.multi_select_select_all') }}</span></button>
                                             <a href="{{ route('tags.create') }}" class="btn btn-sm btn-outline-success">
-                                                <span class="bi bi-plus-circle"></span> {{ __('firefly.no_tags_create_default') }}
+                                                <span class="bi bi-plus-circle"></span> {{ __('finsphere.no_tags_create_default') }}
                                             </a>
                                             </div>
                                         </div>
@@ -45,9 +45,9 @@
                                 <div class="col text-end">
                                     <div class="btn-group">
                                     <button type="button" data-period="{{$period}}" class="btn btn-outline-secondary btn-sm select-all"><span data-period="{{$period}}" class="checkbox-icon bi bi-check-square"></span>
-                                        <span data-period="{{$period}}" class="select-all-text">{{ __('firefly.multi_select_select_all') }}</span></button>
+                                        <span data-period="{{$period}}" class="select-all-text">{{ __('finsphere.multi_select_select_all') }}</span></button>
                                     <a href="{{ route('tags.create') }}" class="btn btn-sm btn-outline-success">
-                                        <span class="bi bi-plus-circle"></span> {{ __('firefly.no_tags_create_default') }}
+                                        <span class="bi bi-plus-circle"></span> {{ __('finsphere.no_tags_create_default') }}
                                     </a>
                                     </div>
                                 </div>
@@ -61,7 +61,7 @@
             <div class="col-lg-12 col-md-12 col-sm-12 col-xs-12">
                 <p class="text-end">
                     <button type="submit" class="btn btn-danger confirm-tag-delete">
-                        <span class="bi bi-trash"></span> {{ __('firefly.delete_all_selected_tags') }}
+                        <span class="bi bi-trash"></span> {{ __('finsphere.delete_all_selected_tags') }}
                     </button>
                 </p>
             </div>
@@ -72,7 +72,7 @@
 @section('scripts')
     @vite(['js/pages/tags/index.js'])
     <script nonce="{{ $JS_NONCE }}">
-        var confirmText = '{{ e(__('firefly.are_you_sure')) }}';
+        var confirmText = '{{ e(__('finsphere.are_you_sure')) }}';
     </script>
-    <script src="v1/js/ff/tags/index.js?v={{ $FF_BUILD_TIME }}" nonce="{{ $JS_NONCE }}"></script>
+    <script src="v1/js/fs/tags/index.js?v={{ $FS_BUILD_TIME }}" nonce="{{ $JS_NONCE }}"></script>
 @endsection

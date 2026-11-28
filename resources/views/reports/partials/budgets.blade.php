@@ -1,15 +1,15 @@
 <table class="table table-valign-middle table-sm table-hover sortable">
     <thead>
     <tr>
-        <th data-defaultsign="az">{{ __('firefly.budget') }}</th>
-        <th data-defaultsign="month" class="hidden-xs">{{ __('firefly.date') }}</th>
-        <th data-defaultsign="_19"  class="text-end">{{ __('firefly.budgeted') }}</th>
+        <th data-defaultsign="az">{{ __('finsphere.budget') }}</th>
+        <th data-defaultsign="month" class="hidden-xs">{{ __('finsphere.date') }}</th>
+        <th data-defaultsign="_19"  class="text-end">{{ __('finsphere.budgeted') }}</th>
         <th data-defaultsign="_19" class="hidden-xs">{{ trans('list.percentage') }}</th>
-        <th data-defaultsign="_19" class="text-end">{{ __('firefly.spent') }}</th>
+        <th data-defaultsign="_19" class="text-end">{{ __('finsphere.spent') }}</th>
         <th data-defaultsign="_19" class="hidden-xs">{{ trans('list.percentage') }}</th>
         <th data-defaultsort="disabled" class="hidden-xs">&nbsp;</th>
-        <th data-defaultsign="_19" class="text-end">{{ __('firefly.left') }}</th>
-        <th data-defaultsign="_19" class="text-end">{{ __('firefly.overspent') }}</th>
+        <th data-defaultsign="_19" class="text-end">{{ __('finsphere.left') }}</th>
+        <th data-defaultsign="_19" class="text-end">{{ __('finsphere.overspent') }}</th>
     </tr>
     </thead>
     <tbody>
@@ -18,7 +18,7 @@
             <tr>
                 @if($budget['no_budget'])
                     <td data-value="zzz">
-                        <em>{{ __('firefly.no_budget') }} ({{ $budgetLimit['currency_name'] }})</em>
+                        <em>{{ __('finsphere.no_budget') }} ({{ $budgetLimit['currency_name'] }})</em>
                     </td>
                 @else
                     <td data-value="{{ $budget['budget_name'] }}">
@@ -60,7 +60,7 @@
                 <!-- info button, not visible on mobile -->
                 <td class="hidden-xs">
                     @if($budgetLimit['spent'] != 0)
-                        <span class="bi bi-info-circle text-muted firefly-info-button"
+                        <span class="bi bi-info-circle text-muted finsphere-info-button"
                            data-location="budget-spent-amount" data-currency-id="{{ $budgetLimit['currency_id'] }}" data-budget-id=" @if('' === $budget['budget_id'])@else{{ $budget['budget_id'] }}@endif"></span>
                     @endif
                 </td>
@@ -85,7 +85,7 @@
     <tfoot>
     @foreach($report['sums'] as $sum)
         <tr>
-            <td colspan="2"><em>{{ __('firefly.sum') }} ({{ $sum['currency_name'] }})</em></td>
+            <td colspan="2"><em>{{ __('finsphere.sum') }} ({{ $sum['currency_name'] }})</em></td>
             <td class="text-end">{!! format_amount_by_symbol($sum['budgeted'], $sum['currency_symbol'], $sum['currency_decimal_places']) !!}</td>
             <td>&nbsp;</td>
             <td class="text-end">{!! format_amount_by_symbol($sum['spent'], $sum['currency_symbol'], $sum['currency_decimal_places']) !!}</td>

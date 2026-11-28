@@ -58,7 +58,7 @@ final class EditController extends Controller
 
         // translations:
         $this->middleware(function ($request, $next) {
-            app('view')->share('title', (string) trans('firefly.transactions'));
+            app('view')->share('title', (string) trans('finsphere.transactions'));
             app('view')->share('mainTitleIcon', 'bi-shuffle');
 
             $this->repository = app(JournalRepositoryInterface::class);
@@ -84,14 +84,14 @@ final class EditController extends Controller
 
         /** @var AccountRepositoryInterface $repository */
         $repository           = app(AccountRepositoryInterface::class);
-        $allowedOpposingTypes = config('firefly.allowed_opposing_types');
-        $accountToTypes       = config('firefly.account_to_transaction');
-        $expectedSourceTypes  = config('firefly.expected_source_types');
-        $allowedSourceDests   = config('firefly.source_dests');
+        $allowedOpposingTypes = config('finsphere.allowed_opposing_types');
+        $accountToTypes       = config('finsphere.account_to_transaction');
+        $expectedSourceTypes  = config('finsphere.expected_source_types');
+        $allowedSourceDests   = config('finsphere.source_dests');
         $title                = $transactionGroup->transactionJournals()->count() > 1
             ? $transactionGroup->title
             : $transactionGroup->transactionJournals()->first()->description;
-        $subTitle             = (string) trans('firefly.edit_transaction_title', ['description' => $title]);
+        $subTitle             = (string) trans('finsphere.edit_transaction_title', ['description' => $title]);
         $subTitleIcon         = 'bi-plus';
         $cash                 = $repository->getCashAccount();
         $previousUrl          = $this->rememberPreviousUrl('transactions.edit.url');
@@ -116,12 +116,12 @@ final class EditController extends Controller
         $optionalFields['external_url'] ??= false;
         $optionalFields['location']     ??= false;
         $optionalFields['location']
-                              = true === $optionalFields['location'] && true === AppConfiguration::get('enable_external_map', config('firefly.enable_external_map'))->data;
+                              = true === $optionalFields['location'] && true === AppConfiguration::get('enable_external_map', config('finsphere.enable_external_map'))->data;
 
         // map info voor v2:
-        $longitude            = config('firefly.default_location.longitude');
-        $latitude             = config('firefly.default_location.latitude');
-        $zoomLevel            = config('firefly.default_location.zoom_level');
+        $longitude            = config('finsphere.default_location.longitude');
+        $latitude             = config('finsphere.default_location.latitude');
+        $zoomLevel            = config('finsphere.default_location.zoom_level');
 
         return view('transactions.edit', [
             'cash'                 => $cash,

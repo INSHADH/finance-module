@@ -182,7 +182,7 @@ class WarnAboutBills implements ShouldQueue
             return false;
         }
         $diff = $this->getDiff($bill, $field);
-        $list = config('firefly.bill_reminder_periods');
+        $list = config('finsphere.bill_reminder_periods');
         Log::debug(sprintf('Difference in days for field "%s" ("%s") is %d day(s)', $field, $bill->{$field}->format('Y-m-d'), $diff));
 
         return in_array($diff, $list, true);

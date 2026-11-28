@@ -62,7 +62,7 @@ class Preference extends Model
 
             /** @var null|Preference $preference */
             $preference  = null;
-            $items       = config('firefly.admin_specific_prefs');
+            $items       = config('finsphere.admin_specific_prefs');
             if (null !== $userGroupId && in_array($value, $items, true)) {
                 // find a preference with a specific user_group_id
                 $preference = $user->preferences()->where('user_group_id', $userGroupId)->where('name', $value)->first();
@@ -84,7 +84,7 @@ class Preference extends Model
                 /** @var Preference $preference */
                 return $preference;
             }
-            $default     = config('firefly.default_preferences');
+            $default     = config('finsphere.default_preferences');
             if (array_key_exists($value, $default)) {
                 $preference                = new self();
                 $preference->name          = $value;

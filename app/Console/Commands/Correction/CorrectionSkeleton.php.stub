@@ -9,7 +9,7 @@ class CorrectionSkeleton extends Command
     use ShowsFriendlyMessages;
     protected $description = 'DESCRIPTION HERE';
 
-    protected $signature = 'firefly-iii:CORR_COMMAND';
+    protected $signature = 'finsphere:CORR_COMMAND';
 
     /**
      * Execute the console command.

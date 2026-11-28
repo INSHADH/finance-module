@@ -60,7 +60,7 @@ final class ShowController extends Controller
         // translations:
         $this->middleware(function ($request, $next) {
             app('view')->share('mainTitleIcon', 'bi-paint-bucket');
-            app('view')->share('title', (string) trans('firefly.recurrences'));
+            app('view')->share('title', (string) trans('finsphere.recurrences'));
 
             $this->repository = app(RecurringRepositoryInterface::class);
 
@@ -132,7 +132,7 @@ final class ShowController extends Controller
             }
         }
 
-        $subTitle               = (string) trans('firefly.overview_for_recurrence', ['title' => $recurrence->title]);
+        $subTitle               = (string) trans('finsphere.overview_for_recurrence', ['title' => $recurrence->title]);
 
         return view('recurring.show', [
             'recurrence' => $recurrence,

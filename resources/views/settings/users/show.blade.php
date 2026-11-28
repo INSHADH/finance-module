@@ -4,7 +4,7 @@
         <div class="col-lg-6 col-md-6 col-sm-12 col-xs-12">
             <div class="card mb-2">
                 <div class="card-header">
-                    <h3 class="card-title">{{ __('firefly.user_information') }}</h3>
+                    <h3 class="card-title">{{ __('finsphere.user_information') }}</h3>
                 </div>
                 <div class="card-body p-0">
                     <table class="table table-sm table-bordered table-responsive">
@@ -27,9 +27,9 @@
                             <td>{{ trans('list.is_admin') }}</td>
                             <td>
                                 @if($information['is_admin'])
-                                    <small class="text-success"><span class="bi bi-check"></span></small> {{ __('firefly.yes') }}
+                                    <small class="text-success"><span class="bi bi-check"></span></small> {{ __('finsphere.yes') }}
                                 @else
-                                    <small class="text-danger"><span class="bi bi-x"></span></small> {{ __('firefly.no') }}
+                                    <small class="text-danger"><span class="bi bi-x"></span></small> {{ __('finsphere.no') }}
                                 @endif
                             </td>
                         </tr>
@@ -37,9 +37,9 @@
                             <td>{{ trans('list.has_two_factor') }}</td>
                             <td>
                                 @if($information['has_2fa'])
-                                    <small class="text-success"><span class="bi bi-check"></span></small> {{ __('firefly.yes') }}
+                                    <small class="text-success"><span class="bi bi-check"></span></small> {{ __('finsphere.yes') }}
                                 @else
-                                    <small class="text-danger"><span class="bi bi-x"></span></small> {{ __('firefly.no') }}
+                                    <small class="text-danger"><span class="bi bi-x"></span></small> {{ __('finsphere.no') }}
                                 @endif
                             </td>
                         </tr>
@@ -47,7 +47,7 @@
                             <td>{{ trans('list.is_blocked') }}</td>
                             <td>
                                 @if($information['blocked'])
-                                    <small class="text-danger"><span class="bi bi-check" title="{{ __('firefly.yes') }}"></span></small> {{ __('firefly.yes') }}:
+                                    <small class="text-danger"><span class="bi bi-check" title="{{ __('finsphere.yes') }}"></span></small> {{ __('finsphere.yes') }}:
                                 @if('' === $information['blocked_code'])
                                         <em>~</em>
                                     @else
@@ -55,7 +55,7 @@
                                     @endif
 
                                 @else
-                                    <small class="text-success"><span class="bi bi-x" title="{{ __('firefly.no') }}"></span></small> {{ __('firefly.no') }}
+                                    <small class="text-success"><span class="bi bi-x" title="{{ __('finsphere.no') }}"></span></small> {{ __('finsphere.no') }}
                                 @endif
                             </td>
                         </tr>
@@ -67,7 +67,7 @@
         <div class="col-lg-6 col-md-6 col-sm-12 col-xs-12">
             <div class="card mb-2">
                 <div class="card-header">
-                    <h3 class="card-title">{{ __('firefly.user_data_information') }}</h3>
+                    <h3 class="card-title">{{ __('finsphere.user_data_information') }}</h3>
                 </div>
                 <div class="card-body p-0">
                     <table class="table table-sm table-bordered table-responsive">
@@ -77,11 +77,11 @@
                         </tr>
                         <tr>
                             <td>{{ trans('list.journals_count') }}</td>
-                            <td>{{ $information['journals'] }} ({{ $information['transactions'] }} {{ trans('firefly.transactions') }})</td>
+                            <td>{{ $information['journals'] }} ({{ $information['transactions'] }} {{ trans('finsphere.transactions') }})</td>
                         </tr>
                         <tr>
                             <td>{{ trans('list.attachments_count') }}</td>
-                            <td>{{ $information['attachments'] }} ({{ trans('firefly.total_size') }}: {{ print_nice_filesize($information['attachments_size']) }})</td>
+                            <td>{{ $information['attachments'] }} ({{ trans('finsphere.total_size') }}: {{ print_nice_filesize($information['attachments_size']) }})</td>
                         </tr>
                         <tr>
                             <td>{{ trans('list.bills_count') }}</td>
@@ -93,18 +93,18 @@
                         </tr>
                         <tr>
                             <td>{{ trans('list.budget_count') }}</td>
-                            <td>{{ trans_choice('firefly.budget_or_budgets', $information['budgets'] ) }},
-                                {{ trans_choice('firefly.budgets_with_limits', $information['budgets_with_limits'] ) }}</td>
+                            <td>{{ trans_choice('finsphere.budget_or_budgets', $information['budgets'] ) }},
+                                {{ trans_choice('finsphere.budgets_with_limits', $information['budgets_with_limits'] ) }}</td>
                         </tr>
                         <tr>
                             <td>{{ trans('list.rule_and_groups_count') }}</td>
                             <td>
-                                {{ trans('firefly.nr_of_rules_in_total_groups', ['count_rules' => $information['rules'], 'count_groups' => $information['rule_groups']]) }}
+                                {{ trans('finsphere.nr_of_rules_in_total_groups', ['count_rules' => $information['rules'], 'count_groups' => $information['rule_groups']]) }}
                             </td>
                         </tr>
                         <tr>
                             <td>{{ trans('list.tags_count') }}</td>
-                            <td>{{ trans_choice('firefly.tag_or_tags', $information['tags']) }}</td>
+                            <td>{{ trans_choice('finsphere.tag_or_tags', $information['tags']) }}</td>
                         </tr>
 
                     </table>

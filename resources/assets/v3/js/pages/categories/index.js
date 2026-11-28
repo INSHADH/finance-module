@@ -197,7 +197,7 @@ let index = function () {
                                 continue;
                             }
 
-                            let lastActivity = i18next.t("firefly.never");
+                            let lastActivity = i18next.t("finsphere.never");
                             let lastActivityTimestamp = 0;
                             let noLastActivity = true;
                             if (null !== current.attributes.last_activity) {
@@ -288,7 +288,7 @@ function loadPage(comps) {
 }
 
 // wait for load until bootstrapped event is received.
-document.addEventListener("firefly-iii-bootstrapped", () => {
+document.addEventListener("finsphere-bootstrapped", () => {
     loadPage(comps);
 });
 // or is bootstrapped before event is triggered.

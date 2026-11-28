@@ -41,7 +41,7 @@ class VerifySecurityAlerts extends Command
 
     protected $description = 'Verify security alerts';
 
-    protected $signature   = 'firefly-iii:verify-security-alerts';
+    protected $signature   = 'finsphere:verify-security-alerts';
 
     /**
      * Execute the console command.
@@ -54,7 +54,7 @@ class VerifySecurityAlerts extends Command
         $this->removeOldAdvisory();
 
         // check for security advisories.
-        $version = config('firefly.version');
+        $version = config('finsphere.version');
         $disk    = Storage::disk('resources');
         // Next line is ignored because it's a Laravel Facade.
         if (!$disk->has('alerts.json')) {

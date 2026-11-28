@@ -77,7 +77,7 @@ abstract class Controller extends BaseController
     {
         // is site a demo site?
         try {
-            $isDemoSiteConfig = AppConfiguration::get('is_demo_site', config('firefly.configuration.is_demo_site', false));
+            $isDemoSiteConfig = AppConfiguration::get('is_demo_site', config('finsphere.configuration.is_demo_site', false));
         } catch (FinSphereException $e) {
             // if this breaks, just stop right here.
             Log::error($e->getMessage());
@@ -86,13 +86,13 @@ abstract class Controller extends BaseController
         }
         $isDemoSite        = (bool) $isDemoSiteConfig->data;
         View::share('IS_DEMO_SITE', $isDemoSite);
-        View::share('DEMO_USERNAME', config('firefly.demo_username'));
-        View::share('DEMO_PASSWORD', config('firefly.demo_password'));
-        View::share('FF_VERSION', config('firefly.version'));
-        View::share('FF_BUILD_TIME', config('firefly.build_time'));
+        View::share('DEMO_USERNAME', config('finsphere.demo_username'));
+        View::share('DEMO_PASSWORD', config('finsphere.demo_password'));
+        View::share('FS_VERSION', config('finsphere.version'));
+        View::share('FS_BUILD_TIME', config('finsphere.build_time'));
         $this->from        = $this->getFromUrl();
         $this->requestFrom = $this->getRequestFromUrl();
-        View::share('FF3_FROM', $this->from);
+        View::share('FS_FROM', $this->from);
         // this breaks when running < PHP 8.5 and is totally intentional.
         $input             = ' James is cool';
         $output            = $input
@@ -104,14 +104,14 @@ abstract class Controller extends BaseController
         // is webhooks enabled?
         View::share(
             'featuringWebhooks',
-            true === config('firefly.feature_flags.webhooks') && true === AppConfiguration::get('allow_webhooks', config('firefly.allow_webhooks'))->data
+            true === config('finsphere.feature_flags.webhooks') && true === AppConfiguration::get('allow_webhooks', config('finsphere.allow_webhooks'))->data
         );
         // is currency exchange enabled?
         View::share('featuringCer', true === AppConfiguration::get('enable_exchange_rates', config('cer.enabled'))->data);
 
         // share custom auth guard info.
-        $authGuard         = config('firefly.authentication_guard');
-        $logoutUrl         = config('firefly.custom_logout_url');
+        $authGuard         = config('finsphere.authentication_guard');
+        $logoutUrl         = config('finsphere.custom_logout_url');
 
         View::share('authGuard', $authGuard);
         View::share('logoutUrl', $logoutUrl);
@@ -126,20 +126,20 @@ abstract class Controller extends BaseController
         $isAlpha           = false;
         $isBeta            = false;
         $isDevelop         = false;
-        if (str_contains((string) config('firefly.version'), 'alpha')) {
+        if (str_contains((string) config('finsphere.version'), 'alpha')) {
             $isAlpha = true;
         }
-        if (str_contains((string) config('firefly.version'), 'develop') || str_contains((string) config('firefly.version'), 'branch')) {
+        if (str_contains((string) config('finsphere.version'), 'develop') || str_contains((string) config('finsphere.version'), 'branch')) {
             $isDevelop = true;
         }
 
-        if (str_contains((string) config('firefly.version'), 'beta')) {
+        if (str_contains((string) config('finsphere.version'), 'beta')) {
             $isBeta = true;
         }
 
-        View::share('FF_IS_ALPHA', $isAlpha);
-        View::share('FF_IS_BETA', $isBeta);
-        View::share('FF_IS_DEVELOP', $isDevelop);
+        View::share('FS_IS_ALPHA', $isAlpha);
+        View::share('FS_IS_BETA', $isBeta);
+        View::share('FS_IS_DEVELOP', $isDevelop);
 
         $this->middleware(function ($request, $next): mixed {
             $locale                  = Steam::getLocale();

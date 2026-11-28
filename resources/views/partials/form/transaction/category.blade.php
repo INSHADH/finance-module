@@ -1,6 +1,6 @@
 <div class="row mb-2">
     <label :for="'category_name_' + index" class="col-sm-1 col-form-label d-none d-sm-block">
-        <em title="{{ __('firefly.category') }}" class="bi bi-bookmark"></em>
+        <em title="{{ __('finsphere.category') }}" class="bi bi-bookmark"></em>
     </label>
     <div class="col-sm-10">
         <div class="input-group">
@@ -10,7 +10,7 @@
                    @keydown="keyUpFromCategory"
                    x-model="transaction.category_name"
                    :data-index="index"
-                   placeholder="{{ __('firefly.category')  }}">
+                   placeholder="{{ __('finsphere.category')  }}">
             <button tabindex="-1" class="btn btn-outline-secondary" type="button" @click="clearCategory(index)"><em class="bi bi-trash"></em></button>
         </div>
     </div>

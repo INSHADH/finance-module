@@ -62,8 +62,8 @@ class AccountTransformer extends AbstractTransformer
         }
 
         // get account type:
-        $accountType                           = (string) config(sprintf('firefly.shortNamesByFullName.%s', $account->full_account_type));
-        $liabilityType                         = (string) config(sprintf('firefly.shortLiabilityNameByFullName.%s', $account->full_account_type));
+        $accountType                           = (string) config(sprintf('finsphere.shortNamesByFullName.%s', $account->full_account_type));
+        $liabilityType                         = (string) config(sprintf('finsphere.shortLiabilityNameByFullName.%s', $account->full_account_type));
         $liabilityType                         = '' === $liabilityType ? null : strtolower($liabilityType);
         $liabilityDirection                    = $account->meta['liability_direction'] ?? null;
         $accountRole                           = $this->getAccountRole($account, $accountType);

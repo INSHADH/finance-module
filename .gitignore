@@ -69,7 +69,7 @@ node_modules/
 *.log
 
 # ------------------------------------------------------------------
-# Application build output (from the Firefly III upstream .gitignore)
+# Application build output (from the upstream .gitignore)
 # ------------------------------------------------------------------
 /storage/*.key
 public/hot

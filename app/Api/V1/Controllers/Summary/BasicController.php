@@ -238,7 +238,7 @@ final class BasicController extends Controller
             // create objects for big array.
             $return[] = [
                 'key'                     => sprintf('balance-in-%s', $currency->code),
-                'title'                   => trans('firefly.box_balance_in_currency', ['currency' => $currency->symbol]),
+                'title'                   => trans('finsphere.box_balance_in_currency', ['currency' => $currency->symbol]),
                 'monetary_value'          => $sums[$currencyId]['sum'] ?? '0',
                 'currency_id'             => (string) $currency->id,
                 'currency_code'           => $currency->code,
@@ -251,7 +251,7 @@ final class BasicController extends Controller
             ];
             $return[] = [
                 'key'                     => sprintf('spent-in-%s', $currency->code),
-                'title'                   => trans('firefly.box_spent_in_currency', ['currency' => $currency->symbol]),
+                'title'                   => trans('finsphere.box_spent_in_currency', ['currency' => $currency->symbol]),
                 'monetary_value'          => $expenses[$currencyId]['sum'] ?? '0',
                 'currency_id'             => (string) $currency->id,
                 'currency_code'           => $currency->code,
@@ -262,7 +262,7 @@ final class BasicController extends Controller
             ];
             $return[] = [
                 'key'                     => sprintf('earned-in-%s', $currency->code),
-                'title'                   => trans('firefly.box_earned_in_currency', ['currency' => $currency->symbol]),
+                'title'                   => trans('finsphere.box_earned_in_currency', ['currency' => $currency->symbol]),
                 'monetary_value'          => $incomes[$currencyId]['sum'] ?? '0',
                 'currency_id'             => (string) $currency->id,
                 'currency_code'           => $currency->code,
@@ -277,7 +277,7 @@ final class BasicController extends Controller
             // create objects for big array.
             $return[] = [
                 'key'                     => sprintf('balance-in-%s', $currency->code),
-                'title'                   => trans('firefly.box_balance_in_currency', ['currency' => $currency->symbol]),
+                'title'                   => trans('finsphere.box_balance_in_currency', ['currency' => $currency->symbol]),
                 'monetary_value'          => '0',
                 'currency_id'             => (string) $currency->id,
                 'currency_code'           => $currency->code,
@@ -288,7 +288,7 @@ final class BasicController extends Controller
             ];
             $return[] = [
                 'key'                     => sprintf('spent-in-%s', $currency->code),
-                'title'                   => trans('firefly.box_spent_in_currency', ['currency' => $currency->symbol]),
+                'title'                   => trans('finsphere.box_spent_in_currency', ['currency' => $currency->symbol]),
                 'monetary_value'          => '0',
                 'currency_id'             => (string) $currency->id,
                 'currency_code'           => $currency->code,
@@ -299,7 +299,7 @@ final class BasicController extends Controller
             ];
             $return[] = [
                 'key'                     => sprintf('earned-in-%s', $currency->code),
-                'title'                   => trans('firefly.box_earned_in_currency', ['currency' => $currency->symbol]),
+                'title'                   => trans('finsphere.box_earned_in_currency', ['currency' => $currency->symbol]),
                 'monetary_value'          => '0',
                 'currency_id'             => (string) $currency->id,
                 'currency_code'           => $currency->code,
@@ -341,7 +341,7 @@ final class BasicController extends Controller
             $budgeted               = $this->blRepository->budgeted($start, $end, $currencies[$currencyId]);
             $return[$currencyId]    = [
                 'key'                     => sprintf('left-to-spend-in-%s', $currencies[$currencyId]->code),
-                'title'                   => trans('firefly.box_left_to_spend_in_currency', ['currency' => $currencies[$currencyId]->symbol]),
+                'title'                   => trans('finsphere.box_left_to_spend_in_currency', ['currency' => $currencies[$currencyId]->symbol]),
                 'no_available_budgets'    => false,
                 'monetary_value'          => $budgeted, // overruled to show budgeted amount, not available amount.
                 'currency_id'             => (string) $currencies[$currencyId]->id,
@@ -378,7 +378,7 @@ final class BasicController extends Controller
 
             $return[$currencyId] = [
                 'key'                     => sprintf('left-to-spend-in-%s', $row['currency_code']),
-                'title'                   => trans('firefly.box_left_to_spend_in_currency', ['currency' => $row['currency_symbol']]),
+                'title'                   => trans('finsphere.box_left_to_spend_in_currency', ['currency' => $row['currency_symbol']]),
                 'no_available_budgets'    => false,
                 'monetary_value'          => $leftToSpend,
                 'currency_id'             => (string) $row['currency_id'],
@@ -408,7 +408,7 @@ final class BasicController extends Controller
 
                 $return[$currencyId] = [
                     'key'                     => sprintf('left-to-spend-in-%s', $row['currency_code']),
-                    'title'                   => trans('firefly.spent'),
+                    'title'                   => trans('finsphere.spent'),
                     'no_available_budgets'    => true,
                     'monetary_value'          => $spentInCurrency,
                     'currency_id'             => (string) $row['currency_id'],
@@ -426,7 +426,7 @@ final class BasicController extends Controller
             //            $currency              = $this->primaryCurrency;
             //            $return[$currency->id] = [
             //                'key'                     => sprintf('left-to-spend-in-%s', $currency->code),
-            //                'title'                   => trans('firefly.box_left_to_spend_in_currency', ['currency' => $currency->symbol]),
+            //                'title'                   => trans('finsphere.box_left_to_spend_in_currency', ['currency' => $currency->symbol]),
             //                'monetary_value'          => '0',
             //                'no_available_budgets'    => true,
             //                'currency_id'             => (string) $currency->id,
@@ -483,7 +483,7 @@ final class BasicController extends Controller
             // return stuff
             $return[] = [
                 'key'                     => sprintf('net-worth-in-%s', $data['currency_code']),
-                'title'                   => trans('firefly.box_net_worth_in_currency', ['currency' => $data['currency_symbol']]),
+                'title'                   => trans('finsphere.box_net_worth_in_currency', ['currency' => $data['currency_symbol']]),
                 'monetary_value'          => $amount,
                 'currency_id'             => (string) $data['currency_id'],
                 'currency_code'           => $data['currency_code'],
@@ -496,7 +496,7 @@ final class BasicController extends Controller
         if (0 === count($return)) {
             $return[] = [
                 'key'                     => sprintf('net-worth-in-%s', $this->primaryCurrency->code),
-                'title'                   => trans('firefly.box_net_worth_in_currency', ['currency' => $this->primaryCurrency->symbol]),
+                'title'                   => trans('finsphere.box_net_worth_in_currency', ['currency' => $this->primaryCurrency->symbol]),
                 'monetary_value'          => '0',
                 'currency_id'             => (string) $this->primaryCurrency->id,
                 'currency_code'           => $this->primaryCurrency->code,
@@ -586,7 +586,7 @@ final class BasicController extends Controller
             $amount   = bcmul((string) $info['sum'], '-1');
             $return[] = [
                 'key'                     => sprintf('bills-paid-in-%s', $info['code']),
-                'title'                   => trans('firefly.box_bill_paid_in_currency', ['currency' => $info['symbol']]),
+                'title'                   => trans('finsphere.box_bill_paid_in_currency', ['currency' => $info['symbol']]),
                 'monetary_value'          => $amount,
                 'currency_id'             => (string) $info['id'],
                 'currency_code'           => $info['code'],
@@ -606,7 +606,7 @@ final class BasicController extends Controller
             $amount   = bcmul((string) $info['sum'], '-1');
             $return[] = [
                 'key'                     => sprintf('bills-unpaid-in-%s', $info['code']),
-                'title'                   => trans('firefly.box_bill_unpaid_in_currency', ['currency' => $info['symbol']]),
+                'title'                   => trans('finsphere.box_bill_unpaid_in_currency', ['currency' => $info['symbol']]),
                 'monetary_value'          => $amount,
                 'currency_id'             => (string) $info['id'],
                 'currency_code'           => $info['code'],
@@ -625,7 +625,7 @@ final class BasicController extends Controller
 
             $return[] = [
                 'key'                     => sprintf('bills-paid-in-%s', $currency->code),
-                'title'                   => trans('firefly.box_bill_paid_in_currency', ['currency' => $currency->symbol]),
+                'title'                   => trans('finsphere.box_bill_paid_in_currency', ['currency' => $currency->symbol]),
                 'monetary_value'          => '0',
                 'currency_id'             => (string) $currency->id,
                 'currency_code'           => $currency->code,
@@ -636,7 +636,7 @@ final class BasicController extends Controller
             ];
             $return[] = [
                 'key'                     => sprintf('bills-unpaid-in-%s', $currency->code),
-                'title'                   => trans('firefly.box_bill_unpaid_in_currency', ['currency' => $currency->symbol]),
+                'title'                   => trans('finsphere.box_bill_unpaid_in_currency', ['currency' => $currency->symbol]),
                 'monetary_value'          => '0',
                 'currency_id'             => (string) $currency->id,
                 'currency_code'           => $currency->code,

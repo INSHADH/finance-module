@@ -73,11 +73,11 @@ class StoreRequest extends FormRequest
     public function rules(): array
     {
         $validTriggers   = $this->getTriggers();
-        $validActions    = array_keys(config('firefly.rule-actions'));
+        $validActions    = array_keys(config('finsphere.rule-actions'));
 
         // some triggers and actions require text:
         $contextTriggers = implode(',', $this->getTriggersWithContext());
-        $contextActions  = implode(',', config('firefly.context-rule-actions'));
+        $contextActions  = implode(',', config('finsphere.context-rule-actions'));
 
         return [
             'title'                      => ['required', 'min:1', 'max:100', 'uniqueObjectForUser:rules,title'],

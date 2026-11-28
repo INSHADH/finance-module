@@ -7,12 +7,12 @@
             <div class="col-lg-12 col-md-12 col-sm-12 col-xs-12">
                 <div class="card mb-2">
                     <div class="card-header">
-                        <h3 class="card-title">{{ __('firefly.mass_edit_journals') }}</h3>
+                        <h3 class="card-title">{{ __('finsphere.mass_edit_journals') }}</h3>
                     </div>
                     <div class="card-body">
                         <p>
-                            {{ __('firefly.cannot_edit_other_fields') }}
-                            <span class="text-danger">{{ __('firefly.cannot_change_amount_reconciled') }}</span>
+                            {{ __('finsphere.cannot_edit_other_fields') }}
+                            <span class="text-danger">{{ __('finsphere.cannot_change_amount_reconciled') }}</span>
                         </p>
 
                         <table class="table table-striped table-sm">
@@ -30,7 +30,7 @@
                                 <tr>
                                     <td>
                                         {{-- LINK TO EDIT FORM --}}
-                                        <a href="{{ route('transactions.edit', $journal['transaction_group_id']) }}?_from={{ urlencode($FF3_FROM) }}" class="btn btn-sm btn-outline-secondary"><span
+                                        <a href="{{ route('transactions.edit', $journal['transaction_group_id']) }}?_from={{ urlencode($FS_FROM) }}" class="btn btn-sm btn-outline-secondary"><span
                                                 class="bi bi-pencil"></span></a>
                                         <input type="hidden" name="journals[]" value="{{ $journal['transaction_journal_id']  }}"/>
                                     </td>
@@ -149,12 +149,12 @@
                                     <td>
                                         @if($journal['transaction_type_type'] === 'Withdrawal')
                                             <select class="form-select form-select-sm" name="budget_id[{{ $journal['transaction_journal_id'] }}]">
-                                                <option value="0" label="{{ __('firefly.no_budget') }}" @if($journal['budget_id'] === 0) selected="selected" @endif>{{ __('firefly.no_budget') }}</option>
+                                                <option value="0" label="{{ __('finsphere.no_budget') }}" @if($journal['budget_id'] === 0) selected="selected" @endif>{{ __('finsphere.no_budget') }}</option>
                                                 @foreach($budgets as $budget)
                                                     @if($budget->id === $journal['budget_id'] || $budget->active)
                                                     <option value="{{ $budget->id }}"
                                                             @if($budget->id === $journal['budget_id']) selected="selected" @endif
-                                                            label="{{ $budget->name }} @if(!$budget->active) ({{ strtolower(__('firefly.inactive')) }})@endif">{{ $budget->name }} @if(!$budget->active) ({{ strtolower(__('firefly.inactive')) }})@endif</option>
+                                                            label="{{ $budget->name }} @if(!$budget->active) ({{ strtolower(__('finsphere.inactive')) }})@endif">{{ $budget->name }} @if(!$budget->active) ({{ strtolower(__('finsphere.inactive')) }})@endif</option>
                                                     @endif
                                                 @endforeach
                                             </select>

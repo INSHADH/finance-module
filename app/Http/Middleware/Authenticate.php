@@ -135,9 +135,9 @@ class Authenticate
         }
         // \Illuminate\Support\Facades\Log::debug(get_class($user));
         if ($user instanceof User && 1 === (int) $user->blocked) {
-            $message = (string) trans('firefly.block_account_logout');
+            $message = (string) trans('finsphere.block_account_logout');
             if ('email_changed' === $user->blocked_code) {
-                $message = (string) trans('firefly.email_changed_logout');
+                $message = (string) trans('finsphere.email_changed_logout');
             }
             Log::warning('User is blocked, cannot use authentication method.');
             app('session')->flash('logoutMessage', $message);

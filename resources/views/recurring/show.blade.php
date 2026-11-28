@@ -11,28 +11,28 @@
                     ({{ $array['type'] }})
 
                     @if(false === $array['active'])
-                        ({{ strtolower(__('firefly.inactive')) }})
+                        ({{ strtolower(__('finsphere.inactive')) }})
                     @endif
                 </h3>
             </div>
             <div class="card-body">
-                <h4>{{ __('firefly.transaction_journal_meta') }}</h4>
+                <h4>{{ __('finsphere.transaction_journal_meta') }}</h4>
                 @if($array['nr_of_repetitions'] > 0)
                 <p>
                     @if($array['journal_count'] >= $array['nr_of_repetitions'])
-                        <span class="text-danger">{{ trans('firefly.recurrence_max_count', ['count' => $array['journal_count'], 'max' => $array['nr_of_repetitions']]) }}</span>
+                        <span class="text-danger">{{ trans('finsphere.recurrence_max_count', ['count' => $array['journal_count'], 'max' => $array['nr_of_repetitions']]) }}</span>
                     @endif
                     @if($array['journal_count'] < $array['nr_of_repetitions'])
-                        {{ trans('firefly.recurrence_max_count', ['count' => $array['journal_count'], 'max' => $array['nr_of_repetitions']]) }}
+                        {{ trans('finsphere.recurrence_max_count', ['count' => $array['journal_count'], 'max' => $array['nr_of_repetitions']]) }}
                     @endif
                 </p>
                 @endif
 
-                <p>{{ __('firefly.description') }}: <em>{{ $array['description'] }}</em></p>
+                <p>{{ __('finsphere.description') }}: <em>{{ $array['description'] }}</em></p>
 
                 @if(false === $array['active'])
                     <p>
-                        {{ __('firefly.recurrence_is_inactive') }}
+                        {{ __('finsphere.recurrence_is_inactive') }}
 
                     </p>
                 @endif
@@ -42,14 +42,14 @@
                         <li>{{ $rep['description'] }}</li>
                     @endforeach
                 </ul>
-                <h4>{{ __('firefly.attachments') }}</h4>
+                <h4>{{ __('finsphere.attachments') }}</h4>
                 <x-lists.attachments :attachments="$array['attachments']" />
             </div>
             <div class="card-footer">
                 <div class="btn-group">
-                    <a href="{{ route('recurring.edit', [$array['id']]) }}?_from={{ urlencode($FF3_FROM) }}" class="btn btn-sm btn-outline-secondary"><span
-                            class="bi bi-pencil"></span> {{ __('firefly.edit') }}</a>
-                    <a href="{{ route('recurring.delete', [$array['id']]) }}?_from={{ urlencode($FF3_FROM) }}" class="btn btn-sm btn-danger">{{ __('firefly.delete') }}
+                    <a href="{{ route('recurring.edit', [$array['id']]) }}?_from={{ urlencode($FS_FROM) }}" class="btn btn-sm btn-outline-secondary"><span
+                            class="bi bi-pencil"></span> {{ __('finsphere.edit') }}</a>
+                    <a href="{{ route('recurring.delete', [$array['id']]) }}?_from={{ urlencode($FS_FROM) }}" class="btn btn-sm btn-danger">{{ __('finsphere.delete') }}
                         <span class="bi bi-trash"></span></a>
                 </div>
             </div>
@@ -60,24 +60,24 @@
         <div class="card mb-2">
             <div class="card-header">
                 <h3 class="card-title">
-                    {{ __('firefly.expected_' . $array['type'] . 's') }}
+                    {{ __('finsphere.expected_' . $array['type'] . 's') }}
                 </h3>
             </div>
             <div class="card-body">
                 @if(null !== $array['repeat_until'] && now() > $array['repeat_until'])
 
                     <span class="text-danger">
-                                            {{ trans('firefly.repeat_until_in_past', ['date' => $array['repeat_until']->isoFormat($monthAndDayFormat)]) }}
+                                            {{ trans('finsphere.repeat_until_in_past', ['date' => $array['repeat_until']->isoFormat($monthAndDayFormat)]) }}
                                         </span>
                 @endif
                 @foreach($array['repetitions'] as $rep)
                     <p>
                         <strong>{{ $rep['description'] }}
                             @if($rep['skip'] == 1)
-                                ({{ strtolower(trans('firefly.recurring_skips_one')) }})
+                                ({{ strtolower(trans('finsphere.recurring_skips_one')) }})
                             @endif
                             @if($rep['skip'] > 1)
-                                ({{ strtolower(trans('firefly.recurring_skips_more', ['count' => $rep['skip']])) }})
+                                ({{ strtolower(trans('finsphere.recurring_skips_more', ['count' => $rep['skip']])) }})
                             @endif
                         </strong>
                     </p>
@@ -93,7 +93,7 @@
                                             <input type="hidden" name="_token" value="{{ csrf_token() }}">
                                             <input type="hidden" name="date"
                                                    value="{{ $occ['date']->isoFormat('YYYY-MM-DD') }}">
-                                            <input type="submit" name="submit" value="{{ __('firefly.create_right_now') }}"
+                                            <input type="submit" name="submit" value="{{ __('finsphere.create_right_now') }}"
                                                    class="btn btn-sm btn-outline-secondary">
                                         </form>
                                     @endif
@@ -106,7 +106,7 @@
             </div>
             <div class="card-footer">
                 <small>
-                    <em>{{ __('firefly.warning_duplicates_repetitions') }}</em>
+                    <em>{{ __('finsphere.warning_duplicates_repetitions') }}</em>
                 </small>
             </div>
         </div>
@@ -118,7 +118,7 @@
         <div class="card mb-2">
             <div class="card-header">
                 <h3 class="card-title">
-                    {{ __('firefly.transaction_data') }}
+                    {{ __('finsphere.transaction_data') }}
                 </h3>
             </div>
             <div class="card-body p-0">
@@ -198,7 +198,7 @@
             <div class="card mb-2">
                 <div class="card-header">
                     <h3 class="card-title">
-                        {{ __('firefly.created_' . $array['type'] . 's') }}
+                        {{ __('finsphere.created_' . $array['type'] . 's') }}
                     </h3>
                 </div>
                 <div class="card-body">
@@ -210,14 +210,14 @@
     @endsection
 
     @section('styles')
-        <link rel="stylesheet" href="v1/css/bootstrap-sortable.css?v={{ $FF_BUILD_TIME }}" type="text/css" media="all"
+        <link rel="stylesheet" href="v1/css/bootstrap-sortable.css?v={{ $FS_BUILD_TIME }}" type="text/css" media="all"
               nonce="{{ $JS_NONCE }}">
     @endsection
 
     @section('scripts')
         @vite(['js/pages/generic-nodates.js'])
-         <script src="v1/js/lib/bootstrap-sortable.js?v={{ $FF_BUILD_TIME }}"
+         <script src="v1/js/lib/bootstrap-sortable.js?v={{ $FS_BUILD_TIME }}"
                 nonce="{{ $JS_NONCE }}"></script>
         {{-- required for groups.twig --}}
-         <script src="v1/js/ff/list/groups.js?v={{ $FF_BUILD_TIME }}" nonce="{{ $JS_NONCE }}"></script>
+         <script src="v1/js/fs/list/groups.js?v={{ $FS_BUILD_TIME }}" nonce="{{ $JS_NONCE }}"></script>
     @endsection

@@ -35,7 +35,7 @@ class Domain
 
     public static function getRuleActions(): array
     {
-        return config('firefly.rule-actions');
+        return config('finsphere.rule-actions');
     }
 
     public static function getRuleTriggers(): array

@@ -104,7 +104,7 @@ let index = function () {
                 this.listPageSize = listPageSize;
                 this.downloadObjects(null);
                 addDrag();
-                document.addEventListener("firefly-iii-drag-complete", (e) => {
+                document.addEventListener("finsphere-drag-complete", (e) => {
                     for (let i = 0; i < e.detail.length; i++) {
                         if (Object.hasOwn(e.detail, i)) {
                             let item = e.detail[i];
@@ -336,7 +336,7 @@ let index = function () {
                         let lastActivityTimestamp = new Date(current.attributes.last_activity).getTime();
                         let noLastActivity = false;
                         if (null === current.attributes.last_activity) {
-                            lastActivity = i18next.t("firefly.never");
+                            lastActivity = i18next.t("finsphere.never");
                             noLastActivity = true;
                             lastActivityTimestamp = 0;
                         }
@@ -380,13 +380,13 @@ let index = function () {
                             pc_current_debt: current.attributes.pc_debt_amount_formatted,
                             pc_current_debt_float: current.attributes.pc_debt_amount_float,
 
-                            liability_type: i18next.t("firefly.account_type_" + current.attributes.liability_type),
+                            liability_type: i18next.t("finsphere.account_type_" + current.attributes.liability_type),
                             liability_direction: i18next.t(
-                                "firefly.liability_direction_" + current.attributes.liability_direction + "_short",
+                                "finsphere.liability_direction_" + current.attributes.liability_direction + "_short",
                             ),
                             liability_interest: current.attributes.interest,
                             liability_interest_period: i18next
-                                .t("firefly.interest_calc_" + current.attributes.interest_period)
+                                .t("finsphere.interest_calc_" + current.attributes.interest_period)
                                 .toLowerCase(),
                         };
                         downloadedObjectGroups[group].items.push(account);
@@ -430,7 +430,7 @@ function loadPage(comps) {
 }
 
 // wait for load until bootstrapped event is received.
-document.addEventListener("firefly-iii-bootstrapped", () => {
+document.addEventListener("finsphere-bootstrapped", () => {
     loadPage(comps);
 });
 // or is bootstrapped before event is triggered.

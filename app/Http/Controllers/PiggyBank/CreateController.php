@@ -52,7 +52,7 @@ final class CreateController extends Controller
         parent::__construct();
 
         $this->middleware(function ($request, $next) {
-            app('view')->share('title', (string) trans('firefly.piggyBanks'));
+            app('view')->share('title', (string) trans('finsphere.piggyBanks'));
             app('view')->share('mainTitleIcon', 'bi-piggy-bank');
 
             $this->attachments = app(AttachmentHelperInterface::class);
@@ -69,7 +69,7 @@ final class CreateController extends Controller
      */
     public function create(Request $request): Factory|\Illuminate\Contracts\View\View
     {
-        $subTitle     = (string) trans('firefly.new_piggy_bank');
+        $subTitle     = (string) trans('finsphere.new_piggy_bank');
         $subTitleIcon = 'bi-plus';
         $request->old('_token');
         $preFilled    = $request->old();
@@ -102,7 +102,7 @@ final class CreateController extends Controller
         }
         $piggyBank = $this->piggyRepos->store($data);
 
-        session()->flash('success', (string) trans('firefly.stored_piggy_bank', ['name' => $piggyBank->name]));
+        session()->flash('success', (string) trans('finsphere.stored_piggy_bank', ['name' => $piggyBank->name]));
         session()->flash('success_url', route('piggy-banks.show', [$piggyBank->id]));
         Preferences::mark();
 
@@ -114,7 +114,7 @@ final class CreateController extends Controller
         }
         if (null !== $files && auth()->user()->hasRole('demo')) {
             Log::channel('audit')->warning(sprintf('The demo user is trying to upload attachments in %s.', __METHOD__));
-            session()->flash('info', (string) trans('firefly.no_att_demo_user'));
+            session()->flash('info', (string) trans('finsphere.no_att_demo_user'));
         }
 
         if (count($this->attachments->getMessages()->get('attachments')) > 0) {

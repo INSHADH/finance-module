@@ -159,7 +159,7 @@ trait ConvertsDataTypes
             return [];
         }
         $shortClass      = str_replace('FinSphere\Models\\', '', $class);
-        $validParameters = config(sprintf('firefly.allowed_filter_parameters.%s', $shortClass));
+        $validParameters = config(sprintf('finsphere.allowed_filter_parameters.%s', $shortClass));
         $return          = [];
         foreach ($parameter as $key => $search) {
             if (in_array($key, $validParameters, true) && strlen((string) $search) <= 50) {

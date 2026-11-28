@@ -143,7 +143,7 @@ export default () => ({
 
         // generate the default range ("Today")
         element = document.getElementsByClassName("daterange-today")[0];
-        let todayString = i18next.t("firefly.today");
+        let todayString = i18next.t("finsphere.today");
         todayString = String(todayString).charAt(0).toUpperCase() + String(todayString).slice(1);
         element.textContent = todayString;
         element.setAttribute("data-start", formatDate(todayRange.start, this.preferredFormat, "en-US"));

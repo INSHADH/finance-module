@@ -74,7 +74,7 @@ final class DoubleReportController extends Controller
         // loop expenses.
         foreach ($expenses as $currency) {
             foreach ($currency['transaction_journals'] as $journal) {
-                $categoryName             = $journal['budget_name'] ?? trans('firefly.no_budget');
+                $categoryName             = $journal['budget_name'] ?? trans('finsphere.no_budget');
                 $title                    = sprintf('%s (%s)', $categoryName, $currency['currency_name']);
                 $result[$title] ??= [
                     'amount'          => '0',
@@ -101,7 +101,7 @@ final class DoubleReportController extends Controller
         // loop expenses.
         foreach ($spent as $currency) {
             foreach ($currency['transaction_journals'] as $journal) {
-                $categoryName             = $journal['category_name'] ?? trans('firefly.no_category');
+                $categoryName             = $journal['category_name'] ?? trans('finsphere.no_category');
                 $title                    = sprintf('%s (%s)', $categoryName, $currency['currency_name']);
                 $result[$title] ??= [
                     'amount'          => '0',
@@ -128,7 +128,7 @@ final class DoubleReportController extends Controller
         // loop income.
         foreach ($earned as $currency) {
             foreach ($currency['transaction_journals'] as $journal) {
-                $categoryName             = $journal['category_name'] ?? trans('firefly.no_category');
+                $categoryName             = $journal['category_name'] ?? trans('finsphere.no_category');
                 $title                    = sprintf('%s (%s)', $categoryName, $currency['currency_name']);
                 $result[$title] ??= [
                     'amount'          => '0',
@@ -162,7 +162,7 @@ final class DoubleReportController extends Controller
             $name     = $this->getCounterpartName($accounts, $account->id, $account->name, $account->iban);
 
             $chartData[$spentKey] ??= [
-                'label'           => sprintf('%s (%s)', (string) trans('firefly.spent_in_specific_double', ['account' => $name]), $currency['currency_name']),
+                'label'           => sprintf('%s (%s)', (string) trans('finsphere.spent_in_specific_double', ['account' => $name]), $currency['currency_name']),
                 'type'            => 'bar',
                 'currency_symbol' => $currency['currency_symbol'],
                 'currency_code'   => $currency['currency_code'],
@@ -184,7 +184,7 @@ final class DoubleReportController extends Controller
             $name      = $this->getCounterpartName($accounts, $account->id, $account->name, $account->iban);
 
             $chartData[$earnedKey] ??= [
-                'label'           => sprintf('%s (%s)', (string) trans('firefly.earned_in_specific_double', ['account' => $name]), $currency['currency_name']),
+                'label'           => sprintf('%s (%s)', (string) trans('finsphere.earned_in_specific_double', ['account' => $name]), $currency['currency_name']),
                 'type'            => 'bar',
                 'currency_symbol' => $currency['currency_symbol'],
                 'currency_code'   => $currency['currency_code'],
@@ -221,7 +221,7 @@ final class DoubleReportController extends Controller
                 if (0 === count($journal['tags'])) {
                     $includedJournals[]       = $journalId;
                     // do something
-                    $tagName                  = trans('firefly.no_tags');
+                    $tagName                  = trans('finsphere.no_tags');
                     $title                    = sprintf('%s (%s)', $tagName, $currency['currency_name']);
                     $result[$title] ??= [
                         'amount'          => '0',
@@ -274,7 +274,7 @@ final class DoubleReportController extends Controller
                 if (0 === count($journal['tags'])) {
                     $includedJournals[]       = $journalId;
                     // do something
-                    $tagName                  = trans('firefly.no_tags');
+                    $tagName                  = trans('finsphere.no_tags');
                     $title                    = sprintf('%s (%s)', $tagName, $currency['currency_name']);
                     $result[$title] ??= [
                         'amount'          => '0',

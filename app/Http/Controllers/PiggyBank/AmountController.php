@@ -52,7 +52,7 @@ final class AmountController extends Controller
         parent::__construct();
 
         $this->middleware(function ($request, $next) {
-            app('view')->share('title', (string) trans('firefly.piggyBanks'));
+            app('view')->share('title', (string) trans('finsphere.piggyBanks'));
             app('view')->share('mainTitleIcon', 'bi-piggy-bank');
 
             $this->piggyRepos = app(PiggyBankRepositoryInterface::class);
@@ -168,7 +168,7 @@ final class AmountController extends Controller
         if (0 !== bccomp($total, '0')) {
             session()->flash(
                 'success',
-                (string) trans('firefly.added_amount_to_piggy', [
+                (string) trans('finsphere.added_amount_to_piggy', [
                     'amount' => Amount::formatAnything($piggyBank->transactionCurrency, $total, false),
                     'name'   => $piggyBank->name,
                 ])
@@ -180,7 +180,7 @@ final class AmountController extends Controller
         Log::error(sprintf('Cannot add %s because canAddAmount returned false.', $total));
         session()->flash(
             'error',
-            (string) trans('firefly.cannot_add_amount_piggy', [
+            (string) trans('finsphere.cannot_add_amount_piggy', [
                 'amount' => Amount::formatAnything($piggyBank->transactionCurrency, $total, false),
                 'name'   => e($piggyBank->name),
             ])
@@ -217,7 +217,7 @@ final class AmountController extends Controller
         if (0 !== bccomp($total, '0')) {
             session()->flash(
                 'success',
-                (string) trans('firefly.removed_amount_from_piggy', [
+                (string) trans('finsphere.removed_amount_from_piggy', [
                     'amount' => Amount::formatAnything($piggyBank->transactionCurrency, $total, false),
                     'name'   => $piggyBank->name,
                 ])
@@ -229,7 +229,7 @@ final class AmountController extends Controller
 
         session()->flash(
             'error',
-            (string) trans('firefly.cannot_remove_from_piggy', [
+            (string) trans('finsphere.cannot_remove_from_piggy', [
                 'amount' => Amount::formatAnything($piggyBank->transactionCurrency, $total, false),
                 'name'   => e($piggyBank->name),
             ])

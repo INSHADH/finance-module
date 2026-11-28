@@ -68,7 +68,7 @@ final class BudgetLimitController extends Controller
     {
         parent::__construct();
         $this->middleware(function ($request, $next) {
-            app('view')->share('title', (string) trans('firefly.budgets'));
+            app('view')->share('title', (string) trans('finsphere.budgets'));
             app('view')->share('mainTitleIcon', 'bi-pie-chart');
             $this->repository    = app(BudgetRepositoryInterface::class);
             $this->opsRepository = app(OperationsRepositoryInterface::class);
@@ -105,7 +105,7 @@ final class BudgetLimitController extends Controller
     public function delete(BudgetLimit $budgetLimit): RedirectResponse
     {
         $this->blRepository->destroyBudgetLimit($budgetLimit);
-        session()->flash('success', trans('firefly.deleted_bl'));
+        session()->flash('success', trans('finsphere.deleted_bl'));
 
         return redirect(route('budgets.index'));
     }

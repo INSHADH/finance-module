@@ -1,9 +1,9 @@
 <table class="table table-valign-middle table-sm table-hover sortable">
     <thead>
     <tr>
-        <th data-defaultsign="az">{{ __('firefly.name') }}</th>
-        <th data-defaultsign="_19" class="text-end">{{ __('firefly.total') }}</th>
-        <th data-defaultsign="_19" class="text-end">{{ __('firefly.average') }}</th>
+        <th data-defaultsign="az">{{ __('finsphere.name') }}</th>
+        <th data-defaultsign="_19" class="text-end">{{ __('finsphere.total') }}</th>
+        <th data-defaultsign="_19" class="text-end">{{ __('finsphere.average') }}</th>
         <th data-defaultsort="disabled"></th>
     </tr>
     </thead>
@@ -34,7 +34,7 @@
             @endif
         </td>
         <td>
-            <span class="bi bi-info-circle text-muted firefly-info-button" data-location="{{ $type }}"
+            <span class="bi bi-info-circle text-muted finsphere-info-button" data-location="{{ $type }}"
                data-account-id="{{ $account['id'] }}" data-currency-id="{{ $account['currency_id'] }}"></span>
         </td>
         </tr>
@@ -45,13 +45,13 @@
     @if(count($report['accounts']) >$listLength)
         <tr>
             <td colspan="4" class="active">
-                <a href="#" class="listLengthTrigger">{{ trans('firefly.show_full_list', ['number' => $incomeTopLength]) }}</a>
+                <a href="#" class="listLengthTrigger">{{ trans('finsphere.show_full_list', ['number' => $incomeTopLength]) }}</a>
             </td>
         </tr>
     @endif
     @foreach($report['sums'] as $sum)
         <tr>
-            <td><em>{{ __('firefly.sum') }} ({{ $sum['currency_name'] }})</em></td>
+            <td><em>{{ __('finsphere.sum') }} ({{ $sum['currency_name'] }})</em></td>
             <td class="text-end">
                 {!! format_amount_by_symbol($sum['sum'], $sum['currency_symbol'], $sum['currency_decimal_places']) !!}
             </td>

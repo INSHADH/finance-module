@@ -3,12 +3,12 @@
         <div class="row" x-data="index">
             <div class="col-lg-12 col-md-12 col-sm-12">
                 <div class="card mb-2">
-                    <x-elements.card-header-with-menu :cardTitle="trans('firefly.webhooks')" :route="route('webhooks.create')" :linkTitle="__('firefly.create_new_webhook')"/>
+                    <x-elements.card-header-with-menu :cardTitle="trans('finsphere.webhooks')" :route="route('webhooks.create')" :linkTitle="__('finsphere.create_new_webhook')"/>
                     <div class="card-body p-0">
                         <template x-if="0 === webhooks.length && loading">
                             <div class="d-flex justify-content-center m-2">
                                 <div class="spinner-border" role="status">
-                                    <span class="visually-hidden">{{ __('firefly.thinking') }}</span>
+                                    <span class="visually-hidden">{{ __('finsphere.thinking') }}</span>
                                 </div>
                             </div>
                         </template>
@@ -18,7 +18,7 @@
                                 <em class="bi bi-battery"></em>
                             </div>
                             <div class="d-flex justify-content-center m-2">
-                                <p>{{ __('firefly.no_webhooks') }}</p>
+                                <p>{{ __('finsphere.no_webhooks') }}</p>
                             </div>
                             </div>
                         </template>
@@ -29,7 +29,7 @@
                                 <th>{{ __('list.title') }}</th>
                                 <th>{{ __('list.responds_when') }}</th>
                                 <th>{{ __('list.responds_with') }}</th>
-                                <th>{{ __('list.secret') }} ({{ strtolower(__('firefly.show')) }} / {{ strtolower(__('firefly.hide')) }})</th>
+                                <th>{{ __('list.secret') }} ({{ strtolower(__('finsphere.show')) }} / {{ strtolower(__('finsphere.hide')) }})</th>
                                 <th>{{ __('list.url') }}</th>
                                 <th>&nbsp;</th>
                             </tr>
@@ -55,7 +55,7 @@
                                     <ul class="list-unstyled">
                                         <template x-for="trigger in webhook.triggers" :key="trigger">
                                         <li x-for="trigger in webhook.triggers" :key="trigger">
-                                            <s x-text="triggers[trigger]"></s> ({{ __('firefly.inactive') }})
+                                            <s x-text="triggers[trigger]"></s> ({{ __('finsphere.inactive') }})
                                         </li>
                                         </template>
                                     </ul>
@@ -89,15 +89,15 @@
                                 <td class="text-end">
                                     <div class="dropdown">
                                         <button class="btn btn-sm btn-outline-secondary dropdown-toggle" type="button" :id="'webhook_menu_' +  webhook.id" data-bs-toggle="dropdown" aria-expanded="false">
-                                            {{ __('firefly.actions') }}
+                                            {{ __('finsphere.actions') }}
                                         </button>
                                         <ul class="dropdown-menu" :aria-labelledby="'webhook_menu_' +  webhook.id">
                                             <li><a class="dropdown-item" :href="'webhooks/show/' + webhook.id"><span
-                                                        class="bi bi-search"></span> {{ __('firefly.inspect') }}</a></li>
+                                                        class="bi bi-search"></span> {{ __('finsphere.inspect') }}</a></li>
                                             <li><a class="dropdown-item" :href="'webhooks/edit/' + webhook.id"><span
-                                                        class="bi bi-pencil"></span> {{ __('firefly.edit') }}</a></li>
+                                                        class="bi bi-pencil"></span> {{ __('finsphere.edit') }}</a></li>
                                             <li><a class="dropdown-item" :href="'webhooks/delete/' + webhook.id"><span
-                                                        class="bi bi-trash"></span> {{ __('firefly.delete') }}</a></li>
+                                                        class="bi bi-trash"></span> {{ __('finsphere.delete') }}</a></li>
                                         </ul>
                                     </div>
                                 </td>
@@ -107,7 +107,7 @@
                         </table>
                         </template>
                     </div>
-                    <x-elements.card-footer-with-menu :route="route('webhooks.create')" :linkTitle="__('firefly.create_new_webhook')" />
+                    <x-elements.card-footer-with-menu :route="route('webhooks.create')" :linkTitle="__('finsphere.create_new_webhook')" />
                 </div>
             </div>
         </div>

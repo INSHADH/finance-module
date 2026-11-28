@@ -55,7 +55,7 @@ final class ForgotPasswordController extends Controller
         parent::__construct();
         $this->middleware('guest');
 
-        if ('web' !== config('firefly.authentication_guard')) {
+        if ('web' !== config('finsphere.authentication_guard')) {
             throw new FinSphereException('Using external identity provider. Cannot continue.');
         }
     }
@@ -70,8 +70,8 @@ final class ForgotPasswordController extends Controller
     public function sendResetLinkEmail(Request $request, UserRepositoryInterface $repository)
     {
         Log::info('Start of sendResetLinkEmail()');
-        if ('web' !== config('firefly.authentication_guard')) {
-            $message = sprintf('Cannot reset password when authenticating over "%s".', config('firefly.authentication_guard'));
+        if ('web' !== config('finsphere.authentication_guard')) {
+            $message = sprintf('Cannot reset password when authenticating over "%s".', config('finsphere.authentication_guard'));
             Log::error($message);
 
             return view('errors.error', ['message' => $message]);
@@ -87,7 +87,7 @@ final class ForgotPasswordController extends Controller
         $user     = User::query()->where('email', $request->input('email'))->first();
 
         if (null !== $user && $repository->hasRole($user, 'demo')) {
-            return back()->withErrors(['email' => (string) trans('firefly.cannot_reset_demo_user')]);
+            return back()->withErrors(['email' => (string) trans('finsphere.cannot_reset_demo_user')]);
         }
 
         // We will send the password reset link to this user. Once we have attempted
@@ -99,7 +99,7 @@ final class ForgotPasswordController extends Controller
         }
 
         // always send the same response to the user:
-        $response = trans('firefly.forgot_password_response');
+        $response = trans('finsphere.forgot_password_response');
 
         return back()->with('status', trans($response));
     }
@@ -115,17 +115,17 @@ final class ForgotPasswordController extends Controller
      */
     public function showLinkRequestForm()
     {
-        if ('web' !== config('firefly.authentication_guard')) {
-            $message = sprintf('Cannot reset password when authenticating over "%s".', config('firefly.authentication_guard'));
+        if ('web' !== config('finsphere.authentication_guard')) {
+            $message = sprintf('Cannot reset password when authenticating over "%s".', config('finsphere.authentication_guard'));
 
             return view('errors.error', ['message' => $message]);
         }
 
         // is allowed to?
-        $singleUserMode    = AppConfiguration::get('single_user_mode', config('firefly.configuration.single_user_mode'))->data;
+        $singleUserMode    = AppConfiguration::get('single_user_mode', config('finsphere.configuration.single_user_mode'))->data;
         $userCount         = User::count();
         $allowRegistration = true;
-        $pageTitle         = (string) trans('firefly.forgot_pw_page_title');
+        $pageTitle         = (string) trans('finsphere.forgot_pw_page_title');
         if (true === $singleUserMode && $userCount > 0) {
             $allowRegistration = false;
         }

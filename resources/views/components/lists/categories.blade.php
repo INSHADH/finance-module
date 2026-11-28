@@ -11,7 +11,7 @@
     </thead>
     <tbody>
     <tr>
-        <td><a href="{{ route('categories.no-category') }}"><em>{{ __('firefly.without_category') }}</em></a></td>
+        <td><a href="{{ route('categories.no-category') }}"><em>{{ __('finsphere.without_category') }}</em></a></td>
         <td>&nbsp;</td>
         <td>&nbsp;</td>
     </tr>
@@ -29,17 +29,17 @@
         </td>
         @else
         <td data-value="0000-00-00 00-00-00">
-            <em>{{ __('firefly.never') }}</em>
+            <em>{{ __('finsphere.never') }}</em>
         </td>
         @endif
         <td class="text-end">
             <div class="dropdown">
                 <button class="btn btn-sm btn-outline-secondary dropdown-toggle" type="button" data-bs-toggle="dropdown" aria-expanded="false">
-                    {{ __('firefly.actions') }}
+                    {{ __('finsphere.actions') }}
                 </button>
                 <ul class="dropdown-menu">
-                    <li><a class="dropdown-item" href="{{ route('categories.edit', [$category->id]) }}?_from={{ urlencode($FF3_FROM) }}"><span class="bi bi-pencil"></span> {{ __('firefly.edit') }}</a></li>
-                    <li><a class="dropdown-item text-danger" href="{{ route('categories.delete', [$category->id]) }}?_from={{ urlencode($FF3_FROM) }}"><span class="bi bi-trash"></span> {{ __('firefly.delete') }}</a></li>
+                    <li><a class="dropdown-item" href="{{ route('categories.edit', [$category->id]) }}?_from={{ urlencode($FS_FROM) }}"><span class="bi bi-pencil"></span> {{ __('finsphere.edit') }}</a></li>
+                    <li><a class="dropdown-item text-danger" href="{{ route('categories.delete', [$category->id]) }}?_from={{ urlencode($FS_FROM) }}"><span class="bi bi-trash"></span> {{ __('finsphere.delete') }}</a></li>
                 </ul>
             </div>
         </td>

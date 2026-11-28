@@ -26,7 +26,7 @@
                         @endif
                         @if($count > 0)
                             <p class="text-success">
-                                {{ __('firefly.save_connections_by_moving') }}
+                                {{ __('finsphere.save_connections_by_moving') }}
                             </p>
 
                             <p>

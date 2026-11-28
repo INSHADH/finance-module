@@ -59,7 +59,7 @@ final class NoCategoryController extends Controller
         app('view')->share('showBudget', true);
 
         $this->middleware(function ($request, $next) {
-            app('view')->share('title', (string) trans('firefly.categories'));
+            app('view')->share('title', (string) trans('finsphere.categories'));
             app('view')->share('mainTitleIcon', 'bi-bookmark');
             $this->journalRepos = app(JournalRepositoryInterface::class);
 
@@ -87,7 +87,7 @@ final class NoCategoryController extends Controller
         $page      = (int) $request->input('page');
         $page      = clamp($page, 1, 2 ** 16);
         $pageSize  = (int) Preferences::get('listPageSize', 50)->data;
-        $subTitle  = trans('firefly.without_category_between', [
+        $subTitle  = trans('finsphere.without_category_between', [
             'start' => $start->isoFormat($this->monthAndDayFormat),
             'end'   => $end->isoFormat($this->monthAndDayFormat),
         ]);
@@ -138,7 +138,7 @@ final class NoCategoryController extends Controller
         $page      = clamp($page, 1, 2 ** 16);
         $pageSize  = (int) Preferences::get('listPageSize', 50)->data;
         Log::debug('Start of noCategory()');
-        $subTitle  = (string) trans('firefly.all_journals_without_category');
+        $subTitle  = (string) trans('finsphere.all_journals_without_category');
         $first     = $this->journalRepos->firstNull();
         $start     = $first instanceof TransactionJournal ? $first->date : new Carbon();
         $end       = today(config('app.timezone'));

@@ -1,13 +1,13 @@
 <div class="row mb-2">
     <label :for="'source_' + index"
            class="col-sm-1 col-form-label d-none d-sm-block">
-        <em title="{{ __('firefly.source_account') }}" class="bi bi-arrow-left"></em>
+        <em title="{{ __('finsphere.source_account') }}" class="bi bi-arrow-left"></em>
     </label>
     <div class="col-sm-10">
         <template x-if="transaction.source_account.loading">
             <span class="form-control-plaintext">
             <div class="spinner-border spinner-border-sm" role="status">
-                <span class="visually-hidden">{{ __('firefly.thinking') }}</span>
+                <span class="visually-hidden">{{ __('finsphere.thinking') }}</span>
             </div>
             </span>
         </template>
@@ -22,14 +22,14 @@
                x-bind:disabled="true===transaction.source_account.disabled || transaction.reconciled"
                x-bind:readonly="true===transaction.source_account.disabled || transaction.reconciled"
                @changed="changedSourceAccount"
-               placeholder="{{ __('firefly.source_account')  }}">
+               placeholder="{{ __('finsphere.source_account')  }}">
             <button tabindex="-1" class="btn btn-outline-secondary" type="button" @click="clearSourceAccount(index)"><em class="bi bi-trash"></em></button>
         </div>
         </template>
 
         <template x-if="true===transaction.source_account.disabled">
             <div class="small form-control-feedback">
-                {{ __('firefly.disabled_split_account_src') }}
+                {{ __('finsphere.disabled_split_account_src') }}
             </div>
         </template>
         <template x-if="transaction.errors.source_account.length > 0">

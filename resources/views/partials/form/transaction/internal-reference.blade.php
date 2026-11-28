@@ -3,7 +3,7 @@
     <div class="row mb-2">
     <label :for="'internal_reference_' + index"
            class="col-sm-1 col-form-label d-none d-sm-block">
-        <em title="{{ __('firefly.internal_reference') }}" class="bi bi-tag-fill"></em>
+        <em title="{{ __('finsphere.internal_reference') }}" class="bi bi-tag-fill"></em>
     </label>
     <div class="col-sm-10">
         <input type="search"
@@ -11,7 +11,7 @@
                :id="'internal_reference_' + index"
                x-model="transaction.internal_reference"
                :data-index="index"
-               placeholder="{{ __('firefly.internal_reference')  }}">
+               placeholder="{{ __('finsphere.internal_reference')  }}">
     </div>
 </div>
 </template>

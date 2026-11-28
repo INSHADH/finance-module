@@ -1,6 +1,6 @@
 {
     "name": "inshadh/finance-module",
-    "description": "Finance Module: double-entry finance management, based on Firefly III.",
+    "description": "FinSphere: double-entry finance management.",
     "keywords": [
         "finance",
         "finances",
@@ -41,7 +41,7 @@
     "authors": [
         {
             "name": "James Cole",
-            "role": "Original author (Firefly III)"
+            "role": "Original author"
         }
     ],
     "support": {
@@ -161,13 +161,13 @@
             "@php artisan view:clear",
             "@php artisan clear-compiled",
             "@php artisan cache:clear",
-            "@php artisan firefly-iii:upgrade-database",
-            "@php artisan firefly-iii:laravel-passport-keys",
-            "@php artisan firefly-iii:instructions update"
+            "@php artisan finsphere:upgrade-database",
+            "@php artisan finsphere:laravel-passport-keys",
+            "@php artisan finsphere:instructions update"
         ],
         "post-install-cmd": [
-            "@php artisan firefly-iii:instructions install",
-            "@php artisan firefly-iii:verify-security-alerts"
+            "@php artisan finsphere:instructions install",
+            "@php artisan finsphere:verify-security-alerts"
         ],
         "unit-test": [
             "@php vendor/bin/phpunit -c phpunit.xml --testsuite unit --no-coverage"

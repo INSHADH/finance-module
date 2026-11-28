@@ -54,7 +54,7 @@ final class CreateController extends Controller
         parent::__construct();
 
         $this->middleware(function ($request, $next) {
-            app('view')->share('title', (string) trans('firefly.currencies'));
+            app('view')->share('title', (string) trans('finsphere.currencies'));
             app('view')->share('mainTitleIcon', 'bi-currency-euro');
             $this->repository     = app(CurrencyRepositoryInterface::class);
             $this->userRepository = app(UserRepositoryInterface::class);
@@ -73,13 +73,13 @@ final class CreateController extends Controller
         /** @var User $user */
         $user         = auth()->user();
         if (!$this->userRepository->hasRole($user, 'owner')) {
-            $request->session()->flash('error', (string) trans('firefly.ask_site_owner', ['owner' => e(config('firefly.site_owner'))]));
+            $request->session()->flash('error', (string) trans('finsphere.ask_site_owner', ['owner' => e(config('finsphere.site_owner'))]));
 
             return redirect(route('currencies.index'));
         }
 
         $subTitleIcon = 'bi-plus';
-        $subTitle     = (string) trans('firefly.create_currency');
+        $subTitle     = (string) trans('finsphere.create_currency');
 
         // put previous url in session if not redirect from store (not "create another").
         if (true !== session('currencies.create.fromStore')) {
@@ -116,13 +116,13 @@ final class CreateController extends Controller
         } catch (FinSphereException $e) {
             Log::error($e->getMessage());
             Log::channel('audit')->warning('Could not store (POST) currency without admin rights.', $data);
-            $request->session()->flash('error', (string) trans('firefly.could_not_store_currency'));
+            $request->session()->flash('error', (string) trans('finsphere.could_not_store_currency'));
             $currency = null;
         }
         $redirect        = redirect($this->getPreviousUrl('currencies.create.url'));
 
         if ($currency instanceof TransactionCurrency) {
-            $request->session()->flash('success', (string) trans('firefly.created_currency', ['name' => $currency->name]));
+            $request->session()->flash('success', (string) trans('finsphere.created_currency', ['name' => $currency->name]));
             Log::channel('audit')->info('Created (POST) currency.', $data);
             if (1 === (int) $request->input('create_another')) {
                 $request->session()->put('currencies.create.fromStore', true);

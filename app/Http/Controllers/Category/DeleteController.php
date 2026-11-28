@@ -49,7 +49,7 @@ final class DeleteController extends Controller
         parent::__construct();
 
         $this->middleware(function ($request, $next) {
-            app('view')->share('title', (string) trans('firefly.categories'));
+            app('view')->share('title', (string) trans('finsphere.categories'));
             app('view')->share('mainTitleIcon', 'bi-bookmark');
             $this->repository = app(CategoryRepositoryInterface::class);
 
@@ -64,7 +64,7 @@ final class DeleteController extends Controller
      */
     public function delete(Category $category): Factory|\Illuminate\Contracts\View\View
     {
-        $subTitle = (string) trans('firefly.delete_category', ['name' => $category->name]);
+        $subTitle = (string) trans('finsphere.delete_category', ['name' => $category->name]);
 
         // put previous url in session
         $this->rememberPreviousUrl('categories.delete.url');
@@ -80,7 +80,7 @@ final class DeleteController extends Controller
         $name = $category->name;
         $this->repository->destroy($category);
 
-        $request->session()->flash('success', (string) trans('firefly.deleted_category', ['name' => $name]));
+        $request->session()->flash('success', (string) trans('finsphere.deleted_category', ['name' => $name]));
         Preferences::mark();
 
         return redirect($this->getPreviousUrl('categories.delete.url'));

@@ -65,7 +65,7 @@ final class ShowController extends Controller
         app('view')->share('showBudget', true);
 
         $this->middleware(function ($request, $next) {
-            app('view')->share('title', (string) trans('firefly.bills'));
+            app('view')->share('title', (string) trans('finsphere.bills'));
             app('view')->share('mainTitleIcon', 'bi-calendar');
             $this->repository = app(BillRepositoryInterface::class);
 
@@ -80,13 +80,13 @@ final class ShowController extends Controller
     {
         $total      = 0;
         if (false === $bill->active) {
-            $request->session()->flash('warning', (string) trans('firefly.cannot_scan_inactive_bill'));
+            $request->session()->flash('warning', (string) trans('finsphere.cannot_scan_inactive_bill'));
 
             return redirect(route('bills.show', [$bill->id]));
         }
         $set        = $this->repository->getRulesForBill($bill);
         if (0 === $set->count()) {
-            $request->session()->flash('error', (string) trans('firefly.no_rules_for_bill'));
+            $request->session()->flash('error', (string) trans('finsphere.no_rules_for_bill'));
 
             return redirect(route('bills.show', [$bill->id]));
         }
@@ -102,7 +102,7 @@ final class ShowController extends Controller
         // file the rule(s)
         $ruleEngine->fire();
 
-        $request->session()->flash('success', trans_choice('firefly.rescanned_bill', $total));
+        $request->session()->flash('success', trans_choice('finsphere.rescanned_bill', $total));
         Preferences::mark();
 
         return redirect(route('bills.show', [$bill->id]));

@@ -44,10 +44,10 @@ final class RuleController extends Controller
     public function action(Request $request): JsonResponse
     {
         $count   = (int) $request->input('count') > 0 ? (int) $request->input('count') : 1;
-        $keys    = array_keys(config('firefly.rule-actions'));
+        $keys    = array_keys(config('finsphere.rule-actions'));
         $actions = [];
         foreach ($keys as $key) {
-            $actions[$key] = (string) trans('firefly.rule_action_'.$key.'_choice');
+            $actions[$key] = (string) trans('finsphere.rule_action_'.$key.'_choice');
         }
 
         try {
@@ -81,7 +81,7 @@ final class RuleController extends Controller
         $triggers  = [];
         foreach ($operators as $key => $operator) {
             if ('user_action' !== $key && false === $operator['alias']) {
-                $triggers[$key] = (string) trans(sprintf('firefly.rule_trigger_%s_choice', $key));
+                $triggers[$key] = (string) trans(sprintf('finsphere.rule_trigger_%s_choice', $key));
             }
         }
         asort($triggers);

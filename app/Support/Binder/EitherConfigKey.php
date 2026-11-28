@@ -36,26 +36,26 @@ class EitherConfigKey
         // currency conversion
         'cer.enabled',
 
-        // firefly iii settings
-        'firefly.version',
-        'firefly.default_location',
-        'firefly.account_to_transaction',
-        'firefly.allowed_opposing_types',
-        'firefly.accountRoles',
-        'firefly.valid_liabilities',
-        'firefly.interest_periods',
-        'firefly.bill_periods',
-        'firefly.enable_external_map',
-        'firefly.expected_source_types',
-        'firefly.credit_card_types',
-        'firefly.languages',
+        // finsphere iii settings
+        'finsphere.version',
+        'finsphere.default_location',
+        'finsphere.account_to_transaction',
+        'finsphere.allowed_opposing_types',
+        'finsphere.accountRoles',
+        'finsphere.valid_liabilities',
+        'finsphere.interest_periods',
+        'finsphere.bill_periods',
+        'finsphere.enable_external_map',
+        'finsphere.expected_source_types',
+        'finsphere.credit_card_types',
+        'finsphere.languages',
         'app.timezone',
-        'firefly.valid_view_ranges',
-        'firefly.preselected_accounts',
+        'finsphere.valid_view_ranges',
+        'finsphere.preselected_accounts',
 
         // triggers and actions:
-        'firefly.rule-actions',
-        'firefly.context-rule-actions',
+        'finsphere.rule-actions',
+        'finsphere.context-rule-actions',
         'search.operators',
 
         // webhooks

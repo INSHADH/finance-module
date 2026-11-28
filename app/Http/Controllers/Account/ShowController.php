@@ -65,7 +65,7 @@ final class ShowController extends Controller
         // translations:
         $this->middleware(function ($request, $next) {
             app('view')->share('mainTitleIcon', 'bi-credit-card');
-            app('view')->share('title', (string) trans('firefly.accounts'));
+            app('view')->share('title', (string) trans('finsphere.accounts'));
 
             $this->repository = app(AccountRepositoryInterface::class);
 
@@ -91,7 +91,7 @@ final class ShowController extends Controller
         if (0 === $account->id) {
             throw new NotFoundHttpException();
         }
-        $objectType       = config(sprintf('firefly.shortNamesByFullName.%s', $account->accountType->type));
+        $objectType       = config(sprintf('finsphere.shortNamesByFullName.%s', $account->accountType->type));
 
         if (!$this->isEditableAccount($account)) {
             return $this->redirectAccountToAccount($account);
@@ -113,7 +113,7 @@ final class ShowController extends Controller
         $location         = $this->repository->getLocation($account);
         $attachments      = $this->repository->getAttachments($account);
         $today            = today(config('app.timezone'));
-        $subTitleIcon     = config(sprintf('firefly.subIconsByIdentifier.%s', $account->accountType->type));
+        $subTitleIcon     = config(sprintf('finsphere.subIconsByIdentifier.%s', $account->accountType->type));
         $page             = (int) $request->input('page');
         $pageSize         = (int) Preferences::get('listPageSize', 50)->data;
         $accountCurrency  = $this->repository->getAccountCurrency($account);
@@ -121,7 +121,7 @@ final class ShowController extends Controller
         $fStart           = $start->isoFormat($this->monthAndDayFormat);
         $fEnd             = $end->isoFormat($this->monthAndDayFormat);
         $isLiability      = $this->repository->isLiability($account);
-        $subTitle         = (string) trans('firefly.journals_in_period_for_account', ['name' => $account->name, 'start' => $fStart, 'end' => $fEnd]);
+        $subTitle         = (string) trans('finsphere.journals_in_period_for_account', ['name' => $account->name, 'start' => $fStart, 'end' => $fEnd]);
         $chartUrl         = route('chart.account.period', [$account->id, $start->format('Y-m-d'), $end->format('Y-m-d')]);
         $firstTransaction = $this->repository->oldestJournalDate($account) ?? $start;
 
@@ -196,17 +196,17 @@ final class ShowController extends Controller
         $location     = $this->repository->getLocation($account);
         $isLiability  = $this->repository->isLiability($account);
         $attachments  = $this->repository->getAttachments($account);
-        $objectType   = config(sprintf('firefly.shortNamesByFullName.%s', $account->accountType->type));
+        $objectType   = config(sprintf('finsphere.shortNamesByFullName.%s', $account->accountType->type));
         $end          = today(config('app.timezone'));
         $today        = today(config('app.timezone'));
         $this->repository->getAccountCurrency($account);
         $start        = $this->repository->oldestJournalDate($account) ?? today(config('app.timezone'))->startOfMonth();
-        $subTitleIcon = config('firefly.subIconsByIdentifier.'.$account->accountType->type);
+        $subTitleIcon = config('finsphere.subIconsByIdentifier.'.$account->accountType->type);
         $page         = (int) $request->input('page');
         $page         = clamp($page, 1, 2 ** 16);
         $pageSize     = (int) Preferences::get('listPageSize', 50)->data;
         $currency     = $this->repository->getAccountCurrency($account) ?? $this->primaryCurrency;
-        $subTitle     = (string) trans('firefly.all_journals_for_account', ['name' => $account->name]);
+        $subTitle     = (string) trans('finsphere.all_journals_for_account', ['name' => $account->name]);
         $periods      = new Collection();
 
         $end->endOfDay();

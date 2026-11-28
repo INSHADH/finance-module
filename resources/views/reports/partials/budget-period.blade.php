@@ -1,12 +1,12 @@
 <table class="table table-valign-middle table-sm table-hover sortable">
     <thead>
     <tr>
-        <th data-defaultsign="az" colspan="2">{{ __('firefly.budget') }}</th>
+        <th data-defaultsign="az" colspan="2">{{ __('finsphere.budget') }}</th>
         @foreach($periods as $period)
             <th data-defaultsign="_19" class="text-end">{{ $period }}</th>
         @endforeach
-        <th data-defaultsign="_19" class="text-end">{{ __('firefly.average') }}</th>
-        <th data-defaultsign="_19" class="text-end">{{ __('firefly.sum') }}</th>
+        <th data-defaultsign="_19" class="text-end">{{ __('finsphere.average') }}</th>
+        <th data-defaultsign="_19" class="text-end">{{ __('finsphere.sum') }}</th>
     </tr>
     </thead>
     <tbody>

@@ -56,7 +56,7 @@ class ActionFactory
     /**
      * Returns the class name to be used for actions with the given name. This is a lookup function
      * that will match the given action type (ie. "change_category") to the matching class name
-     * (SetCategory) using the configuration (firefly.php).
+     * (SetCategory) using the configuration (finsphere.php).
      *
      * @throws FinSphereException
      */

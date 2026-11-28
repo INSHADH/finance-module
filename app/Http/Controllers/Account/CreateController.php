@@ -57,7 +57,7 @@ final class CreateController extends Controller
         // translations:
         $this->middleware(function ($request, $next) {
             app('view')->share('mainTitleIcon', 'bi-credit-card');
-            app('view')->share('title', (string) trans('firefly.accounts'));
+            app('view')->share('title', (string) trans('finsphere.accounts'));
 
             $this->repository  = app(AccountRepositoryInterface::class);
             $this->attachments = app(AttachmentHelperInterface::class);
@@ -73,26 +73,26 @@ final class CreateController extends Controller
      */
     public function create(Request $request, string $objectType): Factory|\Illuminate\Contracts\View\View
     {
-        $subTitleIcon        = config(sprintf('firefly.subIconsByIdentifier.%s', $objectType));
-        $subTitle            = (string) trans(sprintf('firefly.make_new_%s_account', $objectType));
+        $subTitleIcon        = config(sprintf('finsphere.subIconsByIdentifier.%s', $objectType));
+        $subTitle            = (string) trans(sprintf('finsphere.make_new_%s_account', $objectType));
         $roles               = $this->getRoles();
         $from                = $request->input('_from', '');
         $liabilityTypes      = $this->getLiabilityTypes();
         $hasOldInput         = null !== $request->old('_token');
         $locations           = [
             'location' => [
-                'latitude'     => $hasOldInput ? old('location_latitude') : config('firefly.default_location.latitude'),
-                'longitude'    => $hasOldInput ? old('location_longitude') : config('firefly.default_location.longitude'),
-                'zoom_level'   => $hasOldInput ? old('location_zoom_level') : config('firefly.default_location.zoom_level'),
+                'latitude'     => $hasOldInput ? old('location_latitude') : config('finsphere.default_location.latitude'),
+                'longitude'    => $hasOldInput ? old('location_longitude') : config('finsphere.default_location.longitude'),
+                'zoom_level'   => $hasOldInput ? old('location_zoom_level') : config('finsphere.default_location.zoom_level'),
                 'has_location' => $hasOldInput && 'true' === old('location_has_location'),
             ],
         ];
-        $liabilityDirections = ['debit' => trans('firefly.liability_direction_debit'), 'credit' => trans('firefly.liability_direction_credit')];
+        $liabilityDirections = ['debit' => trans('finsphere.liability_direction_debit'), 'credit' => trans('finsphere.liability_direction_credit')];
 
         // interest calculation periods:
         $interestPeriods     = [];
-        foreach (config('firefly.interest_periods') as $period) {
-            $interestPeriods[$period] = trans(sprintf('firefly.interest_calc_%s', $period));
+        foreach (config('finsphere.interest_periods') as $period) {
+            $interestPeriods[$period] = trans(sprintf('finsphere.interest_calc_%s', $period));
         }
 
         // prefill some data
@@ -126,7 +126,7 @@ final class CreateController extends Controller
     {
         $data      = $request->getAccountData();
         $account   = $this->repository->store($data);
-        $request->session()->flash('success', (string) trans('firefly.stored_new_account', ['name' => $account->name]));
+        $request->session()->flash('success', (string) trans('finsphere.stored_new_account', ['name' => $account->name]));
         Preferences::mark();
 
         Log::channel('audit')->info('Stored new account.', $data);
@@ -149,7 +149,7 @@ final class CreateController extends Controller
         }
         if (null !== $files && auth()->user()->hasRole('demo')) {
             Log::channel('audit')->warning(sprintf('The demo user is trying to upload attachments in %s.', __METHOD__));
-            session()->flash('info', (string) trans('firefly.no_att_demo_user'));
+            session()->flash('info', (string) trans('finsphere.no_att_demo_user'));
         }
 
         if (count($this->attachments->getMessages()->get('attachments')) > 0) {

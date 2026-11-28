@@ -64,7 +64,7 @@ class AccountValidator
      */
     public function __construct()
     {
-        $this->combinations      = config('firefly.source_dests');
+        $this->combinations      = config('finsphere.source_dests');
         $this->accountRepository = app(AccountRepositoryInterface::class);
     }
 

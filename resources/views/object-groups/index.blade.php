@@ -8,14 +8,14 @@
     <div class="row">
         <div class="col-lg-12 col-md-12 col-sm-12">
             <div class="card mb-2">
-                <x-elements.card-header-with-menu :cardTitle="__('firefly.object_groups')" :route="''" :linkTitle="''"/>
+                <x-elements.card-header-with-menu :cardTitle="__('finsphere.object_groups')" :route="''" :linkTitle="''"/>
                     <div class="card-body p-0">
                         <table class="table table-valign-middle table-sm" id="sortable">
                             <thead>
                             <tr>
                                 <th class="w-10">&nbsp;</th>
                                 <th class="w-80">
-                                    {{ __('firefly.object_group_title') }}
+                                    {{ __('finsphere.object_group_title') }}
                                 </th>
                                 <th class="w-10">
                                     &nbsp;
@@ -57,11 +57,11 @@
                                     <td class="text-end">
                                         <div class="dropdown">
                                             <button class="btn btn-sm btn-outline-secondary dropdown-toggle" type="button" data-bs-toggle="dropdown" aria-expanded="false">
-                                                {{ __('firefly.actions') }}
+                                                {{ __('finsphere.actions') }}
                                             </button>
                                             <ul class="dropdown-menu">
-                                                <li><a class="dropdown-item" href="{{ route('object-groups.edit', [$objectGroup['id']]) }}?_from={{ urlencode($FF3_FROM) }}"><span class="bi bi-pencil"></span> {{ __('firefly.edit') }}</a></li>
-                                                <li><a class="dropdown-item text-danger" href="{{ route('object-groups.delete', [$objectGroup['id']]) }}?_from={{ urlencode($FF3_FROM) }}"><span class="bi bi-trash"></span> {{ __('firefly.delete') }}</a></li>
+                                                <li><a class="dropdown-item" href="{{ route('object-groups.edit', [$objectGroup['id']]) }}?_from={{ urlencode($FS_FROM) }}"><span class="bi bi-pencil"></span> {{ __('finsphere.edit') }}</a></li>
+                                                <li><a class="dropdown-item text-danger" href="{{ route('object-groups.delete', [$objectGroup['id']]) }}?_from={{ urlencode($FS_FROM) }}"><span class="bi bi-trash"></span> {{ __('finsphere.delete') }}</a></li>
                                             </ul>
                                         </div>
                                     </td>
@@ -77,6 +77,6 @@
 @endsection
 @section('scripts')
     @vite(['js/pages/generic.js'])
-    <script src="v1/js/lib/jquery-ui.min.js?v={{ $FF_BUILD_TIME }}" type="text/javascript" nonce="{{ $JS_NONCE }}"></script>
-     <script src="v1/js/ff/object-groups/index.js?v={{ $FF_BUILD_TIME }}" nonce="{{ $JS_NONCE }}"></script>
+    <script src="v1/js/lib/jquery-ui.min.js?v={{ $FS_BUILD_TIME }}" type="text/javascript" nonce="{{ $JS_NONCE }}"></script>
+     <script src="v1/js/fs/object-groups/index.js?v={{ $FS_BUILD_TIME }}" nonce="{{ $JS_NONCE }}"></script>
 @endsection

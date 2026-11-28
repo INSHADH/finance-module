@@ -46,7 +46,7 @@ function selectOrUnselect(e) {
                 elx.classList.add("bi-check-square-fill");
             });
             holder.querySelectorAll(".select-all-text").forEach((elx) => {
-                elx.textContent = i18next.t("firefly.multi_select_select_none");
+                elx.textContent = i18next.t("finsphere.multi_select_select_none");
             });
         }
         if (!check) {
@@ -56,7 +56,7 @@ function selectOrUnselect(e) {
             });
 
             holder.querySelectorAll(".select-all-text").forEach((elx) => {
-                elx.textContent = i18next.t("firefly.multi_select_select_all");
+                elx.textContent = i18next.t("finsphere.multi_select_select_all");
             });
         }
     }
@@ -97,7 +97,7 @@ function loadPage(comps) {
 }
 
 // wait for load until bootstrapped event is received.
-document.addEventListener("firefly-iii-bootstrapped", () => {
+document.addEventListener("finsphere-bootstrapped", () => {
     // console.log('Loaded through event listener.');
     loadPage(comps);
 });

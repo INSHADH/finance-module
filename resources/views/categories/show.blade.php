@@ -9,7 +9,7 @@
                         <div class="row">
                             <div class="col">
                                 <h3 class="card-title">
-                                    {{ trans('firefly.chart_category_in_period', ['name' => $category->name, 'start' => $start->isoFormat($monthAndDayFormat), 'end' => $end->isoFormat($monthAndDayFormat)]) }}
+                                    {{ trans('finsphere.chart_category_in_period', ['name' => $category->name, 'start' => $start->isoFormat($monthAndDayFormat), 'end' => $end->isoFormat($monthAndDayFormat)]) }}
                                 </h3>
                             </div>
 
@@ -21,11 +21,11 @@
                                     </button>
                                     <ul class="dropdown-menu" aria-labelledby="card_header_menu">
                                         <li><a class="dropdown-item"
-                                               href="{{ route('categories.edit', $category->id) }}?_from={{ urlencode($FF3_FROM) }}"><span
-                                                    class="bi bi-pencil"></span> {{ __('firefly.edit') }}</a></li>
+                                               href="{{ route('categories.edit', $category->id) }}?_from={{ urlencode($FS_FROM) }}"><span
+                                                    class="bi bi-pencil"></span> {{ __('finsphere.edit') }}</a></li>
                                         <li><a class="dropdown-item"
-                                               href="{{ route('categories.delete', $category->id) }}?_from={{ urlencode($FF3_FROM) }}"><span
-                                                    class="bi bi-trash"></span> {{ __('firefly.delete') }}</a></li>
+                                               href="{{ route('categories.delete', $category->id) }}?_from={{ urlencode($FS_FROM) }}"><span
+                                                    class="bi bi-trash"></span> {{ __('finsphere.delete') }}</a></li>
                                     </ul>
                                 </div>
                             </div>
@@ -43,7 +43,7 @@
                         <div class="row">
                             <div class="col">
                                 <h3 class="card-title">
-                                    {{ trans('firefly.chart_category_all', ['name' => $category->name]) }}
+                                    {{ trans('finsphere.chart_category_all', ['name' => $category->name]) }}
                                 </h3>
                             </div>
                             <div class="col text-end">
@@ -54,11 +54,11 @@
                                     </button>
                                     <ul class="dropdown-menu" aria-labelledby="card_header_menu">
                                         <li><a class="dropdown-item"
-                                               href="{{ route('categories.edit', $category->id) }}?_from={{ urlencode($FF3_FROM) }}"><span
-                                                    class="bi bi-pencil"></span> {{ __('firefly.edit') }}</a></li>
+                                               href="{{ route('categories.edit', $category->id) }}?_from={{ urlencode($FS_FROM) }}"><span
+                                                    class="bi bi-pencil"></span> {{ __('finsphere.edit') }}</a></li>
                                         <li><a class="dropdown-item"
-                                               href="{{ route('categories.delete', $category->id) }}?_from={{ urlencode($FF3_FROM) }}"><span
-                                                    class="bi bi-trash"></span> {{ __('firefly.delete') }}</a></li>
+                                               href="{{ route('categories.delete', $category->id) }}?_from={{ urlencode($FS_FROM) }}"><span
+                                                    class="bi bi-trash"></span> {{ __('finsphere.delete') }}</a></li>
                                     </ul>
                                 </div>
                             </div>
@@ -79,7 +79,7 @@
                         <div class="row">
                             <div class="col">
                                 <h3 class="card-title">
-                                    {{ trans('firefly.chart_category_all', ['name' => $category->name ]) }}
+                                    {{ trans('finsphere.chart_category_all', ['name' => $category->name ]) }}
                                 </h3>
                             </div>
                             <div class="col text-end">
@@ -90,11 +90,11 @@
                                     </button>
                                     <ul class="dropdown-menu" aria-labelledby="card_header_menu">
                                         <li><a class="dropdown-item"
-                                               href="{{ route('categories.edit', $category->id) }}?_from={{ urlencode($FF3_FROM) }}"><span
-                                                    class="bi bi-pencil"></span> {{ __('firefly.edit') }}</a></li>
+                                               href="{{ route('categories.edit', $category->id) }}?_from={{ urlencode($FS_FROM) }}"><span
+                                                    class="bi bi-pencil"></span> {{ __('finsphere.edit') }}</a></li>
                                         <li><a class="dropdown-item"
-                                               href="{{ route('categories.delete', $category->id) }}?_from={{ urlencode($FF3_FROM) }}"><span
-                                                    class="bi bi-trash"></span> {{ __('firefly.delete') }}</a></li>
+                                               href="{{ route('categories.delete', $category->id) }}?_from={{ urlencode($FS_FROM) }}"><span
+                                                    class="bi bi-trash"></span> {{ __('finsphere.delete') }}</a></li>
                                     </ul>
                                 </div>
                             </div>
@@ -111,7 +111,7 @@
                 <div class="card mb-2">
                     <div class="card-header">
                         <h3 class="card-title">
-                            {{ __('firefly.attachments') }}
+                            {{ __('finsphere.attachments') }}
                         </h3>
                     </div>
                     <div class="card-body p-0">
@@ -124,7 +124,7 @@
     @if(count($periods) > 0)
         <div class="row">
             <div class="offset-lg-10 offset-lg-10 col-lg-2 offset-md-10 col-md-2 col-sm-12 col-xs-12">
-                <p class="small text-center"><a href="{{ route('categories.show.all',[$category->id]) }}">{{ __('firefly.showEverything') }}</a></p>
+                <p class="small text-center"><a href="{{ route('categories.show.all',[$category->id]) }}">{{ __('finsphere.showEverything') }}</a></p>
             </div>
         </div>
     @endif
@@ -134,7 +134,7 @@
 
             <div class="card mb-2">
                 <div class="card-header">
-                    <h3 class="card-title">{{ __('firefly.transactions') }}</h3>
+                    <h3 class="card-title">{{ __('finsphere.transactions') }}</h3>
                 </div>
                 <div class="card-body">
                     @if(count($periods) > 0)
@@ -142,7 +142,7 @@
                         <p>
                             <span class="bi bi-calendar"></span>
                             <a href="{{ route('categories.show.all', [$category->id]) }}">
-                                {{ __('firefly.show_all_no_filter') }}
+                                {{ __('finsphere.show_all_no_filter') }}
                             </a>
                         </p>
                     @else
@@ -150,7 +150,7 @@
                         <p>
                             <span class="bi bi-calendar"></span>
                             <a href="{{ route('categories.show', [$category->id]) }}">
-                                {{ __('firefly.show_the_current_period_and_overview') }}
+                                {{ __('finsphere.show_the_current_period_and_overview') }}
                             </a>
                         </p>
                     @endif
@@ -172,10 +172,10 @@
         var everything = '{{ route('chart.category.all', [$category->id]) }}';
         var specific = '{{ route('chart.category.specific', [$category->id, $start->format('Ymd')]) }}';
     </script>
-    <script src="v1/js/lib/Chart.bundle.min.js?v={{ $FF_BUILD_TIME }}" nonce="{{ $JS_NONCE }}"></script>
-    <script src="v1/js/ff/charts.defaults.js?v={{ $FF_BUILD_TIME }}" nonce="{{ $JS_NONCE }}"></script>
-    <script src="v1/js/ff/charts.js?v={{ $FF_BUILD_TIME }}" nonce="{{ $JS_NONCE }}"></script>
-    <script src="v1/js/ff/categories/show.js?v={{ $FF_BUILD_TIME }}" nonce="{{ $JS_NONCE }}"></script>
+    <script src="v1/js/lib/Chart.bundle.min.js?v={{ $FS_BUILD_TIME }}" nonce="{{ $JS_NONCE }}"></script>
+    <script src="v1/js/fs/charts.defaults.js?v={{ $FS_BUILD_TIME }}" nonce="{{ $JS_NONCE }}"></script>
+    <script src="v1/js/fs/charts.js?v={{ $FS_BUILD_TIME }}" nonce="{{ $JS_NONCE }}"></script>
+    <script src="v1/js/fs/categories/show.js?v={{ $FS_BUILD_TIME }}" nonce="{{ $JS_NONCE }}"></script>
     {{-- required for groups.twig --}}
-    <script src="v1/js/ff/list/groups.js?v={{ $FF_BUILD_TIME }}" nonce="{{ $JS_NONCE }}"></script>
+    <script src="v1/js/fs/list/groups.js?v={{ $FS_BUILD_TIME }}" nonce="{{ $JS_NONCE }}"></script>
 @endsection

@@ -58,7 +58,7 @@ final class ReconcileController extends Controller
         // translations:
         $this->middleware(function ($request, $next) {
             app('view')->share('mainTitleIcon', 'bi-credit-card');
-            app('view')->share('title', (string) trans('firefly.accounts'));
+            app('view')->share('title', (string) trans('finsphere.accounts'));
             $this->accountRepos = app(AccountRepositoryInterface::class);
 
             return $next($request);
@@ -190,7 +190,7 @@ final class ReconcileController extends Controller
         if ($validator->fails()) {
             throw new FinSphereException(trans('validation.bad_url_parts'));
         }
-        ViewFacade::share('FF3_FROM', $from);
+        ViewFacade::share('FS_FROM', $from);
 
         $currency       = $this->accountRepos->getAccountCurrency($account) ?? $this->primaryCurrency;
         // correct

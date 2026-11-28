@@ -102,9 +102,9 @@ class AccountFormRequest extends FormRequest
      */
     public function rules(): array
     {
-        $accountRoles   = implode(',', config('firefly.accountRoles'));
-        $types          = implode(',', array_keys(config('firefly.subTitlesByIdentifier')));
-        $ccPaymentTypes = implode(',', array_keys(config('firefly.ccTypes')));
+        $accountRoles   = implode(',', config('finsphere.accountRoles'));
+        $types          = implode(',', array_keys(config('finsphere.subTitlesByIdentifier')));
+        $ccPaymentTypes = implode(',', array_keys(config('finsphere.ccTypes')));
         $rules          = [
             'name'                               => ['required', 'max:1024', 'min:1', 'uniqueAccountForUser'],
             'opening_balance'                    => ['nullable', new IsValidAmount()],

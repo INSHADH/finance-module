@@ -52,7 +52,7 @@ final class CreateController extends Controller
         parent::__construct();
 
         $this->middleware(function ($request, $next) {
-            app('view')->share('title', (string) trans('firefly.categories'));
+            app('view')->share('title', (string) trans('finsphere.categories'));
             app('view')->share('mainTitleIcon', 'bi-bookmark');
             $this->repository  = app(CategoryRepositoryInterface::class);
             $this->attachments = app(AttachmentHelperInterface::class);
@@ -72,7 +72,7 @@ final class CreateController extends Controller
             $this->rememberPreviousUrl('categories.create.url');
         }
         $request->session()->forget('categories.create.fromStore');
-        $subTitle = (string) trans('firefly.create_new_category');
+        $subTitle = (string) trans('finsphere.create_new_category');
 
         return view('categories.create', ['subTitle' => $subTitle]);
     }
@@ -89,7 +89,7 @@ final class CreateController extends Controller
         $data     = $request->getCategoryData();
         $category = $this->repository->store($data);
 
-        $request->session()->flash('success', (string) trans('firefly.stored_category', ['name' => $category->name]));
+        $request->session()->flash('success', (string) trans('finsphere.stored_category', ['name' => $category->name]));
         Preferences::mark();
 
         // store attachment(s):
@@ -100,7 +100,7 @@ final class CreateController extends Controller
         }
         if (null !== $files && auth()->user()->hasRole('demo')) {
             Log::channel('audit')->warning(sprintf('The demo user is trying to upload attachments in %s.', __METHOD__));
-            session()->flash('info', (string) trans('firefly.no_att_demo_user'));
+            session()->flash('info', (string) trans('finsphere.no_att_demo_user'));
         }
 
         if (count($this->attachments->getMessages()->get('attachments')) > 0) {

@@ -468,34 +468,34 @@ class RecurringRepository implements RecurringRepositoryInterface, UserGroupInte
         Log::debug('Now in repetitionDescription()');
 
         /** @var Preference $pref */
-        $pref     = Preferences::getForUser($this->user, 'language', config('firefly.default_language', 'en_US'));
+        $pref     = Preferences::getForUser($this->user, 'language', config('finsphere.default_language', 'en_US'));
         $language = $pref->data;
         if (is_array($language)) {
             $language = 'en_US';
         }
         $language = (string) $language;
         if ('daily' === $repetition->repetition_type) {
-            return (string) trans('firefly.recurring_daily', [], $language);
+            return (string) trans('finsphere.recurring_daily', [], $language);
         }
         if ('weekly' === $repetition->repetition_type) {
             $dayOfWeek = trans(sprintf('config.dow_%s', $repetition->repetition_moment), [], $language);
             if ($repetition->repetition_skip > 0) {
-                return (string) trans('firefly.recurring_weekly_skip', ['weekday' => $dayOfWeek, 'skip' => $repetition->repetition_skip + 1], $language);
+                return (string) trans('finsphere.recurring_weekly_skip', ['weekday' => $dayOfWeek, 'skip' => $repetition->repetition_skip + 1], $language);
             }
 
-            return (string) trans('firefly.recurring_weekly', ['weekday' => $dayOfWeek], $language);
+            return (string) trans('finsphere.recurring_weekly', ['weekday' => $dayOfWeek], $language);
         }
         if ('monthly' === $repetition->repetition_type) {
             if ($repetition->repetition_skip > 0) {
                 return (string) trans(
-                    'firefly.recurring_monthly_skip',
+                    'finsphere.recurring_monthly_skip',
                     ['dayOfMonth' => $repetition->repetition_moment, 'skip' => $repetition->repetition_skip + 1],
                     $language
                 );
             }
 
             return (string) trans(
-                'firefly.recurring_monthly',
+                'finsphere.recurring_monthly',
                 ['dayOfMonth' => $repetition->repetition_moment, 'skip' => $repetition->repetition_skip - 1],
                 $language
             );
@@ -505,7 +505,7 @@ class RecurringRepository implements RecurringRepositoryInterface, UserGroupInte
             // first part is number of week, second is weekday.
             $dayOfWeek = trans(sprintf('config.dow_%s', $parts[1]), [], $language);
 
-            return (string) trans('firefly.recurring_ndom', ['weekday' => $dayOfWeek, 'dayOfMonth' => $parts[0]], $language);
+            return (string) trans('finsphere.recurring_ndom', ['weekday' => $dayOfWeek, 'dayOfMonth' => $parts[0]], $language);
         }
         if ('yearly' === $repetition->repetition_type) {
             $today       = today(config('app.timezone'))->endOfYear();
@@ -517,7 +517,7 @@ class RecurringRepository implements RecurringRepositoryInterface, UserGroupInte
             $repDate->addYears($diffInYears); // technically not necessary.
             $string      = $repDate->isoFormat((string) trans('config.month_and_day_no_year_js'));
 
-            return (string) trans('firefly.recurring_yearly', ['date' => $string], $language);
+            return (string) trans('finsphere.recurring_yearly', ['date' => $string], $language);
         }
 
         return '';

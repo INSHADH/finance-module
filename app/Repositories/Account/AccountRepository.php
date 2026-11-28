@@ -185,7 +185,7 @@ class AccountRepository implements AccountRepositoryInterface, UserGroupInterfac
     public function getAccountCurrency(Account $account): ?TransactionCurrency
     {
         $type       = $account->accountType->type;
-        $list       = config('firefly.valid_currency_account_types');
+        $list       = config('finsphere.valid_currency_account_types');
 
         // return null if not in this list.
         if (!in_array($type, $list, true)) {
@@ -244,7 +244,7 @@ class AccountRepository implements AccountRepositoryInterface, UserGroupInterfac
         }
 
         // add sort parameters
-        $allowed = config('firefly.allowed_db_sort_parameters.Account', []);
+        $allowed = config('finsphere.allowed_db_sort_parameters.Account', []);
         $sorted  = 0;
         $sort   ??= [];
         $filter ??= [];
@@ -258,7 +258,7 @@ class AccountRepository implements AccountRepositoryInterface, UserGroupInterfac
             }
         }
         // add filter parameters.
-        $allowed = config('firefly.allowed_filter_parameters.Account', []);
+        $allowed = config('finsphere.allowed_filter_parameters.Account', []);
         if (0 !== count($filter)) {
             foreach ($filter as $field => $search) {
                 if ('object_group_id' === $field) {
@@ -329,7 +329,7 @@ class AccountRepository implements AccountRepositoryInterface, UserGroupInterfac
         }
 
         // add sort parameters
-        $allowed = config('firefly.allowed_db_sort_parameters.Account', []);
+        $allowed = config('finsphere.allowed_db_sort_parameters.Account', []);
         $sorted  = 0;
         if (0 !== count($sort)) {
             foreach ($sort as $param) {
@@ -539,7 +539,7 @@ class AccountRepository implements AccountRepositoryInterface, UserGroupInterfac
             throw new FinSphereException(sprintf('%s is not an asset account.', $account->name));
         }
         $currency = $this->getAccountCurrency($account) ?? Amount::getPrimaryCurrency();
-        $name     = trans('firefly.reconciliation_account_name', ['name' => $account->name, 'currency' => $currency->code]);
+        $name     = trans('finsphere.reconciliation_account_name', ['name' => $account->name, 'currency' => $currency->code]);
 
         /** @var AccountType $type */
         $type     = AccountType::query()->where('type', AccountTypeEnum::RECONCILIATION->value)->first();

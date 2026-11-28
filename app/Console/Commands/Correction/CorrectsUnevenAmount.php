@@ -61,7 +61,7 @@ class CorrectsUnevenAmount extends Command
 
         if (
             ($this->fixUnevenAmounts() > 0 || $this->matchCurrencies() > 0)
-            && true === AppConfiguration::get('use_running_balance', config('firefly.feature_flags.running_balance_column'))->data
+            && true === AppConfiguration::get('use_running_balance', config('finsphere.feature_flags.running_balance_column'))->data
         ) {
             $this->friendlyInfo('Will recalculate transaction running balance columns. This may take a LONG time. Please be patient.');
             AccountBalanceCalculator::recalculateAll(false);

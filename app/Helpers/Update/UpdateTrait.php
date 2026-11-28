@@ -48,8 +48,8 @@ trait UpdateTrait
         $checker       = app(UpdateRequestInterface::class);
         $channelConfig = AppConfiguration::get('update_channel', 'stable');
         $channel       = (string) $channelConfig->data;
-        $build         = Carbon::createFromTimestamp(config('firefly.build_time'), config('app.timezone'));
-        $version       = config('firefly.version');
+        $build         = Carbon::createFromTimestamp(config('finsphere.build_time'), config('app.timezone'));
+        $version       = config('finsphere.version');
 
         return $checker->getUpdateInformation($version, $build, $channel);
     }

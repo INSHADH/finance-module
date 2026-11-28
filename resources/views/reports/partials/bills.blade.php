@@ -42,7 +42,7 @@
                         @endforeach
                     @endforeach
                     @if(0 === $hitCount)
-                        <em>{{ __('firefly.notCharged') }}</em>
+                        <em>{{ __('finsphere.notCharged') }}</em>
                     @endif
                 </td>
             </tr>

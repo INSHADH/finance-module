@@ -101,7 +101,7 @@ class SubscriptionsOverdueReminder extends Notification
         return new SlackMessage()
             ->warning()
             ->attachment(static function ($attachment) use ($url): void {
-                $attachment->title((string) trans('firefly.visit_bills'), $url);
+                $attachment->title((string) trans('finsphere.visit_bills'), $url);
             })
             ->content($this->getSubject())
         ;

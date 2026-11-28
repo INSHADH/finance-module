@@ -96,9 +96,9 @@ class StoreRequest extends FormRequest
      */
     public function rules(): array
     {
-        $accountRoles   = implode(',', config('firefly.accountRoles'));
-        $types          = implode(',', array_keys(config('firefly.subTitlesByIdentifier')));
-        $ccPaymentTypes = implode(',', array_keys(config('firefly.ccTypes')));
+        $accountRoles   = implode(',', config('finsphere.accountRoles'));
+        $types          = implode(',', array_keys(config('finsphere.subTitlesByIdentifier')));
+        $ccPaymentTypes = implode(',', array_keys(config('finsphere.ccTypes')));
         $type           = $this->convertString('type');
         $rules          = [
             'name'                 => ['required', 'max:1024', 'min:1', 'uniqueAccountForUser'],
@@ -122,7 +122,7 @@ class StoreRequest extends FormRequest
             'liability_start_date' => ['required_with:liability_amount', 'date'],
             'liability_direction'  => ['nullable', 'required_if:type,liability', 'required_if:type,liabilities', 'in:credit,debit'],
             'interest'             => ['min:0', 'max:100', 'numeric'],
-            'interest_period'      => sprintf('nullable|in:%s', implode(',', config('firefly.interest_periods'))),
+            'interest_period'      => sprintf('nullable|in:%s', implode(',', config('finsphere.interest_periods'))),
             'notes'                => ['min:0', 'max:32768'],
             'object_group_id'      => ['numeric', 'belongsToUser:object_groups,id'],
             'object_group_title'   => ['min:0', 'max:255'],

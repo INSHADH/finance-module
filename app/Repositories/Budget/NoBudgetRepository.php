@@ -82,7 +82,7 @@ class NoBudgetRepository implements NoBudgetRepositoryInterface, UserGroupInterf
 
             $data[$currencyId] ??= [
                 'id'                      => 0,
-                'name'                    => sprintf('%s (%s)', trans('firefly.no_budget'), $journal['currency_name']),
+                'name'                    => sprintf('%s (%s)', trans('finsphere.no_budget'), $journal['currency_name']),
                 'sum'                     => '0',
                 'currency_id'             => $currencyId,
                 'currency_code'           => $journal['currency_code'],

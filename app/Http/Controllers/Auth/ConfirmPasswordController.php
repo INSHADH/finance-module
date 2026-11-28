@@ -64,7 +64,7 @@ final class ConfirmPasswordController extends Controller
         parent::__construct();
         $this->middleware('auth');
 
-        if ('web' !== config('firefly.authentication_guard')) {
+        if ('web' !== config('finsphere.authentication_guard')) {
             throw new FinSphereException('Using external identity provider. Cannot continue.');
         }
     }

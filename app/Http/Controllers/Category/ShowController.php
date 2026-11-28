@@ -58,7 +58,7 @@ final class ShowController extends Controller
         app('view')->share('showBudget', true);
 
         $this->middleware(function ($request, $next) {
-            app('view')->share('title', (string) trans('firefly.categories'));
+            app('view')->share('title', (string) trans('finsphere.categories'));
             app('view')->share('mainTitleIcon', 'bi-bookmark');
             $this->repository = app(CategoryRepositoryInterface::class);
 
@@ -90,7 +90,7 @@ final class ShowController extends Controller
         $oldest       = $this->repository->firstUseDate($category) ?? today(config('app.timezone'))->startOfYear();
         $periods      = $this->getCategoryPeriodOverview($category, $oldest, $end);
         $path         = route('categories.show', [$category->id, $start->format('Y-m-d'), $end->format('Y-m-d')]);
-        $subTitle     = trans('firefly.journals_in_period_for_category', [
+        $subTitle     = trans('finsphere.journals_in_period_for_category', [
             'name'  => $category->name,
             'start' => $start->isoFormat($this->monthAndDayFormat),
             'end'   => $end->isoFormat($this->monthAndDayFormat),
@@ -142,7 +142,7 @@ final class ShowController extends Controller
         $end          = null;
         $periods      = new Collection();
 
-        $subTitle     = (string) trans('firefly.all_journals_for_category', ['name' => $category->name]);
+        $subTitle     = (string) trans('finsphere.all_journals_for_category', ['name' => $category->name]);
         $first        = $this->repository->firstUseDate($category);
 
         /** @var Carbon $start */

@@ -35,10 +35,10 @@ $port              = '';
 if (false !== $databaseUrl) {
     $options  = parse_url($databaseUrl);
     $host     = $options['host'] ?? 'finance_module_db';
-    $username = $options['user'] ?? 'firefly';
+    $username = $options['user'] ?? 'finsphere';
     $port     = $options['port'] ?? '5432';
-    $password = $options['pass'] ?? 'secret_firefly_password';
-    $database = substr($options['path'] ?? '/firefly', 1);
+    $password = $options['pass'] ?? 'secret_finsphere_password';
+    $database = substr($options['path'] ?? '/finsphere', 1);
 }
 
 // Get SSL parameters from .env file.

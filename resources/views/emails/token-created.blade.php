@@ -9,7 +9,7 @@
 - {{ trans('email.host_name') }}: {{ $host }}
 - {{ trans('email.date_time') }}: {{ $time }}
 - {{ trans('email.user_agent') }}: {{ $userAgent }}
-- {{ trans('email.firefly_iii_url') }}: {{ $link }}
+- {{ trans('email.finsphere_url') }}: {{ $link }}
 
 
 @endcomponent

@@ -49,7 +49,7 @@ final class EditController extends Controller
 
         $this->middleware(function ($request, $next) {
             app('view')->share('mainTitleIcon', 'bi-envelope');
-            app('view')->share('title', (string) trans('firefly.object_groups_page_title'));
+            app('view')->share('title', (string) trans('finsphere.object_groups_page_title'));
 
             $this->repository = app(ObjectGroupRepositoryInterface::class);
 
@@ -62,7 +62,7 @@ final class EditController extends Controller
      */
     public function edit(ObjectGroup $objectGroup): Factory|View
     {
-        $subTitle     = (string) trans('firefly.edit_object_group', ['title' => $objectGroup->title]);
+        $subTitle     = (string) trans('finsphere.edit_object_group', ['title' => $objectGroup->title]);
         $subTitleIcon = 'bi-pencil';
 
         if (true !== session('object-groups.edit.fromUpdate')) {
@@ -81,7 +81,7 @@ final class EditController extends Controller
         $data      = $request->getObjectGroupData();
         $piggyBank = $this->repository->update($objectGroup, $data);
 
-        session()->flash('success', (string) trans('firefly.updated_object_group', ['title' => $objectGroup->title]));
+        session()->flash('success', (string) trans('finsphere.updated_object_group', ['title' => $objectGroup->title]));
         Preferences::mark();
 
         $redirect  = redirect($this->getPreviousUrl('object-groups.edit.url'));

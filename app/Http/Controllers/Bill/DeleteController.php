@@ -50,7 +50,7 @@ final class DeleteController extends Controller
         app('view')->share('showBudget', true);
 
         $this->middleware(function ($request, $next) {
-            app('view')->share('title', (string) trans('firefly.bills'));
+            app('view')->share('title', (string) trans('finsphere.bills'));
             app('view')->share('mainTitleIcon', 'bi-calendar');
             $this->repository = app(BillRepositoryInterface::class);
 
@@ -67,7 +67,7 @@ final class DeleteController extends Controller
     {
         // put previous url in session
         $this->rememberPreviousUrl('bills.delete.url');
-        $subTitle = (string) trans('firefly.delete_bill', ['name' => $bill->name]);
+        $subTitle = (string) trans('finsphere.delete_bill', ['name' => $bill->name]);
 
         return view('bills.delete', ['bill' => $bill, 'subTitle' => $subTitle]);
     }
@@ -80,7 +80,7 @@ final class DeleteController extends Controller
         $name = $bill->name;
         $this->repository->destroy($bill);
 
-        $request->session()->flash('success', (string) trans('firefly.deleted_bill', ['name' => $name]));
+        $request->session()->flash('success', (string) trans('finsphere.deleted_bill', ['name' => $name]));
         Preferences::mark();
 
         return redirect($this->getPreviousUrl('bills.delete.url'));

@@ -50,7 +50,7 @@ final class IndexController extends Controller
         parent::__construct();
 
         $this->middleware(function ($request, $next) {
-            app('view')->share('title', (string) trans('firefly.currencies'));
+            app('view')->share('title', (string) trans('finsphere.currencies'));
             app('view')->share('mainTitleIcon', 'bi-currency-euro');
             $this->repository     = app(CurrencyRepositoryInterface::class);
             $this->userRepository = app(UserRepositoryInterface::class);
@@ -90,7 +90,7 @@ final class IndexController extends Controller
         $currencies->setPath(route('currencies.index'));
         $isOwner    = true;
         if (!$this->userRepository->hasRole($user, 'owner')) {
-            $request->session()->flash('info', (string) trans('firefly.ask_site_owner', ['owner' => config('firefly.site_owner')]));
+            $request->session()->flash('info', (string) trans('finsphere.ask_site_owner', ['owner' => config('finsphere.site_owner')]));
             $isOwner = false;
         }
 

@@ -1,10 +1,10 @@
 <table class="table table-valign-middle table-sm table-hover sortable">
     <thead>
     <tr>
-        <th data-defaultsign="az">{{ __('firefly.name') }}</th>
-        <th data-defaultsign="_19" class="text-end">{{ __('firefly.balanceStart') }}</th>
-        <th data-defaultsign="_19" class="text-end">{{ __('firefly.balanceEnd') }}</th>
-        <th data-defaultsign="_19" class="text-end">{{ __('firefly.difference') }}</th>
+        <th data-defaultsign="az">{{ __('finsphere.name') }}</th>
+        <th data-defaultsign="_19" class="text-end">{{ __('finsphere.balanceStart') }}</th>
+        <th data-defaultsign="_19" class="text-end">{{ __('finsphere.balanceEnd') }}</th>
+        <th data-defaultsign="_19" class="text-end">{{ __('finsphere.difference') }}</th>
     </tr>
     </thead>
     <tbody>
@@ -26,7 +26,7 @@
         </tr>
     @endforeach
     <tr>
-        <td colspan="4"><em>{{ __('firefly.sumOfSums') }}</em></td>
+        <td colspan="4"><em>{{ __('finsphere.sumOfSums') }}</em></td>
     </tr>
     @foreach($accountReport['sums'] as $sum)
     <tr>

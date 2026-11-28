@@ -40,7 +40,7 @@ trait LiabilityValidation
         $result      = null;
         $accountId   = $array['id'] ?? null;
         $accountName = $array['name'] ?? null;
-        $validTypes  = config('firefly.valid_liabilities');
+        $validTypes  = config('finsphere.valid_liabilities');
 
         // if the ID is not null the source account should be a dummy account of the type liability credit.
         // the ID of the destination must belong to a liability.
@@ -82,7 +82,7 @@ trait LiabilityValidation
         if (null !== $accountId) {
             Log::debug('Source ID is not null, assume were looking for a liability.');
             // find liability credit:
-            $result = $this->findExistingAccount(config('firefly.valid_liabilities'), $array);
+            $result = $this->findExistingAccount(config('finsphere.valid_liabilities'), $array);
             if (null === $result) {
                 Log::error('Did not find a liability account, return false.');
 

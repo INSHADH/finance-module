@@ -17,7 +17,7 @@
     {{-- SUCCESS MESSAGE (ALWAYS SINGULAR) --}}
     @if(session()->has('success'))
         <div class="alert alert-success" role="alert">
-            <strong>{{ trans('firefly.flash_success') }}</strong> {{ session('success') }}
+            <strong>{{ trans('finsphere.flash_success') }}</strong> {{ session('success') }}
         </div>
     @endif
 
@@ -43,11 +43,11 @@
 
     <div class="card mb-2">
         <div class="card-body login-card-body">
-            <p class="login-box-msg">{{ __('firefly.sign_in_to_start') }}
+            <p class="login-box-msg">{{ __('finsphere.sign_in_to_start') }}
             </p>
             <form action="{{ route('login.post') }}" method="post">
                 <input type="hidden" name="_token" value="{{ csrf_token() }}"/>
-                @if(config('firefly.authentication_guard') === 'web')
+                @if(config('finsphere.authentication_guard') === 'web')
                 <div class="input-group mb-2"> <input type="email" name="email" autofocus required class="form-control" placeholder="{{ trans('form.email') }}" value="@if(true===$IS_DEMO_SITE){{ $DEMO_USERNAME }}@else{{ $email }}@endif">
                     <div class="input-group-text"> <em class="bi bi-envelope"></em> </div>
                 </div>
@@ -72,15 +72,15 @@
                             </label> </div>
                     </div> <!-- /.col -->
                     <div class="col-4">
-                        <div class="d-grid gap-2"> <button type="submit" class="btn btn-primary">{{ trans('firefly.sign_in') }}</button> </div>
+                        <div class="d-grid gap-2"> <button type="submit" class="btn btn-primary">{{ trans('finsphere.sign_in') }}</button> </div>
                     </div> <!-- /.col -->
                 </div> <!--end::Row-->
             </form>
             @if($allowReset)
-            <p class="mb-1 mt-3"> <a href="{{ route('password.reset.request') }}">{{ trans('firefly.forgot_my_password') }}</a> </p>
+            <p class="mb-1 mt-3"> <a href="{{ route('password.reset.request') }}">{{ trans('finsphere.forgot_my_password') }}</a> </p>
             @endif
             @if($allowRegistration)
-            <p class="mb-0"> <a class='text-center' href='{{ route('register') }}'>{{ trans('firefly.register_new_account') }}</a> </p>
+            <p class="mb-0"> <a class='text-center' href='{{ route('register') }}'>{{ trans('finsphere.register_new_account') }}</a> </p>
             @endif
         </div> <!-- /.login-card-body -->
     </div>

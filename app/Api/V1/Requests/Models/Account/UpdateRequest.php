@@ -90,9 +90,9 @@ class UpdateRequest extends FormRequest
     {
         /** @var Account $account */
         $account        = $this->route()->parameter('account');
-        $accountRoles   = implode(',', config('firefly.accountRoles'));
-        $types          = implode(',', array_keys(config('firefly.subTitlesByIdentifier')));
-        $ccPaymentTypes = implode(',', array_keys(config('firefly.ccTypes')));
+        $accountRoles   = implode(',', config('finsphere.accountRoles'));
+        $types          = implode(',', array_keys(config('finsphere.subTitlesByIdentifier')));
+        $ccPaymentTypes = implode(',', array_keys(config('finsphere.ccTypes')));
 
         $rules          = [
             'name'                 => sprintf('min:1|max:1024|uniqueAccountForUser:%d', $account->id),

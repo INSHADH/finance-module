@@ -143,7 +143,7 @@ trait CalculateXOccurrencesSince
         $mutator       = clone $date;
         // monday = 1
         // sunday = 7
-        // Removed assumption today has passed, see issue https://github.com/firefly-iii/firefly-iii/issues/4798
+        // Removed assumption today has passed, see issue upstream issue #4798
         // $mutator->addDay(); // always assume today has passed.
         $dayOfWeek     = (int) $moment;
         if ($mutator->dayOfWeekIso > $dayOfWeek) {

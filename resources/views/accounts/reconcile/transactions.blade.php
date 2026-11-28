@@ -28,7 +28,7 @@
                 </td>
                 <td colspan="3">
                     <span class="badge text-bg-primary">
-                        {{ trans('firefly.start_of_reconcile_period', ['period' => $start->isoFormat($monthAndDayFormat)]) }}
+                        {{ trans('finsphere.start_of_reconcile_period', ['period' => $start->isoFormat($monthAndDayFormat)]) }}
                     </span>
                 </td>
             </tr>
@@ -48,7 +48,7 @@
                 </td>
                 <td colspan="3">
                     <span class="badge text-bg-primary">
-                        {{ trans('firefly.end_of_reconcile_period', ['period' => $end->isoFormat($monthAndDayFormat)]) }}
+                        {{ trans('finsphere.end_of_reconcile_period', ['period' => $end->isoFormat($monthAndDayFormat)]) }}
                     </span>
                 </td>
             </tr>
@@ -59,9 +59,9 @@
         <tr data-date="{{ $journal['date']->format('Y-m-d') }}" data-id="{{ $journal['transaction_journal_id'] }}">
             <td class="hidden-xs">
                 <div class="btn-group btn-group-sm">
-                    <a href="{{ route('transactions.edit', [$journal['transaction_group_id']]) }}?_from={{ urlencode($FF3_FROM) }}" class="btn btn-sm btn-outline-secondary"><span
+                    <a href="{{ route('transactions.edit', [$journal['transaction_group_id']]) }}?_from={{ urlencode($FS_FROM) }}" class="btn btn-sm btn-outline-secondary"><span
                                 class="bi bi-pencil"></span></a>
-                    <a href="{{ route('transactions.delete', [$journal['transaction_group_id']]) }}?_from={{ urlencode($FF3_FROM) }}" class="btn btn-danger"><span
+                    <a href="{{ route('transactions.delete', [$journal['transaction_group_id']]) }}?_from={{ urlencode($FS_FROM) }}" class="btn btn-danger"><span
                                 class="bi bi-trash"></span></a>
                 </div>
 
@@ -137,7 +137,7 @@
             </td>
             <td colspan="3">
                 <span class="badge text-bg-primary">
-                    {{ trans('firefly.start_of_reconcile_period', ['period' => $start->isoFormat($monthAndDayFormat)]) }}
+                    {{ trans('finsphere.start_of_reconcile_period', ['period' => $start->isoFormat($monthAndDayFormat)]) }}
                 </span>
             </td>
             <td colspan="2">

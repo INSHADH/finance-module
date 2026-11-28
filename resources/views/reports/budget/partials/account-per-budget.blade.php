@@ -1,7 +1,7 @@
 <table class="table table-valign-middle table-hover sortable table-sm">
     <thead>
     <tr>
-        <th data-defaultsign="az">{{ __('firefly.name') }}</th>
+        <th data-defaultsign="az">{{ __('finsphere.name') }}</th>
         @foreach($budgets as $budget)
             <th data-defaultsign="_19" class="text-end">{{ $budget->name }}</th>
         @endforeach

@@ -48,7 +48,7 @@ final class ShowController extends Controller
         $this->middleware(static function ($request, $next) {
             app('view')->share('mainTitleIcon', 'bi-lightning');
             app('view')->share('subTitleIcon', 'bi-lightning');
-            app('view')->share('title', (string) trans('firefly.webhooks'));
+            app('view')->share('title', (string) trans('finsphere.webhooks'));
 
             return $next($request);
         });
@@ -56,13 +56,13 @@ final class ShowController extends Controller
 
     public function index(Webhook $webhook): Factory|View
     {
-        if (false === AppConfiguration::get('allow_webhooks', config('firefly.allow_webhooks'))->data) {
+        if (false === AppConfiguration::get('allow_webhooks', config('finsphere.allow_webhooks'))->data) {
             Log::channel('audit')->warning(sprintf('User visits webhook #%d page, but webhooks are DISABLED.', $webhook->id));
 
             throw new NotFoundHttpException('Webhooks are not enabled.');
         }
         Log::channel('audit')->info(sprintf('User visits webhook #%d page.', $webhook->id));
-        $subTitle = (string) trans('firefly.show_webhook', ['title' => $webhook->title]);
+        $subTitle = (string) trans('finsphere.show_webhook', ['title' => $webhook->title]);
 
         return view('webhooks.show', ['webhook' => $webhook, 'subTitle' => $subTitle]);
     }
