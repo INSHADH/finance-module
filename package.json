@@ -1,0 +1,16 @@
+{
+    "scripts": {
+        "postinstall": "patch-package --error-on-fail"
+    },
+    "workspaces": [
+        "resources/assets/v3"
+    ],
+    "allowScripts": {
+        "@parcel/watcher@2.6.0": true
+    },
+    "devDependencies": {
+        "patch-package": "^8.0.1",
+        "vite": "^8.3.4",
+        "vite-plugin-full-reload": "^1.2.0"
+    }
+}
