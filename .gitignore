@@ -1,0 +1,72 @@
+# ------------------------------------------------------------------
+# Secrets — NEVER commit these. See .claude/skills/secrets-check/SKILL.md
+# ------------------------------------------------------------------
+
+# Local secrets folder: everything inside is ignored except its README
+secrets/*
+!secrets/README.md
+
+# Environment files (real values). Templates with placeholders are allowed.
+.env
+.env.*
+!.env.example
+!.env.*.example
+
+# Private keys, certificates and keystores
+*.pem
+*.key
+*.p12
+*.pfx
+*.jks
+*.keystore
+*.crt
+*.cer
+*.der
+id_rsa*
+id_ed25519*
+oauth-private.key
+oauth-public.key
+
+# Credential and token files
+credentials.json
+credentials*.json
+service-account*.json
+*-credentials.json
+*.secret
+*.secrets
+secrets.json
+secrets.yml
+secrets.yaml
+auth.json
+.npmrc
+.pypirc
+.netrc
+.htpasswd
+
+# Database dumps and local databases (may contain real financial data)
+*.sql
+*.sql.gz
+*.dump
+*.sqlite
+*.sqlite3
+*.db
+
+# Claude Code local settings (may hold personal permissions/tokens)
+.claude/settings.local.json
+
+# ------------------------------------------------------------------
+# Build output, dependencies, logs and OS/editor noise
+# ------------------------------------------------------------------
+node_modules/
+vendor/
+dist/
+build/
+coverage/
+storage/logs/
+*.log
+.DS_Store
+Thumbs.db
+desktop.ini
+.idea/
+.vscode/
+*.swp
