@@ -181,7 +181,7 @@ class CorrectsAccountTypes extends Command
         if (!$canCreateSource && !$hasValidSource) {
             Log::debug('This transaction type has no source we can create. Just give error.');
             $message = sprintf(
-                'The source account of %s #%d cannot be of type "%s". Finance Module cannot fix this. You may have to remove the transaction yourself.',
+                'The source account of %s #%d cannot be of type "%s". FinSphere cannot fix this. You may have to remove the transaction yourself.',
                 $transactionType,
                 $journal->id,
                 $source->account->accountType->type
@@ -205,7 +205,7 @@ class CorrectsAccountTypes extends Command
         if (!$canCreateDestination && !$hasValidDestination && null === $alternativeDestination) {
             Log::debug('This transaction type has no destination we can create. Just give error.');
             $message = sprintf(
-                'The destination account of %s #%d cannot be of type "%s". Finance Module cannot fix this. You may have to remove the transaction yourself.',
+                'The destination account of %s #%d cannot be of type "%s". FinSphere cannot fix this. You may have to remove the transaction yourself.',
                 $transactionType,
                 $journal->id,
                 $dest->account->accountType->type
@@ -216,7 +216,7 @@ class CorrectsAccountTypes extends Command
         if (!$canCreateDestination && !$hasValidDestination && null !== $alternativeDestination) {
             Log::debug('This transaction type has no destination we can create, but found alternative with the same name.');
             $message = sprintf(
-                'The destination account of %s #%d cannot be of type "%s". Finance Module found an alternative account. Please make sure this transaction is correct.',
+                'The destination account of %s #%d cannot be of type "%s". FinSphere found an alternative account. Please make sure this transaction is correct.',
                 $transactionType,
                 $journal->transaction_group_id,
                 $dest->account->accountType->type
@@ -277,7 +277,7 @@ class CorrectsAccountTypes extends Command
         $destination->account()->associate($newDestination);
         $destination->save();
         $this->friendlyPositive(sprintf(
-            'Finance Module gave transaction #%d a new destination %s: #%d ("%s").',
+            'FinSphere gave transaction #%d a new destination %s: #%d ("%s").',
             $journal->transaction_group_id,
             AccountTypeEnum::EXPENSE->value,
             $newDestination->id,
@@ -296,7 +296,7 @@ class CorrectsAccountTypes extends Command
         $source->account()->associate($newSource);
         $source->save();
         $this->friendlyPositive(sprintf(
-            'Finance Module gave transaction #%d a new source %s: #%d ("%s").',
+            'FinSphere gave transaction #%d a new source %s: #%d ("%s").',
             $journal->transaction_group_id,
             AccountTypeEnum::REVENUE->value,
             $newSource->id,

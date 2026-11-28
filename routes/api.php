@@ -746,7 +746,7 @@ Route::group(
 );
 
 // SYSTEM END POINTS
-// About Finance Module API routes:
+// About FinSphere API routes:
 Route::group(
     [
         'namespace' => 'FinSphere\Api\V1\Controllers\System',

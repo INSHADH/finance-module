@@ -91,7 +91,7 @@ return [
         ],
     ],
 
-    'from'     => ['address' => env_default_when_empty(env('MAIL_FROM'), 'changeme@example.com'), 'name' => 'Finance Module Mailer'],
+    'from'     => ['address' => env_default_when_empty(env('MAIL_FROM'), 'changeme@example.com'), 'name' => 'FinSphere Mailer'],
     'markdown' => [
         'theme' => 'default',
 

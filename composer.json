@@ -1,5 +1,5 @@
 {
-    "name": "inshadh/finance-module",
+    "name": "inshadh/finsphere",
     "description": "FinSphere: double-entry finance management.",
     "keywords": [
         "finance",
@@ -35,7 +35,7 @@
         "management"
     ],
     "license": "AGPL-3.0-or-later",
-    "homepage": "https://github.com/INSHADH/finance-module",
+    "homepage": "https://github.com/INSHADH/finsphere",
     "type": "project",
     "readme": "README.md",
     "authors": [
@@ -45,9 +45,9 @@
         }
     ],
     "support": {
-        "issues": "https://github.com/INSHADH/finance-module/issues",
-        "source": "https://github.com/INSHADH/finance-module",
-        "docs": "https://github.com/INSHADH/finance-module/tree/main/docs"
+        "issues": "https://github.com/INSHADH/finsphere/issues",
+        "source": "https://github.com/INSHADH/finsphere",
+        "docs": "https://github.com/INSHADH/finsphere/tree/main/docs"
     },
     "require": {
         "php": ">=8.5",

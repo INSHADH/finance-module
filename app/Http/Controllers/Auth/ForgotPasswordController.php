@@ -143,19 +143,19 @@ final class ForgotPasswordController extends Controller
         } catch (UrlException $e) {
             Log::error('There is no APP_URL set');
 
-            throw new FinSphereException('Please set a valid and correct Finance Module URL in the APP_URL environment variable.', 0, $e);
+            throw new FinSphereException('Please set a valid and correct FinSphere URL in the APP_URL environment variable.', 0, $e);
         }
         if (!is_string($configuredHost)) {
             Log::error('There is no valid APP_URL set');
 
-            throw new FinSphereException('Please set a valid and correct Finance Module URL in the APP_URL environment variable.');
+            throw new FinSphereException('Please set a valid and correct FinSphere URL in the APP_URL environment variable.');
         }
         $host = request()->host();
         if ($configuredHost !== $host) {
             Log::error(sprintf('Host header is "%s", APP_URL is "%s".', $host, $configuredHost));
 
             throw new FinSphereException(
-                'The Host-header does not match the host in the APP_URL environment variable. Please make sure these match. See also: https://github.com/INSHADH/finance-module/tree/main/docs'
+                'The Host-header does not match the host in the APP_URL environment variable. Please make sure these match. See also: https://github.com/INSHADH/finsphere/tree/main/docs'
             );
         }
     }

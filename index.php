@@ -32,7 +32,7 @@ echo '<!DOCTYPE HTML>
         window.location.href = "./public/";
         }, 8000);
     </script>
-    <title>Finance Module</title>
+    <title>FinSphere</title>
     <style>
     p {font-family:Arial,sans-serif;font-size:18px;color:#222;text-align:center;}
 </style>
@@ -48,7 +48,7 @@ echo '<!DOCTYPE HTML>
     Leaving your web server configured like this is a <span style="color:red;">huge</span> security risk.
 </p>
 <p>
-Please <a href="https://github.com/INSHADH/finance-module/tree/main/docs">read more on the Github help pages</a>.
+Please <a href="https://github.com/INSHADH/finsphere/tree/main/docs">read more on the Github help pages</a>.
 </p>
 </body>
 </html>

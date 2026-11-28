@@ -90,7 +90,7 @@ class Handler extends ExceptionHandler
 
     /**
      * Render an exception into an HTTP response. It's complex but lucky for us, we never use it because
-     * Finance Module never crashes.
+     * FinSphere never crashes.
      *
      * @param Request $request
      *
@@ -180,7 +180,7 @@ class Handler extends ExceptionHandler
             Log::debug(sprintf('Return JSON %s.', $e::class));
 
             return response()->json([
-                'message'   => sprintf('Internal Finance Module Exception: %s', $e->getMessage()),
+                'message'   => sprintf('Internal FinSphere Exception: %s', $e->getMessage()),
                 'exception' => 'UndisclosedException',
             ], $errorCode);
         }
@@ -193,26 +193,26 @@ class Handler extends ExceptionHandler
 
         // special view for database errors with extra instructions
         if ($e instanceof QueryException) {
-            Log::debug('Return Finance Module database exception view.');
+            Log::debug('Return FinSphere database exception view.');
             $isDebug = config('app.debug');
 
             return response()->view('errors.DatabaseException', ['exception' => $e, 'debug' => $isDebug], 500);
         }
         if ($e instanceof LockedOutException) {
-            Log::debug('Return Finance Module error view.');
+            Log::debug('Return FinSphere error view.');
             $isDebug = config('app.debug');
 
             return response()->view('errors.FinSphereException', ['exception' => $e, 'debug' => $isDebug], 429);
         }
 
         if ($e instanceof FinSphereException || $e instanceof ErrorException || $e instanceof OAuthServerException) {
-            Log::debug('Return Finance Module error view.');
+            Log::debug('Return FinSphere error view.');
             $isDebug = config('app.debug');
 
             return response()->view('errors.FinSphereException', ['exception' => $e, 'debug' => $isDebug], 500);
         }
 
-        Log::debug(sprintf('Error "%s" has no Finance Module treatment, parent will handle.', $e::class));
+        Log::debug(sprintf('Error "%s" has no FinSphere treatment, parent will handle.', $e::class));
         Log::error($e->getMessage());
 
         return parent::render($request, $e);

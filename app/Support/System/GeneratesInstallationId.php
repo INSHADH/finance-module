@@ -52,7 +52,7 @@ trait GeneratesInstallationId
         if (null === $config) {
             $uuid4    = Uuid::uuid4();
             $uniqueId = (string) $uuid4;
-            Log::info(sprintf('Created Finance Module installation ID %s', $uniqueId));
+            Log::info(sprintf('Created FinSphere installation ID %s', $uniqueId));
             AppConfiguration::set('installation_id', $uniqueId);
         }
     }

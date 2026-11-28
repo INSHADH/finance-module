@@ -11,7 +11,7 @@
     <!--
     (SESSION)
     If the base href URL begins with "http://" but you are sure it should start with "https://",
-    please visit the following page: https://github.com/INSHADH/finance-module/tree/main/docs
+    please visit the following page: https://github.com/INSHADH/finsphere/tree/main/docs
     -->
     <base href="{{ route('index', null, true) }}/">
     <title>
@@ -21,10 +21,10 @@
         @if($subTitle ?? false && '' !== (string)$subTitle && '' === (string) ($pageTitle ?? ''))
             {{ $subTitle }} »
         @endif
-        @if('Finance Module' !== $title)
+        @if('FinSphere' !== $title)
             {{ $title }} »
         @endif
-        Finance Module
+        FinSphere
     </title>
     <!--begin::Theme Init (prevents flash of incorrect theme on load, #6043)-->
     <script nonce="{{ $JS_NONCE }}">
@@ -225,12 +225,12 @@
                 <!--begin::Brand Image-->
                 <img
                     src="./images/logo-session.png"
-                    alt="Finance Module"
+                    alt="FinSphere"
                     class="brand-image opacity-75"
                 >
                 <!--end::Brand Image-->
                 <!--begin::Brand Text-->
-                <span class="brand-text fw-light">Finance Module</span>
+                <span class="brand-text fw-light">FinSphere</span>
                 <!--end::Brand Text-->
             </a>
             <!--end::Brand Link-->
@@ -250,7 +250,7 @@
                 {{--
                 <div class="p-3 mt-3 border-top border-secondary border-opacity-25">
                     <a
-                        href="https://github.com/INSHADH/finance-module/tree/main/docs"
+                        href="https://github.com/INSHADH/finsphere/tree/main/docs"
                         class="btn btn-sm btn-outline-light w-100 d-flex align-items-center justify-content-center gap-2"
                     >
                         <i class="bi bi-book" aria-hidden="true"></i>
@@ -327,7 +327,7 @@
         <span>
             FinSphere. Copyright &copy; James Cole and contributors.
             <a href="https://www.gnu.org/licenses/agpl-3.0.html" title="AGPL-3.0-or-later.">AGPL-3.0-or-later</a>,
-            <a href="https://github.com/INSHADH/finance-module" target="_blank" rel="noopener">source code</a>.
+            <a href="https://github.com/INSHADH/finsphere" target="_blank" rel="noopener">source code</a>.
             @if($FS_IS_ALPHA)<small class="text-danger"><br>{{ __('finsphere.is_alpha_warning') }}</small>@endif
             @if($FS_IS_BETA)<small class="text-warning"><br>{{ __('finsphere.is_beta_warning') }}</small>@endif
         </span>
@@ -367,7 +367,7 @@
 <script type="text/javascript" src="v1/js/lib/accounting.min.js?v={{ $FS_BUILD_TIME }}"
         nonce="{{ $JS_NONCE }}"></script>
 
-{{--  Finance Module code --}}
+{{--  FinSphere code --}}
 <script type="text/javascript" src="v1/js/fs/finsphere.js?v={{ $FS_BUILD_TIME }}" nonce="{{ $JS_NONCE }}"></script>
 <script type="text/javascript" src="v1/js/fs/help.js?v={{ $FS_BUILD_TIME }}" nonce="{{ $JS_NONCE }}"></script>
 
@@ -593,7 +593,7 @@
 <x-layout.tracking />
 
 @if('' !== config('finsphere.tracker_site_id') && '' !== config('finsphere.tracker_url'))
-    <!-- This tracker tag is only here because this instance of Finance Module was purposefully configured to include it -->
+    <!-- This tracker tag is only here because this instance of FinSphere was purposefully configured to include it -->
     <!-- Your own installation will NOT include it, unless you explicitly configure it to have it. -->
      <script nonce="{{ $JS_NONCE }}">
         var _paq = window._paq || [];

@@ -1,7 +1,7 @@
 <tr>
 <td class="header">
 <a href="#" style="display: inline-block;">
-Finance Module
+FinSphere
 </a>
 </td>
 </tr>

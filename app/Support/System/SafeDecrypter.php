@@ -31,10 +31,10 @@ use Illuminate\Support\Facades\Crypt;
 use function Safe\unserialize;
 
 /**
- * Decrypts values that Finance Module stored with Crypt::encrypt() / encrypt() (attachments before 4.8.1, encrypted
+ * Decrypts values that FinSphere stored with Crypt::encrypt() / encrypt() (attachments before 4.8.1, encrypted
  * preferences and configuration values) without letting unserialize() create objects.
  *
- * The stored bytes are not always written by Finance Module itself: API attachment uploads are stored as sent, and
+ * The stored bytes are not always written by FinSphere itself: API attachment uploads are stored as sent, and
  * the preferences API stores any string. Whoever knows APP_KEY can make those bytes a valid Laravel payload, and
  * Crypt::decrypt() with its default unserialize=true would then instantiate arbitrary classes (PHP object injection).
  */

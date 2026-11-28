@@ -1,6 +1,6 @@
 @component('mail::message')
 {{ $message }}
 
-[Finance Module @ GitHub](https://github.com/INSHADH/finance-module/releases)
+[FinSphere @ GitHub](https://github.com/INSHADH/finsphere/releases)
 
 @endcomponent

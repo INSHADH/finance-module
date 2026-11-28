@@ -370,7 +370,7 @@ class TransactionJournalFactory
         $transactionFactory->setReconciled($row['reconciled'] ?? false);
 
         // if the foreign currency is set and is different, and the transaction type is a transfer,
-        // Finance Module will save the foreign currency information in such a way that both
+        // FinSphere will save the foreign currency information in such a way that both
         // asset accounts can look at the "amount" and "transaction_currency_id" column and
         // see the currency they expect to see.
         $amount                = (string) $row['amount'];

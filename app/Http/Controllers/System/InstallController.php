@@ -53,9 +53,9 @@ final class InstallController extends Controller
     use GetConfigurationData;
     use IsOldVersion;
 
-    public const string BASEDIR_ERROR   = 'Finance Module cannot execute the upgrade commands. It is not allowed to because of an open_basedir restriction.';
+    public const string BASEDIR_ERROR   = 'FinSphere cannot execute the upgrade commands. It is not allowed to because of an open_basedir restriction.';
     public const string FORBIDDEN_ERROR = 'Internal PHP function "proc_close" is disabled for your installation. Auto-migration is not possible.';
-    public const string OTHER_ERROR     = 'An error prevented Finance Module from executing the "<code>%s</code>"-command: ';
+    public const string OTHER_ERROR     = 'An error prevented FinSphere from executing the "<code>%s</code>"-command: ';
 
     private string $lastError           = '';
     // empty on purpose.

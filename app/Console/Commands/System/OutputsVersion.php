@@ -28,7 +28,7 @@ use Illuminate\Console\Command;
 
 class OutputsVersion extends Command
 {
-    protected $description = 'Outputs the Finance Module version';
+    protected $description = 'Outputs the FinSphere version';
 
     protected $signature   = 'finsphere:output-version';
 

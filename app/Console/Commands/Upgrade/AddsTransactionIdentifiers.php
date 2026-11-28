@@ -102,8 +102,8 @@ class AddsTransactionIdentifiers extends Command
             ;
         } catch (QueryException $e) {
             Log::error($e->getMessage());
-            $this->friendlyError('Finance Module could not find the "identifier" field in the "transactions" table.');
-            $this->friendlyError(sprintf('This field is required for Finance Module version %s to run.', config('finsphere.version')));
+            $this->friendlyError('FinSphere could not find the "identifier" field in the "transactions" table.');
+            $this->friendlyError(sprintf('This field is required for FinSphere version %s to run.', config('finsphere.version')));
             $this->friendlyError('Please run "php artisan migrate --force" to add this field to the table.');
             $this->friendlyError('Then, run "php artisan finsphere:upgrade-database" to try again.');
 

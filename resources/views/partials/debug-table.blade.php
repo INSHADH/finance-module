@@ -9,9 +9,9 @@
     </tr>
     </thead>
     <tbody>
-    {{-- Finance Module version --}}
+    {{-- FinSphere version --}}
     <tr>
-        <td>Finance Module</td>
+        <td>FinSphere</td>
         <td>{!! $FS_IS_DEVELOP ? '<!-- .Z9JBCmw64Zkx1pQw -->' : 'v' !!}{{ $FS_VERSION }}</td>
     </tr>
     <tr>
@@ -67,7 +67,7 @@
 <table>
     <thead>
     <tr>
-        <th colspan="2">Finance Module information</th>
+        <th colspan="2">FinSphere information</th>
     </tr>
     <tr>
         <th>Item</th>

@@ -11,10 +11,10 @@
     <!--
     (FLUSH)
     If the base href URL begins with "http://" but you are sure it should start with "https://",
-    please visit the following page: https://github.com/INSHADH/finance-module/tree/main/docs
+    please visit the following page: https://github.com/INSHADH/finsphere/tree/main/docs
     -->
     <base href="{{ route('index', null, true) }}/">
-    <title>@yield('status') - {{ $title ?? 'Finance Module'  }}</title>
+    <title>@yield('status') - {{ $title ?? 'FinSphere'  }}</title>
     <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes"/>
     <meta name="theme-color" content="#007bff" media="(prefers-color-scheme: light)"/>
     <meta name="theme-color" content="#1a1a1a" media="(prefers-color-scheme: dark)"/>
@@ -34,7 +34,7 @@
         <div class="row justify-content-center">
             <div class="col-md-12 col-lg-8 col-xl-8">
                 <p class="text-center">
-                    <img src="images/logo-session.png" width="68" height="100" alt="Finance Module Logo" title="Finance Module"/><br>
+                    <img src="images/logo-session.png" width="68" height="100" alt="FinSphere Logo" title="FinSphere"/><br>
                 </p>
                 <h1 style="text-align:center;"><em class="bi bi-hourglass"></em></h1>
                 @yield('content')

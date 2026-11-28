@@ -346,7 +346,7 @@ class OperatorQuerySearch implements SearchInterface
             default:
                 Log::error(sprintf('Cannot handle node %s', $node::class));
 
-                throw new FinSphereException(sprintf('Finance Module search can\'t handle "%s"-nodes', $node::class));
+                throw new FinSphereException(sprintf('FinSphere search can\'t handle "%s"-nodes', $node::class));
         }
     }
 

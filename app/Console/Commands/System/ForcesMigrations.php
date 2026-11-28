@@ -82,7 +82,7 @@ class ForcesMigrations extends Command
         sleep(2);
         $this->friendlyLine('');
         $this->friendlyWarning('There is a good chance you just saw a lot of error messages.');
-        $this->friendlyWarning('No need to panic yet. First try to access Finance Module (again).');
+        $this->friendlyWarning('No need to panic yet. First try to access FinSphere (again).');
         $this->friendlyWarning('The issue, whatever it was, may have been solved now.');
         $this->friendlyLine('');
     }

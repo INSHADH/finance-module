@@ -31,7 +31,7 @@ use Symfony\Component\Console\Command\Command as CommandAlias;
 
 class CorrectsPreferences extends Command
 {
-    protected $description = 'Give Finance Module preferences a user group ID so they can be made administration specific.';
+    protected $description = 'Give FinSphere preferences a user group ID so they can be made administration specific.';
 
     protected $signature   = 'correction:preferences';
 

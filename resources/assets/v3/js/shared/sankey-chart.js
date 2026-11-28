@@ -138,7 +138,7 @@ export default class {
         let dataSet =
             // sankey chart has one data set.
             {
-                label: "Finance Module dashboard sankey chart",
+                label: "FinSphere dashboard sankey chart",
                 data: [],
                 colorFrom: (c) => this.getColor(c.dataset.data[c.dataIndex] ? c.dataset.data[c.dataIndex].from : ""),
                 colorTo: (c) => this.getColor(c.dataset.data[c.dataIndex] ? c.dataset.data[c.dataIndex].to : ""),

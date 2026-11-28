@@ -46,8 +46,8 @@ return [
 
     // 2FA verified session var
 
-    'session_var'          => 'finance_module_mfa',
-    'cookie_name'          => 'finance_module_mfa_token',
+    'session_var'          => 'finsphere_mfa',
+    'cookie_name'          => 'finsphere_mfa_token',
 
     // One Time Password request input name
     'otp_input'            => 'one_time_password',

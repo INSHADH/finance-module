@@ -80,7 +80,7 @@ class OutputsInstructions extends Command
     private function sourceText(): void
     {
         $this->boxed('FinSphere is licensed under the AGPL-3.0-or-later.');
-        $this->boxed('Source code: https://github.com/INSHADH/finance-module');
+        $this->boxed('Source code: https://github.com/INSHADH/finsphere');
     }
 
     /**
@@ -118,9 +118,9 @@ class OutputsInstructions extends Command
         $this->showLine();
         $this->boxed('');
         if ('' === $text) {
-            $this->boxed(sprintf('Thank you for installing Finance Module, %s%s!', $prefix, $version));
+            $this->boxed(sprintf('Thank you for installing FinSphere, %s%s!', $prefix, $version));
             $this->boxedInfo('There are no extra installation instructions.');
-            $this->boxed('Finance Module should be ready for use.');
+            $this->boxed('FinSphere should be ready for use.');
             $this->boxed('');
             $this->sourceText();
             $this->boxed('');
@@ -129,7 +129,7 @@ class OutputsInstructions extends Command
             return;
         }
 
-        $this->boxed(sprintf('Thank you for installing Finance Module, %s%s!', $prefix, $version));
+        $this->boxed(sprintf('Thank you for installing FinSphere, %s%s!', $prefix, $version));
         $this->boxedInfo($text);
         $this->boxed('');
         $this->sourceText();
@@ -254,9 +254,9 @@ class OutputsInstructions extends Command
 
         $this->boxed('');
         if ('' === $text) {
-            $this->boxed(sprintf('Thank you for updating to Finance Module, %s%s', $prefix, $version));
+            $this->boxed(sprintf('Thank you for updating to FinSphere, %s%s', $prefix, $version));
             $this->boxedInfo('There are no extra upgrade instructions.');
-            $this->boxed('Finance Module should be ready for use.');
+            $this->boxed('FinSphere should be ready for use.');
             $this->boxed('');
             $this->sourceText();
             $this->boxed('');
@@ -265,7 +265,7 @@ class OutputsInstructions extends Command
             return;
         }
 
-        $this->boxed(sprintf('Thank you for updating to Finance Module, %s%s!', $prefix, $version));
+        $this->boxed(sprintf('Thank you for updating to FinSphere, %s%s!', $prefix, $version));
         $this->boxedInfo($text);
         $this->boxed('');
         $this->sourceText();

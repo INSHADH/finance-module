@@ -7,6 +7,6 @@
 
 * {{ trans('email.registered_finsphere_link')}} [{{$address }}]({{$address }})
 * {{ trans('email.registered_pw_reset_link')}} [{{ $address }}/password/reset]({{ $address }}/password/reset)
-* {{ trans('email.registered_doc_link')}} [https://github.com/INSHADH/finance-module/tree/main/docs](https://github.com/INSHADH/finance-module/tree/main/docs)
+* {{ trans('email.registered_doc_link')}} [https://github.com/INSHADH/finsphere/tree/main/docs](https://github.com/INSHADH/finsphere/tree/main/docs)
 
 @endcomponent

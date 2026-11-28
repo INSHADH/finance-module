@@ -34,7 +34,7 @@ $port              = '';
 
 if (false !== $databaseUrl) {
     $options  = parse_url($databaseUrl);
-    $host     = $options['host'] ?? 'finance_module_db';
+    $host     = $options['host'] ?? 'finsphere_db';
     $username = $options['user'] ?? 'finsphere';
     $port     = $options['port'] ?? '5432';
     $password = $options['pass'] ?? 'secret_finsphere_password';

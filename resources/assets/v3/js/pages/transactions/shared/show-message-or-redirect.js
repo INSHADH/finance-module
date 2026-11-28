@@ -75,7 +75,7 @@ export function showMessageOrRedirectUser() {
 
         return;
     }
-    // the redirect also depends on the "from" in the query param, which is validated by Finance Module on the server side.
+    // the redirect also depends on the "from" in the query param, which is validated by FinSphere on the server side.
     // get from parameter from query
     const urlParams = new URLSearchParams(window.location.search);
     let params = urlParams.get("_from");

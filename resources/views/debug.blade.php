@@ -11,7 +11,7 @@
 </p>
 <label for="debug_info"></label>
 <textarea rows="30" class="form-control" name="debug_info" id="debug_info">
-Debug information generated at {{ $now }} for Finance Module version **{{ !$FS_IS_DEVELOP ? 'v' : '' }}{{ $FS_VERSION }}**.
+Debug information generated at {{ $now }} for FinSphere version **{{ !$FS_IS_DEVELOP ? 'v' : '' }}{{ $FS_VERSION }}**.
 
 {{ $table }}
 </textarea>

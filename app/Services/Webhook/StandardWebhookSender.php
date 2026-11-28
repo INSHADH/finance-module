@@ -78,7 +78,7 @@ class StandardWebhookSender implements WebhookSenderInterface
         try {
             $signature = $signatureGenerator->generate($this->message);
         } catch (FinSphereException $e) {
-            Log::error('Did not send message because of a Finance Module Exception.');
+            Log::error('Did not send message because of a FinSphere Exception.');
             Log::error($e->getMessage());
             Log::error($e->getTraceAsString());
             $attempt                = new WebhookAttempt();
@@ -120,7 +120,7 @@ class StandardWebhookSender implements WebhookSenderInterface
                 'Accept'          => 'application/json',
                 'Signature'       => $signature,
                 'connect_timeout' => 3.14,
-                'User-Agent'      => sprintf('FinanceModule/%s', config('finsphere.version')),
+                'User-Agent'      => sprintf('FinSphere/%s', config('finsphere.version')),
                 'timeout'         => 10,
             ],
         ];
@@ -129,7 +129,7 @@ class StandardWebhookSender implements WebhookSenderInterface
         try {
             $res = $client->request('POST', $this->message->webhook->url, $options);
         } catch (ConnectException|RequestException $e) {
-            Log::error('The webhook could NOT be submitted but Finance Module caught the error below.');
+            Log::error('The webhook could NOT be submitted but FinSphere caught the error below.');
             Log::error($e->getMessage());
             Log::error($e->getTraceAsString());
 

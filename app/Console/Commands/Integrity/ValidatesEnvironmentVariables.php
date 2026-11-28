@@ -59,7 +59,7 @@ class ValidatesEnvironmentVariables extends Command
     {
         $guard = config('auth.defaults.guard');
         if ('web' !== $guard && 'remote_user_guard' !== $guard) {
-            $this->friendlyError(sprintf('AUTHENTICATION_GUARD "%s" is not a valid guard for Finance Module.', $guard));
+            $this->friendlyError(sprintf('AUTHENTICATION_GUARD "%s" is not a valid guard for FinSphere.', $guard));
             $this->friendlyError('Please check your .env file and make sure you use a valid setting.');
             $this->friendlyError('Valid guards are: web, remote_user_guard');
 
@@ -76,7 +76,7 @@ class ValidatesEnvironmentVariables extends Command
         $options   = array_keys(config('finsphere.languages'));
 
         if (!in_array($language, $options, true)) {
-            $this->friendlyError(sprintf('DEFAULT_LANGUAGE "%s" is not a valid language for Finance Module.', $language));
+            $this->friendlyError(sprintf('DEFAULT_LANGUAGE "%s" is not a valid language for FinSphere.', $language));
             $this->friendlyError('Please check your .env file and make sure you use a valid setting.');
             $this->friendlyError(sprintf('Valid languages are: %s', implode(', ', $options)));
 
@@ -84,7 +84,7 @@ class ValidatesEnvironmentVariables extends Command
         }
         $options[] = 'equal';
         if (!in_array($locale, $options, true)) {
-            $this->friendlyError(sprintf('DEFAULT_LOCALE "%s" is not a valid local for Finance Module.', $locale));
+            $this->friendlyError(sprintf('DEFAULT_LOCALE "%s" is not a valid local for FinSphere.', $locale));
             $this->friendlyError('Please check your .env file and make sure you use a valid setting.');
             $this->friendlyError(sprintf('Valid locales are: %s', implode(', ', $options)));
 

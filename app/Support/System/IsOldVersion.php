@@ -77,7 +77,7 @@ trait IsOldVersion
         $dbTime          = Carbon::createFromTimestamp($dbBuildTime, config('app.timezone'));
         if ($dbBuildTime < $configBuildTime) {
             Log::warning(sprintf(
-                'Your database was last managed by an older version of Finance Module (I see %s, I expect %s).',
+                'Your database was last managed by an older version of FinSphere (I see %s, I expect %s).',
                 $dbTime->format('Y-m-d H:i:s'),
                 $configTime->format('Y-m-d H:i:s')
             ));
@@ -120,7 +120,7 @@ trait IsOldVersion
             }
             if ($this->noTablesExist($message)) {
                 // redirect to UpdateController
-                Log::warning('There are no Finance Module tables present. Redirect to migrate routine.');
+                Log::warning('There are no FinSphere tables present. Redirect to migrate routine.');
 
                 return true;
             }

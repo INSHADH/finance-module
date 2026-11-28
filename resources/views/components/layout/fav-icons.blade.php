@@ -4,8 +4,8 @@
 <link rel="manifest" href="manifest.webmanifest?v=3e8AboOwbd" crossorigin="use-credentials">
 <link rel="mask-icon" href="safari-pinned-tab.svg" color="#1f4e79">
 <link rel="shortcut icon" href="favicon.ico?v=3e8AboOwbd">
-<meta name="apple-mobile-web-app-title" content="Finance Module">
-<meta name="application-name" content="Finance Module">
+<meta name="apple-mobile-web-app-title" content="FinSphere">
+<meta name="application-name" content="FinSphere">
 <meta name="msapplication-TileColor" content="#1f4e79">
 <meta name="msapplication-TileImage" content="mstile-144x144.png?v=3e8AboOwbd">
 <meta name="theme-color" content="#1f4e79">

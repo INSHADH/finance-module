@@ -170,7 +170,7 @@ final class LoginController extends Controller
         }
 
         // also logout current 2FA tokens.
-        $cookieName = config('google2fa.cookie_name', 'finance_module_mfa_token');
+        $cookieName = config('google2fa.cookie_name', 'finsphere_mfa_token');
         Cookie::forget($cookieName);
 
         $this->guard()->logout();
@@ -191,7 +191,7 @@ final class LoginController extends Controller
     {
         if ('remote_user_guard' === config('auth.defaults.guard')) {
             $message = sprintf(
-                'Finance Module is configured to use the "remote user guard", but was unable to link you to a user. Are you sure the "%s" header is in place?',
+                'FinSphere is configured to use the "remote user guard", but was unable to link you to a user. Are you sure the "%s" header is in place?',
                 config('auth.guard_header')
             );
 
@@ -226,7 +226,7 @@ final class LoginController extends Controller
 
         $storeInCookie     = config('google2fa.store_in_cookie', false);
         if (false !== $storeInCookie) {
-            $cookieName = config('google2fa.cookie_name', 'finance_module_mfa_token');
+            $cookieName = config('google2fa.cookie_name', 'finsphere_mfa_token');
             Cookie::queue(Cookie::make($cookieName, 'invalid-'.Carbon::now()->getTimestamp()));
         }
         $usernameField     = $this->username();

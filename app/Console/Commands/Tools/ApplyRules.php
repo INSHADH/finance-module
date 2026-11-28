@@ -51,8 +51,8 @@ class ApplyRules extends Command
                             {--user=1 : The user ID.}
                             {--token= : The user\'s access token.}
                             {--accounts= : A comma-separated list of asset accounts or liabilities to apply your rules to.}
-                            {--rule_groups= : A comma-separated list of rule groups to apply. Take the ID\'s of these rule groups from the Finance Module interface.}
-                            {--rules= : A comma-separated list of rules to apply. Take the ID\'s of these rules from the Finance Module interface. Using this option overrules the option that selects rule groups.}
+                            {--rule_groups= : A comma-separated list of rule groups to apply. Take the ID\'s of these rule groups from the FinSphere interface.}
+                            {--rules= : A comma-separated list of rules to apply. Take the ID\'s of these rules from the FinSphere interface. Using this option overrules the option that selects rule groups.}
                             {--all_rules : If set, will overrule both settings and simply apply ALL of your rules.}
                             {--start_date= : The date of the earliest transaction to be included (inclusive). If omitted, will be your very first transaction ever. Format: YYYY-MM-DD}
                             {--end_date= : The date of the latest transaction to be included (inclusive). If omitted, will be your latest transaction ever. Format: YYYY-MM-DD}';

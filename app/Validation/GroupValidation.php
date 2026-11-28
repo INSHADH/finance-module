@@ -180,7 +180,7 @@ trait GroupValidation
 
     /**
      * This method validates if the user has submitted transaction journal ID's for each array they submit, if they've
-     * submitted more than 1 transaction journal. This check is necessary because Finance Module isn't able to distinguish
+     * submitted more than 1 transaction journal. This check is necessary because FinSphere isn't able to distinguish
      * between journals without the ID.
      */
     protected function validateJournalIds(Validator $validator, TransactionGroup $transactionGroup): void

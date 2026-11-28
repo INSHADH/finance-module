@@ -40,7 +40,7 @@ window.Alpine = Alpine;
 window.axios = axios;
 window.axios.defaults.headers.common["X-Requested-With"] = "XMLHttpRequest";
 
-// always grab the preference "marker" from Finance Module.
+// always grab the preference "marker" from FinSphere.
 const serverValue = await getFreshVariable("lastActivity");
 if (null === serverValue) {
     // console.log("Server value is null in getFreshVariable.");

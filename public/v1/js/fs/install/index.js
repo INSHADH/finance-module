@@ -86,6 +86,6 @@ function completeDone() {
 
 function displaySoftFail(message) {
     document.querySelector('#status-box').innerHTML = '<span class="bi bi-exclamation-triangle"></span> ' + message + '<br /><br />Please read the ' +
-        '<a href="https://github.com/INSHADH/finance-module/tree/main/docs">' +
+        '<a href="https://github.com/INSHADH/finsphere/tree/main/docs">' +
         'documentation</a> about this, and upgrade by hand.';
 }

@@ -180,7 +180,7 @@ class GitHubUpdateRequest implements UpdateRequestInterface
     private function getReleases(): array
     {
         $client = new Client();
-        $opts   = ['timeout' => 5.0, 'headers' => ['User-Agent' => 'FinanceModule/'.config('finsphere.version')]];
+        $opts   = ['timeout' => 5.0, 'headers' => ['User-Agent' => 'FinSphere/'.config('finsphere.version')]];
         $return = [];
         $body   = '';
         if ($this->localDebug && file_exists('json.json')) {
@@ -188,7 +188,7 @@ class GitHubUpdateRequest implements UpdateRequestInterface
         }
         if (!$this->localDebug) {
             try {
-                $res = $client->get('https://api.github.com/repos/INSHADH/finance-module/releases', $opts);
+                $res = $client->get('https://api.github.com/repos/INSHADH/finsphere/releases', $opts);
             } catch (ClientException|Exception $e) {
                 Log::error($e->getMessage());
 

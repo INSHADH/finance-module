@@ -516,7 +516,7 @@ final class CategoryController extends Controller
             $result = view('reports.partials.category-period', ['report' => $report, 'periods' => $periods])->render();
         } catch (Throwable $e) {
             Log::error(sprintf('Could not render category::expenses: %s', $e->getMessage()));
-            $result = sprintf('An error prevented Finance Module from rendering: %s. Apologies.', $e->getMessage());
+            $result = sprintf('An error prevented FinSphere from rendering: %s. Apologies.', $e->getMessage());
 
             throw new FinSphereException($result, 0, $e);
         }
@@ -588,7 +588,7 @@ final class CategoryController extends Controller
             $result = view('reports.partials.category-period', ['report' => $report, 'periods' => $periods])->render();
         } catch (Throwable $e) {
             Log::error(sprintf('Could not render category::expenses: %s', $e->getMessage()));
-            $result = sprintf('An error prevented Finance Module from rendering: %s. Apologies.', $e->getMessage());
+            $result = sprintf('An error prevented FinSphere from rendering: %s. Apologies.', $e->getMessage());
 
             throw new FinSphereException($result, 0, $e);
         }
@@ -629,7 +629,7 @@ final class CategoryController extends Controller
             $cache->store($result);
         } catch (Throwable $e) {
             Log::error(sprintf('Could not render category::expenses: %s', $e->getMessage()));
-            $result = sprintf('An error prevented Finance Module from rendering: %s. Apologies.', $e->getMessage());
+            $result = sprintf('An error prevented FinSphere from rendering: %s. Apologies.', $e->getMessage());
 
             throw new FinSphereException($result, 0, $e);
         }

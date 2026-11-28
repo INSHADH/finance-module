@@ -48,7 +48,7 @@ class ExportsData extends Command
     use ShowsFriendlyMessages;
     use VerifiesAccessToken;
 
-    protected $description = 'Command to export data from Finance Module.';
+    protected $description = 'Command to export data from FinSphere.';
 
     protected $signature   = 'finsphere:export-data
     {--user=1 : The user ID that the export should run for.}
@@ -117,7 +117,7 @@ class ExportsData extends Command
         $exporter->setExportPiggies($options['export']['piggies']);
         $data       = $exporter->export();
         if (0 === count($data)) {
-            $this->friendlyError('You must export *something*. Use --export-transactions or another option. See https://github.com/INSHADH/finance-module/tree/main/docs');
+            $this->friendlyError('You must export *something*. Use --export-transactions or another option. See https://github.com/INSHADH/finsphere/tree/main/docs');
         }
         $returnCode = 0;
         if (0 !== count($data)) {

@@ -11,7 +11,7 @@
     <!--
     (AUTH)
     If the base href URL begins with "http://" but you are sure it should start with "https://",
-    please visit the following page: https://github.com/INSHADH/finance-module/tree/main/docs
+    please visit the following page: https://github.com/INSHADH/finsphere/tree/main/docs
     -->
     <base href="{{ route('index', null, true) }}/">
     <title>{{ __('finsphere.login_page_title')  }}</title>
