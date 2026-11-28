@@ -11,6 +11,9 @@ secrets/*
 .env.*
 !.env.example
 !.env.*.example
+# Test/CI templates with dummy values only (reviewed: no real secrets)
+!.env.testing
+!.ci/.env.ci
 
 # Private keys, certificates and keystores
 *.pem
@@ -58,12 +61,39 @@ auth.json
 # Build output, dependencies, logs and OS/editor noise
 # ------------------------------------------------------------------
 node_modules/
-vendor/
-dist/
-build/
-coverage/
-storage/logs/
+/vendor/
+/dist/
+/build/
+/coverage/
 *.log
+
+# ------------------------------------------------------------------
+# Application build output (from the Firefly III upstream .gitignore)
+# ------------------------------------------------------------------
+/storage/*.key
+public/hot
+public/build
+npm-debug.log
+yarn-error.log
+/.ci/php-cs-fixer/vendor
+coverage.xml
+output.txt
+*.LICENSE.txt
+resources/assets/v1/node_modules
+resources/assets/v1/build
+public/v1/js/js/*.js
+public/v1/js/app.js*
+public/v1/js/app_vue.js*
+public/v1/js/create*
+public/v1/js/edit*
+public/v1/js/profile*
+public/v1/js/administrations
+public/v1/js/exchange-rates
+public/v1/js/webhooks
+resources/assets/v2/node_modules
+resources/assets/v2/build
+public/v2/i18n
+resources/assets/v3/node_modules
 .DS_Store
 Thumbs.db
 desktop.ini
