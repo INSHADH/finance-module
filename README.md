@@ -15,10 +15,14 @@ The code is a fork of [Firefly III](https://github.com/firefly-iii/firefly-iii) 
 
 ```bash
 composer install --no-dev
-cp .env.example .env          # then set APP_KEY, APP_URL and the DB_* values
-php artisan key:generate
+cp .env.example .env          # then set APP_URL and the DB_* values
+# set APP_KEY to "base64:" + 32 random bytes in base64; `key:generate` cannot boot without one
 php artisan firefly-iii:upgrade-database
+php artisan firefly-iii:json-translations   # writes public/v3/i18n/*.json for the frontend
+npm ci && npm run build --workspace=resources/assets/v3
 ```
+
+For a quick local run, set `DB_CONNECTION=sqlite`, remove the other `DB_*` lines, create an empty `storage/database/database.sqlite`, and start `php artisan serve`.
 
 Point the web server's document root at `public/`. `nginx_app.conf` and `public/.htaccess` hold working examples.
 

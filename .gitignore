@@ -54,8 +54,9 @@ auth.json
 *.sqlite3
 *.db
 
-# Claude Code local settings (may hold personal permissions/tokens)
+# Claude Code local settings (may hold personal permissions/tokens or local paths)
 .claude/settings.local.json
+.claude/launch.json
 
 # ------------------------------------------------------------------
 # Build output, dependencies, logs and OS/editor noise
@@ -100,3 +101,7 @@ desktop.ini
 .idea/
 .vscode/
 *.swp
+
+# PHPUnit result cache
+.phpunit.cache/
+.phpunit.result.cache
