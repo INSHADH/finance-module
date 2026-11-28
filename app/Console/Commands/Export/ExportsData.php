@@ -48,7 +48,7 @@ class ExportsData extends Command
     use ShowsFriendlyMessages;
     use VerifiesAccessToken;
 
-    protected $description = 'Command to export data from Firefly III.';
+    protected $description = 'Command to export data from Finance Module.';
 
     protected $signature   = 'firefly-iii:export-data
     {--user=1 : The user ID that the export should run for.}

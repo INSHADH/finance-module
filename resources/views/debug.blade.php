@@ -11,7 +11,7 @@
 </p>
 <label for="debug_info"></label>
 <textarea rows="30" class="form-control" name="debug_info" id="debug_info">
-Debug information generated at {{ $now }} for Firefly III version **{{ !$FF_IS_DEVELOP ? 'v' : '' }}{{ $FF_VERSION }}**.
+Debug information generated at {{ $now }} for Finance Module version **{{ !$FF_IS_DEVELOP ? 'v' : '' }}{{ $FF_VERSION }}**.
 
 {{ $table }}
 </textarea>

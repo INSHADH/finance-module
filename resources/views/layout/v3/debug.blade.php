@@ -37,7 +37,7 @@
         <div class="row justify-content-center">
             <div class="col-md-12 col-lg-8 col-xl-8">
                 <p class="text-center">
-                    <img src="images/logo-session.png" width="68" height="100" alt="Firefly III Logo" title="Firefly III"/><br>
+                    <img src="images/logo-session.png" width="68" height="100" alt="Finance Module Logo" title="Finance Module"/><br>
                 </p>
                 @if(str_starts_with($FF_VERSION, 'develop'))
                     <h1 style="font-family: monospace;font-size:14pt;">

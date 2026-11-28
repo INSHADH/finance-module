@@ -60,9 +60,9 @@ class RollbacksSingleMigration extends Command
         }
 
         $this->friendlyLine(sprintf('This command will remove the database migration entry called "%s" from your database.', $entry->migration));
-        $this->friendlyLine('This does not change the database in anyway. It makes Firefly III forget it made the changes in this particular migration.');
+        $this->friendlyLine('This does not change the database in anyway. It makes Finance Module forget it made the changes in this particular migration.');
         $this->friendlyLine('');
-        $this->friendlyLine('If you run "php artisan migrate" after doing this, Firefly III will try to run the database migration again.');
+        $this->friendlyLine('If you run "php artisan migrate" after doing this, Finance Module will try to run the database migration again.');
         $this->friendlyLine('Missing tables or indices will be created.');
         $this->friendlyLine('This may not work, or give you warnings, but if you have a botched database it may restore it again.');
         $this->friendlyLine('');

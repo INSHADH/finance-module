@@ -172,7 +172,7 @@ class JournalCLIRepository implements JournalCLIRepositoryInterface, UserGroupIn
 
     /**
      * Returns all journals with more than 2 transactions. Should only return empty collections
-     * in Firefly III > v4.8,0.
+     * in Finance Module > v4.8,0.
      */
     public function getSplitJournals(): Collection
     {

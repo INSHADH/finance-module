@@ -746,7 +746,7 @@ Route::group(
 );
 
 // SYSTEM END POINTS
-// About Firefly III API routes:
+// About Finance Module API routes:
 Route::group(
     [
         'namespace' => 'FireflyIII\Api\V1\Controllers\System',

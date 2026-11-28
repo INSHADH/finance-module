@@ -84,7 +84,7 @@ $app = Application::configure(basePath: dirname(__DIR__))
                               ValidatePostSize::class,
                               TrimStrings::class,
                               ConvertEmptyStringsToNull::class,
-                              SecureHeaders::class, // is a Firefly III specific middleware class.
+                              SecureHeaders::class, // is a Finance Module specific middleware class.
                           ]
                       );
 

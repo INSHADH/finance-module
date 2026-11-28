@@ -110,7 +110,7 @@ class RuleTransformer extends AbstractTransformer
             }
         }
         if (null === $moment) {
-            throw new FireflyException(sprintf('Rule #%d has no valid trigger moment. Edit it in the Firefly III user interface to correct this.', $rule->id));
+            throw new FireflyException(sprintf('Rule #%d has no valid trigger moment. Edit it in the Finance Module user interface to correct this.', $rule->id));
         }
 
         return $moment;

@@ -129,7 +129,7 @@ class StandardMessageGenerator implements MessageGeneratorInterface
     private function generateMessage(Webhook $webhook, Model $model): void
     {
         $class         = $model::class;
-        // Line is ignored because all of Firefly III's Models have an id property.
+        // Line is ignored because all of Finance Module's Models have an id property.
         Log::debug(sprintf('Now in generateMessage(#%d, %s#%d)', $webhook->id, $class, $model->id));
         $uuid          = Uuid::uuid4();
 
@@ -149,7 +149,7 @@ class StandardMessageGenerator implements MessageGeneratorInterface
 
         switch ($class) {
             default:
-                // Line is ignored because all of Firefly III's Models have an id property.
+                // Line is ignored because all of Finance Module's Models have an id property.
                 Log::error(sprintf('Webhook #%d was given %s#%d to deal with but can\'t extract user ID from it.', $webhook->id, $class, $model->id));
 
                 return;

@@ -36,7 +36,7 @@ use Illuminate\Support\Facades\URL;
 use Spatie\Html\Facades\Html;
 
 return [
-    'name'            => env_default_when_empty(env('APP_NAME'), 'Firefly III'),
+    'name'            => env_default_when_empty(env('APP_NAME'), 'Finance Module'),
     'env'             => env_default_when_empty(env('APP_ENV'), 'production'),
     'debug'           => env('APP_DEBUG', false),
     'url'             => env_default_when_empty(env('APP_URL'), 'http://localhost'),

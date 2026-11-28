@@ -87,7 +87,7 @@ trait JournalServiceTrait
             $result       = $this->findAccountByName(null, $data, $expectedTypes[$transactionType], $opposite);
         }
 
-        // the account that Firefly III creates must be "creatable", aka select the one we can create from the list just in case
+        // the account that Finance Module creates must be "creatable", aka select the one we can create from the list just in case
         $creatableType = $this->getCreatableType($expectedTypes[$transactionType]);
         Log::debug(sprintf('Creatable type is "%s"', $creatableType), $expectedTypes[$transactionType]);
 
@@ -233,7 +233,7 @@ trait JournalServiceTrait
             $journal->tags()->sync($set);
             $journal->touch();
         } catch (UniqueConstraintViolationException $e) {
-            Log::error(sprintf('Firefly III could not sync tags: %s', $e->getMessage()));
+            Log::error(sprintf('Finance Module could not sync tags: %s', $e->getMessage()));
         }
     }
 

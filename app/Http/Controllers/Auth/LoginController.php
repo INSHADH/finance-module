@@ -191,7 +191,7 @@ final class LoginController extends Controller
     {
         if ('remote_user_guard' === config('auth.defaults.guard')) {
             $message = sprintf(
-                'Firefly III is configured to use the "remote user guard", but was unable to link you to a user. Are you sure the "%s" header is in place?',
+                'Finance Module is configured to use the "remote user guard", but was unable to link you to a user. Are you sure the "%s" header is in place?',
                 config('auth.guard_header')
             );
 

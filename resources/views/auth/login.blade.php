@@ -5,7 +5,7 @@
     <div class="card mb-2">
         <div class="card-body">
             <p>
-                Welcome to the Firefly III demo!<br/>
+                Welcome to the Finance Module demo!<br/>
                 <br/>
                 To log in, please use email address <strong>{{ $DEMO_USERNAME }}</strong> with password
                 <strong>{{ $DEMO_PASSWORD }}</strong>.

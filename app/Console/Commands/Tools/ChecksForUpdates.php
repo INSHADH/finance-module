@@ -39,7 +39,7 @@ class ChecksForUpdates extends Command
      *
      * @var string
      */
-    protected $description = 'Checks for Firefly III updates';
+    protected $description = 'Checks for Finance Module updates';
 
     /**
      * The name and signature of the console command.

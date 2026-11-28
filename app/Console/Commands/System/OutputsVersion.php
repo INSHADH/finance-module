@@ -28,7 +28,7 @@ use Illuminate\Console\Command;
 
 class OutputsVersion extends Command
 {
-    protected $description = 'Outputs the Firefly III version';
+    protected $description = 'Outputs the Finance Module version';
 
     protected $signature   = 'firefly-iii:output-version';
 

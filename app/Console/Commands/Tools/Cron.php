@@ -45,12 +45,12 @@ class Cron extends Command
 {
     use ShowsFriendlyMessages;
 
-    protected $description = 'Runs all Firefly III cron-job related commands. Configure a cron job according to the official Firefly III documentation.';
+    protected $description = 'Runs all Finance Module cron-job related commands. Configure a cron job according to the official Finance Module documentation.';
 
     protected $signature   = 'firefly-iii:cron
         {--F|force : Force the cron job(s) to execute.}
-        {--date= : Set the date in YYYY-MM-DD to make Firefly III think that\'s the current date.}
-        {--check-version : Check if there is a new Firefly III version. Other tasks will be skipped unless also requested.}
+        {--date= : Set the date in YYYY-MM-DD to make Finance Module think that\'s the current date.}
+        {--check-version : Check if there is a new Finance Module version. Other tasks will be skipped unless also requested.}
         {--download-cer : Download exchange rates. Other tasks will be skipped unless also requested.}
         {--create-recurring : Create recurring transactions. Other tasks will be skipped unless also requested.}
         {--create-auto-budgets : Create auto budgets. Other tasks will be skipped unless also requested.}

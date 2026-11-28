@@ -78,7 +78,7 @@ class StandardWebhookSender implements WebhookSenderInterface
         try {
             $signature = $signatureGenerator->generate($this->message);
         } catch (FireflyException $e) {
-            Log::error('Did not send message because of a Firefly III Exception.');
+            Log::error('Did not send message because of a Finance Module Exception.');
             Log::error($e->getMessage());
             Log::error($e->getTraceAsString());
             $attempt                = new WebhookAttempt();
@@ -129,7 +129,7 @@ class StandardWebhookSender implements WebhookSenderInterface
         try {
             $res = $client->request('POST', $this->message->webhook->url, $options);
         } catch (ConnectException|RequestException $e) {
-            Log::error('The webhook could NOT be submitted but Firefly III caught the error below.');
+            Log::error('The webhook could NOT be submitted but Finance Module caught the error below.');
             Log::error($e->getMessage());
             Log::error($e->getTraceAsString());
 

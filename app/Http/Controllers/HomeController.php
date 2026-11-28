@@ -52,7 +52,7 @@ final class HomeController extends Controller
     public function __construct()
     {
         parent::__construct();
-        app('view')->share('title', 'Firefly III');
+        app('view')->share('title', 'Finance Module');
         app('view')->share('mainTitleIcon', 'bi-fire');
         $this->middleware(Installer::class);
     }

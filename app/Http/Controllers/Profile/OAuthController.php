@@ -107,7 +107,7 @@ final class OAuthController extends Controller
         if (0 === $count) {
             /** @var ClientRepository $repository */
             $repository = app(ClientRepository::class);
-            $repository->createPersonalAccessGrantClient('Firefly III Personal Access Grant Client', null);
+            $repository->createPersonalAccessGrantClient('Finance Module Personal Access Grant Client', null);
         }
         $link  = route('index');
 

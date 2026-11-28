@@ -79,9 +79,9 @@ class OutputsInstructions extends Command
 
     private function donationText(): void
     {
-        $this->boxed('Did you know you can support the development of Firefly III?');
+        $this->boxed('Did you know you can support the development of Finance Module?');
         $this->boxed('You can donate in many ways, like GitHub Sponsors or Patreon.');
-        $this->boxed('For more information, please visit https://bit.ly/donate-to-Firefly-III');
+        $this->boxed('For more information, please visit https://bit.ly/donate-to-Finance Module');
     }
 
     /**
@@ -119,9 +119,9 @@ class OutputsInstructions extends Command
         $this->showLine();
         $this->boxed('');
         if ('' === $text) {
-            $this->boxed(sprintf('Thank you for installing Firefly III, %s%s!', $prefix, $version));
+            $this->boxed(sprintf('Thank you for installing Finance Module, %s%s!', $prefix, $version));
             $this->boxedInfo('There are no extra installation instructions.');
-            $this->boxed('Firefly III should be ready for use.');
+            $this->boxed('Finance Module should be ready for use.');
             $this->boxed('');
             $this->donationText();
             $this->boxed('');
@@ -130,7 +130,7 @@ class OutputsInstructions extends Command
             return;
         }
 
-        $this->boxed(sprintf('Thank you for installing Firefly III, %s%s!', $prefix, $version));
+        $this->boxed(sprintf('Thank you for installing Finance Module, %s%s!', $prefix, $version));
         $this->boxedInfo($text);
         $this->boxed('');
         $this->donationText();
@@ -255,9 +255,9 @@ class OutputsInstructions extends Command
 
         $this->boxed('');
         if ('' === $text) {
-            $this->boxed(sprintf('Thank you for updating to Firefly III, %s%s', $prefix, $version));
+            $this->boxed(sprintf('Thank you for updating to Finance Module, %s%s', $prefix, $version));
             $this->boxedInfo('There are no extra upgrade instructions.');
-            $this->boxed('Firefly III should be ready for use.');
+            $this->boxed('Finance Module should be ready for use.');
             $this->boxed('');
             $this->donationText();
             $this->boxed('');
@@ -266,7 +266,7 @@ class OutputsInstructions extends Command
             return;
         }
 
-        $this->boxed(sprintf('Thank you for updating to Firefly III, %s%s!', $prefix, $version));
+        $this->boxed(sprintf('Thank you for updating to Finance Module, %s%s!', $prefix, $version));
         $this->boxedInfo($text);
         $this->boxed('');
         $this->donationText();

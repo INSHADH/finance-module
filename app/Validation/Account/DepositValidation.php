@@ -126,7 +126,7 @@ trait DepositValidation
             $search = $this->accountRepository->find($accountId);
             if (null !== $search && !in_array($search->accountType->type, $validTypes, true)) {
                 Log::debug(sprintf('User submitted an ID (#%d), which is a "%s", so this is not a valid source.', $accountId, $search->accountType->type));
-                Log::debug(sprintf('Firefly III does not accept ID #%d as valid account data.', $accountId));
+                Log::debug(sprintf('Finance Module does not accept ID #%d as valid account data.', $accountId));
                 // #10921 Set result false
                 $this->sourceError = (string) trans('validation.withdrawal_source_bad_data', ['id' => $accountId, 'name' => $accountName]);
                 $result            = false;

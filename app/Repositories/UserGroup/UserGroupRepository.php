@@ -283,7 +283,7 @@ class UserGroupRepository implements UserGroupRepositoryInterface, UserGroupInte
 
     /**
      * Because there is the chance that a group with this name already exists,
-     * Firefly III runs a little loop of combinations to make sure the group name is unique.
+     * Finance Module runs a little loop of combinations to make sure the group name is unique.
      */
     private function createNewUserGroup(User $user): UserGroup
     {

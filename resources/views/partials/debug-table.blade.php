@@ -9,9 +9,9 @@
     </tr>
     </thead>
     <tbody>
-    {{-- Firefly III version --}}
+    {{-- Finance Module version --}}
     <tr>
-        <td>Firefly III</td>
+        <td>Finance Module</td>
         <td>{!! $FF_IS_DEVELOP ? '<!-- .Z9JBCmw64Zkx1pQw -->' : 'v' !!}{{ $FF_VERSION }}</td>
     </tr>
     <tr>
@@ -67,7 +67,7 @@
 <table>
     <thead>
     <tr>
-        <th colspan="2">Firefly III information</th>
+        <th colspan="2">Finance Module information</th>
     </tr>
     <tr>
         <th>Item</th>

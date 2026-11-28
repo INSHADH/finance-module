@@ -21,10 +21,10 @@
         @if($subTitle ?? false && '' !== (string)$subTitle && '' === (string) ($pageTitle ?? ''))
             {{ $subTitle }} »
         @endif
-        @if('Firefly III' !== $title)
+        @if('Finance Module' !== $title)
             {{ $title }} »
         @endif
-        Firefly III
+        Finance Module
     </title>
     <!--begin::Theme Init (prevents flash of incorrect theme on load, #6043)-->
     <script nonce="{{ $JS_NONCE }}">
@@ -225,12 +225,12 @@
                 <!--begin::Brand Image-->
                 <img
                     src="./images/logo-session.png"
-                    alt="Firefly III"
+                    alt="Finance Module"
                     class="brand-image opacity-75"
                 >
                 <!--end::Brand Image-->
                 <!--begin::Brand Text-->
-                <span class="brand-text fw-light">Firefly III</span>
+                <span class="brand-text fw-light">Finance Module</span>
                 <!--end::Brand Text-->
             </a>
             <!--end::Brand Link-->
@@ -325,7 +325,7 @@
             <a href="{{route('debug')}}">v{{ $FF_VERSION }}</a>
         </div>
         <span>
-            <a href="https://www.firefly-iii.org/" target="_blank" title="Firefly III">Firefly III</a> &copy; James Cole, <a
+            <a href="https://www.firefly-iii.org/" target="_blank" title="Finance Module">Finance Module</a> &copy; James Cole, <a
                 href="https://www.gnu.org/licenses/agpl-3.0.html" title="AGPL-3.0-or-later.">AGPL-3.0-or-later</a>.
             @if($FF_IS_ALPHA)<small class="text-danger"><br>{{ __('firefly.is_alpha_warning') }}</small>@endif
             @if($FF_IS_BETA)<small class="text-warning"><br>{{ __('firefly.is_beta_warning') }}</small>@endif
@@ -366,7 +366,7 @@
 <script type="text/javascript" src="v1/js/lib/accounting.min.js?v={{ $FF_BUILD_TIME }}"
         nonce="{{ $JS_NONCE }}"></script>
 
-{{--  Firefly III code --}}
+{{--  Finance Module code --}}
 <script type="text/javascript" src="v1/js/ff/firefly.js?v={{ $FF_BUILD_TIME }}" nonce="{{ $JS_NONCE }}"></script>
 <script type="text/javascript" src="v1/js/ff/help.js?v={{ $FF_BUILD_TIME }}" nonce="{{ $JS_NONCE }}"></script>
 
@@ -592,7 +592,7 @@
 <x-layout.tracking />
 
 @if('' !== config('firefly.tracker_site_id') && '' !== config('firefly.tracker_url'))
-    <!-- This tracker tag is only here because this instance of Firefly III was purposefully configured to include it -->
+    <!-- This tracker tag is only here because this instance of Finance Module was purposefully configured to include it -->
     <!-- Your own installation will NOT include it, unless you explicitly configure it to have it. -->
      <script nonce="{{ $JS_NONCE }}">
         var _paq = window._paq || [];
