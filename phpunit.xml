@@ -37,7 +37,8 @@
         <env name="APP_ENV" value="testing"/>
         <env name="DB_CONNECTION" value="sqlite"/>
         <env name="APP_LOG_ENV" value="notice"/>
-        <env name="DB_DATABASE" value=""/>
+        <!-- In-memory SQLite: an empty value falls back to storage/database/database.sqlite and wipes local data. -->
+        <env name="DB_DATABASE" value=":memory:"/>
         <env name="APP_LOG_LEVEL" value="notice"/>
         <env name="AUDIT_LOG_LEVEL" value="emergency" />
 
