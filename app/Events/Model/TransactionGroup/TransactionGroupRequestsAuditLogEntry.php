@@ -22,9 +22,9 @@
 
 declare(strict_types=1);
 
-namespace FireflyIII\Events\Model\TransactionGroup;
+namespace FinSphere\Events\Model\TransactionGroup;
 
-use FireflyIII\Events\Event;
+use FinSphere\Events\Event;
 use Illuminate\Database\Eloquent\Model;
 use Illuminate\Queue\SerializesModels;
 

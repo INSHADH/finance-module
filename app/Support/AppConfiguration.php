@@ -21,12 +21,12 @@
  */
 declare(strict_types=1);
 
-namespace FireflyIII\Support;
+namespace FinSphere\Support;
 
 use Exception;
-use FireflyIII\Exceptions\FireflyException;
-use FireflyIII\Models\Configuration;
-use FireflyIII\Support\System\SafeDecrypter;
+use FinSphere\Exceptions\FinSphereException;
+use FinSphere\Models\Configuration;
+use FinSphere\Support\System\SafeDecrypter;
 use Illuminate\Contracts\Encryption\DecryptException;
 use Illuminate\Contracts\Encryption\EncryptException;
 use Illuminate\Database\QueryException;
@@ -51,7 +51,7 @@ class AppConfiguration
     /**
      * @param null|bool|int|string $default
      *
-     * @throws FireflyException
+     * @throws FinSphereException
      */
     public function get(string $name, mixed $default = null): ?Configuration
     {
@@ -63,8 +63,8 @@ class AppConfiguration
         try {
             /** @var null|Configuration $config */
             $config = Configuration::query()->where('name', $name)->first(['id', 'name', 'data']);
-        } catch (Exception|FireflyException|QueryException $e) {
-            throw new FireflyException(sprintf('Could not poll the database: %s', $e->getMessage()), 0, $e);
+        } catch (Exception|FinSphereException|QueryException $e) {
+            throw new FinSphereException(sprintf('Could not poll the database: %s', $e->getMessage()), 0, $e);
         }
 
         if (null !== $config) {
@@ -85,8 +85,8 @@ class AppConfiguration
         try {
             /** @var Collection $collection */
             $collection = Configuration::query()->whereLike('name', sprintf('%s%%', $name))->get(['id', 'name', 'data']);
-        } catch (Exception|FireflyException|QueryException $e) {
-            throw new FireflyException(sprintf('Could not poll the database: %s', $e->getMessage()), 0, $e);
+        } catch (Exception|FinSphereException|QueryException $e) {
+            throw new FinSphereException(sprintf('Could not poll the database: %s', $e->getMessage()), 0, $e);
         }
 
         return $collection;
@@ -143,7 +143,7 @@ class AppConfiguration
     }
 
     /**
-     * @throws FireflyException
+     * @throws FinSphereException
      */
     public function set(string $name, mixed $value): Configuration
     {
@@ -181,7 +181,7 @@ class AppConfiguration
         } catch (EncryptException $e) {
             Log::error(sprintf('Could not encrypt configuration value "%s": %s', $name, $e->getMessage()));
 
-            throw new FireflyException(sprintf('Could not encrypt configuration value "%s". Cowardly refuse to continue.', $name));
+            throw new FinSphereException(sprintf('Could not encrypt configuration value "%s". Cowardly refuse to continue.', $name));
         }
 
         return $this->set($name, $encrypted);

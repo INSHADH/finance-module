@@ -21,10 +21,10 @@
  */
 declare(strict_types=1);
 
-namespace FireflyIII\Providers;
+namespace FinSphere\Providers;
 
-use FireflyIII\Repositories\PiggyBank\PiggyBankRepository;
-use FireflyIII\Repositories\PiggyBank\PiggyBankRepositoryInterface;
+use FinSphere\Repositories\PiggyBank\PiggyBankRepository;
+use FinSphere\Repositories\PiggyBank\PiggyBankRepositoryInterface;
 use Illuminate\Foundation\Application;
 use Illuminate\Support\ServiceProvider;
 use Override;

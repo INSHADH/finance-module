@@ -22,16 +22,16 @@
 
 declare(strict_types=1);
 
-namespace FireflyIII\Api\V1\Controllers\Models\Bill;
+namespace FinSphere\Api\V1\Controllers\Models\Bill;
 
-use FireflyIII\Api\V1\Controllers\Controller;
-use FireflyIII\Api\V1\Requests\DateRangeRequest;
-use FireflyIII\Api\V1\Requests\Generic\PaginationDateRangeRequest;
-use FireflyIII\Models\Bill;
-use FireflyIII\Repositories\Bill\BillRepositoryInterface;
-use FireflyIII\Support\JsonApi\Enrichments\SubscriptionEnrichment;
-use FireflyIII\Transformers\BillTransformer;
-use FireflyIII\User;
+use FinSphere\Api\V1\Controllers\Controller;
+use FinSphere\Api\V1\Requests\DateRangeRequest;
+use FinSphere\Api\V1\Requests\Generic\PaginationDateRangeRequest;
+use FinSphere\Models\Bill;
+use FinSphere\Repositories\Bill\BillRepositoryInterface;
+use FinSphere\Support\JsonApi\Enrichments\SubscriptionEnrichment;
+use FinSphere\Transformers\BillTransformer;
+use FinSphere\User;
 use Illuminate\Http\JsonResponse;
 use Illuminate\Pagination\LengthAwarePaginator;
 use League\Fractal\Pagination\IlluminatePaginatorAdapter;

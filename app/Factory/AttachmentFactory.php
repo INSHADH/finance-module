@@ -22,14 +22,14 @@
 
 declare(strict_types=1);
 
-namespace FireflyIII\Factory;
+namespace FinSphere\Factory;
 
-use FireflyIII\Exceptions\FireflyException;
-use FireflyIII\Models\Attachment;
-use FireflyIII\Models\Note;
-use FireflyIII\Models\Transaction;
-use FireflyIII\Models\TransactionJournal;
-use FireflyIII\User;
+use FinSphere\Exceptions\FinSphereException;
+use FinSphere\Models\Attachment;
+use FinSphere\Models\Note;
+use FinSphere\Models\Transaction;
+use FinSphere\Models\TransactionJournal;
+use FinSphere\User;
 
 /**
  * Class AttachmentFactory
@@ -39,21 +39,21 @@ class AttachmentFactory
     private User $user;
 
     /**
-     * @throws FireflyException
+     * @throws FinSphereException
      */
     public function create(array $data): ?Attachment
     {
         // append if necessary.
-        $model      = str_contains((string) $data['attachable_type'], 'FireflyIII')
+        $model      = str_contains((string) $data['attachable_type'], 'FinSphere')
             ? $data['attachable_type']
-            : sprintf('FireflyIII\Models\%s', $data['attachable_type']);
+            : sprintf('FinSphere\Models\%s', $data['attachable_type']);
 
         // get journal instead of transaction.
         if (Transaction::class === $model) {
             /** @var null|Transaction $transaction */
             $transaction           = $this->user->transactions()->find((int) $data['attachable_id']);
             if (null === $transaction) {
-                throw new FireflyException('Unexpectedly could not find transaction');
+                throw new FinSphereException('Unexpectedly could not find transaction');
             }
             $data['attachable_id'] = $transaction->transaction_journal_id;
             $model                 = TransactionJournal::class;

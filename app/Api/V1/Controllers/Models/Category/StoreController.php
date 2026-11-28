@@ -22,15 +22,15 @@
 
 declare(strict_types=1);
 
-namespace FireflyIII\Api\V1\Controllers\Models\Category;
+namespace FinSphere\Api\V1\Controllers\Models\Category;
 
-use FireflyIII\Api\V1\Controllers\Controller;
-use FireflyIII\Api\V1\Requests\Models\Category\StoreRequest;
-use FireflyIII\Exceptions\FireflyException;
-use FireflyIII\Repositories\Category\CategoryRepositoryInterface;
-use FireflyIII\Support\JsonApi\Enrichments\CategoryEnrichment;
-use FireflyIII\Transformers\CategoryTransformer;
-use FireflyIII\User;
+use FinSphere\Api\V1\Controllers\Controller;
+use FinSphere\Api\V1\Requests\Models\Category\StoreRequest;
+use FinSphere\Exceptions\FinSphereException;
+use FinSphere\Repositories\Category\CategoryRepositoryInterface;
+use FinSphere\Support\JsonApi\Enrichments\CategoryEnrichment;
+use FinSphere\Transformers\CategoryTransformer;
+use FinSphere\User;
 use Illuminate\Http\JsonResponse;
 use League\Fractal\Resource\Item;
 
@@ -59,7 +59,7 @@ final class StoreController extends Controller
      *
      * Store new category.
      *
-     * @throws FireflyException
+     * @throws FinSphereException
      */
     public function store(StoreRequest $request): JsonResponse
     {

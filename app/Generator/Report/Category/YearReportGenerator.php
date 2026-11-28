@@ -21,7 +21,7 @@
  */
 declare(strict_types=1);
 
-namespace FireflyIII\Generator\Report\Category;
+namespace FinSphere\Generator\Report\Category;
 
 /**
  * Class YearReportGenerator.

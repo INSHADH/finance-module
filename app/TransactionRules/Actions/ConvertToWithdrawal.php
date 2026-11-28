@@ -22,20 +22,20 @@
 
 declare(strict_types=1);
 
-namespace FireflyIII\TransactionRules\Actions;
+namespace FinSphere\TransactionRules\Actions;
 
-use FireflyIII\Enums\AccountTypeEnum;
-use FireflyIII\Enums\TransactionTypeEnum;
-use FireflyIII\Events\Model\Rule\RuleActionFailedOnArray;
-use FireflyIII\Events\Model\TransactionGroup\TransactionGroupRequestsAuditLogEntry;
-use FireflyIII\Exceptions\FireflyException;
-use FireflyIII\Factory\AccountFactory;
-use FireflyIII\Models\Account;
-use FireflyIII\Models\RuleAction;
-use FireflyIII\Models\Transaction;
-use FireflyIII\Models\TransactionJournal;
-use FireflyIII\Models\TransactionType;
-use FireflyIII\Repositories\Account\AccountRepositoryInterface;
+use FinSphere\Enums\AccountTypeEnum;
+use FinSphere\Enums\TransactionTypeEnum;
+use FinSphere\Events\Model\Rule\RuleActionFailedOnArray;
+use FinSphere\Events\Model\TransactionGroup\TransactionGroupRequestsAuditLogEntry;
+use FinSphere\Exceptions\FinSphereException;
+use FinSphere\Factory\AccountFactory;
+use FinSphere\Models\Account;
+use FinSphere\Models\RuleAction;
+use FinSphere\Models\Transaction;
+use FinSphere\Models\TransactionJournal;
+use FinSphere\Models\TransactionType;
+use FinSphere\Repositories\Account\AccountRepositoryInterface;
 use Illuminate\Support\Facades\DB;
 use Illuminate\Support\Facades\Log;
 
@@ -89,7 +89,7 @@ class ConvertToWithdrawal implements ActionInterface
 
             try {
                 $res = $this->convertDepositArray($object, $actionValue);
-            } catch (FireflyException $e) {
+            } catch (FinSphereException $e) {
                 Log::debug('Could not convert transfer to deposit.');
                 Log::error($e->getMessage());
                 event(new RuleActionFailedOnArray($this->action, $journal, trans('rules.complex_error')));
@@ -113,7 +113,7 @@ class ConvertToWithdrawal implements ActionInterface
 
         try {
             $res = $this->convertTransferArray($object, $actionValue);
-        } catch (FireflyException $e) {
+        } catch (FinSphereException $e) {
             Log::debug('Could not convert transfer to deposit.');
             Log::error($e->getMessage());
             event(new RuleActionFailedOnArray($this->action, $journal, trans('rules.complex_error')));
@@ -134,7 +134,7 @@ class ConvertToWithdrawal implements ActionInterface
     }
 
     /**
-     * @throws FireflyException
+     * @throws FinSphereException
      */
     private function convertDepositArray(TransactionJournal $journal, string $actionValue = ''): bool
     {
@@ -181,7 +181,7 @@ class ConvertToWithdrawal implements ActionInterface
      * Input is a transfer from A to B.
      * Output is a withdrawal from A to C.
      *
-     * @throws FireflyException
+     * @throws FinSphereException
      */
     private function convertTransferArray(TransactionJournal $journal, string $actionValue = ''): bool
     {
@@ -222,40 +222,40 @@ class ConvertToWithdrawal implements ActionInterface
     }
 
     /**
-     * @throws FireflyException
+     * @throws FinSphereException
      */
     private function getDestinationAccount(TransactionJournal $journal): Account
     {
         /** @var null|Transaction $destTransaction */
         $destTransaction = $journal->transactions()->where('amount', '>', 0)->first();
         if (null === $destTransaction) {
-            throw new FireflyException(sprintf('Cannot find destination transaction for journal #%d', $journal->id));
+            throw new FinSphereException(sprintf('Cannot find destination transaction for journal #%d', $journal->id));
         }
 
         /** @var null|Account $res */
         $res             = $destTransaction->account;
         if (null === $res) {
-            throw new FireflyException('Account is unexpectedly NULL.');
+            throw new FinSphereException('Account is unexpectedly NULL.');
         }
 
         return $res;
     }
 
     /**
-     * @throws FireflyException
+     * @throws FinSphereException
      */
     private function getSourceAccount(TransactionJournal $journal): Account
     {
         /** @var null|Transaction $sourceTransaction */
         $sourceTransaction = $journal->transactions()->where('amount', '<', 0)->first();
         if (null === $sourceTransaction) {
-            throw new FireflyException(sprintf('Cannot find source transaction for journal #%d', $journal->id));
+            throw new FinSphereException(sprintf('Cannot find source transaction for journal #%d', $journal->id));
         }
 
         /** @var null|Account $res */
         $res               = $sourceTransaction->account;
         if (null === $res) {
-            throw new FireflyException('Account is unexpectedly NULL.');
+            throw new FinSphereException('Account is unexpectedly NULL.');
         }
 
         return $res;

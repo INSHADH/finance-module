@@ -21,10 +21,10 @@
  */
 declare(strict_types=1);
 
-namespace FireflyIII\Support\Binder;
+namespace FinSphere\Support\Binder;
 
-use FireflyIII\Enums\TransactionTypeEnum;
-use FireflyIII\Helpers\Collector\GroupCollectorInterface;
+use FinSphere\Enums\TransactionTypeEnum;
+use FinSphere\Helpers\Collector\GroupCollectorInterface;
 use Illuminate\Routing\Route;
 use Illuminate\Support\Facades\Log;
 use Symfony\Component\HttpKernel\Exception\NotFoundHttpException;

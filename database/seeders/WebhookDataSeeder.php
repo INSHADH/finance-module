@@ -24,12 +24,12 @@ declare(strict_types=1);
 
 namespace Database\Seeders;
 
-use FireflyIII\Enums\WebhookDelivery;
-use FireflyIII\Enums\WebhookResponse;
-use FireflyIII\Enums\WebhookTrigger;
-use FireflyIII\Models\WebhookDelivery as WebhookDeliveryModel;
-use FireflyIII\Models\WebhookResponse as WebhookResponseModel;
-use FireflyIII\Models\WebhookTrigger as WebhookTriggerModel;
+use FinSphere\Enums\WebhookDelivery;
+use FinSphere\Enums\WebhookResponse;
+use FinSphere\Enums\WebhookTrigger;
+use FinSphere\Models\WebhookDelivery as WebhookDeliveryModel;
+use FinSphere\Models\WebhookResponse as WebhookResponseModel;
+use FinSphere\Models\WebhookTrigger as WebhookTriggerModel;
 use Illuminate\Database\Seeder;
 use Illuminate\Support\Facades\Log;
 

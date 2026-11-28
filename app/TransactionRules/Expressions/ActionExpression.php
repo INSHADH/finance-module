@@ -22,10 +22,10 @@
 
 declare(strict_types=1);
 
-namespace FireflyIII\TransactionRules\Expressions;
+namespace FinSphere\TransactionRules\Expressions;
 
-use FireflyIII\Exceptions\FireflyException;
-use FireflyIII\TransactionRules\Engine\CustomExpressionLanguage;
+use FinSphere\Exceptions\FinSphereException;
+use FinSphere\TransactionRules\Engine\CustomExpressionLanguage;
 use Illuminate\Support\Facades\Log;
 use Symfony\Component\ExpressionLanguage\SyntaxError;
 
@@ -121,7 +121,7 @@ class ActionExpression
         if (is_array($result)) {
             Log::error('Result of evaluating the expression is an array, please investigate', $result);
 
-            throw new FireflyException('Result of evaluating the expression is an array, please open a GitHub issue about this and include the error logs.');
+            throw new FinSphereException('Result of evaluating the expression is an array, please open a GitHub issue about this and include the error logs.');
         }
 
         return (string) $result;

@@ -22,15 +22,15 @@
 
 declare(strict_types=1);
 
-namespace FireflyIII\Api\V1\Controllers\Models\Attachment;
+namespace FinSphere\Api\V1\Controllers\Models\Attachment;
 
-use FireflyIII\Api\V1\Controllers\Controller;
-use FireflyIII\Api\V1\Middleware\ApiDemoUser;
-use FireflyIII\Api\V1\Requests\Models\Attachment\UpdateRequest;
-use FireflyIII\Models\Attachment;
-use FireflyIII\Repositories\Attachment\AttachmentRepositoryInterface;
-use FireflyIII\Transformers\AttachmentTransformer;
-use FireflyIII\User;
+use FinSphere\Api\V1\Controllers\Controller;
+use FinSphere\Api\V1\Middleware\ApiDemoUser;
+use FinSphere\Api\V1\Requests\Models\Attachment\UpdateRequest;
+use FinSphere\Models\Attachment;
+use FinSphere\Repositories\Attachment\AttachmentRepositoryInterface;
+use FinSphere\Transformers\AttachmentTransformer;
+use FinSphere\User;
 use Illuminate\Http\JsonResponse;
 use Illuminate\Support\Facades\Log;
 use League\Fractal\Resource\Item;

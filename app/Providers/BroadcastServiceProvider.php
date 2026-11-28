@@ -21,7 +21,7 @@
  */
 declare(strict_types=1);
 
-namespace FireflyIII\Providers;
+namespace FinSphere\Providers;
 
 use Illuminate\Support\Facades\Broadcast;
 use Illuminate\Support\ServiceProvider;

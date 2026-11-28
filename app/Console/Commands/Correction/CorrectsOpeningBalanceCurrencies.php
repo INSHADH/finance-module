@@ -22,17 +22,17 @@
 
 declare(strict_types=1);
 
-namespace FireflyIII\Console\Commands\Correction;
+namespace FinSphere\Console\Commands\Correction;
 
-use FireflyIII\Console\Commands\ShowsFriendlyMessages;
-use FireflyIII\Enums\AccountTypeEnum;
-use FireflyIII\Enums\TransactionTypeEnum;
-use FireflyIII\Models\Account;
-use FireflyIII\Models\Transaction;
-use FireflyIII\Models\TransactionCurrency;
-use FireflyIII\Models\TransactionJournal;
-use FireflyIII\Repositories\Account\AccountRepositoryInterface;
-use FireflyIII\Support\Facades\Amount;
+use FinSphere\Console\Commands\ShowsFriendlyMessages;
+use FinSphere\Enums\AccountTypeEnum;
+use FinSphere\Enums\TransactionTypeEnum;
+use FinSphere\Models\Account;
+use FinSphere\Models\Transaction;
+use FinSphere\Models\TransactionCurrency;
+use FinSphere\Models\TransactionJournal;
+use FinSphere\Repositories\Account\AccountRepositoryInterface;
+use FinSphere\Support\Facades\Amount;
 use Illuminate\Console\Command;
 use Illuminate\Support\Collection;
 use Illuminate\Support\Facades\Log;

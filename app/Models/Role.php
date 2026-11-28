@@ -21,10 +21,10 @@
  */
 declare(strict_types=1);
 
-namespace FireflyIII\Models;
+namespace FinSphere\Models;
 
-use FireflyIII\Support\Models\ReturnsIntegerIdTrait;
-use FireflyIII\User;
+use FinSphere\Support\Models\ReturnsIntegerIdTrait;
+use FinSphere\User;
 use Illuminate\Database\Eloquent\Model;
 use Illuminate\Database\Eloquent\Relations\BelongsToMany;
 

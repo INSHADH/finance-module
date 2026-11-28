@@ -21,9 +21,9 @@
  */
 declare(strict_types=1);
 
-namespace FireflyIII\Support\Binder;
+namespace FinSphere\Support\Binder;
 
-use FireflyIII\Models\Budget;
+use FinSphere\Models\Budget;
 use Illuminate\Routing\Route;
 use Illuminate\Support\Collection;
 use Illuminate\Support\Facades\Log;

@@ -22,10 +22,10 @@
 
 declare(strict_types=1);
 
-namespace FireflyIII\Notifications\Test;
+namespace FinSphere\Notifications\Test;
 
-use FireflyIII\Notifications\Notifiables\OwnerNotifiable;
-use FireflyIII\Support\Facades\AppConfiguration;
+use FinSphere\Notifications\Notifiables\OwnerNotifiable;
+use FinSphere\Support\Facades\AppConfiguration;
 use Illuminate\Bus\Queueable;
 use Illuminate\Notifications\Messages\MailMessage;
 use Illuminate\Notifications\Notification;

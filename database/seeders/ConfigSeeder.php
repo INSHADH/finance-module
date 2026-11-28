@@ -24,7 +24,7 @@ declare(strict_types=1);
 
 namespace Database\Seeders;
 
-use FireflyIII\Models\Configuration;
+use FinSphere\Models\Configuration;
 use Illuminate\Database\Seeder;
 
 /**

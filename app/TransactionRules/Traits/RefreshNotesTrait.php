@@ -22,10 +22,10 @@
 
 declare(strict_types=1);
 
-namespace FireflyIII\TransactionRules\Traits;
+namespace FinSphere\TransactionRules\Traits;
 
-use FireflyIII\Models\Note;
-use FireflyIII\Models\TransactionJournal;
+use FinSphere\Models\Note;
+use FinSphere\Models\TransactionJournal;
 use Illuminate\Support\Facades\Log;
 
 trait RefreshNotesTrait

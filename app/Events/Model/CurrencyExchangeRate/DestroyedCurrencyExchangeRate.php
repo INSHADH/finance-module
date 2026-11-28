@@ -22,12 +22,12 @@
 
 declare(strict_types=1);
 
-namespace FireflyIII\Events\Model\CurrencyExchangeRate;
+namespace FinSphere\Events\Model\CurrencyExchangeRate;
 
 use Carbon\Carbon;
-use FireflyIII\Events\Event;
-use FireflyIII\Models\TransactionCurrency;
-use FireflyIII\Models\UserGroup;
+use FinSphere\Events\Event;
+use FinSphere\Models\TransactionCurrency;
+use FinSphere\Models\UserGroup;
 use Illuminate\Queue\SerializesModels;
 use Illuminate\Support\Facades\Log;
 

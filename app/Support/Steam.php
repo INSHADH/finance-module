@@ -21,20 +21,20 @@
  */
 declare(strict_types=1);
 
-namespace FireflyIII\Support;
+namespace FinSphere\Support;
 
 use Carbon\Carbon;
 use Deprecated;
 use Exception;
-use FireflyIII\Exceptions\FireflyException;
-use FireflyIII\Models\Account;
-use FireflyIII\Models\AccountMeta;
-use FireflyIII\Models\Transaction;
-use FireflyIII\Models\TransactionCurrency;
-use FireflyIII\Support\Facades\Amount;
-use FireflyIII\Support\Facades\Preferences;
-use FireflyIII\Support\Http\Api\ExchangeRateConverter;
-use FireflyIII\Support\Singleton\PreferencesSingleton;
+use FinSphere\Exceptions\FinSphereException;
+use FinSphere\Models\Account;
+use FinSphere\Models\AccountMeta;
+use FinSphere\Models\Transaction;
+use FinSphere\Models\TransactionCurrency;
+use FinSphere\Support\Facades\Amount;
+use FinSphere\Support\Facades\Preferences;
+use FinSphere\Support\Http\Api\ExchangeRateConverter;
+use FinSphere\Support\Singleton\PreferencesSingleton;
 use Illuminate\Support\Collection;
 use Illuminate\Support\Facades\DB;
 use Illuminate\Support\Facades\Log;
@@ -611,7 +611,7 @@ class Steam
 
         try {
             $currency = Amount::getTransactionCurrencyByCode($code);
-        } catch (FireflyException) {
+        } catch (FinSphereException) {
             Log::error(sprintf('Could not find currency with code "%s". Fallback to primary currency.', $code));
             $currency = Amount::getPrimaryCurrency();
             Log::error(sprintf('Fallback currency is "%s".', $currency->code));
@@ -685,7 +685,7 @@ class Steam
     /**
      * Get user's language.
      *
-     * @throws FireflyException
+     * @throws FinSphereException
      * @throws ContainerExceptionInterface
      * @throws NotFoundExceptionInterface
      */
@@ -693,7 +693,7 @@ class Steam
     {
         $preference = Preferences::get('language', config('firefly.default_language', 'en_US'))->data;
         if (!is_string($preference)) {
-            throw new FireflyException(sprintf('Preference "language" must be a string, but is unexpectedly a "%s".', gettype($preference)));
+            throw new FinSphereException(sprintf('Preference "language" must be a string, but is unexpectedly a "%s".', gettype($preference)));
         }
 
         return str_replace('-', '_', $preference);
@@ -910,7 +910,7 @@ class Steam
 
             try {
                 $currency = $preference ?? Amount::getTransactionCurrencyByCode($key);
-            } catch (FireflyException) {
+            } catch (FinSphereException) {
                 continue;
             }
             if (null === $preference) {

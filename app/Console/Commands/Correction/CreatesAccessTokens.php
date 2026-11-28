@@ -22,13 +22,13 @@
 
 declare(strict_types=1);
 
-namespace FireflyIII\Console\Commands\Correction;
+namespace FinSphere\Console\Commands\Correction;
 
 use Exception;
-use FireflyIII\Console\Commands\ShowsFriendlyMessages;
-use FireflyIII\Repositories\User\UserRepositoryInterface;
-use FireflyIII\Support\Facades\Preferences;
-use FireflyIII\User;
+use FinSphere\Console\Commands\ShowsFriendlyMessages;
+use FinSphere\Repositories\User\UserRepositoryInterface;
+use FinSphere\Support\Facades\Preferences;
+use FinSphere\User;
 use Illuminate\Console\Command;
 
 class CreatesAccessTokens extends Command

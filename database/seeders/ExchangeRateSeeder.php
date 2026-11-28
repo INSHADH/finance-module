@@ -24,9 +24,9 @@ declare(strict_types=1);
 
 namespace Database\Seeders;
 
-use FireflyIII\Models\CurrencyExchangeRate;
-use FireflyIII\Models\TransactionCurrency;
-use FireflyIII\User;
+use FinSphere\Models\CurrencyExchangeRate;
+use FinSphere\Models\TransactionCurrency;
+use FinSphere\User;
 use Illuminate\Database\Seeder;
 
 /**

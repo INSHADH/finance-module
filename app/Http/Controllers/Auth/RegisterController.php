@@ -21,16 +21,16 @@
  */
 declare(strict_types=1);
 
-namespace FireflyIII\Http\Controllers\Auth;
+namespace FinSphere\Http\Controllers\Auth;
 
-use FireflyIII\Events\Security\System\NewUserRegistered;
-use FireflyIII\Exceptions\FireflyException;
-use FireflyIII\Http\Controllers\Controller;
-use FireflyIII\Notifications\Notifiables\OwnerNotifiable;
-use FireflyIII\Repositories\User\UserRepositoryInterface;
-use FireflyIII\Support\Facades\AppConfiguration;
-use FireflyIII\Support\Http\Controllers\CreateStuff;
-use FireflyIII\User;
+use FinSphere\Events\Security\System\NewUserRegistered;
+use FinSphere\Exceptions\FinSphereException;
+use FinSphere\Http\Controllers\Controller;
+use FinSphere\Notifications\Notifiables\OwnerNotifiable;
+use FinSphere\Repositories\User\UserRepositoryInterface;
+use FinSphere\Support\Facades\AppConfiguration;
+use FinSphere\Support\Http\Controllers\CreateStuff;
+use FinSphere\User;
 use Illuminate\Contracts\View\Factory;
 use Illuminate\Foundation\Auth\RegistersUsers;
 use Illuminate\Http\RedirectResponse;
@@ -68,7 +68,7 @@ final class RegisterController extends Controller
         $this->middleware('guest');
 
         if ('web' !== config('firefly.authentication_guard')) {
-            throw new FireflyException('Using external identity provider. Cannot continue.');
+            throw new FinSphereException('Using external identity provider. Cannot continue.');
         }
     }
 
@@ -80,7 +80,7 @@ final class RegisterController extends Controller
         $validCode         = $repository->validateInviteCode($inviteCode);
 
         if (false === $allowRegistration && false === $validCode) {
-            throw new FireflyException('Registration is currently not available :(');
+            throw new FinSphereException('Registration is currently not available :(');
         }
 
         $this->validator($request->only(['email', 'password', 'password_confirmation']))->validate();
@@ -108,7 +108,7 @@ final class RegisterController extends Controller
      * @return Factory|View
      *
      * @throws ContainerExceptionInterface
-     * @throws FireflyException
+     * @throws FinSphereException
      * @throws NotFoundExceptionInterface
      */
     public function showInviteForm(Request $request, string $code): Factory|\Illuminate\Contracts\View\View
@@ -142,7 +142,7 @@ final class RegisterController extends Controller
      * @return Factory|View
      *
      * @throws ContainerExceptionInterface
-     * @throws FireflyException
+     * @throws FinSphereException
      * @throws NotFoundExceptionInterface
      */
     public function showRegistrationForm(?Request $request = null): Factory|\Illuminate\Contracts\View\View
@@ -163,7 +163,7 @@ final class RegisterController extends Controller
     }
 
     /**
-     * @throws FireflyException
+     * @throws FinSphereException
      */
     private function allowedToRegister(): bool
     {

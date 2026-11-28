@@ -21,15 +21,15 @@
  */
 declare(strict_types=1);
 
-namespace FireflyIII\Repositories\Rule;
+namespace FinSphere\Repositories\Rule;
 
-use FireflyIII\Enums\UserRoleEnum;
-use FireflyIII\Models\Rule;
-use FireflyIII\Models\RuleAction;
-use FireflyIII\Models\RuleGroup;
-use FireflyIII\Models\RuleTrigger;
-use FireflyIII\Models\UserGroup;
-use FireflyIII\User;
+use FinSphere\Enums\UserRoleEnum;
+use FinSphere\Models\Rule;
+use FinSphere\Models\RuleAction;
+use FinSphere\Models\RuleGroup;
+use FinSphere\Models\RuleTrigger;
+use FinSphere\Models\UserGroup;
+use FinSphere\User;
 use Illuminate\Contracts\Auth\Authenticatable;
 use Illuminate\Support\Collection;
 

@@ -22,41 +22,41 @@
 
 declare(strict_types=1);
 
-namespace FireflyIII\Support\Export;
+namespace FinSphere\Support\Export;
 
 use Carbon\Carbon;
-use FireflyIII\Enums\AccountTypeEnum;
-use FireflyIII\Enums\TransactionTypeEnum;
-use FireflyIII\Exceptions\FireflyException;
-use FireflyIII\Helpers\Collector\GroupCollectorInterface;
-use FireflyIII\Models\Account;
-use FireflyIII\Models\Bill;
-use FireflyIII\Models\Budget;
-use FireflyIII\Models\BudgetLimit;
-use FireflyIII\Models\Category;
-use FireflyIII\Models\PiggyBank;
-use FireflyIII\Models\Recurrence;
-use FireflyIII\Models\RecurrenceRepetition;
-use FireflyIII\Models\RecurrenceTransaction;
-use FireflyIII\Models\Rule;
-use FireflyIII\Models\RuleAction;
-use FireflyIII\Models\RuleTrigger;
-use FireflyIII\Models\Tag;
-use FireflyIII\Models\UserGroup;
-use FireflyIII\Repositories\Account\AccountRepositoryInterface;
-use FireflyIII\Repositories\Bill\BillRepositoryInterface;
-use FireflyIII\Repositories\Budget\BudgetLimitRepositoryInterface;
-use FireflyIII\Repositories\Budget\BudgetRepositoryInterface;
-use FireflyIII\Repositories\Category\CategoryRepositoryInterface;
-use FireflyIII\Repositories\PiggyBank\PiggyBankRepositoryInterface;
-use FireflyIII\Repositories\Recurring\RecurringRepositoryInterface;
-use FireflyIII\Repositories\Rule\RuleRepositoryInterface;
-use FireflyIII\Repositories\Tag\TagRepositoryInterface;
-use FireflyIII\Repositories\TransactionGroup\TransactionGroupRepositoryInterface;
-use FireflyIII\Support\Facades\Amount;
-use FireflyIII\Support\Facades\Steam;
-use FireflyIII\Support\Request\ConvertsDataTypes;
-use FireflyIII\User;
+use FinSphere\Enums\AccountTypeEnum;
+use FinSphere\Enums\TransactionTypeEnum;
+use FinSphere\Exceptions\FinSphereException;
+use FinSphere\Helpers\Collector\GroupCollectorInterface;
+use FinSphere\Models\Account;
+use FinSphere\Models\Bill;
+use FinSphere\Models\Budget;
+use FinSphere\Models\BudgetLimit;
+use FinSphere\Models\Category;
+use FinSphere\Models\PiggyBank;
+use FinSphere\Models\Recurrence;
+use FinSphere\Models\RecurrenceRepetition;
+use FinSphere\Models\RecurrenceTransaction;
+use FinSphere\Models\Rule;
+use FinSphere\Models\RuleAction;
+use FinSphere\Models\RuleTrigger;
+use FinSphere\Models\Tag;
+use FinSphere\Models\UserGroup;
+use FinSphere\Repositories\Account\AccountRepositoryInterface;
+use FinSphere\Repositories\Bill\BillRepositoryInterface;
+use FinSphere\Repositories\Budget\BudgetLimitRepositoryInterface;
+use FinSphere\Repositories\Budget\BudgetRepositoryInterface;
+use FinSphere\Repositories\Category\CategoryRepositoryInterface;
+use FinSphere\Repositories\PiggyBank\PiggyBankRepositoryInterface;
+use FinSphere\Repositories\Recurring\RecurringRepositoryInterface;
+use FinSphere\Repositories\Rule\RuleRepositoryInterface;
+use FinSphere\Repositories\Tag\TagRepositoryInterface;
+use FinSphere\Repositories\TransactionGroup\TransactionGroupRepositoryInterface;
+use FinSphere\Support\Facades\Amount;
+use FinSphere\Support\Facades\Steam;
+use FinSphere\Support\Request\ConvertsDataTypes;
+use FinSphere\User;
 use Illuminate\Support\Collection;
 use Illuminate\Support\Facades\Log;
 use League\Csv\CannotInsertRecord;
@@ -104,7 +104,7 @@ class ExportDataGenerator
      * @throws CannotInsertRecord
      * @throws ContainerExceptionInterface
      * @throws Exception
-     * @throws FireflyException
+     * @throws FinSphereException
      * @throws NotFoundExceptionInterface
      */
     public function export(): array
@@ -230,7 +230,7 @@ class ExportDataGenerator
     /**
      * @throws CannotInsertRecord
      * @throws Exception
-     * @throws FireflyException
+     * @throws FinSphereException
      */
     private function exportAccounts(): string
     {
@@ -293,7 +293,7 @@ class ExportDataGenerator
         try {
             $csv->insertOne($header);
         } catch (CannotInsertRecord $e) {
-            throw new FireflyException(sprintf(self::ADD_RECORD_ERR, $e->getMessage()), 0, $e);
+            throw new FinSphereException(sprintf(self::ADD_RECORD_ERR, $e->getMessage()), 0, $e);
         }
 
         // insert all the records
@@ -304,7 +304,7 @@ class ExportDataGenerator
         } catch (Exception $e) { // intentional generic exception
             Log::error($e->getMessage());
 
-            throw new FireflyException(sprintf(self::EXPORT_ERR, $e->getMessage()), 0, $e);
+            throw new FinSphereException(sprintf(self::EXPORT_ERR, $e->getMessage()), 0, $e);
         }
 
         return $string;
@@ -313,7 +313,7 @@ class ExportDataGenerator
     /**
      * @throws CannotInsertRecord
      * @throws Exception
-     * @throws FireflyException
+     * @throws FinSphereException
      */
     private function exportBills(): string
     {
@@ -364,7 +364,7 @@ class ExportDataGenerator
         try {
             $csv->insertOne($header);
         } catch (CannotInsertRecord $e) {
-            throw new FireflyException(sprintf(self::ADD_RECORD_ERR, $e->getMessage()), 0, $e);
+            throw new FinSphereException(sprintf(self::ADD_RECORD_ERR, $e->getMessage()), 0, $e);
         }
 
         // insert all the records
@@ -375,7 +375,7 @@ class ExportDataGenerator
         } catch (Exception $e) { // intentional generic exception
             Log::error($e->getMessage());
 
-            throw new FireflyException(sprintf(self::EXPORT_ERR, $e->getMessage()), 0, $e);
+            throw new FinSphereException(sprintf(self::EXPORT_ERR, $e->getMessage()), 0, $e);
         }
 
         return $string;
@@ -384,7 +384,7 @@ class ExportDataGenerator
     /**
      * @throws CannotInsertRecord
      * @throws Exception
-     * @throws FireflyException
+     * @throws FinSphereException
      */
     private function exportBudgets(): string
     {
@@ -425,7 +425,7 @@ class ExportDataGenerator
         try {
             $csv->insertOne($header);
         } catch (CannotInsertRecord $e) {
-            throw new FireflyException(sprintf(self::ADD_RECORD_ERR, $e->getMessage()), 0, $e);
+            throw new FinSphereException(sprintf(self::ADD_RECORD_ERR, $e->getMessage()), 0, $e);
         }
 
         // insert all the records
@@ -436,7 +436,7 @@ class ExportDataGenerator
         } catch (Exception $e) { // intentional generic exception
             Log::error($e->getMessage());
 
-            throw new FireflyException(sprintf(self::EXPORT_ERR, $e->getMessage()), 0, $e);
+            throw new FinSphereException(sprintf(self::EXPORT_ERR, $e->getMessage()), 0, $e);
         }
 
         return $string;
@@ -445,7 +445,7 @@ class ExportDataGenerator
     /**
      * @throws CannotInsertRecord
      * @throws Exception
-     * @throws FireflyException
+     * @throws FinSphereException
      */
     private function exportCategories(): string
     {
@@ -472,7 +472,7 @@ class ExportDataGenerator
         try {
             $csv->insertOne($header);
         } catch (CannotInsertRecord $e) {
-            throw new FireflyException(sprintf(self::ADD_RECORD_ERR, $e->getMessage()), 0, $e);
+            throw new FinSphereException(sprintf(self::ADD_RECORD_ERR, $e->getMessage()), 0, $e);
         }
 
         // insert all the records
@@ -483,7 +483,7 @@ class ExportDataGenerator
         } catch (Exception $e) { // intentional generic exception
             Log::error($e->getMessage());
 
-            throw new FireflyException(sprintf(self::EXPORT_ERR, $e->getMessage()), 0, $e);
+            throw new FinSphereException(sprintf(self::EXPORT_ERR, $e->getMessage()), 0, $e);
         }
 
         return $string;
@@ -492,7 +492,7 @@ class ExportDataGenerator
     /**
      * @throws CannotInsertRecord
      * @throws Exception
-     * @throws FireflyException
+     * @throws FinSphereException
      */
     private function exportPiggies(): string
     {
@@ -554,7 +554,7 @@ class ExportDataGenerator
         try {
             $csv->insertOne($header);
         } catch (CannotInsertRecord $e) {
-            throw new FireflyException(sprintf(self::ADD_RECORD_ERR, $e->getMessage()), 0, $e);
+            throw new FinSphereException(sprintf(self::ADD_RECORD_ERR, $e->getMessage()), 0, $e);
         }
 
         // insert all the records
@@ -565,7 +565,7 @@ class ExportDataGenerator
         } catch (Exception $e) { // intentional generic exception
             Log::error($e->getMessage());
 
-            throw new FireflyException(sprintf(self::EXPORT_ERR, $e->getMessage()), 0, $e);
+            throw new FinSphereException(sprintf(self::EXPORT_ERR, $e->getMessage()), 0, $e);
         }
 
         return $string;
@@ -574,7 +574,7 @@ class ExportDataGenerator
     /**
      * @throws CannotInsertRecord
      * @throws Exception
-     * @throws FireflyException
+     * @throws FinSphereException
      */
     private function exportRecurring(): string
     {
@@ -723,7 +723,7 @@ class ExportDataGenerator
         try {
             $csv->insertOne($header);
         } catch (CannotInsertRecord $e) {
-            throw new FireflyException(sprintf(self::ADD_RECORD_ERR, $e->getMessage()), 0, $e);
+            throw new FinSphereException(sprintf(self::ADD_RECORD_ERR, $e->getMessage()), 0, $e);
         }
 
         // insert all the records
@@ -734,7 +734,7 @@ class ExportDataGenerator
         } catch (Exception $e) { // intentional generic exception
             Log::error($e->getMessage());
 
-            throw new FireflyException(sprintf(self::EXPORT_ERR, $e->getMessage()), 0, $e);
+            throw new FinSphereException(sprintf(self::EXPORT_ERR, $e->getMessage()), 0, $e);
         }
 
         return $string;
@@ -743,7 +743,7 @@ class ExportDataGenerator
     /**
      * @throws CannotInsertRecord
      * @throws Exception
-     * @throws FireflyException
+     * @throws FinSphereException
      */
     private function exportRules(): string
     {
@@ -872,7 +872,7 @@ class ExportDataGenerator
         try {
             $csv->insertOne($header);
         } catch (CannotInsertRecord $e) {
-            throw new FireflyException(sprintf(self::ADD_RECORD_ERR, $e->getMessage()), 0, $e);
+            throw new FinSphereException(sprintf(self::ADD_RECORD_ERR, $e->getMessage()), 0, $e);
         }
 
         // insert all the records
@@ -883,7 +883,7 @@ class ExportDataGenerator
         } catch (Exception $e) { // intentional generic exception
             Log::error($e->getMessage());
 
-            throw new FireflyException(sprintf(self::EXPORT_ERR, $e->getMessage()), 0, $e);
+            throw new FinSphereException(sprintf(self::EXPORT_ERR, $e->getMessage()), 0, $e);
         }
 
         return $string;
@@ -892,7 +892,7 @@ class ExportDataGenerator
     /**
      * @throws CannotInsertRecord
      * @throws Exception
-     * @throws FireflyException
+     * @throws FinSphereException
      * @throws ContainerExceptionInterface
      * @throws NotFoundExceptionInterface
      */
@@ -930,7 +930,7 @@ class ExportDataGenerator
         try {
             $csv->insertOne($header);
         } catch (CannotInsertRecord $e) {
-            throw new FireflyException(sprintf(self::ADD_RECORD_ERR, $e->getMessage()), 0, $e);
+            throw new FinSphereException(sprintf(self::ADD_RECORD_ERR, $e->getMessage()), 0, $e);
         }
 
         // insert all the records
@@ -941,7 +941,7 @@ class ExportDataGenerator
         } catch (Exception $e) { // intentional generic exception
             Log::error($e->getMessage());
 
-            throw new FireflyException(sprintf(self::EXPORT_ERR, $e->getMessage()), 0, $e);
+            throw new FinSphereException(sprintf(self::EXPORT_ERR, $e->getMessage()), 0, $e);
         }
 
         return $string;
@@ -950,7 +950,7 @@ class ExportDataGenerator
     /**
      * @throws CannotInsertRecord
      * @throws Exception
-     * @throws FireflyException
+     * @throws FinSphereException
      */
     private function exportTransactions(): string
     {
@@ -1128,7 +1128,7 @@ class ExportDataGenerator
         try {
             $csv->insertOne($header);
         } catch (CannotInsertRecord $e) {
-            throw new FireflyException(sprintf(self::ADD_RECORD_ERR, $e->getMessage()), 0, $e);
+            throw new FinSphereException(sprintf(self::ADD_RECORD_ERR, $e->getMessage()), 0, $e);
         }
 
         // insert all the records
@@ -1139,7 +1139,7 @@ class ExportDataGenerator
         } catch (Exception $e) { // intentional generic exception
             Log::error($e->getMessage());
 
-            throw new FireflyException(sprintf(self::EXPORT_ERR, $e->getMessage()), 0, $e);
+            throw new FinSphereException(sprintf(self::EXPORT_ERR, $e->getMessage()), 0, $e);
         }
 
         return $string;

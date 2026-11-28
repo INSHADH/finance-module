@@ -2,19 +2,19 @@
 
 declare(strict_types=1);
 
-namespace FireflyIII\Listeners\Model\Account;
+namespace FinSphere\Listeners\Model\Account;
 
-use FireflyIII\Events\Model\Account\CreatedNewAccount;
-use FireflyIII\Events\Model\Account\UpdatedExistingAccount;
-use FireflyIII\Handlers\ExchangeRate\ConversionParameters;
-use FireflyIII\Handlers\ExchangeRate\ConvertsAmountToPrimaryAmount;
-use FireflyIII\Models\Account;
-use FireflyIII\Models\Rule;
-use FireflyIII\Models\RuleAction;
-use FireflyIII\Models\RuleTrigger;
-use FireflyIII\Repositories\Account\AccountRepositoryInterface;
-use FireflyIII\Repositories\Rule\RuleRepositoryInterface;
-use FireflyIII\Services\Internal\Support\CreditRecalculateService;
+use FinSphere\Events\Model\Account\CreatedNewAccount;
+use FinSphere\Events\Model\Account\UpdatedExistingAccount;
+use FinSphere\Handlers\ExchangeRate\ConversionParameters;
+use FinSphere\Handlers\ExchangeRate\ConvertsAmountToPrimaryAmount;
+use FinSphere\Models\Account;
+use FinSphere\Models\Rule;
+use FinSphere\Models\RuleAction;
+use FinSphere\Models\RuleTrigger;
+use FinSphere\Repositories\Account\AccountRepositoryInterface;
+use FinSphere\Repositories\Rule\RuleRepositoryInterface;
+use FinSphere\Services\Internal\Support\CreditRecalculateService;
 use Illuminate\Contracts\Queue\ShouldQueue;
 use Illuminate\Support\Facades\Log;
 

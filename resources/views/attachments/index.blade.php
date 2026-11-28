@@ -38,7 +38,7 @@
                                 <td data-value="{{ $att->size }}">{{ print_nice_filesize($att->size) }}</td>
                                 <td data-value="{{ $att->mime }}">{{ $att->mime }}</td>
                                 <td data-value="{{ $att->attachable_type }}_{{ $att->attachable_id }}">
-                                    @if($att->attachable_type === 'FireflyIII\\Models\\TransactionJournal')
+                                    @if($att->attachable_type === 'FinSphere\\Models\\TransactionJournal')
                                         <a href="{{ route('transactions.show', [$att->attachable_id]) }}">
                                             {{ $att->attachable?->description }}
                                         </a>

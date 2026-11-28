@@ -79,7 +79,7 @@
                                 {!! format_amount_by_symbol($balance, $primaryCurrency->symbol, $primaryCurrency->decimal_places)   !!}
                             @endif
                         @else
-                            ({!! \FireflyIII\Support\Facades\Steam::formatAmountByCode($balance, $key)   !!})
+                            ({!! \FinSphere\Support\Facades\Steam::formatAmountByCode($balance, $key)   !!})
                         @endif
                         </span>
                     @endforeach
@@ -129,7 +129,7 @@
                                       {!! format_amount_by_symbol($balance, $primaryCurrency->symbol, $primaryCurrency->decimal_places) !!}
                                   @endif
                               @else
-                                  ({!! \FireflyIII\Support\Facades\Steam::formatAmountByCode($balance, $key) !!})
+                                  ({!! \FinSphere\Support\Facades\Steam::formatAmountByCode($balance, $key) !!})
                               @endif
                             </span>
                     @endforeach

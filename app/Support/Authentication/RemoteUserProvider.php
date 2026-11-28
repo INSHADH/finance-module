@@ -22,11 +22,11 @@
 
 declare(strict_types=1);
 
-namespace FireflyIII\Support\Authentication;
+namespace FinSphere\Support\Authentication;
 
-use FireflyIII\Exceptions\FireflyException;
-use FireflyIII\Models\Role;
-use FireflyIII\User;
+use FinSphere\Exceptions\FinSphereException;
+use FinSphere\Models\Role;
+use FinSphere\User;
 use Illuminate\Contracts\Auth\Authenticatable;
 use Illuminate\Contracts\Auth\UserProvider;
 use Illuminate\Support\Facades\Log;
@@ -46,11 +46,11 @@ class RemoteUserProvider implements UserProvider
     {
         Log::debug(sprintf('Now at %s', __METHOD__));
 
-        throw new FireflyException(sprintf('Did not implement %s', __METHOD__));
+        throw new FinSphereException(sprintf('Did not implement %s', __METHOD__));
     }
 
     /**
-     * @throws FireflyException
+     * @throws FinSphereException
      *
      * @SuppressWarnings("PHPMD.UnusedFormalParameter")
      */
@@ -58,13 +58,13 @@ class RemoteUserProvider implements UserProvider
     {
         Log::debug(sprintf('Now at %s', __METHOD__));
 
-        throw new FireflyException(sprintf('Did not implement %s', __METHOD__));
+        throw new FinSphereException(sprintf('Did not implement %s', __METHOD__));
     }
 
     /**
      * @param mixed $identifier
      *
-     * @throws FireflyException
+     * @throws FinSphereException
      */
     public function retrieveById($identifier): User
     {
@@ -93,7 +93,7 @@ class RemoteUserProvider implements UserProvider
      * @param mixed $identifier
      * @param mixed $token
      *
-     * @throws FireflyException
+     * @throws FinSphereException
      *
      * @SuppressWarnings("PHPMD.UnusedFormalParameter")
      */
@@ -101,7 +101,7 @@ class RemoteUserProvider implements UserProvider
     {
         Log::debug(sprintf('Now at %s', __METHOD__));
 
-        throw new FireflyException(sprintf('A) Did not implement %s', __METHOD__));
+        throw new FinSphereException(sprintf('A) Did not implement %s', __METHOD__));
     }
 
     /**
@@ -109,17 +109,17 @@ class RemoteUserProvider implements UserProvider
      *
      * @param mixed $token
      *
-     * @throws FireflyException
+     * @throws FinSphereException
      */
     public function updateRememberToken(Authenticatable $user, #[SensitiveParameter] $token): void
     {
         Log::debug(sprintf('Now at %s', __METHOD__));
 
-        throw new FireflyException(sprintf('B) Did not implement %s', __METHOD__));
+        throw new FinSphereException(sprintf('B) Did not implement %s', __METHOD__));
     }
 
     /**
-     * @throws FireflyException
+     * @throws FinSphereException
      *
      * @SuppressWarnings("PHPMD.UnusedFormalParameter")
      */
@@ -127,6 +127,6 @@ class RemoteUserProvider implements UserProvider
     {
         Log::debug(sprintf('Now at %s', __METHOD__));
 
-        throw new FireflyException(sprintf('C) Did not implement %s', __METHOD__));
+        throw new FinSphereException(sprintf('C) Did not implement %s', __METHOD__));
     }
 }

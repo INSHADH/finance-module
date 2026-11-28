@@ -22,11 +22,11 @@
 
 declare(strict_types=1);
 
-namespace FireflyIII\Helpers\Webhook;
+namespace FinSphere\Helpers\Webhook;
 
 use Carbon\Carbon;
-use FireflyIII\Exceptions\FireflyException;
-use FireflyIII\Models\WebhookMessage;
+use FinSphere\Exceptions\FinSphereException;
+use FinSphere\Models\WebhookMessage;
 use Illuminate\Support\Facades\Log;
 use JsonException;
 
@@ -40,13 +40,13 @@ class Sha3SignatureGenerator implements SignatureGeneratorInterface
     private int $version = 1;
 
     /**
-     * @throws FireflyException
+     * @throws FinSphereException
      */
     public function generate(WebhookMessage $message): string
     {
         // webhook is deleted
         if (null === $message->webhook) {
-            throw new FireflyException('Part of a deleted webhook.');
+            throw new FinSphereException('Part of a deleted webhook.');
         }
         $json      = '';
 
@@ -58,7 +58,7 @@ class Sha3SignatureGenerator implements SignatureGeneratorInterface
             Log::error($e->getMessage());
             Log::error($e->getTraceAsString());
 
-            throw new FireflyException('Could not generate JSON for SHA3 hash.', 0, $e);
+            throw new FinSphereException('Could not generate JSON for SHA3 hash.', 0, $e);
         }
 
         // signature v1 is generated using the following structure:

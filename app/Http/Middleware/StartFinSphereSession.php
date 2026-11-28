@@ -1,7 +1,7 @@
 <?php
 
 /**
- * FireflyException.php
+ * StartFinSphereSession.php
  * Copyright (c) 2019 james@firefly-iii.org
  *
  * This file is part of Firefly III (https://github.com/firefly-iii).
@@ -19,14 +19,38 @@
  * You should have received a copy of the GNU Affero General Public License
  * along with this program.  If not, see <https://www.gnu.org/licenses/>.
  */
-
 declare(strict_types=1);
 
-namespace FireflyIII\Exceptions;
+namespace FinSphere\Http\Middleware;
 
-use Exception;
+use FinSphere\Support\Facades\Steam;
+use Illuminate\Contracts\Session\Session;
+use Illuminate\Http\Request;
+use Illuminate\Session\Middleware\StartSession;
+use Override;
 
 /**
- * Class FireflyException.
+ * Class StartFinSphereSession.
  */
-class FireflyException extends Exception {}
+class StartFinSphereSession extends StartSession
+{
+    /**
+     * Store the current URL for the request if necessary.
+     *
+     * @param Session $session
+     */
+    #[Override]
+    protected function storeCurrentUrl(Request $request, $session): void
+    {
+        $url     = $request->fullUrl();
+        $safeUrl = Steam::getSafeUrl($url, route('index'));
+
+        if ($url !== $safeUrl) {
+            return;
+        }
+
+        if ('GET' === $request->method() && !$request->ajax()) {
+            $session->setPreviousUrl($safeUrl);
+        }
+    }
+}

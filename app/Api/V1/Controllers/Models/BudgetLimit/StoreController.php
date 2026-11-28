@@ -22,15 +22,15 @@
 
 declare(strict_types=1);
 
-namespace FireflyIII\Api\V1\Controllers\Models\BudgetLimit;
+namespace FinSphere\Api\V1\Controllers\Models\BudgetLimit;
 
-use FireflyIII\Api\V1\Controllers\Controller;
-use FireflyIII\Api\V1\Requests\Models\BudgetLimit\StoreRequest;
-use FireflyIII\Models\Budget;
-use FireflyIII\Repositories\Budget\BudgetLimitRepositoryInterface;
-use FireflyIII\Support\JsonApi\Enrichments\BudgetLimitEnrichment;
-use FireflyIII\Transformers\BudgetLimitTransformer;
-use FireflyIII\User;
+use FinSphere\Api\V1\Controllers\Controller;
+use FinSphere\Api\V1\Requests\Models\BudgetLimit\StoreRequest;
+use FinSphere\Models\Budget;
+use FinSphere\Repositories\Budget\BudgetLimitRepositoryInterface;
+use FinSphere\Support\JsonApi\Enrichments\BudgetLimitEnrichment;
+use FinSphere\Transformers\BudgetLimitTransformer;
+use FinSphere\User;
 use Illuminate\Http\JsonResponse;
 use League\Fractal\Resource\Item;
 

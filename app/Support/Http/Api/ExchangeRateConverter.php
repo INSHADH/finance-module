@@ -22,17 +22,17 @@
 
 declare(strict_types=1);
 
-namespace FireflyIII\Support\Http\Api;
+namespace FinSphere\Support\Http\Api;
 
 use Carbon\Carbon;
-use FireflyIII\Exceptions\FireflyException;
-use FireflyIII\Models\CurrencyExchangeRate;
-use FireflyIII\Models\TransactionCurrency;
-use FireflyIII\Models\UserGroup;
-use FireflyIII\Support\CacheProperties;
-use FireflyIII\Support\Facades\Amount;
-use FireflyIII\Support\Facades\AppConfiguration;
-use FireflyIII\Support\Facades\Steam;
+use FinSphere\Exceptions\FinSphereException;
+use FinSphere\Models\CurrencyExchangeRate;
+use FinSphere\Models\TransactionCurrency;
+use FinSphere\Models\UserGroup;
+use FinSphere\Support\CacheProperties;
+use FinSphere\Support\Facades\Amount;
+use FinSphere\Support\Facades\AppConfiguration;
+use FinSphere\Support\Facades\Steam;
 use Illuminate\Support\Facades\Cache;
 use Illuminate\Support\Facades\Log;
 
@@ -56,7 +56,7 @@ class ExchangeRateConverter
     }
 
     /**
-     * @throws FireflyException
+     * @throws FinSphereException
      */
     public function convert(TransactionCurrency $from, TransactionCurrency $to, Carbon $date, string $amount): string
     {
@@ -76,7 +76,7 @@ class ExchangeRateConverter
     }
 
     /**
-     * @throws FireflyException
+     * @throws FinSphereException
      */
     public function getCurrencyRate(TransactionCurrency $from, TransactionCurrency $to, Carbon $date): string
     {
@@ -119,7 +119,7 @@ class ExchangeRateConverter
     }
 
     /**
-     * @throws FireflyException
+     * @throws FinSphereException
      */
     private function getEuroId(): int
     {
@@ -137,7 +137,7 @@ class ExchangeRateConverter
     }
 
     /**
-     * @throws FireflyException
+     * @throws FinSphereException
      */
     private function getEuroRate(TransactionCurrency $currency, Carbon $date): string
     {
@@ -233,7 +233,7 @@ class ExchangeRateConverter
     }
 
     /**
-     * @throws FireflyException
+     * @throws FinSphereException
      */
     private function getRate(TransactionCurrency $from, TransactionCurrency $to, Carbon $date): string
     {

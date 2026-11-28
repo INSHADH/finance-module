@@ -22,11 +22,11 @@
 
 declare(strict_types=1);
 
-namespace FireflyIII\Listeners\Security\User;
+namespace FinSphere\Listeners\Security\User;
 
-use FireflyIII\Events\Security\User\UserRequestedNewPassword;
-use FireflyIII\Notifications\NotificationSender;
-use FireflyIII\Notifications\User\UserNewPassword;
+use FinSphere\Events\Security\User\UserRequestedNewPassword;
+use FinSphere\Notifications\NotificationSender;
+use FinSphere\Notifications\User\UserNewPassword;
 use Illuminate\Contracts\Queue\ShouldQueue;
 
 class SendsUserNewPassword implements ShouldQueue

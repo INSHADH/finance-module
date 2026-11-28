@@ -22,14 +22,14 @@
 
 declare(strict_types=1);
 
-namespace FireflyIII\Http\Controllers\Recurring;
+namespace FinSphere\Http\Controllers\Recurring;
 
-use FireflyIII\Http\Controllers\Controller;
-use FireflyIII\Http\Requests\TriggerRecurrenceRequest;
-use FireflyIII\Jobs\CreateRecurringTransactions;
-use FireflyIII\Models\Recurrence;
-use FireflyIII\Repositories\Recurring\RecurringRepositoryInterface;
-use FireflyIII\Support\Facades\Preferences;
+use FinSphere\Http\Controllers\Controller;
+use FinSphere\Http\Requests\TriggerRecurrenceRequest;
+use FinSphere\Jobs\CreateRecurringTransactions;
+use FinSphere\Models\Recurrence;
+use FinSphere\Repositories\Recurring\RecurringRepositoryInterface;
+use FinSphere\Support\Facades\Preferences;
 use Illuminate\Http\RedirectResponse;
 use Illuminate\Support\Collection;
 use Illuminate\Support\Facades\Log;

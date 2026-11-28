@@ -22,11 +22,11 @@
 
 declare(strict_types=1);
 
-namespace FireflyIII\Console\Commands\System;
+namespace FinSphere\Console\Commands\System;
 
-use FireflyIII\Console\Commands\ShowsFriendlyMessages;
-use FireflyIII\Models\Attachment;
-use FireflyIII\Support\System\SafeDecrypter;
+use FinSphere\Console\Commands\ShowsFriendlyMessages;
+use FinSphere\Models\Attachment;
+use FinSphere\Support\System\SafeDecrypter;
 use Illuminate\Console\Command;
 use Illuminate\Contracts\Encryption\DecryptException;
 use Illuminate\Support\Facades\Log;
@@ -76,7 +76,7 @@ class ScansAttachments extends Command
                 Log::error(sprintf('Could not decrypt data of attachment #%d: %s', $attachment->id, $e->getMessage()));
                 $decryptedContent = $encryptedContent;
             }
-            $tempFileName     = tempnam(sys_get_temp_dir(), 'FireflyIII');
+            $tempFileName     = tempnam(sys_get_temp_dir(), 'FinSphere');
             file_put_contents($tempFileName, $decryptedContent);
             $attachment->md5  = md5_file($tempFileName);
             $attachment->mime = mime_content_type($tempFileName);

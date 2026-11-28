@@ -22,18 +22,18 @@
 
 declare(strict_types=1);
 
-namespace FireflyIII\Api\V1\Requests\Insight;
+namespace FinSphere\Api\V1\Requests\Insight;
 
 use Carbon\Carbon;
-use FireflyIII\Enums\AccountTypeEnum;
-use FireflyIII\Models\Account;
-use FireflyIII\Repositories\Account\AccountRepositoryInterface;
-use FireflyIII\Repositories\Bill\BillRepositoryInterface;
-use FireflyIII\Repositories\Budget\BudgetRepositoryInterface;
-use FireflyIII\Repositories\Category\CategoryRepositoryInterface;
-use FireflyIII\Repositories\Tag\TagRepositoryInterface;
-use FireflyIII\Support\Request\ChecksLogin;
-use FireflyIII\Support\Request\ConvertsDataTypes;
+use FinSphere\Enums\AccountTypeEnum;
+use FinSphere\Models\Account;
+use FinSphere\Repositories\Account\AccountRepositoryInterface;
+use FinSphere\Repositories\Bill\BillRepositoryInterface;
+use FinSphere\Repositories\Budget\BudgetRepositoryInterface;
+use FinSphere\Repositories\Category\CategoryRepositoryInterface;
+use FinSphere\Repositories\Tag\TagRepositoryInterface;
+use FinSphere\Support\Request\ChecksLogin;
+use FinSphere\Support\Request\ConvertsDataTypes;
 use Illuminate\Foundation\Http\FormRequest;
 use Illuminate\Support\Collection;
 

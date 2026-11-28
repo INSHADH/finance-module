@@ -22,17 +22,17 @@
 
 declare(strict_types=1);
 
-namespace FireflyIII\Support\JsonApi\Enrichments;
+namespace FinSphere\Support\JsonApi\Enrichments;
 
 use Carbon\Carbon;
-use FireflyIII\Exceptions\FireflyException;
-use FireflyIII\Models\Category;
-use FireflyIII\Models\Note;
-use FireflyIII\Models\ObjectGroup;
-use FireflyIII\Models\TransactionJournal;
-use FireflyIII\Models\UserGroup;
-use FireflyIII\Repositories\Category\OperationsRepositoryInterface;
-use FireflyIII\User;
+use FinSphere\Exceptions\FinSphereException;
+use FinSphere\Models\Category;
+use FinSphere\Models\Note;
+use FinSphere\Models\ObjectGroup;
+use FinSphere\Models\TransactionJournal;
+use FinSphere\Models\UserGroup;
+use FinSphere\Repositories\Category\OperationsRepositoryInterface;
+use FinSphere\User;
 use Illuminate\Database\Eloquent\Model;
 use Illuminate\Support\Collection;
 use Illuminate\Support\Facades\DB;
@@ -241,7 +241,7 @@ class CategoryEnrichment implements EnrichmentInterface
 
             switch ($field) {
                 default:
-                    throw new FireflyException(sprintf('Category enrichment cannot sort on field "%s"', $field));
+                    throw new FinSphereException(sprintf('Category enrichment cannot sort on field "%s"', $field));
 
                 case 'last_activity':
                     $this->collection = $this->collection->sortBy(

@@ -22,15 +22,15 @@
 
 declare(strict_types=1);
 
-namespace FireflyIII\Api\V1\Controllers\Models\AvailableBudget;
+namespace FinSphere\Api\V1\Controllers\Models\AvailableBudget;
 
-use FireflyIII\Api\V1\Controllers\Controller;
-use FireflyIII\Api\V1\Requests\Generic\PaginationDateRangeRequest;
-use FireflyIII\Models\AvailableBudget;
-use FireflyIII\Repositories\Budget\AvailableBudgetRepositoryInterface;
-use FireflyIII\Support\JsonApi\Enrichments\AvailableBudgetEnrichment;
-use FireflyIII\Transformers\AvailableBudgetTransformer;
-use FireflyIII\User;
+use FinSphere\Api\V1\Controllers\Controller;
+use FinSphere\Api\V1\Requests\Generic\PaginationDateRangeRequest;
+use FinSphere\Models\AvailableBudget;
+use FinSphere\Repositories\Budget\AvailableBudgetRepositoryInterface;
+use FinSphere\Support\JsonApi\Enrichments\AvailableBudgetEnrichment;
+use FinSphere\Transformers\AvailableBudgetTransformer;
+use FinSphere\User;
 use Illuminate\Http\JsonResponse;
 use Illuminate\Pagination\LengthAwarePaginator;
 use League\Fractal\Pagination\IlluminatePaginatorAdapter;

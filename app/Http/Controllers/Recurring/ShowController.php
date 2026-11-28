@@ -22,20 +22,20 @@
 
 declare(strict_types=1);
 
-namespace FireflyIII\Http\Controllers\Recurring;
+namespace FinSphere\Http\Controllers\Recurring;
 
 use Carbon\Carbon;
-use FireflyIII\Exceptions\FireflyException;
-use FireflyIII\Http\Controllers\Controller;
-use FireflyIII\Models\Attachment;
-use FireflyIII\Models\Recurrence;
-use FireflyIII\Repositories\Attachment\AttachmentRepositoryInterface;
-use FireflyIII\Repositories\Recurring\RecurringRepositoryInterface;
-use FireflyIII\Support\Http\Controllers\GetConfigurationData;
-use FireflyIII\Support\JsonApi\Enrichments\RecurringEnrichment;
-use FireflyIII\Transformers\AttachmentTransformer;
-use FireflyIII\Transformers\RecurrenceTransformer;
-use FireflyIII\User;
+use FinSphere\Exceptions\FinSphereException;
+use FinSphere\Http\Controllers\Controller;
+use FinSphere\Models\Attachment;
+use FinSphere\Models\Recurrence;
+use FinSphere\Repositories\Attachment\AttachmentRepositoryInterface;
+use FinSphere\Repositories\Recurring\RecurringRepositoryInterface;
+use FinSphere\Support\Http\Controllers\GetConfigurationData;
+use FinSphere\Support\JsonApi\Enrichments\RecurringEnrichment;
+use FinSphere\Transformers\AttachmentTransformer;
+use FinSphere\Transformers\RecurrenceTransformer;
+use FinSphere\User;
 use Illuminate\Contracts\View\Factory;
 use Illuminate\View\View;
 use Symfony\Component\HttpFoundation\ParameterBag;
@@ -73,7 +73,7 @@ final class ShowController extends Controller
      *
      * @return Factory|View
      *
-     * @throws FireflyException
+     * @throws FinSphereException
      */
     public function show(Recurrence $recurrence): Factory|\Illuminate\Contracts\View\View
     {

@@ -24,8 +24,8 @@ declare(strict_types=1);
 
 namespace Tests\integration\Api\Autocomplete;
 
-use FireflyIII\Models\RuleGroup;
-use FireflyIII\User;
+use FinSphere\Models\RuleGroup;
+use FinSphere\User;
 use Illuminate\Foundation\Testing\RefreshDatabase;
 use Tests\integration\TestCase;
 
@@ -37,7 +37,7 @@ use Tests\integration\TestCase;
 final class RuleGroupControllerTest extends TestCase
 {
     /**
-     * @covers \FireflyIII\Api\V1\Controllers\Autocomplete\RecurrenceController
+     * @covers \FinSphere\Api\V1\Controllers\Autocomplete\RecurrenceController
      */
     use RefreshDatabase;
 

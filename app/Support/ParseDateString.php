@@ -22,12 +22,12 @@
 
 declare(strict_types=1);
 
-namespace FireflyIII\Support;
+namespace FinSphere\Support;
 
 use Carbon\Carbon;
 use Carbon\CarbonInterface;
 use Carbon\Exceptions\InvalidFormatException;
-use FireflyIII\Exceptions\FireflyException;
+use FinSphere\Exceptions\FinSphereException;
 use Illuminate\Support\Facades\Log;
 use Safe\Exceptions\PcreException;
 
@@ -69,7 +69,7 @@ class ParseDateString
     }
 
     /**
-     * @throws FireflyException
+     * @throws FinSphereException
      * @throws PcreException
      *
      * @SuppressWarnings("PHPMD.NPathComplexity")
@@ -95,12 +95,12 @@ class ParseDateString
             return $this->parseRelativeDate($date);
         }
         if ('xxxx-xx-xx' === strtolower($date)) {
-            throw new FireflyException(sprintf('[a] Not a recognised date format: "%s"', $date));
+            throw new FinSphereException(sprintf('[a] Not a recognised date format: "%s"', $date));
         }
         // can't do a partial year:
         $substrCount = substr_count(substr($date, 0, 4), 'x');
         if (10 === strlen($date) && $substrCount > 0 && $substrCount < 4) {
-            throw new FireflyException(sprintf('[b] Not a recognised date format: "%s"', $date));
+            throw new FinSphereException(sprintf('[b] Not a recognised date format: "%s"', $date));
         }
 
         // maybe a date range
@@ -116,7 +116,7 @@ class ParseDateString
             return new Carbon(sprintf('%d-01-01', $date));
         }
 
-        throw new FireflyException(sprintf('[d] Not a recognised date format: "%s"', $date));
+        throw new FinSphereException(sprintf('[d] Not a recognised date format: "%s"', $date));
     }
 
     public function parseRange(string $date): array

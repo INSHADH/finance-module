@@ -22,31 +22,31 @@
 
 declare(strict_types=1);
 
-namespace FireflyIII\Services\Internal\Support;
+namespace FinSphere\Services\Internal\Support;
 
 use Carbon\Carbon;
 use Deprecated;
-use FireflyIII\Enums\AccountTypeEnum;
-use FireflyIII\Events\Model\TransactionGroup\CreatedSingleTransactionGroup;
-use FireflyIII\Events\Model\TransactionGroup\TransactionGroupEventFlags;
-use FireflyIII\Events\Model\TransactionGroup\TransactionGroupEventObjects;
-use FireflyIII\Events\Model\TransactionGroup\UpdatedSingleTransactionGroup;
-use FireflyIII\Exceptions\DuplicateTransactionException;
-use FireflyIII\Exceptions\FireflyException;
-use FireflyIII\Factory\AccountMetaFactory;
-use FireflyIII\Factory\TransactionCurrencyFactory;
-use FireflyIII\Factory\TransactionGroupFactory;
-use FireflyIII\Models\Account;
-use FireflyIII\Models\Note;
-use FireflyIII\Models\Transaction;
-use FireflyIII\Models\TransactionCurrency;
-use FireflyIII\Models\TransactionGroup;
-use FireflyIII\Models\TransactionJournal;
-use FireflyIII\Repositories\Account\AccountRepositoryInterface;
-use FireflyIII\Services\Internal\Destroy\TransactionGroupDestroyService;
-use FireflyIII\Support\Facades\Amount;
-use FireflyIII\Support\Facades\Preferences;
-use FireflyIII\Support\Facades\Steam;
+use FinSphere\Enums\AccountTypeEnum;
+use FinSphere\Events\Model\TransactionGroup\CreatedSingleTransactionGroup;
+use FinSphere\Events\Model\TransactionGroup\TransactionGroupEventFlags;
+use FinSphere\Events\Model\TransactionGroup\TransactionGroupEventObjects;
+use FinSphere\Events\Model\TransactionGroup\UpdatedSingleTransactionGroup;
+use FinSphere\Exceptions\DuplicateTransactionException;
+use FinSphere\Exceptions\FinSphereException;
+use FinSphere\Factory\AccountMetaFactory;
+use FinSphere\Factory\TransactionCurrencyFactory;
+use FinSphere\Factory\TransactionGroupFactory;
+use FinSphere\Models\Account;
+use FinSphere\Models\Note;
+use FinSphere\Models\Transaction;
+use FinSphere\Models\TransactionCurrency;
+use FinSphere\Models\TransactionGroup;
+use FinSphere\Models\TransactionJournal;
+use FinSphere\Repositories\Account\AccountRepositoryInterface;
+use FinSphere\Services\Internal\Destroy\TransactionGroupDestroyService;
+use FinSphere\Support\Facades\Amount;
+use FinSphere\Support\Facades\Preferences;
+use FinSphere\Support\Facades\Steam;
 use Illuminate\Support\Facades\Log;
 use Illuminate\Support\Facades\Validator;
 
@@ -198,7 +198,7 @@ trait AccountServiceTrait
     }
 
     /**
-     * @throws FireflyException
+     * @throws FinSphereException
      */
     protected function createCreditTransaction(Account $account, string $openingBalance, Carbon $openingBalanceDate): TransactionGroup
     {
@@ -207,7 +207,7 @@ trait AccountServiceTrait
         if (0 === bccomp($openingBalance, '0')) {
             Log::debug('Amount is zero, so will not make an liability credit group.');
 
-            throw new FireflyException('Amount for new liability credit was unexpectedly 0.');
+            throw new FinSphereException('Amount for new liability credit was unexpectedly 0.');
         }
 
         $language   = Preferences::getForUser($account->user, 'language', 'en_US')->data;
@@ -281,14 +281,14 @@ trait AccountServiceTrait
             Log::error($e->getMessage());
             Log::error($e->getTraceAsString());
 
-            throw new FireflyException($e->getMessage(), 0, $e);
+            throw new FinSphereException($e->getMessage(), 0, $e);
         }
 
         return $group;
     }
 
     /**
-     * @throws FireflyException
+     * @throws FinSphereException
      *                          *
      */
     #[Deprecated]
@@ -322,7 +322,7 @@ trait AccountServiceTrait
         if (0 === bccomp((string) $amount, '0')) {
             Log::debug('Amount is zero, so will not make an OB group.');
 
-            throw new FireflyException('Amount for new opening balance was unexpectedly 0.');
+            throw new FinSphereException('Amount for new opening balance was unexpectedly 0.');
         }
 
         // make amount positive, regardless:
@@ -376,14 +376,14 @@ trait AccountServiceTrait
             Log::error($e->getMessage());
             Log::error($e->getTraceAsString());
 
-            throw new FireflyException($e->getMessage(), 0, $e);
+            throw new FinSphereException($e->getMessage(), 0, $e);
         }
 
         return $group;
     }
 
     /**
-     * @throws FireflyException
+     * @throws FinSphereException
      */
     protected function createOBGroupV2(Account $account, string $openingBalance, Carbon $openingBalanceDate): TransactionGroup
     {
@@ -414,7 +414,7 @@ trait AccountServiceTrait
         if (0 === bccomp($openingBalance, '0')) {
             Log::debug('Amount is zero, so will not make an OB group.');
 
-            throw new FireflyException('Amount for new opening balance was unexpectedly 0.');
+            throw new FinSphereException('Amount for new opening balance was unexpectedly 0.');
         }
 
         // make amount positive, regardless:
@@ -468,7 +468,7 @@ trait AccountServiceTrait
             Log::error($e->getMessage());
             Log::error($e->getTraceAsString());
 
-            throw new FireflyException($e->getMessage(), 0, $e);
+            throw new FinSphereException($e->getMessage(), 0, $e);
         }
         Preferences::mark();
         $objects                = TransactionGroupEventObjects::collectFromTransactionGroup($group);
@@ -556,7 +556,7 @@ trait AccountServiceTrait
     /**
      * Create the opposing "credit liability" transaction for credit liabilities.
      *
-     * @throws FireflyException
+     * @throws FinSphereException
      */
     protected function updateCreditTransaction(Account $account, string $direction, string $openingBalance, Carbon $openingBalanceDate): TransactionGroup
     {
@@ -565,7 +565,7 @@ trait AccountServiceTrait
         if (0 === bccomp($openingBalance, '0')) {
             Log::debug('Amount is zero, so will not update liability credit/debit group.');
 
-            throw new FireflyException('Amount for update liability credit/debit was unexpectedly 0.');
+            throw new FinSphereException('Amount for update liability credit/debit was unexpectedly 0.');
         }
         // if direction is "debit" (I owe this debt), amount is negative.
         // which means the liability will have a negative balance which the user must fill.
@@ -615,7 +615,7 @@ trait AccountServiceTrait
      * Update or create the opening balance group.
      * Since opening balance and date can still be empty strings, it may fail.
      *
-     * @throws FireflyException
+     * @throws FinSphereException
      */
     protected function updateOBGroupV2(Account $account, string $openingBalance, Carbon $openingBalanceDate): TransactionGroup
     {
@@ -678,14 +678,14 @@ trait AccountServiceTrait
     }
 
     /**
-     * @throws FireflyException
+     * @throws FinSphereException
      */
     private function getNotOBTransaction(TransactionJournal $journal, Account $account): Transaction
     {
         /** @var null|Transaction $transaction */
         $transaction = $journal->transactions()->where('account_id', $account->id)->first();
         if (null === $transaction) {
-            throw new FireflyException(sprintf('Could not get non-OB transaction for journal #%d', $journal->id));
+            throw new FinSphereException(sprintf('Could not get non-OB transaction for journal #%d', $journal->id));
         }
 
         return $transaction;
@@ -694,14 +694,14 @@ trait AccountServiceTrait
     /**
      * TODO refactor to "getfirstjournal"
      *
-     * @throws FireflyException
+     * @throws FinSphereException
      */
     private function getObJournal(TransactionGroup $group): TransactionJournal
     {
         /** @var null|TransactionJournal $journal */
         $journal = $group->transactionJournals()->first();
         if (null === $journal) {
-            throw new FireflyException(sprintf('Group #%d has no OB journal', $group->id));
+            throw new FinSphereException(sprintf('Group #%d has no OB journal', $group->id));
         }
 
         return $journal;
@@ -710,14 +710,14 @@ trait AccountServiceTrait
     /**
      * TODO Rename to getOpposingTransaction
      *
-     * @throws FireflyException
+     * @throws FinSphereException
      */
     private function getOBTransaction(TransactionJournal $journal, Account $account): Transaction
     {
         /** @var null|Transaction $transaction */
         $transaction = $journal->transactions()->where('account_id', '!=', $account->id)->first();
         if (null === $transaction) {
-            throw new FireflyException(sprintf('Could not get OB transaction for journal #%d', $journal->id));
+            throw new FinSphereException(sprintf('Could not get OB transaction for journal #%d', $journal->id));
         }
 
         return $transaction;

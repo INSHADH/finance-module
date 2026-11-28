@@ -22,13 +22,13 @@
 
 declare(strict_types=1);
 
-namespace FireflyIII\Api\V1\Requests\Models\TransactionLink;
+namespace FinSphere\Api\V1\Requests\Models\TransactionLink;
 
-use FireflyIII\Models\TransactionJournalLink;
-use FireflyIII\Repositories\Journal\JournalRepositoryInterface;
-use FireflyIII\Repositories\LinkType\LinkTypeRepositoryInterface;
-use FireflyIII\Support\Request\ChecksLogin;
-use FireflyIII\Support\Request\ConvertsDataTypes;
+use FinSphere\Models\TransactionJournalLink;
+use FinSphere\Repositories\Journal\JournalRepositoryInterface;
+use FinSphere\Repositories\LinkType\LinkTypeRepositoryInterface;
+use FinSphere\Support\Request\ChecksLogin;
+use FinSphere\Support\Request\ConvertsDataTypes;
 use Illuminate\Contracts\Validation\Validator;
 use Illuminate\Foundation\Http\FormRequest;
 use Illuminate\Support\Facades\Log;

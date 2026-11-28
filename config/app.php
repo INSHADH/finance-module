@@ -22,11 +22,11 @@
 
 declare(strict_types=1);
 
-use FireflyIII\Support\Facades\AccountForm;
-use FireflyIII\Support\Facades\CurrencyForm;
-use FireflyIII\Support\Facades\ExpandedForm;
-use FireflyIII\Support\Facades\PiggyBankForm;
-use FireflyIII\Support\Facades\RuleForm;
+use FinSphere\Support\Facades\AccountForm;
+use FinSphere\Support\Facades\CurrencyForm;
+use FinSphere\Support\Facades\ExpandedForm;
+use FinSphere\Support\Facades\PiggyBankForm;
+use FinSphere\Support\Facades\RuleForm;
 use Illuminate\Support\Facades\Auth;
 use Illuminate\Support\Facades\Config;
 use Illuminate\Support\Facades\Lang;

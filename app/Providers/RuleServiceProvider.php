@@ -21,10 +21,10 @@
  */
 declare(strict_types=1);
 
-namespace FireflyIII\Providers;
+namespace FinSphere\Providers;
 
-use FireflyIII\Repositories\Rule\RuleRepository;
-use FireflyIII\Repositories\Rule\RuleRepositoryInterface;
+use FinSphere\Repositories\Rule\RuleRepository;
+use FinSphere\Repositories\Rule\RuleRepositoryInterface;
 use Illuminate\Foundation\Application;
 use Illuminate\Support\ServiceProvider;
 use Override;

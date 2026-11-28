@@ -21,11 +21,11 @@
  */
 declare(strict_types=1);
 
-namespace FireflyIII\Models;
+namespace FinSphere\Models;
 
 use Carbon\Carbon;
-use FireflyIII\Handlers\Observer\TransactionObserver;
-use FireflyIII\Support\Models\ReturnsIntegerIdTrait;
+use FinSphere\Handlers\Observer\TransactionObserver;
+use FinSphere\Support\Models\ReturnsIntegerIdTrait;
 use Illuminate\Database\Eloquent\Attributes\ObservedBy;
 use Illuminate\Database\Eloquent\Attributes\Scope;
 use Illuminate\Database\Eloquent\Builder;

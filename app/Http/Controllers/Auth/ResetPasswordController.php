@@ -21,12 +21,12 @@
  */
 declare(strict_types=1);
 
-namespace FireflyIII\Http\Controllers\Auth;
+namespace FinSphere\Http\Controllers\Auth;
 
-use FireflyIII\Exceptions\FireflyException;
-use FireflyIII\Http\Controllers\Controller;
-use FireflyIII\Support\Facades\AppConfiguration;
-use FireflyIII\User;
+use FinSphere\Exceptions\FinSphereException;
+use FinSphere\Http\Controllers\Controller;
+use FinSphere\Support\Facades\AppConfiguration;
+use FinSphere\User;
 use Illuminate\Contracts\View\Factory;
 use Illuminate\Foundation\Auth\ResetsPasswords;
 use Illuminate\Http\JsonResponse;
@@ -66,7 +66,7 @@ final class ResetPasswordController extends Controller
         $this->middleware('guest');
 
         if ('web' !== config('firefly.authentication_guard')) {
-            throw new FireflyException('Using external identity provider. Cannot continue.');
+            throw new FinSphereException('Using external identity provider. Cannot continue.');
         }
     }
 
@@ -111,7 +111,7 @@ final class ResetPasswordController extends Controller
      *
      * @return Factory|View
      *
-     * @throws FireflyException
+     * @throws FinSphereException
      * @throws ContainerExceptionInterface
      * @throws NotFoundExceptionInterface
      */

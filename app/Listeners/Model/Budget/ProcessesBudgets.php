@@ -22,13 +22,13 @@
 
 declare(strict_types=1);
 
-namespace FireflyIII\Listeners\Model\Budget;
+namespace FinSphere\Listeners\Model\Budget;
 
-use FireflyIII\Enums\WebhookTrigger;
-use FireflyIII\Events\Model\Budget\CreatedBudget;
-use FireflyIII\Events\Model\Budget\DestroyingBudget;
-use FireflyIII\Events\Model\Budget\UpdatedBudget;
-use FireflyIII\Generator\Webhook\MessageGeneratorInterface;
+use FinSphere\Enums\WebhookTrigger;
+use FinSphere\Events\Model\Budget\CreatedBudget;
+use FinSphere\Events\Model\Budget\DestroyingBudget;
+use FinSphere\Events\Model\Budget\UpdatedBudget;
+use FinSphere\Generator\Webhook\MessageGeneratorInterface;
 use Illuminate\Contracts\Queue\ShouldQueue;
 use Illuminate\Support\Collection;
 use Illuminate\Support\Facades\Log;

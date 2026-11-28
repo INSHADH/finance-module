@@ -22,16 +22,16 @@
 
 declare(strict_types=1);
 
-namespace FireflyIII\Http\Controllers\TransactionCurrency;
+namespace FinSphere\Http\Controllers\TransactionCurrency;
 
-use FireflyIII\Exceptions\FireflyException;
-use FireflyIII\Http\Controllers\Controller;
-use FireflyIII\Http\Requests\CurrencyFormRequest;
-use FireflyIII\Models\TransactionCurrency;
-use FireflyIII\Repositories\Currency\CurrencyRepositoryInterface;
-use FireflyIII\Repositories\User\UserRepositoryInterface;
-use FireflyIII\Support\Facades\Preferences;
-use FireflyIII\User;
+use FinSphere\Exceptions\FinSphereException;
+use FinSphere\Http\Controllers\Controller;
+use FinSphere\Http\Requests\CurrencyFormRequest;
+use FinSphere\Models\TransactionCurrency;
+use FinSphere\Repositories\Currency\CurrencyRepositoryInterface;
+use FinSphere\Repositories\User\UserRepositoryInterface;
+use FinSphere\Support\Facades\Preferences;
+use FinSphere\User;
 use Illuminate\Contracts\View\Factory;
 use Illuminate\Http\RedirectResponse;
 use Illuminate\Http\Request;
@@ -104,7 +104,7 @@ final class EditController extends Controller
     /**
      * Updates a currency.
      *
-     * @throws FireflyException
+     * @throws FinSphereException
      */
     public function update(CurrencyFormRequest $request, TransactionCurrency $currency): RedirectResponse
     {

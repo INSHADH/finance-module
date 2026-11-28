@@ -22,10 +22,10 @@
 
 declare(strict_types=1);
 
-namespace FireflyIII\Transformers;
+namespace FinSphere\Transformers;
 
-use FireflyIII\Models\TransactionJournalLink;
-use FireflyIII\Repositories\Journal\JournalRepositoryInterface;
+use FinSphere\Models\TransactionJournalLink;
+use FinSphere\Repositories\Journal\JournalRepositoryInterface;
 
 /**
  * Class TransactionLinkTransformer

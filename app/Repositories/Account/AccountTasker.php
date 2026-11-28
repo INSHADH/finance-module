@@ -21,18 +21,18 @@
  */
 declare(strict_types=1);
 
-namespace FireflyIII\Repositories\Account;
+namespace FinSphere\Repositories\Account;
 
 use Carbon\Carbon;
-use FireflyIII\Enums\TransactionTypeEnum;
-use FireflyIII\Exceptions\FireflyException;
-use FireflyIII\Helpers\Collector\GroupCollectorInterface;
-use FireflyIII\Models\Account;
-use FireflyIII\Repositories\Currency\CurrencyRepositoryInterface;
-use FireflyIII\Support\Facades\Amount;
-use FireflyIII\Support\Facades\Steam;
-use FireflyIII\Support\Repositories\UserGroup\UserGroupInterface;
-use FireflyIII\Support\Repositories\UserGroup\UserGroupTrait;
+use FinSphere\Enums\TransactionTypeEnum;
+use FinSphere\Exceptions\FinSphereException;
+use FinSphere\Helpers\Collector\GroupCollectorInterface;
+use FinSphere\Models\Account;
+use FinSphere\Repositories\Currency\CurrencyRepositoryInterface;
+use FinSphere\Support\Facades\Amount;
+use FinSphere\Support\Facades\Steam;
+use FinSphere\Support\Repositories\UserGroup\UserGroupInterface;
+use FinSphere\Support\Repositories\UserGroup\UserGroupTrait;
 use Illuminate\Support\Collection;
 use Illuminate\Support\Facades\Log;
 
@@ -44,7 +44,7 @@ class AccountTasker implements AccountTaskerInterface, UserGroupInterface
     use UserGroupTrait;
 
     /**
-     * @throws FireflyException
+     * @throws FinSphereException
      */
     public function getAccountReport(Collection $accounts, Carbon $start, Carbon $end): array
     {
@@ -114,7 +114,7 @@ class AccountTasker implements AccountTaskerInterface, UserGroupInterface
     }
 
     /**
-     * @throws FireflyException
+     * @throws FinSphereException
      */
     public function getExpenseReport(Carbon $start, Carbon $end, Collection $accounts): array
     {
@@ -145,7 +145,7 @@ class AccountTasker implements AccountTaskerInterface, UserGroupInterface
     }
 
     /**
-     * @throws FireflyException
+     * @throws FinSphereException
      */
     public function getIncomeReport(Carbon $start, Carbon $end, Collection $accounts): array
     {

@@ -22,15 +22,15 @@
 
 declare(strict_types=1);
 
-namespace FireflyIII\Support\Http\Api;
+namespace FinSphere\Support\Http\Api;
 
 use Carbon\Carbon;
-use FireflyIII\Enums\TransactionTypeEnum;
-use FireflyIII\Exceptions\FireflyException;
-use FireflyIII\Models\TransactionCurrency;
-use FireflyIII\Support\Facades\Amount;
-use FireflyIII\Support\Facades\Navigation;
-use FireflyIII\Support\Facades\Steam;
+use FinSphere\Enums\TransactionTypeEnum;
+use FinSphere\Exceptions\FinSphereException;
+use FinSphere\Models\TransactionCurrency;
+use FinSphere\Support\Facades\Amount;
+use FinSphere\Support\Facades\Navigation;
+use FinSphere\Support\Facades\Steam;
 use Illuminate\Support\Collection;
 use Illuminate\Support\Facades\Log;
 
@@ -247,7 +247,7 @@ class AccountBalanceGrouped
     {
         try {
             $rate = $this->converter->getCurrencyRate($currency, $this->primary, $date);
-        } catch (FireflyException $e) {
+        } catch (FinSphereException $e) {
             Log::error($e->getMessage());
             $rate = '1';
         }

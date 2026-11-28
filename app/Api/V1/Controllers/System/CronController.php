@@ -22,14 +22,14 @@
 
 declare(strict_types=1);
 
-namespace FireflyIII\Api\V1\Controllers\System;
+namespace FinSphere\Api\V1\Controllers\System;
 
-use FireflyIII\Api\V1\Controllers\Controller;
-use FireflyIII\Api\V1\Requests\System\CronRequest;
-use FireflyIII\Repositories\User\UserRepositoryInterface;
-use FireflyIII\Support\Binder\CLIToken;
-use FireflyIII\Support\Facades\AppConfiguration;
-use FireflyIII\Support\Http\Controllers\CronRunner;
+use FinSphere\Api\V1\Controllers\Controller;
+use FinSphere\Api\V1\Requests\System\CronRequest;
+use FinSphere\Repositories\User\UserRepositoryInterface;
+use FinSphere\Support\Binder\CLIToken;
+use FinSphere\Support\Facades\AppConfiguration;
+use FinSphere\Support\Http\Controllers\CronRunner;
 use Illuminate\Http\JsonResponse;
 use Illuminate\Support\Collection;
 use Illuminate\Support\Facades\Log;

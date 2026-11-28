@@ -21,10 +21,10 @@
  */
 declare(strict_types=1);
 
-namespace FireflyIII\Providers;
+namespace FinSphere\Providers;
 
-use FireflyIII\Repositories\Attachment\AttachmentRepository;
-use FireflyIII\Repositories\Attachment\AttachmentRepositoryInterface;
+use FinSphere\Repositories\Attachment\AttachmentRepository;
+use FinSphere\Repositories\Attachment\AttachmentRepositoryInterface;
 use Illuminate\Foundation\Application;
 use Illuminate\Support\ServiceProvider;
 use Override;

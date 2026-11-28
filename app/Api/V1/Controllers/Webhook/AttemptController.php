@@ -22,16 +22,16 @@
 
 declare(strict_types=1);
 
-namespace FireflyIII\Api\V1\Controllers\Webhook;
+namespace FinSphere\Api\V1\Controllers\Webhook;
 
-use FireflyIII\Api\V1\Controllers\Controller;
-use FireflyIII\Exceptions\FireflyException;
-use FireflyIII\Models\Webhook;
-use FireflyIII\Models\WebhookAttempt;
-use FireflyIII\Models\WebhookMessage;
-use FireflyIII\Repositories\Webhook\WebhookRepositoryInterface;
-use FireflyIII\Support\Facades\AppConfiguration;
-use FireflyIII\Transformers\WebhookAttemptTransformer;
+use FinSphere\Api\V1\Controllers\Controller;
+use FinSphere\Exceptions\FinSphereException;
+use FinSphere\Models\Webhook;
+use FinSphere\Models\WebhookAttempt;
+use FinSphere\Models\WebhookMessage;
+use FinSphere\Repositories\Webhook\WebhookRepositoryInterface;
+use FinSphere\Support\Facades\AppConfiguration;
+use FinSphere\Transformers\WebhookAttemptTransformer;
 use Illuminate\Http\JsonResponse;
 use Illuminate\Pagination\LengthAwarePaginator;
 use Illuminate\Support\Facades\Log;
@@ -62,12 +62,12 @@ final class AttemptController extends Controller
 
     /**
      *
-     * @throws FireflyException
+     * @throws FinSphereException
      */
     public function index(Webhook $webhook, WebhookMessage $message): JsonResponse
     {
         if ($message->webhook_id !== $webhook->id) {
-            throw new FireflyException('200040: Webhook and webhook message are no match');
+            throw new FinSphereException('200040: Webhook and webhook message are no match');
         }
         if (false === AppConfiguration::get('allow_webhooks', config('firefly.allow_webhooks'))->data) {
             Log::channel('audit')->warning(sprintf(
@@ -104,15 +104,15 @@ final class AttemptController extends Controller
      *
      * Show single instance.
      *
-     * @throws FireflyException
+     * @throws FinSphereException
      */
     public function show(Webhook $webhook, WebhookMessage $message, WebhookAttempt $attempt): JsonResponse
     {
         if ($message->webhook_id !== $webhook->id) {
-            throw new FireflyException('200040: Webhook and webhook message are no match');
+            throw new FinSphereException('200040: Webhook and webhook message are no match');
         }
         if ($attempt->webhook_message_id !== $message->id) {
-            throw new FireflyException('200041: Webhook message and webhook attempt are no match');
+            throw new FinSphereException('200041: Webhook message and webhook attempt are no match');
         }
 
         if (false === AppConfiguration::get('allow_webhooks', config('firefly.allow_webhooks'))->data) {

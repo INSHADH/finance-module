@@ -22,10 +22,10 @@
 
 declare(strict_types=1);
 
-namespace FireflyIII\Console\Commands\System;
+namespace FinSphere\Console\Commands\System;
 
-use FireflyIII\Console\Commands\ShowsFriendlyMessages;
-use FireflyIII\Support\Facades\AppConfiguration;
+use FinSphere\Console\Commands\ShowsFriendlyMessages;
+use FinSphere\Support\Facades\AppConfiguration;
 use Illuminate\Console\Command;
 
 class SetsLatestVersion extends Command

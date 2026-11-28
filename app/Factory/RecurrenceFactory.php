@@ -22,14 +22,14 @@
 
 declare(strict_types=1);
 
-namespace FireflyIII\Factory;
+namespace FinSphere\Factory;
 
 use Carbon\Carbon;
-use FireflyIII\Exceptions\FireflyException;
-use FireflyIII\Models\Recurrence;
-use FireflyIII\Services\Internal\Support\RecurringTransactionTrait;
-use FireflyIII\Services\Internal\Support\TransactionTypeTrait;
-use FireflyIII\User;
+use FinSphere\Exceptions\FinSphereException;
+use FinSphere\Models\Recurrence;
+use FinSphere\Services\Internal\Support\RecurringTransactionTrait;
+use FinSphere\Services\Internal\Support\TransactionTypeTrait;
+use FinSphere\User;
 use Illuminate\Support\Facades\Log;
 use Illuminate\Support\MessageBag;
 
@@ -53,7 +53,7 @@ class RecurrenceFactory
     }
 
     /**
-     * @throws FireflyException
+     * @throws FinSphereException
      *
      * @SuppressWarnings("PHPMD.NPathComplexity")
      */
@@ -61,12 +61,12 @@ class RecurrenceFactory
     {
         try {
             $type = $this->findTransactionType(ucfirst((string) $data['recurrence']['type']));
-        } catch (FireflyException $e) {
+        } catch (FinSphereException $e) {
             $message = sprintf('Cannot make a recurring transaction of type "%s"', $data['recurrence']['type']);
             Log::error($message);
             Log::error($e->getTraceAsString());
 
-            throw new FireflyException($message, 0, $e);
+            throw new FinSphereException($message, 0, $e);
         }
         $firstDate         = null;
         $repeatUntil       = null;
@@ -124,14 +124,14 @@ class RecurrenceFactory
 
         try {
             $this->createTransactions($recurrence, $data['transactions'] ?? []);
-        } catch (FireflyException $e) {
+        } catch (FinSphereException $e) {
             Log::error($e->getMessage());
             Log::error($e->getTraceAsString());
             $recurrence->forceDelete();
             $message = sprintf('Could not create recurring transaction: %s', $e->getMessage());
             $this->errors->add('store', $message);
 
-            throw new FireflyException($message, 0, $e);
+            throw new FinSphereException($message, 0, $e);
         }
 
         return $recurrence;

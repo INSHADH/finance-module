@@ -22,16 +22,16 @@
 
 declare(strict_types=1);
 
-namespace FireflyIII\Services\Internal\Update;
+namespace FinSphere\Services\Internal\Update;
 
-use FireflyIII\Events\Model\TransactionGroup\TransactionGroupRequestsAuditLogEntry;
-use FireflyIII\Exceptions\DuplicateTransactionException;
-use FireflyIII\Exceptions\FireflyException;
-use FireflyIII\Factory\TransactionJournalFactory;
-use FireflyIII\Models\TransactionGroup;
-use FireflyIII\Models\TransactionJournal;
-use FireflyIII\Services\Internal\Destroy\JournalDestroyService;
-use FireflyIII\Support\Facades\Preferences;
+use FinSphere\Events\Model\TransactionGroup\TransactionGroupRequestsAuditLogEntry;
+use FinSphere\Exceptions\DuplicateTransactionException;
+use FinSphere\Exceptions\FinSphereException;
+use FinSphere\Factory\TransactionJournalFactory;
+use FinSphere\Models\TransactionGroup;
+use FinSphere\Models\TransactionJournal;
+use FinSphere\Services\Internal\Destroy\JournalDestroyService;
+use FinSphere\Support\Facades\Preferences;
 use Illuminate\Support\Facades\Log;
 
 /**
@@ -43,7 +43,7 @@ class GroupUpdateService
      * Update a transaction group.
      *
      * @throws DuplicateTransactionException
-     * @throws FireflyException
+     * @throws FinSphereException
      */
     public function update(TransactionGroup $transactionGroup, array $data): TransactionGroup
     {
@@ -117,7 +117,7 @@ class GroupUpdateService
 
     /**
      * @throws DuplicateTransactionException
-     * @throws FireflyException
+     * @throws FinSphereException
      */
     private function createTransactionJournal(TransactionGroup $transactionGroup, array $data): ?TransactionJournal
     {
@@ -129,11 +129,11 @@ class GroupUpdateService
 
         try {
             $collection = $factory->create($submission);
-        } catch (FireflyException $e) {
+        } catch (FinSphereException $e) {
             Log::error($e->getMessage());
             Log::error($e->getTraceAsString());
 
-            throw new FireflyException(sprintf('Could not create new transaction journal: %s', $e->getMessage()), 0, $e);
+            throw new FinSphereException(sprintf('Could not create new transaction journal: %s', $e->getMessage()), 0, $e);
         }
         $collection->each(static function (TransactionJournal $journal) use ($transactionGroup): void {
             $transactionGroup->transactionJournals()->save($journal);
@@ -168,7 +168,7 @@ class GroupUpdateService
 
     /**
      * @throws DuplicateTransactionException
-     * @throws FireflyException
+     * @throws FinSphereException
      */
     private function updateTransactions(TransactionGroup $transactionGroup, array $transactions): array
     {

@@ -21,12 +21,12 @@
  */
 declare(strict_types=1);
 
-namespace FireflyIII\Repositories\RuleGroup;
+namespace FinSphere\Repositories\RuleGroup;
 
-use FireflyIII\Enums\UserRoleEnum;
-use FireflyIII\Models\RuleGroup;
-use FireflyIII\Models\UserGroup;
-use FireflyIII\User;
+use FinSphere\Enums\UserRoleEnum;
+use FinSphere\Models\RuleGroup;
+use FinSphere\Models\UserGroup;
+use FinSphere\User;
 use Illuminate\Contracts\Auth\Authenticatable;
 use Illuminate\Support\Collection;
 

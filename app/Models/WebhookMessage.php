@@ -22,11 +22,11 @@
 
 declare(strict_types=1);
 
-namespace FireflyIII\Models;
+namespace FinSphere\Models;
 
-use FireflyIII\Handlers\Observer\DeletedWebhookMessageObserver;
-use FireflyIII\Support\Models\ReturnsIntegerIdTrait;
-use FireflyIII\User;
+use FinSphere\Handlers\Observer\DeletedWebhookMessageObserver;
+use FinSphere\Support\Models\ReturnsIntegerIdTrait;
+use FinSphere\User;
 use Illuminate\Auth\AuthenticationException;
 use Illuminate\Database\Eloquent\Attributes\ObservedBy;
 use Illuminate\Database\Eloquent\Casts\Attribute;

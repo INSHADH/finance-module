@@ -22,16 +22,16 @@
 
 declare(strict_types=1);
 
-namespace FireflyIII\Http\Controllers\PiggyBank;
+namespace FinSphere\Http\Controllers\PiggyBank;
 
 use Carbon\Carbon;
-use FireflyIII\Exceptions\FireflyException;
-use FireflyIII\Http\Controllers\Controller;
-use FireflyIII\Models\PiggyBank;
-use FireflyIII\Repositories\PiggyBank\PiggyBankRepositoryInterface;
-use FireflyIII\Support\JsonApi\Enrichments\PiggyBankEnrichment;
-use FireflyIII\Transformers\PiggyBankTransformer;
-use FireflyIII\User;
+use FinSphere\Exceptions\FinSphereException;
+use FinSphere\Http\Controllers\Controller;
+use FinSphere\Models\PiggyBank;
+use FinSphere\Repositories\PiggyBank\PiggyBankRepositoryInterface;
+use FinSphere\Support\JsonApi\Enrichments\PiggyBankEnrichment;
+use FinSphere\Transformers\PiggyBankTransformer;
+use FinSphere\User;
 use Illuminate\Contracts\View\Factory;
 use Illuminate\View\View;
 use Symfony\Component\HttpFoundation\ParameterBag;
@@ -65,7 +65,7 @@ final class ShowController extends Controller
      *
      * @return Factory|View
      *
-     * @throws FireflyException
+     * @throws FinSphereException
      */
     public function show(PiggyBank $piggyBank): Factory|\Illuminate\Contracts\View\View
     {

@@ -22,16 +22,16 @@
 
 declare(strict_types=1);
 
-namespace FireflyIII\Support\JsonApi\Enrichments;
+namespace FinSphere\Support\JsonApi\Enrichments;
 
 use Carbon\Carbon;
-use FireflyIII\Models\AutoBudget;
-use FireflyIII\Models\Budget;
-use FireflyIII\Models\Note;
-use FireflyIII\Models\ObjectGroup;
-use FireflyIII\Models\UserGroup;
-use FireflyIII\Repositories\Budget\OperationsRepositoryInterface;
-use FireflyIII\User;
+use FinSphere\Models\AutoBudget;
+use FinSphere\Models\Budget;
+use FinSphere\Models\Note;
+use FinSphere\Models\ObjectGroup;
+use FinSphere\Models\UserGroup;
+use FinSphere\Repositories\Budget\OperationsRepositoryInterface;
+use FinSphere\User;
 use Illuminate\Database\Eloquent\Model;
 use Illuminate\Support\Collection;
 use Illuminate\Support\Facades\DB;

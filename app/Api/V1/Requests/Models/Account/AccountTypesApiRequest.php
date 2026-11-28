@@ -22,11 +22,11 @@
 
 declare(strict_types=1);
 
-namespace FireflyIII\Api\V1\Requests\Models\Account;
+namespace FinSphere\Api\V1\Requests\Models\Account;
 
-use FireflyIII\Api\V1\Requests\ApiRequest;
-use FireflyIII\Rules\Account\IsValidAccountTypeList;
-use FireflyIII\Support\Http\Api\AccountFilter;
+use FinSphere\Api\V1\Requests\ApiRequest;
+use FinSphere\Rules\Account\IsValidAccountTypeList;
+use FinSphere\Support\Http\Api\AccountFilter;
 use Illuminate\Contracts\Validation\Validator;
 
 class AccountTypesApiRequest extends ApiRequest

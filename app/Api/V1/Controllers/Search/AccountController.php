@@ -22,14 +22,14 @@
 
 declare(strict_types=1);
 
-namespace FireflyIII\Api\V1\Controllers\Search;
+namespace FinSphere\Api\V1\Controllers\Search;
 
-use FireflyIII\Api\V1\Controllers\Controller;
-use FireflyIII\Support\Http\Api\AccountFilter;
-use FireflyIII\Support\JsonApi\Enrichments\AccountEnrichment;
-use FireflyIII\Support\Search\AccountSearch;
-use FireflyIII\Transformers\AccountTransformer;
-use FireflyIII\User;
+use FinSphere\Api\V1\Controllers\Controller;
+use FinSphere\Support\Http\Api\AccountFilter;
+use FinSphere\Support\JsonApi\Enrichments\AccountEnrichment;
+use FinSphere\Support\Search\AccountSearch;
+use FinSphere\Transformers\AccountTransformer;
+use FinSphere\User;
 use Illuminate\Http\JsonResponse;
 use Illuminate\Http\Request;
 use Illuminate\Http\Response;

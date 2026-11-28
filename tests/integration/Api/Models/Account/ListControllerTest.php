@@ -24,10 +24,10 @@ declare(strict_types=1);
 
 namespace Tests\integration\Api\Models\Account;
 
-use FireflyIII\Enums\AccountTypeEnum;
-use FireflyIII\Factory\AttachmentFactory;
-use FireflyIII\Models\Account;
-use FireflyIII\User;
+use FinSphere\Enums\AccountTypeEnum;
+use FinSphere\Factory\AttachmentFactory;
+use FinSphere\Models\Account;
+use FinSphere\User;
 use Illuminate\Foundation\Testing\RefreshDatabase;
 use Override;
 use Tests\integration\TestCase;
@@ -35,7 +35,7 @@ use Tests\integration\TestCase;
 /**
  * @internal
  *
- * @covers \FireflyIII\Api\V1\Controllers\Models\Account\ListController
+ * @covers \FinSphere\Api\V1\Controllers\Models\Account\ListController
  */
 final class ListControllerTest extends TestCase
 {

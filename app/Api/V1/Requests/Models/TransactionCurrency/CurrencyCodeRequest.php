@@ -22,10 +22,10 @@
 
 declare(strict_types=1);
 
-namespace FireflyIII\Api\V1\Requests\Models\TransactionCurrency;
+namespace FinSphere\Api\V1\Requests\Models\TransactionCurrency;
 
-use FireflyIII\Api\V1\Requests\ApiRequest;
-use FireflyIII\Validation\FireflyValidator;
+use FinSphere\Api\V1\Requests\ApiRequest;
+use FinSphere\Validation\FinSphereValidator;
 
 class CurrencyCodeRequest extends ApiRequest
 {
@@ -34,9 +34,9 @@ class CurrencyCodeRequest extends ApiRequest
         return ['code' => sprintf('exists:transaction_currencies,code|%s', $this->required)];
     }
 
-    public function withValidator(FireflyValidator $validator): void
+    public function withValidator(FinSphereValidator $validator): void
     {
-        $validator->after(function (FireflyValidator $validator): void {
+        $validator->after(function (FinSphereValidator $validator): void {
             if (0 === count($validator->valid())) {
                 return;
             }

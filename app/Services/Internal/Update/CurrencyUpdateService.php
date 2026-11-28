@@ -22,9 +22,9 @@
 
 declare(strict_types=1);
 
-namespace FireflyIII\Services\Internal\Update;
+namespace FinSphere\Services\Internal\Update;
 
-use FireflyIII\Models\TransactionCurrency;
+use FinSphere\Models\TransactionCurrency;
 
 /**
  * Class CurrencyUpdateService

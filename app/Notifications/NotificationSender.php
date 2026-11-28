@@ -22,12 +22,12 @@
 
 declare(strict_types=1);
 
-namespace FireflyIII\Notifications;
+namespace FinSphere\Notifications;
 
 use Exception;
-use FireflyIII\Notifications\Notifiables\OwnerNotifiable;
-use FireflyIII\Support\Facades\Preferences;
-use FireflyIII\User;
+use FinSphere\Notifications\Notifiables\OwnerNotifiable;
+use FinSphere\Support\Facades\Preferences;
+use FinSphere\User;
 use GuzzleHttp\Exception\ClientException;
 use Illuminate\Notifications\Notification;
 use Illuminate\Support\Facades\Log;

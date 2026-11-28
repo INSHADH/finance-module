@@ -22,15 +22,15 @@
 
 declare(strict_types=1);
 
-namespace FireflyIII\Repositories\Journal;
+namespace FinSphere\Repositories\Journal;
 
-use FireflyIII\Models\Attachment;
-use FireflyIII\Models\PiggyBank;
-use FireflyIII\Models\PiggyBankEvent;
-use FireflyIII\Models\Transaction;
-use FireflyIII\Models\TransactionJournal;
-use FireflyIII\Support\Repositories\UserGroup\UserGroupInterface;
-use FireflyIII\Support\Repositories\UserGroup\UserGroupTrait;
+use FinSphere\Models\Attachment;
+use FinSphere\Models\PiggyBank;
+use FinSphere\Models\PiggyBankEvent;
+use FinSphere\Models\Transaction;
+use FinSphere\Models\TransactionJournal;
+use FinSphere\Support\Repositories\UserGroup\UserGroupInterface;
+use FinSphere\Support\Repositories\UserGroup\UserGroupTrait;
 use Illuminate\Support\Collection;
 use Illuminate\Support\Facades\Storage;
 

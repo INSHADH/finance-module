@@ -22,7 +22,7 @@
 
 declare(strict_types=1);
 
-use FireflyIII\Models\Account;
+use FinSphere\Models\Account;
 
 return [
     // allowed filters (search) for APIs

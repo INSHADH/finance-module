@@ -22,11 +22,11 @@
 
 declare(strict_types=1);
 
-namespace FireflyIII\Support\Http\Api;
+namespace FinSphere\Support\Http\Api;
 
-use FireflyIII\Models\TransactionCurrency;
-use FireflyIII\Repositories\Currency\CurrencyRepositoryInterface;
-use FireflyIII\Support\Facades\Amount;
+use FinSphere\Models\TransactionCurrency;
+use FinSphere\Repositories\Currency\CurrencyRepositoryInterface;
+use FinSphere\Support\Facades\Amount;
 use Illuminate\Support\Facades\Log;
 
 class SummaryBalanceGrouped

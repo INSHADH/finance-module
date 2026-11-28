@@ -22,19 +22,19 @@
 
 declare(strict_types=1);
 
-namespace FireflyIII\Support\Authentication;
+namespace FinSphere\Support\Authentication;
 
-use FireflyIII\Enums\UserRoleEnum;
-use FireflyIII\Exceptions\FireflyException;
-use FireflyIII\Models\GroupMembership;
-use FireflyIII\Models\UserGroup;
-use FireflyIII\Models\UserRole;
-use FireflyIII\User;
+use FinSphere\Enums\UserRoleEnum;
+use FinSphere\Exceptions\FinSphereException;
+use FinSphere\Models\GroupMembership;
+use FinSphere\Models\UserGroup;
+use FinSphere\Models\UserRole;
+use FinSphere\User;
 
 trait HandlesUserRegistrationTrait
 {
     /**
-     * @throws FireflyException
+     * @throws FinSphereException
      */
     protected function createGroupMembership(User $user, bool $isNewUser = false): void
     {
@@ -61,7 +61,7 @@ trait HandlesUserRegistrationTrait
                 $groupExists = UserGroup::query()->where('title', $groupTitle)->count() > 0;
                 ++$index;
                 if ($index > 1024) {
-                    throw new FireflyException('Email address can no longer be used for registrations.');
+                    throw new FinSphereException('Email address can no longer be used for registrations.');
                 }
             }
             $group               = UserGroup::create(['title' => $groupTitle]);
@@ -69,7 +69,7 @@ trait HandlesUserRegistrationTrait
             /** @var null|UserRole $role */
             $role                = UserRole::query()->where('title', UserRoleEnum::OWNER->value)->first();
             if (null === $role) {
-                throw new FireflyException('The user role is unexpectedly empty. Did you run all migrations?');
+                throw new FinSphereException('The user role is unexpectedly empty. Did you run all migrations?');
             }
             GroupMembership::create(['user_id' => $user->id, 'user_group_id' => $group->id, 'user_role_id' => $role->id]);
             $user->user_group_id = $group->id;

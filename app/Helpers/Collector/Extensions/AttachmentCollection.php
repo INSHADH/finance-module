@@ -22,11 +22,11 @@
 
 declare(strict_types=1);
 
-namespace FireflyIII\Helpers\Collector\Extensions;
+namespace FinSphere\Helpers\Collector\Extensions;
 
-use FireflyIII\Helpers\Collector\GroupCollectorInterface;
-use FireflyIII\Models\Attachment;
-use FireflyIII\Models\TransactionJournal;
+use FinSphere\Helpers\Collector\GroupCollectorInterface;
+use FinSphere\Models\Attachment;
+use FinSphere\Models\TransactionJournal;
 use Illuminate\Database\Eloquent\Builder as EloquentBuilder;
 use Illuminate\Support\Facades\Log;
 

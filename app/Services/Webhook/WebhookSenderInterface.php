@@ -22,9 +22,9 @@
 
 declare(strict_types=1);
 
-namespace FireflyIII\Services\Webhook;
+namespace FinSphere\Services\Webhook;
 
-use FireflyIII\Models\WebhookMessage;
+use FinSphere\Models\WebhookMessage;
 
 /**
  * Interface WebhookSenderInterface

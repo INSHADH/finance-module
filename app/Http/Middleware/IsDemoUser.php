@@ -21,11 +21,11 @@
  */
 declare(strict_types=1);
 
-namespace FireflyIII\Http\Middleware;
+namespace FinSphere\Http\Middleware;
 
 use Closure;
-use FireflyIII\Repositories\User\UserRepositoryInterface;
-use FireflyIII\User;
+use FinSphere\Repositories\User\UserRepositoryInterface;
+use FinSphere\User;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Log;
 

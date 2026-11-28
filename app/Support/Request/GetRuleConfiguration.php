@@ -22,7 +22,7 @@
 
 declare(strict_types=1);
 
-namespace FireflyIII\Support\Request;
+namespace FinSphere\Support\Request;
 
 /**
  * Trait GetRuleConfiguration

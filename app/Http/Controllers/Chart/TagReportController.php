@@ -21,16 +21,16 @@
  */
 declare(strict_types=1);
 
-namespace FireflyIII\Http\Controllers\Chart;
+namespace FinSphere\Http\Controllers\Chart;
 
 use Carbon\Carbon;
-use FireflyIII\Generator\Chart\Basic\GeneratorInterface;
-use FireflyIII\Http\Controllers\Controller;
-use FireflyIII\Models\Tag;
-use FireflyIII\Repositories\Tag\OperationsRepositoryInterface;
-use FireflyIII\Support\Facades\Navigation;
-use FireflyIII\Support\Http\Controllers\AugumentData;
-use FireflyIII\Support\Http\Controllers\ResolvesJournalAmountAndCurrency;
+use FinSphere\Generator\Chart\Basic\GeneratorInterface;
+use FinSphere\Http\Controllers\Controller;
+use FinSphere\Models\Tag;
+use FinSphere\Repositories\Tag\OperationsRepositoryInterface;
+use FinSphere\Support\Facades\Navigation;
+use FinSphere\Support\Http\Controllers\AugumentData;
+use FinSphere\Support\Http\Controllers\ResolvesJournalAmountAndCurrency;
 use Illuminate\Http\JsonResponse;
 use Illuminate\Support\Collection;
 

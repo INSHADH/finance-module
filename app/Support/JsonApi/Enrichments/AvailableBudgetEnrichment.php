@@ -22,17 +22,17 @@
 
 declare(strict_types=1);
 
-namespace FireflyIII\Support\JsonApi\Enrichments;
+namespace FinSphere\Support\JsonApi\Enrichments;
 
 use Carbon\Carbon;
-use FireflyIII\Models\AvailableBudget;
-use FireflyIII\Models\TransactionCurrency;
-use FireflyIII\Models\UserGroup;
-use FireflyIII\Repositories\Budget\BudgetRepositoryInterface;
-use FireflyIII\Repositories\Budget\NoBudgetRepositoryInterface;
-use FireflyIII\Repositories\Budget\OperationsRepositoryInterface;
-use FireflyIII\Support\Facades\Amount;
-use FireflyIII\User;
+use FinSphere\Models\AvailableBudget;
+use FinSphere\Models\TransactionCurrency;
+use FinSphere\Models\UserGroup;
+use FinSphere\Repositories\Budget\BudgetRepositoryInterface;
+use FinSphere\Repositories\Budget\NoBudgetRepositoryInterface;
+use FinSphere\Repositories\Budget\OperationsRepositoryInterface;
+use FinSphere\Support\Facades\Amount;
+use FinSphere\User;
 use Illuminate\Database\Eloquent\Model;
 use Illuminate\Support\Collection;
 use Illuminate\Support\Facades\Log;

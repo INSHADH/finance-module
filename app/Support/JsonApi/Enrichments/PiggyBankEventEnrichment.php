@@ -22,14 +22,14 @@
 
 declare(strict_types=1);
 
-namespace FireflyIII\Support\JsonApi\Enrichments;
+namespace FinSphere\Support\JsonApi\Enrichments;
 
-use FireflyIII\Models\AccountMeta;
-use FireflyIII\Models\PiggyBankEvent;
-use FireflyIII\Models\TransactionJournal;
-use FireflyIII\Models\UserGroup;
-use FireflyIII\Support\Facades\Amount;
-use FireflyIII\User;
+use FinSphere\Models\AccountMeta;
+use FinSphere\Models\PiggyBankEvent;
+use FinSphere\Models\TransactionJournal;
+use FinSphere\Models\UserGroup;
+use FinSphere\Support\Facades\Amount;
+use FinSphere\User;
 use Illuminate\Database\Eloquent\Model;
 use Illuminate\Support\Collection;
 use Illuminate\Support\Facades\DB;

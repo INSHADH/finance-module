@@ -22,9 +22,9 @@
 
 declare(strict_types=1);
 
-namespace FireflyIII\Console\Commands\Integrity;
+namespace FinSphere\Console\Commands\Integrity;
 
-use FireflyIII\Console\Commands\ShowsFriendlyMessages;
+use FinSphere\Console\Commands\ShowsFriendlyMessages;
 use Illuminate\Console\Command;
 
 class ValidatesEnvironmentVariables extends Command

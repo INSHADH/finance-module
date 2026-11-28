@@ -22,14 +22,14 @@
 
 declare(strict_types=1);
 
-namespace FireflyIII\Api\V1\Controllers\Models\Attachment;
+namespace FinSphere\Api\V1\Controllers\Models\Attachment;
 
-use FireflyIII\Api\V1\Controllers\Controller;
-use FireflyIII\Api\V1\Middleware\ApiDemoUser;
-use FireflyIII\Models\Attachment;
-use FireflyIII\Repositories\Attachment\AttachmentRepositoryInterface;
-use FireflyIII\Support\Facades\Preferences;
-use FireflyIII\User;
+use FinSphere\Api\V1\Controllers\Controller;
+use FinSphere\Api\V1\Middleware\ApiDemoUser;
+use FinSphere\Models\Attachment;
+use FinSphere\Repositories\Attachment\AttachmentRepositoryInterface;
+use FinSphere\Support\Facades\Preferences;
+use FinSphere\User;
 use Illuminate\Http\JsonResponse;
 use Illuminate\Support\Facades\Log;
 use Symfony\Component\HttpKernel\Exception\NotFoundHttpException;

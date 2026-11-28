@@ -22,12 +22,12 @@
 
 declare(strict_types=1);
 
-namespace FireflyIII\Api\V1\Controllers\Models\UserGroup;
+namespace FinSphere\Api\V1\Controllers\Models\UserGroup;
 
-use FireflyIII\Api\V1\Controllers\Controller;
-use FireflyIII\Models\UserGroup;
-use FireflyIII\Repositories\Webhook\WebhookRepositoryInterface;
-use FireflyIII\Transformers\UserGroupTransformer;
+use FinSphere\Api\V1\Controllers\Controller;
+use FinSphere\Models\UserGroup;
+use FinSphere\Repositories\Webhook\WebhookRepositoryInterface;
+use FinSphere\Transformers\UserGroupTransformer;
 use Illuminate\Http\JsonResponse;
 
 /**

@@ -22,15 +22,15 @@
 
 declare(strict_types=1);
 
-namespace FireflyIII\TransactionRules\Actions;
+namespace FinSphere\TransactionRules\Actions;
 
-use FireflyIII\Events\Model\Rule\RuleActionFailedOnArray;
-use FireflyIII\Events\Model\TransactionGroup\TransactionGroupRequestsAuditLogEntry;
-use FireflyIII\Models\RuleAction;
-use FireflyIII\Models\Transaction;
-use FireflyIII\Models\TransactionJournal;
-use FireflyIII\Support\Facades\Steam;
-use FireflyIII\TransactionRules\Traits\RefreshNotesTrait;
+use FinSphere\Events\Model\Rule\RuleActionFailedOnArray;
+use FinSphere\Events\Model\TransactionGroup\TransactionGroupRequestsAuditLogEntry;
+use FinSphere\Models\RuleAction;
+use FinSphere\Models\Transaction;
+use FinSphere\Models\TransactionJournal;
+use FinSphere\Support\Facades\Steam;
+use FinSphere\TransactionRules\Traits\RefreshNotesTrait;
 use Illuminate\Support\Facades\Log;
 
 class SetAmount implements ActionInterface

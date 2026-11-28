@@ -22,11 +22,11 @@
 
 declare(strict_types=1);
 
-namespace FireflyIII\Support\System;
+namespace FinSphere\Support\System;
 
 use Carbon\Carbon;
-use FireflyIII\Exceptions\FireflyException;
-use FireflyIII\Support\Facades\AppConfiguration;
+use FinSphere\Exceptions\FinSphereException;
+use FinSphere\Support\Facades\AppConfiguration;
 use Illuminate\Database\QueryException;
 use Illuminate\Support\Facades\DB;
 use Illuminate\Support\Facades\Log;
@@ -100,7 +100,7 @@ trait IsOldVersion
     /**
      * Check if the tables are created and accounted for.
      *
-     * @throws FireflyException
+     * @throws FinSphereException
      */
     private function hasNoTables(): bool
     {
@@ -112,7 +112,7 @@ trait IsOldVersion
             $message = $e->getMessage();
             Log::error(sprintf('Error message trying to access users-table: %s', $message));
             if ($this->isAccessDenied($message)) {
-                throw new FireflyException(
+                throw new FinSphereException(
                     'It seems your database configuration is not correct. Please verify the username and password in your .env file.',
                     0,
                     $e
@@ -125,7 +125,7 @@ trait IsOldVersion
                 return true;
             }
 
-            throw new FireflyException(sprintf('Could not access the database: %s', $message), 0, $e);
+            throw new FinSphereException(sprintf('Could not access the database: %s', $message), 0, $e);
         }
 
         Log::debug('Everything seems OK with the tables.');

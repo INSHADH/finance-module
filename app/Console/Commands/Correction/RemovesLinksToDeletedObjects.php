@@ -22,15 +22,15 @@
 
 declare(strict_types=1);
 
-namespace FireflyIII\Console\Commands\Correction;
+namespace FinSphere\Console\Commands\Correction;
 
-use FireflyIII\Console\Commands\ShowsFriendlyMessages;
-use FireflyIII\Models\Budget;
-use FireflyIII\Models\Category;
-use FireflyIII\Models\Tag;
-use FireflyIII\Models\TransactionJournal;
-use FireflyIII\Repositories\Budget\AvailableBudgetRepositoryInterface;
-use FireflyIII\User;
+use FinSphere\Console\Commands\ShowsFriendlyMessages;
+use FinSphere\Models\Budget;
+use FinSphere\Models\Category;
+use FinSphere\Models\Tag;
+use FinSphere\Models\TransactionJournal;
+use FinSphere\Repositories\Budget\AvailableBudgetRepositoryInterface;
+use FinSphere\User;
 use Illuminate\Console\Command;
 use Illuminate\Support\Facades\DB;
 

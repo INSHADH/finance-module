@@ -21,10 +21,10 @@
 
 declare(strict_types=1);
 
-namespace FireflyIII\Api\V1\Requests;
+namespace FinSphere\Api\V1\Requests;
 
-use FireflyIII\Support\Request\ChecksLogin;
-use FireflyIII\Support\Request\ConvertsDataTypes;
+use FinSphere\Support\Request\ChecksLogin;
+use FinSphere\Support\Request\ConvertsDataTypes;
 use Illuminate\Foundation\Http\FormRequest;
 
 class ApiRequest extends FormRequest

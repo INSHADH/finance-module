@@ -21,11 +21,11 @@
  */
 declare(strict_types=1);
 
-namespace FireflyIII\Http\Controllers\Popup;
+namespace FinSphere\Http\Controllers\Popup;
 
-use FireflyIII\Exceptions\FireflyException;
-use FireflyIII\Http\Controllers\Controller;
-use FireflyIII\Support\Http\Controllers\RenderPartialViews;
+use FinSphere\Exceptions\FinSphereException;
+use FinSphere\Http\Controllers\Controller;
+use FinSphere\Support\Http\Controllers\RenderPartialViews;
 use Illuminate\Http\JsonResponse;
 use Illuminate\Http\Request;
 
@@ -39,7 +39,7 @@ final class ReportController extends Controller
     /**
      * Generate popup view.
      *
-     * @throws FireflyException
+     * @throws FinSphereException
      */
     public function general(Request $request): JsonResponse
     {

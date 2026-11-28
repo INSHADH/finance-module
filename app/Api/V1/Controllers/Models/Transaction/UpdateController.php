@@ -22,21 +22,21 @@
 
 declare(strict_types=1);
 
-namespace FireflyIII\Api\V1\Controllers\Models\Transaction;
+namespace FinSphere\Api\V1\Controllers\Models\Transaction;
 
-use FireflyIII\Api\V1\Controllers\Controller;
-use FireflyIII\Api\V1\Requests\Models\Transaction\UpdateRequest;
-use FireflyIII\Events\Model\TransactionGroup\TransactionGroupEventFlags;
-use FireflyIII\Events\Model\TransactionGroup\TransactionGroupEventObjects;
-use FireflyIII\Events\Model\TransactionGroup\UpdatedSingleTransactionGroup;
-use FireflyIII\Events\Model\Webhook\WebhookMessagesRequestSending;
-use FireflyIII\Helpers\Collector\GroupCollectorInterface;
-use FireflyIII\Models\TransactionGroup;
-use FireflyIII\Repositories\TransactionGroup\TransactionGroupRepositoryInterface;
-use FireflyIII\Support\Facades\Preferences;
-use FireflyIII\Support\JsonApi\Enrichments\TransactionGroupEnrichment;
-use FireflyIII\Transformers\TransactionGroupTransformer;
-use FireflyIII\User;
+use FinSphere\Api\V1\Controllers\Controller;
+use FinSphere\Api\V1\Requests\Models\Transaction\UpdateRequest;
+use FinSphere\Events\Model\TransactionGroup\TransactionGroupEventFlags;
+use FinSphere\Events\Model\TransactionGroup\TransactionGroupEventObjects;
+use FinSphere\Events\Model\TransactionGroup\UpdatedSingleTransactionGroup;
+use FinSphere\Events\Model\Webhook\WebhookMessagesRequestSending;
+use FinSphere\Helpers\Collector\GroupCollectorInterface;
+use FinSphere\Models\TransactionGroup;
+use FinSphere\Repositories\TransactionGroup\TransactionGroupRepositoryInterface;
+use FinSphere\Support\Facades\Preferences;
+use FinSphere\Support\JsonApi\Enrichments\TransactionGroupEnrichment;
+use FinSphere\Transformers\TransactionGroupTransformer;
+use FinSphere\User;
 use Illuminate\Http\JsonResponse;
 use Illuminate\Support\Facades\Log;
 use League\Fractal\Resource\Item;

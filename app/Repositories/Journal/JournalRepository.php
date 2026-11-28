@@ -21,23 +21,23 @@
  */
 declare(strict_types=1);
 
-namespace FireflyIII\Repositories\Journal;
+namespace FinSphere\Repositories\Journal;
 
 use Carbon\Carbon;
-use FireflyIII\Exceptions\FireflyException;
-use FireflyIII\Models\Account;
-use FireflyIII\Models\Note;
-use FireflyIII\Models\Transaction;
-use FireflyIII\Models\TransactionGroup;
-use FireflyIII\Models\TransactionJournal;
-use FireflyIII\Models\TransactionJournalLink;
-use FireflyIII\Models\TransactionJournalMeta;
-use FireflyIII\Services\Internal\Destroy\JournalDestroyService;
-use FireflyIII\Services\Internal\Destroy\TransactionGroupDestroyService;
-use FireflyIII\Services\Internal\Update\JournalUpdateService;
-use FireflyIII\Support\CacheProperties;
-use FireflyIII\Support\Repositories\UserGroup\UserGroupInterface;
-use FireflyIII\Support\Repositories\UserGroup\UserGroupTrait;
+use FinSphere\Exceptions\FinSphereException;
+use FinSphere\Models\Account;
+use FinSphere\Models\Note;
+use FinSphere\Models\Transaction;
+use FinSphere\Models\TransactionGroup;
+use FinSphere\Models\TransactionJournal;
+use FinSphere\Models\TransactionJournalLink;
+use FinSphere\Models\TransactionJournalMeta;
+use FinSphere\Services\Internal\Destroy\JournalDestroyService;
+use FinSphere\Services\Internal\Destroy\TransactionGroupDestroyService;
+use FinSphere\Services\Internal\Update\JournalUpdateService;
+use FinSphere\Support\CacheProperties;
+use FinSphere\Support\Repositories\UserGroup\UserGroupInterface;
+use FinSphere\Support\Repositories\UserGroup\UserGroupTrait;
 use Illuminate\Support\Collection;
 use Override;
 
@@ -148,13 +148,13 @@ class JournalRepository implements JournalRepositoryInterface, UserGroupInterfac
         /** @var null|Transaction $transaction */
         $transaction = $journal->transactions()->with('account')->where('amount', '>', 0)->first();
         if (null === $transaction) {
-            throw new FireflyException(sprintf('Your administration is broken. Transaction journal #%d has no destination transaction.', $journal->id));
+            throw new FinSphereException(sprintf('Your administration is broken. Transaction journal #%d has no destination transaction.', $journal->id));
         }
 
         /** @var null|Account $res */
         $res         = $transaction->account;
         if (null === $res) {
-            throw new FireflyException('Account is unexpectedly NULL.');
+            throw new FinSphereException('Account is unexpectedly NULL.');
         }
 
         return $res;
@@ -222,13 +222,13 @@ class JournalRepository implements JournalRepositoryInterface, UserGroupInterfac
         /** @var null|Transaction $transaction */
         $transaction = $journal->transactions()->with('account')->where('amount', '<', 0)->first();
         if (null === $transaction) {
-            throw new FireflyException(sprintf('Your administration is broken. Transaction journal #%d has no source transaction.', $journal->id));
+            throw new FinSphereException(sprintf('Your administration is broken. Transaction journal #%d has no source transaction.', $journal->id));
         }
 
         /** @var null|Account $res */
         $res         = $transaction->account;
         if (null === $res) {
-            throw new FireflyException('Account is unexpectedly NULL.');
+            throw new FinSphereException('Account is unexpectedly NULL.');
         }
 
         return $res;

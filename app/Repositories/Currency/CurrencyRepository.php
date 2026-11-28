@@ -21,26 +21,26 @@
  */
 declare(strict_types=1);
 
-namespace FireflyIII\Repositories\Currency;
+namespace FinSphere\Repositories\Currency;
 
 use Carbon\Carbon;
-use FireflyIII\Events\Preferences\UserGroupChangedPrimaryCurrency;
-use FireflyIII\Exceptions\FireflyException;
-use FireflyIII\Factory\TransactionCurrencyFactory;
-use FireflyIII\Models\AccountMeta;
-use FireflyIII\Models\AvailableBudget;
-use FireflyIII\Models\Bill;
-use FireflyIII\Models\BudgetLimit;
-use FireflyIII\Models\CurrencyExchangeRate;
-use FireflyIII\Models\RecurrenceTransaction;
-use FireflyIII\Models\Transaction;
-use FireflyIII\Models\TransactionCurrency;
-use FireflyIII\Repositories\User\UserRepositoryInterface;
-use FireflyIII\Services\Internal\Destroy\CurrencyDestroyService;
-use FireflyIII\Services\Internal\Update\CurrencyUpdateService;
-use FireflyIII\Support\Facades\Amount;
-use FireflyIII\Support\Repositories\UserGroup\UserGroupInterface;
-use FireflyIII\Support\Repositories\UserGroup\UserGroupTrait;
+use FinSphere\Events\Preferences\UserGroupChangedPrimaryCurrency;
+use FinSphere\Exceptions\FinSphereException;
+use FinSphere\Factory\TransactionCurrencyFactory;
+use FinSphere\Models\AccountMeta;
+use FinSphere\Models\AvailableBudget;
+use FinSphere\Models\Bill;
+use FinSphere\Models\BudgetLimit;
+use FinSphere\Models\CurrencyExchangeRate;
+use FinSphere\Models\RecurrenceTransaction;
+use FinSphere\Models\Transaction;
+use FinSphere\Models\TransactionCurrency;
+use FinSphere\Repositories\User\UserRepositoryInterface;
+use FinSphere\Services\Internal\Destroy\CurrencyDestroyService;
+use FinSphere\Services\Internal\Update\CurrencyUpdateService;
+use FinSphere\Support\Facades\Amount;
+use FinSphere\Support\Repositories\UserGroup\UserGroupInterface;
+use FinSphere\Support\Repositories\UserGroup\UserGroupTrait;
 use Illuminate\Database\Eloquent\Builder;
 use Illuminate\Database\QueryException;
 use Illuminate\Support\Collection;
@@ -58,7 +58,7 @@ class CurrencyRepository implements CurrencyRepositoryInterface, UserGroupInterf
     use UserGroupTrait;
 
     /**
-     * @throws FireflyException
+     * @throws FinSphereException
      */
     public function currencyInUse(TransactionCurrency $currency): bool
     {
@@ -211,7 +211,7 @@ class CurrencyRepository implements CurrencyRepositoryInterface, UserGroupInterf
     {
         try {
             $result = Amount::getTransactionCurrencyById($currencyId);
-        } catch (FireflyException) {
+        } catch (FinSphereException) {
             return null;
         }
 
@@ -225,7 +225,7 @@ class CurrencyRepository implements CurrencyRepositoryInterface, UserGroupInterf
     {
         try {
             $result = Amount::getTransactionCurrencyByCode($currencyCode);
-        } catch (FireflyException) {
+        } catch (FinSphereException) {
             return null;
         }
 
@@ -366,7 +366,7 @@ class CurrencyRepository implements CurrencyRepositoryInterface, UserGroupInterf
     public function isEnabled(TransactionCurrency $currency): bool
     {
         if (null === $this->user && null === $this->userGroup) {
-            throw new FireflyException(sprintf('Cannot check enabled status for currency "%s" in stateless currency repository', $currency->code));
+            throw new FinSphereException(sprintf('Cannot check enabled status for currency "%s" in stateless currency repository', $currency->code));
         }
         $userGroup = $this->userGroup;
         if (null === $this->userGroup) {
@@ -447,7 +447,7 @@ class CurrencyRepository implements CurrencyRepositoryInterface, UserGroupInterf
                 if (null === $res) {
                     Log::warning('Could not find currency exchange rate, throw exception.');
 
-                    throw new FireflyException('Could not save new currency exchange rate, and returned null when trying to find existing one.');
+                    throw new FinSphereException('Could not save new currency exchange rate, and returned null when trying to find existing one.');
                 }
 
                 return $res;
@@ -458,7 +458,7 @@ class CurrencyRepository implements CurrencyRepositoryInterface, UserGroupInterf
     }
 
     /**
-     * @throws FireflyException
+     * @throws FinSphereException
      */
     public function store(array $data): TransactionCurrency
     {

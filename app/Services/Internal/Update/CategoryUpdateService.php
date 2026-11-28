@@ -22,17 +22,17 @@
 
 declare(strict_types=1);
 
-namespace FireflyIII\Services\Internal\Update;
+namespace FinSphere\Services\Internal\Update;
 
 use Exception;
-use FireflyIII\Models\Category;
-use FireflyIII\Models\Note;
-use FireflyIII\Models\ObjectGroup;
-use FireflyIII\Models\RecurrenceTransactionMeta;
-use FireflyIII\Models\RuleAction;
-use FireflyIII\Models\RuleTrigger;
-use FireflyIII\Repositories\ObjectGroup\CreatesObjectGroups;
-use FireflyIII\User;
+use FinSphere\Models\Category;
+use FinSphere\Models\Note;
+use FinSphere\Models\ObjectGroup;
+use FinSphere\Models\RecurrenceTransactionMeta;
+use FinSphere\Models\RuleAction;
+use FinSphere\Models\RuleTrigger;
+use FinSphere\Repositories\ObjectGroup\CreatesObjectGroups;
+use FinSphere\User;
 use Illuminate\Support\Facades\Log;
 
 /**

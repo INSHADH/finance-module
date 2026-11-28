@@ -21,19 +21,19 @@
  */
 declare(strict_types=1);
 
-namespace FireflyIII\Http\Controllers;
+namespace FinSphere\Http\Controllers;
 
 use Carbon\Carbon;
-use FireflyIII\Enums\AccountTypeEnum;
-use FireflyIII\Exceptions\FireflyException;
-use FireflyIII\Models\Account;
-use FireflyIII\Models\TransactionCurrency;
-use FireflyIII\Repositories\Account\AccountRepositoryInterface;
-use FireflyIII\Repositories\Currency\CurrencyRepositoryInterface;
-use FireflyIII\Support\Facades\Amount;
-use FireflyIII\Support\Facades\Preferences;
-use FireflyIII\Support\Facades\Steam;
-use FireflyIII\Support\Http\Controllers\GetConfigurationData;
+use FinSphere\Enums\AccountTypeEnum;
+use FinSphere\Exceptions\FinSphereException;
+use FinSphere\Models\Account;
+use FinSphere\Models\TransactionCurrency;
+use FinSphere\Repositories\Account\AccountRepositoryInterface;
+use FinSphere\Repositories\Currency\CurrencyRepositoryInterface;
+use FinSphere\Support\Facades\Amount;
+use FinSphere\Support\Facades\Preferences;
+use FinSphere\Support\Facades\Steam;
+use FinSphere\Support\Http\Controllers\GetConfigurationData;
 use Illuminate\Http\Request;
 use Illuminate\Http\Response;
 use Psr\Container\ContainerExceptionInterface;
@@ -94,7 +94,7 @@ final class JavascriptController extends Controller
     /**
      * Show some common variables to be used in scripts.
      *
-     * @throws FireflyException
+     * @throws FinSphereException
      * @throws ContainerExceptionInterface
      * @throws NotFoundExceptionInterface
      */

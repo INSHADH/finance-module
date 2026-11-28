@@ -22,17 +22,17 @@
 
 declare(strict_types=1);
 
-namespace FireflyIII\Http\Controllers\Account;
+namespace FinSphere\Http\Controllers\Account;
 
 use Carbon\Carbon;
-use FireflyIII\Exceptions\FireflyException;
-use FireflyIII\Helpers\Collector\GroupCollectorInterface;
-use FireflyIII\Http\Controllers\Controller;
-use FireflyIII\Models\Account;
-use FireflyIII\Repositories\Account\AccountRepositoryInterface;
-use FireflyIII\Support\Facades\Preferences;
-use FireflyIII\Support\Facades\Steam;
-use FireflyIII\Support\Http\Controllers\PeriodOverview;
+use FinSphere\Exceptions\FinSphereException;
+use FinSphere\Helpers\Collector\GroupCollectorInterface;
+use FinSphere\Http\Controllers\Controller;
+use FinSphere\Models\Account;
+use FinSphere\Repositories\Account\AccountRepositoryInterface;
+use FinSphere\Support\Facades\Preferences;
+use FinSphere\Support\Facades\Steam;
+use FinSphere\Support\Http\Controllers\PeriodOverview;
 use Illuminate\Contracts\View\Factory;
 use Illuminate\Http\RedirectResponse;
 use Illuminate\Http\Request;
@@ -79,7 +79,7 @@ final class ShowController extends Controller
      * @return Factory|RedirectResponse|View
      *
      * @throws ContainerExceptionInterface
-     * @throws FireflyException
+     * @throws FinSphereException
      * @throws NotFoundExceptionInterface
      */
     public function show(

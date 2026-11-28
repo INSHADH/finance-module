@@ -22,10 +22,10 @@
 
 declare(strict_types=1);
 
-namespace FireflyIII\Exceptions;
+namespace FinSphere\Exceptions;
 
 use Exception;
-use FireflyIII\Support\Calendar\Periodicity;
+use FinSphere\Support\Calendar\Periodicity;
 use Throwable;
 
 /**

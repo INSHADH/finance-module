@@ -22,26 +22,26 @@
 
 declare(strict_types=1);
 
-namespace FireflyIII\Services\Internal\Support;
+namespace FinSphere\Services\Internal\Support;
 
-use FireflyIII\Enums\AccountTypeEnum;
-use FireflyIII\Exceptions\FireflyException;
-use FireflyIII\Factory\AccountFactory;
-use FireflyIII\Factory\BillFactory;
-use FireflyIII\Factory\BudgetFactory;
-use FireflyIII\Factory\CategoryFactory;
-use FireflyIII\Factory\PiggyBankFactory;
-use FireflyIII\Factory\TransactionCurrencyFactory;
-use FireflyIII\Models\Account;
-use FireflyIII\Models\Note;
-use FireflyIII\Models\Recurrence;
-use FireflyIII\Models\RecurrenceMeta;
-use FireflyIII\Models\RecurrenceRepetition;
-use FireflyIII\Models\RecurrenceTransaction;
-use FireflyIII\Models\RecurrenceTransactionMeta;
-use FireflyIII\Repositories\Account\AccountRepositoryInterface;
-use FireflyIII\Support\Facades\Amount;
-use FireflyIII\Validation\AccountValidator;
+use FinSphere\Enums\AccountTypeEnum;
+use FinSphere\Exceptions\FinSphereException;
+use FinSphere\Factory\AccountFactory;
+use FinSphere\Factory\BillFactory;
+use FinSphere\Factory\BudgetFactory;
+use FinSphere\Factory\CategoryFactory;
+use FinSphere\Factory\PiggyBankFactory;
+use FinSphere\Factory\TransactionCurrencyFactory;
+use FinSphere\Models\Account;
+use FinSphere\Models\Note;
+use FinSphere\Models\Recurrence;
+use FinSphere\Models\RecurrenceMeta;
+use FinSphere\Models\RecurrenceRepetition;
+use FinSphere\Models\RecurrenceTransaction;
+use FinSphere\Models\RecurrenceTransactionMeta;
+use FinSphere\Repositories\Account\AccountRepositoryInterface;
+use FinSphere\Support\Facades\Amount;
+use FinSphere\Validation\AccountValidator;
 use Illuminate\Support\Facades\Log;
 
 use function Safe\json_encode;
@@ -87,7 +87,7 @@ trait RecurringTransactionTrait
     /**
      * Store transactions of a recurring transactions. It's complex but readable.
      *
-     * @throws FireflyException
+     * @throws FinSphereException
      *
      * @SuppressWarnings("PHPMD.NPathComplexity")
      */
@@ -122,11 +122,11 @@ trait RecurringTransactionTrait
             $validator->setTransactionType($recurrence->transactionType->type);
 
             if (!$validator->validateSource(['id' => $source->id])) {
-                throw new FireflyException(sprintf('Source invalid: %s', $validator->sourceError));
+                throw new FinSphereException(sprintf('Source invalid: %s', $validator->sourceError));
             }
 
             if (!$validator->validateDestination(['id' => $destination->id])) {
-                throw new FireflyException(sprintf('Destination invalid: %s', $validator->destError));
+                throw new FinSphereException(sprintf('Destination invalid: %s', $validator->destError));
             }
             if (array_key_exists('foreign_amount', $array) && '' === (string) $array['foreign_amount']) {
                 unset($array['foreign_amount']);
@@ -225,7 +225,7 @@ trait RecurringTransactionTrait
             if (!in_array($expectedType, $cannotCreate, true)) {
                 try {
                     $result = $factory->findOrCreate($accountName, $expectedType);
-                } catch (FireflyException $e) {
+                } catch (FinSphereException $e) {
                     Log::error($e->getMessage());
                 }
             }

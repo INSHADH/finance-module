@@ -22,16 +22,16 @@
 
 declare(strict_types=1);
 
-namespace FireflyIII\Api\V1\Controllers\Models\BudgetLimit;
+namespace FinSphere\Api\V1\Controllers\Models\BudgetLimit;
 
-use FireflyIII\Api\V1\Controllers\Controller;
-use FireflyIII\Helpers\Collector\GroupCollectorInterface;
-use FireflyIII\Models\Budget;
-use FireflyIII\Models\BudgetLimit;
-use FireflyIII\Support\Http\Api\TransactionFilter;
-use FireflyIII\Support\JsonApi\Enrichments\TransactionGroupEnrichment;
-use FireflyIII\Transformers\TransactionGroupTransformer;
-use FireflyIII\User;
+use FinSphere\Api\V1\Controllers\Controller;
+use FinSphere\Helpers\Collector\GroupCollectorInterface;
+use FinSphere\Models\Budget;
+use FinSphere\Models\BudgetLimit;
+use FinSphere\Support\Http\Api\TransactionFilter;
+use FinSphere\Support\JsonApi\Enrichments\TransactionGroupEnrichment;
+use FinSphere\Transformers\TransactionGroupTransformer;
+use FinSphere\User;
 use Illuminate\Http\JsonResponse;
 use Illuminate\Http\Request;
 use League\Fractal\Pagination\IlluminatePaginatorAdapter;

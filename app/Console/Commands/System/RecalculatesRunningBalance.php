@@ -22,11 +22,11 @@
 
 declare(strict_types=1);
 
-namespace FireflyIII\Console\Commands\System;
+namespace FinSphere\Console\Commands\System;
 
-use FireflyIII\Console\Commands\ShowsFriendlyMessages;
-use FireflyIII\Support\Facades\AppConfiguration;
-use FireflyIII\Support\Models\AccountBalanceCalculator;
+use FinSphere\Console\Commands\ShowsFriendlyMessages;
+use FinSphere\Support\Facades\AppConfiguration;
+use FinSphere\Support\Models\AccountBalanceCalculator;
 use Illuminate\Console\Command;
 
 class RecalculatesRunningBalance extends Command

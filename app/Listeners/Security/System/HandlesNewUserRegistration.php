@@ -2,18 +2,18 @@
 
 declare(strict_types=1);
 
-namespace FireflyIII\Listeners\Security\System;
+namespace FinSphere\Listeners\Security\System;
 
 use Database\Seeders\ExchangeRateSeeder;
-use FireflyIII\Events\Security\System\NewUserRegistered;
-use FireflyIII\Notifications\Admin\UserRegistration as AdminRegistrationNotification;
-use FireflyIII\Notifications\Notifiables\OwnerNotifiable;
-use FireflyIII\Notifications\NotificationSender;
-use FireflyIII\Notifications\User\UserRegistration as UserRegistrationNotification;
-use FireflyIII\Repositories\User\UserRepositoryInterface;
-use FireflyIII\Support\Authentication\HandlesUserRegistrationTrait;
-use FireflyIII\Support\Facades\AppConfiguration;
-use FireflyIII\User;
+use FinSphere\Events\Security\System\NewUserRegistered;
+use FinSphere\Notifications\Admin\UserRegistration as AdminRegistrationNotification;
+use FinSphere\Notifications\Notifiables\OwnerNotifiable;
+use FinSphere\Notifications\NotificationSender;
+use FinSphere\Notifications\User\UserRegistration as UserRegistrationNotification;
+use FinSphere\Repositories\User\UserRepositoryInterface;
+use FinSphere\Support\Authentication\HandlesUserRegistrationTrait;
+use FinSphere\Support\Facades\AppConfiguration;
+use FinSphere\User;
 use Illuminate\Contracts\Queue\ShouldQueue;
 use Illuminate\Support\Facades\Log;
 

@@ -22,12 +22,12 @@
 
 declare(strict_types=1);
 
-namespace FireflyIII\Listeners\Security\System;
+namespace FinSphere\Listeners\Security\System;
 
-use FireflyIII\Events\Security\System\UnknownUserTriedLogin;
-use FireflyIII\Notifications\Admin\UnknownUserLoginAttempt;
-use FireflyIII\Notifications\Notifiables\OwnerNotifiable;
-use FireflyIII\Notifications\NotificationSender;
+use FinSphere\Events\Security\System\UnknownUserTriedLogin;
+use FinSphere\Notifications\Admin\UnknownUserLoginAttempt;
+use FinSphere\Notifications\Notifiables\OwnerNotifiable;
+use FinSphere\Notifications\NotificationSender;
 use Illuminate\Contracts\Queue\ShouldQueue;
 
 class NotifiesOwnerAboutUnknownUser implements ShouldQueue

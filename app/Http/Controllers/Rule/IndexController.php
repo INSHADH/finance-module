@@ -21,14 +21,14 @@
  */
 declare(strict_types=1);
 
-namespace FireflyIII\Http\Controllers\Rule;
+namespace FinSphere\Http\Controllers\Rule;
 
-use FireflyIII\Http\Controllers\Controller;
-use FireflyIII\Models\Rule;
-use FireflyIII\Models\RuleGroup;
-use FireflyIII\Repositories\Rule\RuleRepositoryInterface;
-use FireflyIII\Repositories\RuleGroup\RuleGroupRepositoryInterface;
-use FireflyIII\Support\Http\Controllers\RuleManagement;
+use FinSphere\Http\Controllers\Controller;
+use FinSphere\Models\Rule;
+use FinSphere\Models\RuleGroup;
+use FinSphere\Repositories\Rule\RuleRepositoryInterface;
+use FinSphere\Repositories\RuleGroup\RuleGroupRepositoryInterface;
+use FinSphere\Support\Http\Controllers\RuleManagement;
 use Illuminate\Contracts\View\Factory;
 use Illuminate\Http\JsonResponse;
 use Illuminate\Http\RedirectResponse;

@@ -24,8 +24,8 @@ declare(strict_types=1);
 
 namespace Database\Seeders;
 
-use FireflyIII\Enums\UserRoleEnum;
-use FireflyIII\Models\UserRole;
+use FinSphere\Enums\UserRoleEnum;
+use FinSphere\Models\UserRole;
 use Illuminate\Database\Seeder;
 use Illuminate\Support\Facades\Log;
 use PDOException;

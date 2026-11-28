@@ -24,8 +24,8 @@ declare(strict_types=1);
 
 namespace Database\Factories;
 
-use FireflyIII\Enums\AccountTypeEnum;
-use FireflyIII\Models\AccountType;
+use FinSphere\Enums\AccountTypeEnum;
+use FinSphere\Models\AccountType;
 use Illuminate\Database\Eloquent\Factories\Factory;
 
 class AccountFactory extends Factory

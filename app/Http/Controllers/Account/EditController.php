@@ -22,17 +22,17 @@
 
 declare(strict_types=1);
 
-namespace FireflyIII\Http\Controllers\Account;
+namespace FinSphere\Http\Controllers\Account;
 
-use FireflyIII\Helpers\Attachments\AttachmentHelperInterface;
-use FireflyIII\Http\Controllers\Controller;
-use FireflyIII\Http\Requests\AccountFormRequest;
-use FireflyIII\Models\Account;
-use FireflyIII\Models\Location;
-use FireflyIII\Repositories\Account\AccountRepositoryInterface;
-use FireflyIII\Support\Facades\Preferences;
-use FireflyIII\Support\Facades\Steam;
-use FireflyIII\Support\Http\Controllers\ModelInformation;
+use FinSphere\Helpers\Attachments\AttachmentHelperInterface;
+use FinSphere\Http\Controllers\Controller;
+use FinSphere\Http\Requests\AccountFormRequest;
+use FinSphere\Models\Account;
+use FinSphere\Models\Location;
+use FinSphere\Repositories\Account\AccountRepositoryInterface;
+use FinSphere\Support\Facades\Preferences;
+use FinSphere\Support\Facades\Steam;
+use FinSphere\Support\Http\Controllers\ModelInformation;
 use Illuminate\Contracts\View\Factory;
 use Illuminate\Http\RedirectResponse;
 use Illuminate\Http\Request;

@@ -23,7 +23,7 @@ declare(strict_types=1);
 
 namespace Database\Seeders;
 
-use FireflyIII\Models\LinkType;
+use FinSphere\Models\LinkType;
 use Illuminate\Database\Seeder;
 use Illuminate\Support\Facades\Log;
 use PDOException;

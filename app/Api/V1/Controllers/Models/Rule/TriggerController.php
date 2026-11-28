@@ -22,17 +22,17 @@
 
 declare(strict_types=1);
 
-namespace FireflyIII\Api\V1\Controllers\Models\Rule;
+namespace FinSphere\Api\V1\Controllers\Models\Rule;
 
-use FireflyIII\Api\V1\Controllers\Controller;
-use FireflyIII\Api\V1\Requests\Models\Rule\TestRequest;
-use FireflyIII\Api\V1\Requests\Models\Rule\TriggerRequest;
-use FireflyIII\Models\Rule;
-use FireflyIII\Repositories\Rule\RuleRepositoryInterface;
-use FireflyIII\Support\JsonApi\Enrichments\TransactionGroupEnrichment;
-use FireflyIII\TransactionRules\Engine\RuleEngineInterface;
-use FireflyIII\Transformers\TransactionGroupTransformer;
-use FireflyIII\User;
+use FinSphere\Api\V1\Controllers\Controller;
+use FinSphere\Api\V1\Requests\Models\Rule\TestRequest;
+use FinSphere\Api\V1\Requests\Models\Rule\TriggerRequest;
+use FinSphere\Models\Rule;
+use FinSphere\Repositories\Rule\RuleRepositoryInterface;
+use FinSphere\Support\JsonApi\Enrichments\TransactionGroupEnrichment;
+use FinSphere\TransactionRules\Engine\RuleEngineInterface;
+use FinSphere\Transformers\TransactionGroupTransformer;
+use FinSphere\User;
 use Illuminate\Http\JsonResponse;
 use Illuminate\Pagination\LengthAwarePaginator;
 use Illuminate\Support\Collection;

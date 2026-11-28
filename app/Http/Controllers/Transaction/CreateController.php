@@ -22,14 +22,14 @@
 
 declare(strict_types=1);
 
-namespace FireflyIII\Http\Controllers\Transaction;
+namespace FinSphere\Http\Controllers\Transaction;
 
-use FireflyIII\Http\Controllers\Controller;
-use FireflyIII\Models\TransactionGroup;
-use FireflyIII\Repositories\Account\AccountRepositoryInterface;
-use FireflyIII\Repositories\TransactionGroup\TransactionGroupRepositoryInterface;
-use FireflyIII\Services\Internal\Update\GroupCloneService;
-use FireflyIII\Support\Facades\Preferences;
+use FinSphere\Http\Controllers\Controller;
+use FinSphere\Models\TransactionGroup;
+use FinSphere\Repositories\Account\AccountRepositoryInterface;
+use FinSphere\Repositories\TransactionGroup\TransactionGroupRepositoryInterface;
+use FinSphere\Services\Internal\Update\GroupCloneService;
+use FinSphere\Support\Facades\Preferences;
 use Illuminate\Contracts\View\Factory;
 use Illuminate\Contracts\View\View;
 use Illuminate\Http\JsonResponse;

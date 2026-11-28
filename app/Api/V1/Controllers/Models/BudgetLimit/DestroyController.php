@@ -22,15 +22,15 @@
 
 declare(strict_types=1);
 
-namespace FireflyIII\Api\V1\Controllers\Models\BudgetLimit;
+namespace FinSphere\Api\V1\Controllers\Models\BudgetLimit;
 
-use FireflyIII\Api\V1\Controllers\Controller;
-use FireflyIII\Exceptions\FireflyException;
-use FireflyIII\Models\Budget;
-use FireflyIII\Models\BudgetLimit;
-use FireflyIII\Repositories\Budget\BudgetLimitRepositoryInterface;
-use FireflyIII\Support\Facades\Preferences;
-use FireflyIII\User;
+use FinSphere\Api\V1\Controllers\Controller;
+use FinSphere\Exceptions\FinSphereException;
+use FinSphere\Models\Budget;
+use FinSphere\Models\BudgetLimit;
+use FinSphere\Repositories\Budget\BudgetLimitRepositoryInterface;
+use FinSphere\Support\Facades\Preferences;
+use FinSphere\User;
 use Illuminate\Http\JsonResponse;
 
 /**
@@ -60,12 +60,12 @@ final class DestroyController extends Controller
      *
      * Remove the specified resource from storage.
      *
-     * @throws FireflyException
+     * @throws FinSphereException
      */
     public function destroy(Budget $budget, BudgetLimit $budgetLimit): JsonResponse
     {
         if ($budget->id !== $budgetLimit->budget_id) {
-            throw new FireflyException('20028: The budget limit does not belong to the budget.');
+            throw new FinSphereException('20028: The budget limit does not belong to the budget.');
         }
         $this->blRepository->destroyBudgetLimit($budgetLimit);
         Preferences::mark();

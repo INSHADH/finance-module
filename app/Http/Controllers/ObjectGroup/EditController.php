@@ -22,13 +22,13 @@
 
 declare(strict_types=1);
 
-namespace FireflyIII\Http\Controllers\ObjectGroup;
+namespace FinSphere\Http\Controllers\ObjectGroup;
 
-use FireflyIII\Http\Controllers\Controller;
-use FireflyIII\Http\Requests\ObjectGroupFormRequest;
-use FireflyIII\Models\ObjectGroup;
-use FireflyIII\Repositories\ObjectGroup\ObjectGroupRepositoryInterface;
-use FireflyIII\Support\Facades\Preferences;
+use FinSphere\Http\Controllers\Controller;
+use FinSphere\Http\Requests\ObjectGroupFormRequest;
+use FinSphere\Models\ObjectGroup;
+use FinSphere\Repositories\ObjectGroup\ObjectGroupRepositoryInterface;
+use FinSphere\Support\Facades\Preferences;
 use Illuminate\Contracts\View\Factory;
 use Illuminate\Contracts\View\View;
 use Illuminate\Http\RedirectResponse;

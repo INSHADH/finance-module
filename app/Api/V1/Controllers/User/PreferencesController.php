@@ -22,15 +22,15 @@
 
 declare(strict_types=1);
 
-namespace FireflyIII\Api\V1\Controllers\User;
+namespace FinSphere\Api\V1\Controllers\User;
 
-use FireflyIII\Api\V1\Controllers\Controller;
-use FireflyIII\Api\V1\Requests\User\PreferenceStoreRequest;
-use FireflyIII\Api\V1\Requests\User\PreferenceUpdateRequest;
-use FireflyIII\Exceptions\FireflyException;
-use FireflyIII\Models\Preference;
-use FireflyIII\Support\Facades\Preferences;
-use FireflyIII\Transformers\PreferenceTransformer;
+use FinSphere\Api\V1\Controllers\Controller;
+use FinSphere\Api\V1\Requests\User\PreferenceStoreRequest;
+use FinSphere\Api\V1\Requests\User\PreferenceUpdateRequest;
+use FinSphere\Exceptions\FinSphereException;
+use FinSphere\Models\Preference;
+use FinSphere\Support\Facades\Preferences;
+use FinSphere\Transformers\PreferenceTransformer;
 use Illuminate\Http\JsonResponse;
 use Illuminate\Pagination\LengthAwarePaginator;
 use Illuminate\Support\Collection;
@@ -84,7 +84,7 @@ final class PreferencesController extends Controller
         $manager           = $this->getManager();
 
         if ('currencyPreference' === $preference->name) {
-            throw new FireflyException('Please use api/v1/currencies/primary instead.');
+            throw new FinSphereException('Please use api/v1/currencies/primary instead.');
         }
 
         $hiddenPreferences = config('firefly.api_hidden_preference_keys');
@@ -125,7 +125,7 @@ final class PreferencesController extends Controller
 
     /**
      *
-     * @throws FireflyException
+     * @throws FinSphereException
      */
     public function store(PreferenceStoreRequest $request): JsonResponse
     {
@@ -133,13 +133,13 @@ final class PreferencesController extends Controller
         $data        = $request->getAll();
 
         if ('currencyPreference' === $data['name']) {
-            throw new FireflyException('Please use api/v1/currencies/default instead.');
+            throw new FinSphereException('Please use api/v1/currencies/default instead.');
         }
         if ('language' === $data['name'] && !in_array($data['data'], array_keys(config('firefly.languages')), true)) {
-            throw new FireflyException('Invalid language specified.');
+            throw new FinSphereException('Invalid language specified.');
         }
         if ('locale' === $data['name'] && 'equal' !== $data['data'] && 0 === preg_match('/^[A-Za-z0-9_.@-]+$/', $data['data'])) {
-            throw new FireflyException('Invalid locale specified.');
+            throw new FinSphereException('Invalid locale specified.');
         }
 
         $pref        = Preferences::set($data['name'], $data['data']);
@@ -154,12 +154,12 @@ final class PreferencesController extends Controller
 
     /**
      *
-     * @throws FireflyException
+     * @throws FinSphereException
      */
     public function update(PreferenceUpdateRequest $request, Preference $preference): JsonResponse
     {
         if ('currencyPreference' === $preference->name) {
-            throw new FireflyException('Please use api/v1/currencies/primary instead.');
+            throw new FinSphereException('Please use api/v1/currencies/primary instead.');
         }
 
         $manager     = $this->getManager();

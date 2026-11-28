@@ -22,25 +22,25 @@
 
 declare(strict_types=1);
 
-namespace FireflyIII\Listeners\Model\TransactionGroup;
+namespace FinSphere\Listeners\Model\TransactionGroup;
 
 use Carbon\Carbon;
-use FireflyIII\Enums\WebhookTrigger;
-use FireflyIII\Events\Model\TransactionGroup\TransactionGroupEventObjects;
-use FireflyIII\Generator\Webhook\MessageGeneratorInterface;
-use FireflyIII\Models\Account;
-use FireflyIII\Models\Budget;
-use FireflyIII\Models\Category;
-use FireflyIII\Models\Tag;
-use FireflyIII\Models\TransactionGroup;
-use FireflyIII\Models\TransactionJournal;
-use FireflyIII\Models\TransactionJournalMeta;
-use FireflyIII\Repositories\PeriodStatistic\PeriodStatisticRepositoryInterface;
-use FireflyIII\Repositories\RuleGroup\RuleGroupRepositoryInterface;
-use FireflyIII\Services\Internal\Support\CreditRecalculateService;
-use FireflyIII\Support\Facades\AppConfiguration;
-use FireflyIII\Support\Models\AccountBalanceCalculator;
-use FireflyIII\TransactionRules\Engine\RuleEngineInterface;
+use FinSphere\Enums\WebhookTrigger;
+use FinSphere\Events\Model\TransactionGroup\TransactionGroupEventObjects;
+use FinSphere\Generator\Webhook\MessageGeneratorInterface;
+use FinSphere\Models\Account;
+use FinSphere\Models\Budget;
+use FinSphere\Models\Category;
+use FinSphere\Models\Tag;
+use FinSphere\Models\TransactionGroup;
+use FinSphere\Models\TransactionJournal;
+use FinSphere\Models\TransactionJournalMeta;
+use FinSphere\Repositories\PeriodStatistic\PeriodStatisticRepositoryInterface;
+use FinSphere\Repositories\RuleGroup\RuleGroupRepositoryInterface;
+use FinSphere\Services\Internal\Support\CreditRecalculateService;
+use FinSphere\Support\Facades\AppConfiguration;
+use FinSphere\Support\Models\AccountBalanceCalculator;
+use FinSphere\TransactionRules\Engine\RuleEngineInterface;
 use Illuminate\Support\Collection;
 use Illuminate\Support\Facades\Log;
 

@@ -21,11 +21,11 @@
  */
 declare(strict_types=1);
 
-namespace FireflyIII\Http\Requests;
+namespace FinSphere\Http\Requests;
 
-use FireflyIII\Rules\IsValidPositiveAmount;
-use FireflyIII\Support\Request\ChecksLogin;
-use FireflyIII\Support\Request\ConvertsDataTypes;
+use FinSphere\Rules\IsValidPositiveAmount;
+use FinSphere\Support\Request\ChecksLogin;
+use FinSphere\Support\Request\ConvertsDataTypes;
 use Illuminate\Contracts\Validation\Validator;
 use Illuminate\Foundation\Http\FormRequest;
 use Illuminate\Support\Facades\Log;

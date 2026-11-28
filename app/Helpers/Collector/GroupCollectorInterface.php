@@ -22,17 +22,17 @@
 
 declare(strict_types=1);
 
-namespace FireflyIII\Helpers\Collector;
+namespace FinSphere\Helpers\Collector;
 
 use Carbon\Carbon;
-use FireflyIII\Models\Bill;
-use FireflyIII\Models\Budget;
-use FireflyIII\Models\Category;
-use FireflyIII\Models\Tag;
-use FireflyIII\Models\TransactionCurrency;
-use FireflyIII\Models\TransactionGroup;
-use FireflyIII\Models\UserGroup;
-use FireflyIII\User;
+use FinSphere\Models\Bill;
+use FinSphere\Models\Budget;
+use FinSphere\Models\Category;
+use FinSphere\Models\Tag;
+use FinSphere\Models\TransactionCurrency;
+use FinSphere\Models\TransactionGroup;
+use FinSphere\Models\UserGroup;
+use FinSphere\User;
 use Illuminate\Pagination\LengthAwarePaginator;
 use Illuminate\Support\Collection;
 

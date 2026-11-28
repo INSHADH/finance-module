@@ -22,17 +22,17 @@
 
 declare(strict_types=1);
 
-namespace FireflyIII\Api\V1\Requests\Models\BudgetLimit;
+namespace FinSphere\Api\V1\Requests\Models\BudgetLimit;
 
 use Carbon\Carbon;
-use FireflyIII\Factory\TransactionCurrencyFactory;
-use FireflyIII\Models\Budget;
-use FireflyIII\Repositories\Currency\CurrencyRepositoryInterface;
-use FireflyIII\Rules\IsBoolean;
-use FireflyIII\Rules\IsValidPositiveAmount;
-use FireflyIII\Support\Facades\Amount;
-use FireflyIII\Support\Request\ChecksLogin;
-use FireflyIII\Support\Request\ConvertsDataTypes;
+use FinSphere\Factory\TransactionCurrencyFactory;
+use FinSphere\Models\Budget;
+use FinSphere\Repositories\Currency\CurrencyRepositoryInterface;
+use FinSphere\Rules\IsBoolean;
+use FinSphere\Rules\IsValidPositiveAmount;
+use FinSphere\Support\Facades\Amount;
+use FinSphere\Support\Request\ChecksLogin;
+use FinSphere\Support\Request\ConvertsDataTypes;
 use Illuminate\Contracts\Validation\Validator;
 use Illuminate\Foundation\Http\FormRequest;
 use Illuminate\Support\Facades\Log;

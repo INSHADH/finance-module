@@ -22,14 +22,14 @@
 
 declare(strict_types=1);
 
-namespace FireflyIII\Api\V1\Controllers\Insight\Expense;
+namespace FinSphere\Api\V1\Controllers\Insight\Expense;
 
-use FireflyIII\Api\V1\Controllers\Controller;
-use FireflyIII\Api\V1\Requests\Insight\GenericRequest;
-use FireflyIII\Enums\TransactionTypeEnum;
-use FireflyIII\Helpers\Collector\GroupCollectorInterface;
-use FireflyIII\Repositories\Tag\TagRepositoryInterface;
-use FireflyIII\Support\Facades\Amount;
+use FinSphere\Api\V1\Controllers\Controller;
+use FinSphere\Api\V1\Requests\Insight\GenericRequest;
+use FinSphere\Enums\TransactionTypeEnum;
+use FinSphere\Helpers\Collector\GroupCollectorInterface;
+use FinSphere\Repositories\Tag\TagRepositoryInterface;
+use FinSphere\Support\Facades\Amount;
 use Illuminate\Http\JsonResponse;
 use Illuminate\Support\Facades\Log;
 

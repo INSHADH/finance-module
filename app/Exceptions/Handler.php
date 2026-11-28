@@ -22,13 +22,13 @@
 
 declare(strict_types=1);
 
-namespace FireflyIII\Exceptions;
+namespace FinSphere\Exceptions;
 
 use Brick\Math\Exception\NumberFormatException;
 use Carbon\Carbon;
 use ErrorException;
-use FireflyIII\Jobs\MailError;
-use FireflyIII\Support\Facades\Steam;
+use FinSphere\Jobs\MailError;
+use FinSphere\Support\Facades\Steam;
 use Illuminate\Auth\Access\AuthorizationException;
 use Illuminate\Auth\AuthenticationException;
 use Illuminate\Database\Eloquent\ModelNotFoundException;
@@ -202,14 +202,14 @@ class Handler extends ExceptionHandler
             Log::debug('Return Finance Module error view.');
             $isDebug = config('app.debug');
 
-            return response()->view('errors.FireflyException', ['exception' => $e, 'debug' => $isDebug], 429);
+            return response()->view('errors.FinSphereException', ['exception' => $e, 'debug' => $isDebug], 429);
         }
 
-        if ($e instanceof FireflyException || $e instanceof ErrorException || $e instanceof OAuthServerException) {
+        if ($e instanceof FinSphereException || $e instanceof ErrorException || $e instanceof OAuthServerException) {
             Log::debug('Return Finance Module error view.');
             $isDebug = config('app.debug');
 
-            return response()->view('errors.FireflyException', ['exception' => $e, 'debug' => $isDebug], 500);
+            return response()->view('errors.FinSphereException', ['exception' => $e, 'debug' => $isDebug], 500);
         }
 
         Log::debug(sprintf('Error "%s" has no Finance Module treatment, parent will handle.', $e::class));

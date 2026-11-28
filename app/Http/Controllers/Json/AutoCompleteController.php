@@ -21,9 +21,9 @@
  */
 declare(strict_types=1);
 
-namespace FireflyIII\Http\Controllers\Json;
+namespace FinSphere\Http\Controllers\Json;
 
-use FireflyIII\Http\Controllers\Controller;
+use FinSphere\Http\Controllers\Controller;
 
 /**
  * Class AutoCompleteController.

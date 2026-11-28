@@ -24,7 +24,7 @@ declare(strict_types=1);
 
 namespace Tests\integration\Api\Autocomplete;
 
-use FireflyIII\Models\TransactionCurrency;
+use FinSphere\Models\TransactionCurrency;
 use Illuminate\Foundation\Testing\RefreshDatabase;
 use Tests\integration\TestCase;
 
@@ -38,7 +38,7 @@ use Tests\integration\TestCase;
 final class CurrencyControllerTest extends TestCase
 {
     /**
-     * @covers \FireflyIII\Api\V1\Controllers\Autocomplete\CurrencyController
+     * @covers \FinSphere\Api\V1\Controllers\Autocomplete\CurrencyController
      */
     use RefreshDatabase;
 

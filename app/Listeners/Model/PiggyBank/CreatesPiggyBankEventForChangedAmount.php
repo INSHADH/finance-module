@@ -22,11 +22,11 @@
 
 declare(strict_types=1);
 
-namespace FireflyIII\Listeners\Model\PiggyBank;
+namespace FinSphere\Listeners\Model\PiggyBank;
 
-use FireflyIII\Events\Model\PiggyBank\PiggyBankAmountIsChanged;
-use FireflyIII\Models\PiggyBankEvent;
-use FireflyIII\Models\TransactionGroup;
+use FinSphere\Events\Model\PiggyBank\PiggyBankAmountIsChanged;
+use FinSphere\Models\PiggyBankEvent;
+use FinSphere\Models\TransactionGroup;
 use Illuminate\Contracts\Queue\ShouldQueue;
 use Illuminate\Support\Facades\Log;
 

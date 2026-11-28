@@ -22,12 +22,12 @@
 
 declare(strict_types=1);
 
-namespace FireflyIII\Console\Commands\Correction;
+namespace FinSphere\Console\Commands\Correction;
 
-use FireflyIII\Console\Commands\ShowsFriendlyMessages;
-use FireflyIII\Enums\TransactionTypeEnum;
-use FireflyIII\Models\TransactionJournal;
-use FireflyIII\Models\TransactionType;
+use FinSphere\Console\Commands\ShowsFriendlyMessages;
+use FinSphere\Enums\TransactionTypeEnum;
+use FinSphere\Models\TransactionJournal;
+use FinSphere\Models\TransactionType;
 use Illuminate\Console\Command;
 
 class RemovesBills extends Command

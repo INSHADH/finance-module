@@ -22,26 +22,26 @@
 
 declare(strict_types=1);
 
-namespace FireflyIII\Console\Commands\Correction;
+namespace FinSphere\Console\Commands\Correction;
 
-use FireflyIII\Console\Commands\ShowsFriendlyMessages;
-use FireflyIII\Enums\TransactionTypeEnum;
-use FireflyIII\Models\AutoBudget;
-use FireflyIII\Models\AvailableBudget;
-use FireflyIII\Models\Bill;
-use FireflyIII\Models\BudgetLimit;
-use FireflyIII\Models\CurrencyExchangeRate;
-use FireflyIII\Models\PiggyBank;
-use FireflyIII\Models\RecurrenceTransaction;
-use FireflyIII\Models\RuleTrigger;
-use FireflyIII\Models\Transaction;
-use FireflyIII\Models\TransactionJournal;
-use FireflyIII\Models\TransactionType;
-use FireflyIII\Repositories\Account\AccountRepositoryInterface;
-use FireflyIII\Services\Internal\Destroy\GenericDestroyService;
-use FireflyIII\Services\Internal\Destroy\JournalDestroyService;
-use FireflyIII\Support\Facades\Amount;
-use FireflyIII\Support\Facades\Steam;
+use FinSphere\Console\Commands\ShowsFriendlyMessages;
+use FinSphere\Enums\TransactionTypeEnum;
+use FinSphere\Models\AutoBudget;
+use FinSphere\Models\AvailableBudget;
+use FinSphere\Models\Bill;
+use FinSphere\Models\BudgetLimit;
+use FinSphere\Models\CurrencyExchangeRate;
+use FinSphere\Models\PiggyBank;
+use FinSphere\Models\RecurrenceTransaction;
+use FinSphere\Models\RuleTrigger;
+use FinSphere\Models\Transaction;
+use FinSphere\Models\TransactionJournal;
+use FinSphere\Models\TransactionType;
+use FinSphere\Repositories\Account\AccountRepositoryInterface;
+use FinSphere\Services\Internal\Destroy\GenericDestroyService;
+use FinSphere\Services\Internal\Destroy\JournalDestroyService;
+use FinSphere\Support\Facades\Amount;
+use FinSphere\Support\Facades\Steam;
 use Illuminate\Console\Command;
 use Illuminate\Support\Facades\DB;
 use Illuminate\Support\Facades\Log;

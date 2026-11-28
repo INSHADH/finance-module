@@ -21,12 +21,12 @@
  */
 declare(strict_types=1);
 
-namespace FireflyIII\TransactionRules\Actions;
+namespace FinSphere\TransactionRules\Actions;
 
-use FireflyIII\Events\Model\TransactionGroup\TransactionGroupRequestsAuditLogEntry;
-use FireflyIII\Models\RuleAction;
-use FireflyIII\Models\TransactionJournal;
-use FireflyIII\TransactionRules\Traits\RefreshNotesTrait;
+use FinSphere\Events\Model\TransactionGroup\TransactionGroupRequestsAuditLogEntry;
+use FinSphere\Models\RuleAction;
+use FinSphere\Models\TransactionJournal;
+use FinSphere\TransactionRules\Traits\RefreshNotesTrait;
 use Illuminate\Support\Facades\DB;
 use Illuminate\Support\Facades\Log;
 

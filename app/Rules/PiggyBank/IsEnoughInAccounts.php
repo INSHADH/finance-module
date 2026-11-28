@@ -22,12 +22,12 @@
 
 declare(strict_types=1);
 
-namespace FireflyIII\Rules\PiggyBank;
+namespace FinSphere\Rules\PiggyBank;
 
 use Closure;
-use FireflyIII\Models\PiggyBank;
-use FireflyIII\Repositories\Account\AccountRepositoryInterface;
-use FireflyIII\Repositories\PiggyBank\PiggyBankRepositoryInterface;
+use FinSphere\Models\PiggyBank;
+use FinSphere\Repositories\Account\AccountRepositoryInterface;
+use FinSphere\Repositories\PiggyBank\PiggyBankRepositoryInterface;
 use Illuminate\Contracts\Validation\ValidationRule;
 use Override;
 

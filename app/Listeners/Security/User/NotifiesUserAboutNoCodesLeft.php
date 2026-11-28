@@ -22,11 +22,11 @@
 
 declare(strict_types=1);
 
-namespace FireflyIII\Listeners\Security\User;
+namespace FinSphere\Listeners\Security\User;
 
-use FireflyIII\Events\Security\User\UserHasNoMFABackupCodesLeft;
-use FireflyIII\Notifications\NotificationSender;
-use FireflyIII\Notifications\Security\MFABackupNoLeftNotification;
+use FinSphere\Events\Security\User\UserHasNoMFABackupCodesLeft;
+use FinSphere\Notifications\NotificationSender;
+use FinSphere\Notifications\Security\MFABackupNoLeftNotification;
 use Illuminate\Contracts\Queue\ShouldQueue;
 use Illuminate\Support\Facades\Log;
 

@@ -22,14 +22,14 @@
 
 declare(strict_types=1);
 
-namespace FireflyIII\Api\V1\Controllers\Models\TransactionLinkType;
+namespace FinSphere\Api\V1\Controllers\Models\TransactionLinkType;
 
-use FireflyIII\Api\V1\Controllers\Controller;
-use FireflyIII\Models\LinkType;
-use FireflyIII\Repositories\LinkType\LinkTypeRepositoryInterface;
-use FireflyIII\Support\Http\Api\TransactionFilter;
-use FireflyIII\Transformers\LinkTypeTransformer;
-use FireflyIII\User;
+use FinSphere\Api\V1\Controllers\Controller;
+use FinSphere\Models\LinkType;
+use FinSphere\Repositories\LinkType\LinkTypeRepositoryInterface;
+use FinSphere\Support\Http\Api\TransactionFilter;
+use FinSphere\Transformers\LinkTypeTransformer;
+use FinSphere\User;
 use Illuminate\Http\JsonResponse;
 use Illuminate\Pagination\LengthAwarePaginator;
 use League\Fractal\Pagination\IlluminatePaginatorAdapter;

@@ -22,14 +22,14 @@
 
 declare(strict_types=1);
 
-namespace FireflyIII\Api\V1\Controllers\Insight\Expense;
+namespace FinSphere\Api\V1\Controllers\Insight\Expense;
 
-use FireflyIII\Api\V1\Controllers\Controller;
-use FireflyIII\Api\V1\Requests\Insight\GenericRequest;
-use FireflyIII\Models\Budget;
-use FireflyIII\Repositories\Budget\BudgetRepositoryInterface;
-use FireflyIII\Repositories\Budget\NoBudgetRepositoryInterface;
-use FireflyIII\Repositories\Budget\OperationsRepositoryInterface;
+use FinSphere\Api\V1\Controllers\Controller;
+use FinSphere\Api\V1\Requests\Insight\GenericRequest;
+use FinSphere\Models\Budget;
+use FinSphere\Repositories\Budget\BudgetRepositoryInterface;
+use FinSphere\Repositories\Budget\NoBudgetRepositoryInterface;
+use FinSphere\Repositories\Budget\OperationsRepositoryInterface;
 use Illuminate\Http\JsonResponse;
 use Illuminate\Support\Collection;
 

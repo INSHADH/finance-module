@@ -22,11 +22,11 @@
 
 declare(strict_types=1);
 
-namespace FireflyIII\Console\Commands\Correction;
+namespace FinSphere\Console\Commands\Correction;
 
-use FireflyIII\Console\Commands\ShowsFriendlyMessages;
-use FireflyIII\Repositories\Account\AccountRepositoryInterface;
-use FireflyIII\User;
+use FinSphere\Console\Commands\ShowsFriendlyMessages;
+use FinSphere\Repositories\Account\AccountRepositoryInterface;
+use FinSphere\User;
 use Illuminate\Console\Command;
 
 class CorrectsAccountOrder extends Command

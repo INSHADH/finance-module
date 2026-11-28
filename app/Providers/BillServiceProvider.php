@@ -21,10 +21,10 @@
  */
 declare(strict_types=1);
 
-namespace FireflyIII\Providers;
+namespace FinSphere\Providers;
 
-use FireflyIII\Repositories\Bill\BillRepository;
-use FireflyIII\Repositories\Bill\BillRepositoryInterface;
+use FinSphere\Repositories\Bill\BillRepository;
+use FinSphere\Repositories\Bill\BillRepositoryInterface;
 use Illuminate\Foundation\Application;
 use Illuminate\Support\ServiceProvider;
 use Override;

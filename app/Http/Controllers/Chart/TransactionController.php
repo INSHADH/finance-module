@@ -22,15 +22,15 @@
 
 declare(strict_types=1);
 
-namespace FireflyIII\Http\Controllers\Chart;
+namespace FinSphere\Http\Controllers\Chart;
 
 use Carbon\Carbon;
-use FireflyIII\Enums\TransactionTypeEnum;
-use FireflyIII\Generator\Chart\Basic\GeneratorInterface;
-use FireflyIII\Helpers\Collector\GroupCollectorInterface;
-use FireflyIII\Http\Controllers\Controller;
-use FireflyIII\Support\CacheProperties;
-use FireflyIII\Support\Http\Controllers\ResolvesJournalAmountAndCurrency;
+use FinSphere\Enums\TransactionTypeEnum;
+use FinSphere\Generator\Chart\Basic\GeneratorInterface;
+use FinSphere\Helpers\Collector\GroupCollectorInterface;
+use FinSphere\Http\Controllers\Controller;
+use FinSphere\Support\CacheProperties;
+use FinSphere\Support\Http\Controllers\ResolvesJournalAmountAndCurrency;
 use Illuminate\Http\JsonResponse;
 
 /**

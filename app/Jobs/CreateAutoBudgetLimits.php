@@ -22,18 +22,18 @@
 
 declare(strict_types=1);
 
-namespace FireflyIII\Jobs;
+namespace FinSphere\Jobs;
 
 use Carbon\Carbon;
-use FireflyIII\Enums\AutoBudgetType;
-use FireflyIII\Exceptions\FireflyException;
-use FireflyIII\Models\AutoBudget;
-use FireflyIII\Models\Budget;
-use FireflyIII\Models\BudgetLimit;
-use FireflyIII\Repositories\Budget\BudgetLimitRepositoryInterface;
-use FireflyIII\Repositories\Budget\OperationsRepositoryInterface;
-use FireflyIII\Support\Facades\Navigation;
-use FireflyIII\User;
+use FinSphere\Enums\AutoBudgetType;
+use FinSphere\Exceptions\FinSphereException;
+use FinSphere\Models\AutoBudget;
+use FinSphere\Models\Budget;
+use FinSphere\Models\BudgetLimit;
+use FinSphere\Repositories\Budget\BudgetLimitRepositoryInterface;
+use FinSphere\Repositories\Budget\OperationsRepositoryInterface;
+use FinSphere\Support\Facades\Navigation;
+use FinSphere\User;
 use Illuminate\Bus\Queueable;
 use Illuminate\Contracts\Queue\ShouldQueue;
 use Illuminate\Foundation\Bus\Dispatchable;
@@ -72,7 +72,7 @@ class CreateAutoBudgetLimits implements ShouldQueue
     /**
      * Execute the job.
      *
-     * @throws FireflyException
+     * @throws FinSphereException
      */
     public function handle(): void
     {
@@ -194,7 +194,7 @@ class CreateAutoBudgetLimits implements ShouldQueue
     }
 
     /**
-     * @throws FireflyException
+     * @throws FinSphereException
      */
     private function createRollover(AutoBudget $autoBudget): void
     {
@@ -269,7 +269,7 @@ class CreateAutoBudgetLimits implements ShouldQueue
     }
 
     /**
-     * @throws FireflyException
+     * @throws FinSphereException
      */
     private function handleAutoBudget(AutoBudget $autoBudget): void
     {
@@ -340,7 +340,7 @@ class CreateAutoBudgetLimits implements ShouldQueue
     }
 
     /**
-     * @throws FireflyException
+     * @throws FinSphereException
      */
     private function isMagicDay(AutoBudget $autoBudget): bool
     {
@@ -374,6 +374,6 @@ class CreateAutoBudgetLimits implements ShouldQueue
             return '01-01' === $value;
         }
 
-        throw new FireflyException(sprintf('isMagicDay() can\'t handle period "%s"', $autoBudget->period));
+        throw new FinSphereException(sprintf('isMagicDay() can\'t handle period "%s"', $autoBudget->period));
     }
 }

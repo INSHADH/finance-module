@@ -21,11 +21,11 @@
  */
 declare(strict_types=1);
 
-namespace FireflyIII\Models;
+namespace FinSphere\Models;
 
-use FireflyIII\Support\Models\ReturnsIntegerIdTrait;
-use FireflyIII\Support\Models\ReturnsIntegerUserIdTrait;
-use FireflyIII\User;
+use FinSphere\Support\Models\ReturnsIntegerIdTrait;
+use FinSphere\Support\Models\ReturnsIntegerUserIdTrait;
+use FinSphere\User;
 use Illuminate\Auth\AuthenticationException;
 use Illuminate\Database\Eloquent\Model;
 use Illuminate\Database\Eloquent\Relations\BelongsTo;

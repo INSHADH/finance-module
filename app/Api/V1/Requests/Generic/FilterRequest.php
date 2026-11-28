@@ -22,12 +22,12 @@
 
 declare(strict_types=1);
 
-namespace FireflyIII\Api\V1\Requests\Generic;
+namespace FinSphere\Api\V1\Requests\Generic;
 
-use FireflyIII\Api\V1\Requests\ApiRequest;
-use FireflyIII\Rules\IsValidFilterInstruction;
-use FireflyIII\Support\Request\ChecksLogin;
-use FireflyIII\Support\Request\ConvertsDataTypes;
+use FinSphere\Api\V1\Requests\ApiRequest;
+use FinSphere\Rules\IsValidFilterInstruction;
+use FinSphere\Support\Request\ChecksLogin;
+use FinSphere\Support\Request\ConvertsDataTypes;
 use Illuminate\Contracts\Validation\Validator;
 
 class FilterRequest extends ApiRequest

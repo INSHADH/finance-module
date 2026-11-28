@@ -22,14 +22,14 @@
 
 declare(strict_types=1);
 
-namespace FireflyIII\Transformers;
+namespace FinSphere\Transformers;
 
 use Carbon\Carbon;
-use FireflyIII\Exceptions\FireflyException;
-use FireflyIII\Models\Account;
-use FireflyIII\Models\TransactionCurrency;
-use FireflyIII\Repositories\Account\AccountRepositoryInterface;
-use FireflyIII\Support\Facades\Amount;
+use FinSphere\Exceptions\FinSphereException;
+use FinSphere\Models\Account;
+use FinSphere\Models\TransactionCurrency;
+use FinSphere\Repositories\Account\AccountRepositoryInterface;
+use FinSphere\Support\Facades\Amount;
 
 /**
  * Class AccountTransformer
@@ -53,7 +53,7 @@ class AccountTransformer extends AbstractTransformer
     /**
      * Transform the account.
      *
-     * @throws FireflyException
+     * @throws FinSphereException
      */
     public function transform(Account $account): array
     {

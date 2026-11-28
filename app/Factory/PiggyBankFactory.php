@@ -21,20 +21,20 @@
  */
 declare(strict_types=1);
 
-namespace FireflyIII\Factory;
+namespace FinSphere\Factory;
 
-use FireflyIII\Events\Model\PiggyBank\PiggyBankAmountIsChanged;
-use FireflyIII\Exceptions\FireflyException;
-use FireflyIII\Models\Account;
-use FireflyIII\Models\ObjectGroup;
-use FireflyIII\Models\PiggyBank;
-use FireflyIII\Models\TransactionCurrency;
-use FireflyIII\Repositories\Account\AccountRepositoryInterface;
-use FireflyIII\Repositories\Currency\CurrencyRepositoryInterface;
-use FireflyIII\Repositories\ObjectGroup\CreatesObjectGroups;
-use FireflyIII\Repositories\PiggyBank\PiggyBankRepositoryInterface;
-use FireflyIII\Support\Facades\Amount;
-use FireflyIII\User;
+use FinSphere\Events\Model\PiggyBank\PiggyBankAmountIsChanged;
+use FinSphere\Exceptions\FinSphereException;
+use FinSphere\Models\Account;
+use FinSphere\Models\ObjectGroup;
+use FinSphere\Models\PiggyBank;
+use FinSphere\Models\TransactionCurrency;
+use FinSphere\Repositories\Account\AccountRepositoryInterface;
+use FinSphere\Repositories\Currency\CurrencyRepositoryInterface;
+use FinSphere\Repositories\ObjectGroup\CreatesObjectGroups;
+use FinSphere\Repositories\PiggyBank\PiggyBankRepositoryInterface;
+use FinSphere\Support\Facades\Amount;
+use FinSphere\User;
 use Illuminate\Database\QueryException;
 use Illuminate\Support\Facades\Log;
 
@@ -264,7 +264,7 @@ class PiggyBankFactory
         } catch (QueryException $e) {
             Log::error(sprintf('Could not store piggy bank: %s', $e->getMessage()), $piggyBankData);
 
-            throw new FireflyException('400005: Could not store new piggy bank.', 0, $e);
+            throw new FinSphereException('400005: Could not store new piggy bank.', 0, $e);
         }
         $piggyBank                                = $this->setOrder($piggyBank, $data);
         $this->linkToAccountIds($piggyBank, $data['accounts']);

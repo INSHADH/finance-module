@@ -22,10 +22,10 @@
 
 declare(strict_types=1);
 
-namespace FireflyIII\Support\System;
+namespace FinSphere\Support\System;
 
-use FireflyIII\Exceptions\FireflyException;
-use FireflyIII\Support\Facades\AppConfiguration;
+use FinSphere\Exceptions\FinSphereException;
+use FinSphere\Support\Facades\AppConfiguration;
 use Illuminate\Support\Facades\Log;
 use Ramsey\Uuid\Uuid;
 
@@ -38,7 +38,7 @@ trait GeneratesInstallationId
     {
         try {
             $config = AppConfiguration::get('installation_id');
-        } catch (FireflyException) {
+        } catch (FinSphereException) {
             Log::info('Could not create or generate installation ID. Do not continue.');
 
             return;

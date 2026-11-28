@@ -22,16 +22,16 @@
 
 declare(strict_types=1);
 
-namespace FireflyIII\Api\V1\Requests\Generic;
+namespace FinSphere\Api\V1\Requests\Generic;
 
-use FireflyIII\Api\V1\Requests\ApiRequest;
-use FireflyIII\Enums\AccountTypeEnum;
-use FireflyIII\Models\Account;
-use FireflyIII\Models\Transaction;
-use FireflyIII\Rules\Account\IsValidAccountTypeList;
-use FireflyIII\Rules\TransactionType\IsValidTransactionTypeList;
-use FireflyIII\Support\Http\Api\AccountFilter;
-use FireflyIII\Support\Http\Api\TransactionFilter;
+use FinSphere\Api\V1\Requests\ApiRequest;
+use FinSphere\Enums\AccountTypeEnum;
+use FinSphere\Models\Account;
+use FinSphere\Models\Transaction;
+use FinSphere\Rules\Account\IsValidAccountTypeList;
+use FinSphere\Rules\TransactionType\IsValidTransactionTypeList;
+use FinSphere\Support\Http\Api\AccountFilter;
+use FinSphere\Support\Http\Api\TransactionFilter;
 use Illuminate\Contracts\Validation\Validator;
 use Override;
 use RuntimeException;

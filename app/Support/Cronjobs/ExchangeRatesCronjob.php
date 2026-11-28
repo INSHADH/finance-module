@@ -22,15 +22,15 @@
 
 declare(strict_types=1);
 
-namespace FireflyIII\Support\Cronjobs;
+namespace FinSphere\Support\Cronjobs;
 
 use Carbon\Carbon;
-use FireflyIII\Jobs\DownloadExchangeRates;
-use FireflyIII\Models\Configuration;
-use FireflyIII\Support\Facades\AppConfiguration;
-use FireflyIII\Support\Facades\Preferences;
-use FireflyIII\Support\Facades\Steam;
-use FireflyIII\User;
+use FinSphere\Jobs\DownloadExchangeRates;
+use FinSphere\Models\Configuration;
+use FinSphere\Support\Facades\AppConfiguration;
+use FinSphere\Support\Facades\Preferences;
+use FinSphere\Support\Facades\Steam;
+use FinSphere\User;
 use Illuminate\Support\Facades\Log;
 
 /**

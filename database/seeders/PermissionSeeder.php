@@ -23,7 +23,7 @@ declare(strict_types=1);
 
 namespace Database\Seeders;
 
-use FireflyIII\Models\Role;
+use FinSphere\Models\Role;
 use Illuminate\Database\Seeder;
 use Illuminate\Support\Facades\Log;
 use PDOException;

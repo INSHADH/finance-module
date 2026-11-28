@@ -22,23 +22,23 @@
 
 declare(strict_types=1);
 
-namespace FireflyIII\TransactionRules\Engine;
+namespace FinSphere\TransactionRules\Engine;
 
 use Carbon\Carbon;
-use FireflyIII\Events\Model\TransactionGroup\TransactionGroupEventFlags;
-use FireflyIII\Events\Model\TransactionGroup\TransactionGroupEventObjects;
-use FireflyIII\Events\Model\TransactionGroup\UpdatedSingleTransactionGroup;
-use FireflyIII\Exceptions\FireflyException;
-use FireflyIII\Models\Note;
-use FireflyIII\Models\Rule;
-use FireflyIII\Models\RuleAction;
-use FireflyIII\Models\RuleGroup;
-use FireflyIII\Models\RuleTrigger;
-use FireflyIII\Models\TransactionJournal;
-use FireflyIII\Repositories\Journal\JournalRepositoryInterface;
-use FireflyIII\Support\Search\SearchInterface;
-use FireflyIII\TransactionRules\Factory\ActionFactory;
-use FireflyIII\User;
+use FinSphere\Events\Model\TransactionGroup\TransactionGroupEventFlags;
+use FinSphere\Events\Model\TransactionGroup\TransactionGroupEventObjects;
+use FinSphere\Events\Model\TransactionGroup\UpdatedSingleTransactionGroup;
+use FinSphere\Exceptions\FinSphereException;
+use FinSphere\Models\Note;
+use FinSphere\Models\Rule;
+use FinSphere\Models\RuleAction;
+use FinSphere\Models\RuleGroup;
+use FinSphere\Models\RuleTrigger;
+use FinSphere\Models\TransactionJournal;
+use FinSphere\Repositories\Journal\JournalRepositoryInterface;
+use FinSphere\Support\Search\SearchInterface;
+use FinSphere\TransactionRules\Factory\ActionFactory;
+use FinSphere\User;
 use Illuminate\Support\Collection;
 use Illuminate\Support\Facades\Log;
 use Override;
@@ -90,7 +90,7 @@ class SearchRuleEngine implements RuleEngineInterface
     }
 
     /**
-     * @throws FireflyException
+     * @throws FinSphereException
      */
     public function fire(): void
     {
@@ -367,7 +367,7 @@ class SearchRuleEngine implements RuleEngineInterface
     }
 
     /**
-     * @throws FireflyException
+     * @throws FinSphereException
      */
     private function fireGroup(RuleGroup $group): void
     {
@@ -398,7 +398,7 @@ class SearchRuleEngine implements RuleEngineInterface
     /**
      * Return true if the rule is fired (the collection is larger than zero).
      *
-     * @throws FireflyException
+     * @throws FinSphereException
      */
     private function fireNonStrictRule(Rule $rule): bool
     {
@@ -422,7 +422,7 @@ class SearchRuleEngine implements RuleEngineInterface
     /**
      * Returns true if the rule has been triggered.
      *
-     * @throws FireflyException
+     * @throws FinSphereException
      */
     private function fireRule(Rule $rule): bool
     {
@@ -445,7 +445,7 @@ class SearchRuleEngine implements RuleEngineInterface
     /**
      * Return true if the rule is fired (the collection is larger than zero).
      *
-     * @throws FireflyException
+     * @throws FinSphereException
      */
     private function fireStrictRule(Rule $rule): bool
     {
@@ -508,7 +508,7 @@ class SearchRuleEngine implements RuleEngineInterface
     }
 
     /**
-     * @throws FireflyException
+     * @throws FinSphereException
      */
     private function processResults(Rule $rule, Collection $collection): void
     {
@@ -521,7 +521,7 @@ class SearchRuleEngine implements RuleEngineInterface
     }
 
     /**
-     * @throws FireflyException
+     * @throws FinSphereException
      */
     private function processRuleAction(RuleAction $ruleAction, array $transaction): bool
     {
@@ -558,7 +558,7 @@ class SearchRuleEngine implements RuleEngineInterface
     }
 
     /**
-     * @throws FireflyException
+     * @throws FinSphereException
      */
     private function processTransactionGroup(Rule $rule, array $group): void
     {
@@ -571,7 +571,7 @@ class SearchRuleEngine implements RuleEngineInterface
     }
 
     /**
-     * @throws FireflyException
+     * @throws FinSphereException
      */
     private function processTransactionJournal(Rule $rule, array $transaction): void
     {

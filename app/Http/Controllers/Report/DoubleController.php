@@ -21,15 +21,15 @@
  */
 declare(strict_types=1);
 
-namespace FireflyIII\Http\Controllers\Report;
+namespace FinSphere\Http\Controllers\Report;
 
 use Carbon\Carbon;
-use FireflyIII\Exceptions\FireflyException;
-use FireflyIII\Http\Controllers\Controller;
-use FireflyIII\Models\Account;
-use FireflyIII\Repositories\Account\AccountRepositoryInterface;
-use FireflyIII\Repositories\Account\OperationsRepositoryInterface;
-use FireflyIII\Support\Http\Controllers\AugumentData;
+use FinSphere\Exceptions\FinSphereException;
+use FinSphere\Http\Controllers\Controller;
+use FinSphere\Models\Account;
+use FinSphere\Repositories\Account\AccountRepositoryInterface;
+use FinSphere\Repositories\Account\OperationsRepositoryInterface;
+use FinSphere\Support\Http\Controllers\AugumentData;
 use Illuminate\Contracts\View\Factory;
 use Illuminate\Support\Collection;
 use Illuminate\Support\Facades\Log;
@@ -65,7 +65,7 @@ final class DoubleController extends Controller
     /**
      * @return string
      *
-     * @throws FireflyException
+     * @throws FinSphereException
      */
     public function avgExpenses(Collection $accounts, Collection $doubles, Carbon $start, Carbon $end)
     {
@@ -107,7 +107,7 @@ final class DoubleController extends Controller
             Log::error(sprintf('Could not render reports.partials.budget-period: %s', $e->getMessage()));
             $result = sprintf('Could not render view: %s', $e->getMessage());
 
-            throw new FireflyException($e->getMessage(), 0, $e);
+            throw new FinSphereException($e->getMessage(), 0, $e);
         }
 
         return $result;
@@ -116,7 +116,7 @@ final class DoubleController extends Controller
     /**
      * @return string
      *
-     * @throws FireflyException
+     * @throws FinSphereException
      */
     public function avgIncome(Collection $accounts, Collection $doubles, Carbon $start, Carbon $end)
     {
@@ -158,7 +158,7 @@ final class DoubleController extends Controller
             Log::error(sprintf('Could not render reports.partials.budget-period: %s', $e->getMessage()));
             $result = sprintf('Could not render view: %s', $e->getMessage());
 
-            throw new FireflyException($e->getMessage(), 0, $e);
+            throw new FinSphereException($e->getMessage(), 0, $e);
         }
 
         return $result;
@@ -378,7 +378,7 @@ final class DoubleController extends Controller
     /**
      * @return string
      *
-     * @throws FireflyException
+     * @throws FinSphereException
      */
     public function topExpenses(Collection $accounts, Collection $doubles, Carbon $start, Carbon $end)
     {
@@ -419,7 +419,7 @@ final class DoubleController extends Controller
             Log::error(sprintf('Could not render reports.partials.budget-period: %s', $e->getMessage()));
             $result = sprintf('Could not render view: %s', $e->getMessage());
 
-            throw new FireflyException($e->getMessage(), 0, $e);
+            throw new FinSphereException($e->getMessage(), 0, $e);
         }
 
         return $result;
@@ -428,7 +428,7 @@ final class DoubleController extends Controller
     /**
      * @return string
      *
-     * @throws FireflyException
+     * @throws FinSphereException
      */
     public function topIncome(Collection $accounts, Collection $doubles, Carbon $start, Carbon $end)
     {
@@ -468,7 +468,7 @@ final class DoubleController extends Controller
             Log::error(sprintf('Could not render reports.partials.budget-period: %s', $e->getMessage()));
             $result = sprintf('Could not render view: %s', $e->getMessage());
 
-            throw new FireflyException($e->getMessage(), 0, $e);
+            throw new FinSphereException($e->getMessage(), 0, $e);
         }
 
         return $result;

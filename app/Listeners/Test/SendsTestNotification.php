@@ -22,17 +22,17 @@
 
 declare(strict_types=1);
 
-namespace FireflyIII\Listeners\Test;
+namespace FinSphere\Listeners\Test;
 
-use FireflyIII\Events\Test\OwnerTestsNotificationChannel;
-use FireflyIII\Events\Test\UserTestsNotificationChannel;
-use FireflyIII\Notifications\NotificationSender;
-use FireflyIII\Notifications\Test\OwnerTestNotificationEmail;
-use FireflyIII\Notifications\Test\OwnerTestNotificationPushover;
-use FireflyIII\Notifications\Test\OwnerTestNotificationSlack;
-use FireflyIII\Notifications\Test\UserTestNotificationEmail;
-use FireflyIII\Notifications\Test\UserTestNotificationPushover;
-use FireflyIII\Notifications\Test\UserTestNotificationSlack;
+use FinSphere\Events\Test\OwnerTestsNotificationChannel;
+use FinSphere\Events\Test\UserTestsNotificationChannel;
+use FinSphere\Notifications\NotificationSender;
+use FinSphere\Notifications\Test\OwnerTestNotificationEmail;
+use FinSphere\Notifications\Test\OwnerTestNotificationPushover;
+use FinSphere\Notifications\Test\OwnerTestNotificationSlack;
+use FinSphere\Notifications\Test\UserTestNotificationEmail;
+use FinSphere\Notifications\Test\UserTestNotificationPushover;
+use FinSphere\Notifications\Test\UserTestNotificationSlack;
 use Illuminate\Support\Facades\Log;
 
 class SendsTestNotification

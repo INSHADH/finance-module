@@ -22,9 +22,9 @@
 
 declare(strict_types=1);
 
-namespace FireflyIII\Repositories\ObjectGroup;
+namespace FinSphere\Repositories\ObjectGroup;
 
-use FireflyIII\Models\ObjectGroup;
+use FinSphere\Models\ObjectGroup;
 
 /**
  * Trait CreatesObjectGroups

@@ -22,13 +22,13 @@
 
 declare(strict_types=1);
 
-namespace FireflyIII\Transformers;
+namespace FinSphere\Transformers;
 
-use FireflyIII\Exceptions\FireflyException;
-use FireflyIII\Models\PiggyBankEvent;
-use FireflyIII\Models\TransactionCurrency;
-use FireflyIII\Support\Facades\Amount;
-use FireflyIII\Support\Facades\Steam;
+use FinSphere\Exceptions\FinSphereException;
+use FinSphere\Models\PiggyBankEvent;
+use FinSphere\Models\TransactionCurrency;
+use FinSphere\Support\Facades\Amount;
+use FinSphere\Support\Facades\Steam;
 
 /**
  * Class PiggyBankEventTransformer
@@ -50,7 +50,7 @@ class PiggyBankEventTransformer extends AbstractTransformer
     /**
      * Convert piggy bank event.
      *
-     * @throws FireflyException
+     * @throws FinSphereException
      */
     public function transform(PiggyBankEvent $event): array
     {

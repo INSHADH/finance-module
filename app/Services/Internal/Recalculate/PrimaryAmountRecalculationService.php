@@ -22,28 +22,28 @@
 
 declare(strict_types=1);
 
-namespace FireflyIII\Services\Internal\Recalculate;
+namespace FinSphere\Services\Internal\Recalculate;
 
 use Carbon\Carbon;
-use FireflyIII\Events\Model\Account\UpdatedExistingAccount;
-use FireflyIII\Handlers\Observer\TransactionObserver;
-use FireflyIII\Models\Account;
-use FireflyIII\Models\AutoBudget;
-use FireflyIII\Models\AvailableBudget;
-use FireflyIII\Models\Bill;
-use FireflyIII\Models\Budget;
-use FireflyIII\Models\BudgetLimit;
-use FireflyIII\Models\PiggyBank;
-use FireflyIII\Models\PiggyBankEvent;
-use FireflyIII\Models\Transaction;
-use FireflyIII\Models\TransactionCurrency;
-use FireflyIII\Models\UserGroup;
-use FireflyIII\Repositories\Budget\BudgetRepositoryInterface;
-use FireflyIII\Repositories\PiggyBank\PiggyBankRepositoryInterface;
-use FireflyIII\Repositories\UserGroup\UserGroupRepositoryInterface;
-use FireflyIII\Support\Facades\Amount;
-use FireflyIII\Support\Facades\AppConfiguration;
-use FireflyIII\Support\Http\Api\ExchangeRateConverter;
+use FinSphere\Events\Model\Account\UpdatedExistingAccount;
+use FinSphere\Handlers\Observer\TransactionObserver;
+use FinSphere\Models\Account;
+use FinSphere\Models\AutoBudget;
+use FinSphere\Models\AvailableBudget;
+use FinSphere\Models\Bill;
+use FinSphere\Models\Budget;
+use FinSphere\Models\BudgetLimit;
+use FinSphere\Models\PiggyBank;
+use FinSphere\Models\PiggyBankEvent;
+use FinSphere\Models\Transaction;
+use FinSphere\Models\TransactionCurrency;
+use FinSphere\Models\UserGroup;
+use FinSphere\Repositories\Budget\BudgetRepositoryInterface;
+use FinSphere\Repositories\PiggyBank\PiggyBankRepositoryInterface;
+use FinSphere\Repositories\UserGroup\UserGroupRepositoryInterface;
+use FinSphere\Support\Facades\Amount;
+use FinSphere\Support\Facades\AppConfiguration;
+use FinSphere\Support\Http\Api\ExchangeRateConverter;
 use Illuminate\Database\Eloquent\Builder as EloquentBuilder;
 use Illuminate\Database\Query\Builder;
 use Illuminate\Database\Query\Builder as DatabaseBuilder;

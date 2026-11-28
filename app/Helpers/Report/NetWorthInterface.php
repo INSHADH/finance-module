@@ -22,11 +22,11 @@
 
 declare(strict_types=1);
 
-namespace FireflyIII\Helpers\Report;
+namespace FinSphere\Helpers\Report;
 
 use Carbon\Carbon;
-use FireflyIII\Models\UserGroup;
-use FireflyIII\User;
+use FinSphere\Models\UserGroup;
+use FinSphere\User;
 use Illuminate\Contracts\Auth\Authenticatable;
 use Illuminate\Support\Collection;
 

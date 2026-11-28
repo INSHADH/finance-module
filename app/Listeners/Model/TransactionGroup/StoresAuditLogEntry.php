@@ -22,11 +22,11 @@
 
 declare(strict_types=1);
 
-namespace FireflyIII\Listeners\Model\TransactionGroup;
+namespace FinSphere\Listeners\Model\TransactionGroup;
 
 use Carbon\Carbon;
-use FireflyIII\Events\Model\TransactionGroup\TransactionGroupRequestsAuditLogEntry;
-use FireflyIII\Repositories\AuditLogEntry\ALERepositoryInterface;
+use FinSphere\Events\Model\TransactionGroup\TransactionGroupRequestsAuditLogEntry;
+use FinSphere\Repositories\AuditLogEntry\ALERepositoryInterface;
 use Illuminate\Contracts\Queue\ShouldQueue;
 use Illuminate\Support\Facades\Log;
 

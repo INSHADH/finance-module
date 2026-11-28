@@ -22,7 +22,7 @@
 
 declare(strict_types=1);
 
-namespace FireflyIII\Http\Middleware;
+namespace FinSphere\Http\Middleware;
 
 use Barryvdh\Debugbar\Facades\Debugbar;
 use Closure;

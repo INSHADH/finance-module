@@ -22,12 +22,12 @@
 
 declare(strict_types=1);
 
-namespace FireflyIII\Http\Middleware;
+namespace FinSphere\Http\Middleware;
 
 use Closure;
-use FireflyIII\Exceptions\FireflyException;
-use FireflyIII\Support\System\IsOldVersion;
-use FireflyIII\Support\System\OAuthKeys;
+use FinSphere\Exceptions\FinSphereException;
+use FinSphere\Support\System\IsOldVersion;
+use FinSphere\Support\System\OAuthKeys;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Log;
 
@@ -45,7 +45,7 @@ class Installer
      *
      * @return mixed
      *
-     * @throws FireflyException
+     * @throws FinSphereException
      */
     public function handle($request, Closure $next)
     {

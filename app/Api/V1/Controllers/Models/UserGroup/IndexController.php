@@ -22,12 +22,12 @@
 
 declare(strict_types=1);
 
-namespace FireflyIII\Api\V1\Controllers\Models\UserGroup;
+namespace FinSphere\Api\V1\Controllers\Models\UserGroup;
 
-use FireflyIII\Api\V1\Controllers\Controller;
-use FireflyIII\Api\V1\Requests\PaginationRequest;
-use FireflyIII\Repositories\UserGroup\UserGroupRepositoryInterface;
-use FireflyIII\Transformers\UserGroupTransformer;
+use FinSphere\Api\V1\Controllers\Controller;
+use FinSphere\Api\V1\Requests\PaginationRequest;
+use FinSphere\Repositories\UserGroup\UserGroupRepositoryInterface;
+use FinSphere\Transformers\UserGroupTransformer;
 use Illuminate\Http\JsonResponse;
 use Illuminate\Pagination\LengthAwarePaginator;
 

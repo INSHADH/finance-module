@@ -22,15 +22,15 @@
 
 declare(strict_types=1);
 
-namespace FireflyIII\Support\Chart\Category;
+namespace FinSphere\Support\Chart\Category;
 
 use Carbon\Carbon;
-use FireflyIII\Enums\AccountTypeEnum;
-use FireflyIII\Models\Category;
-use FireflyIII\Repositories\Account\AccountRepositoryInterface;
-use FireflyIII\Repositories\Category\OperationsRepositoryInterface;
-use FireflyIII\Support\Facades\Navigation;
-use FireflyIII\Support\Facades\Steam;
+use FinSphere\Enums\AccountTypeEnum;
+use FinSphere\Models\Category;
+use FinSphere\Repositories\Account\AccountRepositoryInterface;
+use FinSphere\Repositories\Category\OperationsRepositoryInterface;
+use FinSphere\Support\Facades\Navigation;
+use FinSphere\Support\Facades\Steam;
 use Illuminate\Support\Collection;
 
 /**

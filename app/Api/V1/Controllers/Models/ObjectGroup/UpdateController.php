@@ -22,14 +22,14 @@
 
 declare(strict_types=1);
 
-namespace FireflyIII\Api\V1\Controllers\Models\ObjectGroup;
+namespace FinSphere\Api\V1\Controllers\Models\ObjectGroup;
 
-use FireflyIII\Api\V1\Controllers\Controller;
-use FireflyIII\Api\V1\Requests\Models\ObjectGroup\UpdateRequest;
-use FireflyIII\Models\ObjectGroup;
-use FireflyIII\Repositories\ObjectGroup\ObjectGroupRepositoryInterface;
-use FireflyIII\Transformers\ObjectGroupTransformer;
-use FireflyIII\User;
+use FinSphere\Api\V1\Controllers\Controller;
+use FinSphere\Api\V1\Requests\Models\ObjectGroup\UpdateRequest;
+use FinSphere\Models\ObjectGroup;
+use FinSphere\Repositories\ObjectGroup\ObjectGroupRepositoryInterface;
+use FinSphere\Transformers\ObjectGroupTransformer;
+use FinSphere\User;
 use Illuminate\Http\JsonResponse;
 use League\Fractal\Resource\Item;
 

@@ -22,10 +22,10 @@
 
 declare(strict_types=1);
 
-namespace FireflyIII\View\Components\Report\Partial;
+namespace FinSphere\View\Components\Report\Partial;
 
 use Closure;
-use FireflyIII\Models\Account;
+use FinSphere\Models\Account;
 use Illuminate\Contracts\View\View;
 use Illuminate\View\Component;
 

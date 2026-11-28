@@ -22,18 +22,18 @@
 
 declare(strict_types=1);
 
-namespace FireflyIII\Api\V1\Controllers\Chart;
+namespace FinSphere\Api\V1\Controllers\Chart;
 
-use FireflyIII\Api\V1\Controllers\Controller;
-use FireflyIII\Api\V1\Requests\Chart\ChartRequest;
-use FireflyIII\Enums\TransactionTypeEnum;
-use FireflyIII\Enums\UserRoleEnum;
-use FireflyIII\Exceptions\FireflyException;
-use FireflyIII\Helpers\Collector\GroupCollectorInterface;
-use FireflyIII\Repositories\Account\AccountRepositoryInterface;
-use FireflyIII\Support\Http\Api\AccountBalanceGrouped;
-use FireflyIII\Support\Http\Api\CleansChartData;
-use FireflyIII\Support\Http\Api\CollectsAccountsFromFilter;
+use FinSphere\Api\V1\Controllers\Controller;
+use FinSphere\Api\V1\Requests\Chart\ChartRequest;
+use FinSphere\Enums\TransactionTypeEnum;
+use FinSphere\Enums\UserRoleEnum;
+use FinSphere\Exceptions\FinSphereException;
+use FinSphere\Helpers\Collector\GroupCollectorInterface;
+use FinSphere\Repositories\Account\AccountRepositoryInterface;
+use FinSphere\Support\Http\Api\AccountBalanceGrouped;
+use FinSphere\Support\Http\Api\CleansChartData;
+use FinSphere\Support\Http\Api\CollectsAccountsFromFilter;
 use Illuminate\Http\JsonResponse;
 use Illuminate\Http\Request;
 use Override;
@@ -80,7 +80,7 @@ final class BalanceController extends Controller
      * If the transaction being processed is already in native currency OR if the
      * foreign amount is in the native currency, the amount will not be converted.
      *
-     * @throws FireflyException
+     * @throws FinSphereException
      */
     public function balance(ChartRequest $request): JsonResponse
     {

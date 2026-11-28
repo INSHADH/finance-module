@@ -22,14 +22,14 @@
 
 declare(strict_types=1);
 
-namespace FireflyIII\Console\Commands\Correction;
+namespace FinSphere\Console\Commands\Correction;
 
-use FireflyIII\Console\Commands\ShowsFriendlyMessages;
-use FireflyIII\Exceptions\FireflyException;
-use FireflyIII\Models\Account;
-use FireflyIII\Models\Transaction;
-use FireflyIII\Models\TransactionJournal;
-use FireflyIII\Models\TransactionType;
+use FinSphere\Console\Commands\ShowsFriendlyMessages;
+use FinSphere\Exceptions\FinSphereException;
+use FinSphere\Models\Account;
+use FinSphere\Models\Transaction;
+use FinSphere\Models\TransactionJournal;
+use FinSphere\Models\TransactionType;
 use Illuminate\Console\Command;
 use Illuminate\Support\Collection;
 use Illuminate\Support\Facades\Log;
@@ -91,7 +91,7 @@ class CorrectsTransactionTypes extends Command
         try {
             $source      = $this->getSourceAccount($journal);
             $destination = $this->getDestinationAccount($journal);
-        } catch (FireflyException $e) {
+        } catch (FinSphereException $e) {
             $this->friendlyError($e->getMessage());
 
             return false;
@@ -115,16 +115,16 @@ class CorrectsTransactionTypes extends Command
     }
 
     /**
-     * @throws FireflyException
+     * @throws FinSphereException
      */
     private function getDestinationAccount(TransactionJournal $journal): Account
     {
         $collection  = $journal->transactions->filter(static fn (Transaction $transaction): bool => $transaction->amount > 0);
         if (0 === $collection->count()) {
-            throw new FireflyException(sprintf('300004: Journal #%d has no destination transaction.', $journal->id));
+            throw new FinSphereException(sprintf('300004: Journal #%d has no destination transaction.', $journal->id));
         }
         if (1 !== $collection->count()) {
-            throw new FireflyException(sprintf('300005: Journal #%d has multiple destination transactions.', $journal->id));
+            throw new FinSphereException(sprintf('300005: Journal #%d has multiple destination transactions.', $journal->id));
         }
 
         /** @var Transaction $transaction */
@@ -133,23 +133,23 @@ class CorrectsTransactionTypes extends Command
         /** @var null|Account $account */
         $account     = $transaction->account;
         if (null === $account) {
-            throw new FireflyException(sprintf('300006: Journal #%d, transaction #%d has no destination account.', $journal->id, $transaction->id));
+            throw new FinSphereException(sprintf('300006: Journal #%d, transaction #%d has no destination account.', $journal->id, $transaction->id));
         }
 
         return $account;
     }
 
     /**
-     * @throws FireflyException
+     * @throws FinSphereException
      */
     private function getSourceAccount(TransactionJournal $journal): Account
     {
         $collection  = $journal->transactions->filter(static fn (Transaction $transaction): bool => $transaction->amount < 0);
         if (0 === $collection->count()) {
-            throw new FireflyException(sprintf('300001: Journal #%d has no source transaction.', $journal->id));
+            throw new FinSphereException(sprintf('300001: Journal #%d has no source transaction.', $journal->id));
         }
         if (1 !== $collection->count()) {
-            throw new FireflyException(sprintf('300002: Journal #%d has multiple source transactions.', $journal->id));
+            throw new FinSphereException(sprintf('300002: Journal #%d has multiple source transactions.', $journal->id));
         }
 
         /** @var Transaction $transaction */
@@ -158,7 +158,7 @@ class CorrectsTransactionTypes extends Command
         /** @var null|Account $account */
         $account     = $transaction->account;
         if (null === $account) {
-            throw new FireflyException(sprintf('300003: Journal #%d, transaction #%d has no source account.', $journal->id, $transaction->id));
+            throw new FinSphereException(sprintf('300003: Journal #%d, transaction #%d has no source account.', $journal->id, $transaction->id));
         }
 
         return $account;

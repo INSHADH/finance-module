@@ -22,10 +22,10 @@
 
 declare(strict_types=1);
 
-namespace FireflyIII\Http\Controllers\Profile;
+namespace FinSphere\Http\Controllers\Profile;
 
-use FireflyIII\Http\Controllers\Controller;
-use FireflyIII\Support\Facades\AppConfiguration;
+use FinSphere\Http\Controllers\Controller;
+use FinSphere\Support\Facades\AppConfiguration;
 use Illuminate\Contracts\Validation\Factory as ValidationFactory;
 use Illuminate\Contracts\View\Factory;
 use Illuminate\Http\JsonResponse;

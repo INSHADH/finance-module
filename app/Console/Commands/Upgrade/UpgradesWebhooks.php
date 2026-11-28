@@ -22,17 +22,17 @@
 
 declare(strict_types=1);
 
-namespace FireflyIII\Console\Commands\Upgrade;
+namespace FinSphere\Console\Commands\Upgrade;
 
-use FireflyIII\Console\Commands\ShowsFriendlyMessages;
-use FireflyIII\Enums\WebhookDelivery;
-use FireflyIII\Enums\WebhookResponse;
-use FireflyIII\Enums\WebhookTrigger;
-use FireflyIII\Models\Webhook;
-use FireflyIII\Models\WebhookDelivery as WebhookDeliveryModel;
-use FireflyIII\Models\WebhookResponse as WebhookResponseModel;
-use FireflyIII\Models\WebhookTrigger as WebhookTriggerModel;
-use FireflyIII\Support\Facades\AppConfiguration;
+use FinSphere\Console\Commands\ShowsFriendlyMessages;
+use FinSphere\Enums\WebhookDelivery;
+use FinSphere\Enums\WebhookResponse;
+use FinSphere\Enums\WebhookTrigger;
+use FinSphere\Models\Webhook;
+use FinSphere\Models\WebhookDelivery as WebhookDeliveryModel;
+use FinSphere\Models\WebhookResponse as WebhookResponseModel;
+use FinSphere\Models\WebhookTrigger as WebhookTriggerModel;
+use FinSphere\Support\Facades\AppConfiguration;
 use Illuminate\Console\Command;
 
 class UpgradesWebhooks extends Command

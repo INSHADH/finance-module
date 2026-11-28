@@ -22,11 +22,11 @@
 
 declare(strict_types=1);
 
-namespace FireflyIII\Http\Requests;
+namespace FinSphere\Http\Requests;
 
-use FireflyIII\Rules\Admin\IsValidSlackOrDiscordUrl;
-use FireflyIII\Support\Facades\AppConfiguration;
-use FireflyIII\Support\Request\ChecksLogin;
+use FinSphere\Rules\Admin\IsValidSlackOrDiscordUrl;
+use FinSphere\Support\Facades\AppConfiguration;
+use FinSphere\Support\Request\ChecksLogin;
 use Illuminate\Foundation\Http\FormRequest;
 
 class PreferencesRequest extends FormRequest

@@ -22,7 +22,7 @@
 
 declare(strict_types=1);
 
-use FireflyIII\Enums\UserRoleEnum;
+use FinSphere\Enums\UserRoleEnum;
 
 $result = [];
 

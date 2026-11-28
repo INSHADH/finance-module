@@ -22,12 +22,12 @@
 
 declare(strict_types=1);
 
-namespace FireflyIII\Events\Model\PiggyBank;
+namespace FinSphere\Events\Model\PiggyBank;
 
-use FireflyIII\Events\Event;
-use FireflyIII\Models\PiggyBank;
-use FireflyIII\Models\TransactionGroup;
-use FireflyIII\Models\TransactionJournal;
+use FinSphere\Events\Event;
+use FinSphere\Models\PiggyBank;
+use FinSphere\Models\TransactionGroup;
+use FinSphere\Models\TransactionJournal;
 use Illuminate\Queue\SerializesModels;
 use Illuminate\Support\Facades\Log;
 

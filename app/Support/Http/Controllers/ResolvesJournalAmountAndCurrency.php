@@ -22,9 +22,9 @@
 
 declare(strict_types=1);
 
-namespace FireflyIII\Support\Http\Controllers;
+namespace FinSphere\Support\Http\Controllers;
 
-use FireflyIII\Support\Facades\Steam;
+use FinSphere\Support\Facades\Steam;
 
 trait ResolvesJournalAmountAndCurrency
 {

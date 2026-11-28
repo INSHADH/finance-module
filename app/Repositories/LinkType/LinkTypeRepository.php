@@ -21,16 +21,16 @@
  */
 declare(strict_types=1);
 
-namespace FireflyIII\Repositories\LinkType;
+namespace FinSphere\Repositories\LinkType;
 
 use Exception;
-use FireflyIII\Exceptions\ValidationException;
-use FireflyIII\Models\LinkType;
-use FireflyIII\Models\Note;
-use FireflyIII\Models\TransactionJournal;
-use FireflyIII\Models\TransactionJournalLink;
-use FireflyIII\Support\Repositories\UserGroup\UserGroupInterface;
-use FireflyIII\Support\Repositories\UserGroup\UserGroupTrait;
+use FinSphere\Exceptions\ValidationException;
+use FinSphere\Models\LinkType;
+use FinSphere\Models\Note;
+use FinSphere\Models\TransactionJournal;
+use FinSphere\Models\TransactionJournalLink;
+use FinSphere\Support\Repositories\UserGroup\UserGroupInterface;
+use FinSphere\Support\Repositories\UserGroup\UserGroupTrait;
 use Illuminate\Database\QueryException;
 use Illuminate\Support\Collection;
 use Illuminate\Support\Facades\Log;

@@ -21,15 +21,15 @@
  */
 declare(strict_types=1);
 
-namespace FireflyIII\Http\Requests;
+namespace FinSphere\Http\Requests;
 
-use FireflyIII\Exceptions\FireflyException;
-use FireflyIII\Models\TransactionCurrency;
-use FireflyIII\Repositories\Account\AccountRepositoryInterface;
-use FireflyIII\Rules\IsValidPositiveAmount;
-use FireflyIII\Support\Facades\Amount;
-use FireflyIII\Support\Request\ChecksLogin;
-use FireflyIII\Support\Request\ConvertsDataTypes;
+use FinSphere\Exceptions\FinSphereException;
+use FinSphere\Models\TransactionCurrency;
+use FinSphere\Repositories\Account\AccountRepositoryInterface;
+use FinSphere\Rules\IsValidPositiveAmount;
+use FinSphere\Support\Facades\Amount;
+use FinSphere\Support\Request\ChecksLogin;
+use FinSphere\Support\Request\ConvertsDataTypes;
 use Illuminate\Contracts\Validation\Validator;
 use Illuminate\Foundation\Http\FormRequest;
 use Illuminate\Support\Facades\Log;
@@ -128,7 +128,7 @@ class PiggyBankStoreRequest extends FormRequest
 
         try {
             $currency = Amount::getTransactionCurrencyById($currencyId);
-        } catch (FireflyException) {
+        } catch (FinSphereException) {
             return Amount::getPrimaryCurrency();
         }
 

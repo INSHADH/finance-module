@@ -22,18 +22,18 @@
 
 declare(strict_types=1);
 
-namespace FireflyIII\Api\V1\Controllers\Models\Recurrence;
+namespace FinSphere\Api\V1\Controllers\Models\Recurrence;
 
-use FireflyIII\Api\V1\Controllers\Controller;
-use FireflyIII\Api\V1\Requests\DateRequest;
-use FireflyIII\Helpers\Collector\GroupCollectorInterface;
-use FireflyIII\Jobs\CreateRecurringTransactions;
-use FireflyIII\Models\Recurrence;
-use FireflyIII\Repositories\Recurring\RecurringRepositoryInterface;
-use FireflyIII\Support\Facades\Preferences;
-use FireflyIII\Support\JsonApi\Enrichments\TransactionGroupEnrichment;
-use FireflyIII\Transformers\TransactionGroupTransformer;
-use FireflyIII\User;
+use FinSphere\Api\V1\Controllers\Controller;
+use FinSphere\Api\V1\Requests\DateRequest;
+use FinSphere\Helpers\Collector\GroupCollectorInterface;
+use FinSphere\Jobs\CreateRecurringTransactions;
+use FinSphere\Models\Recurrence;
+use FinSphere\Repositories\Recurring\RecurringRepositoryInterface;
+use FinSphere\Support\Facades\Preferences;
+use FinSphere\Support\JsonApi\Enrichments\TransactionGroupEnrichment;
+use FinSphere\Transformers\TransactionGroupTransformer;
+use FinSphere\User;
 use Illuminate\Http\JsonResponse;
 use Illuminate\Pagination\LengthAwarePaginator;
 use Illuminate\Support\Collection;

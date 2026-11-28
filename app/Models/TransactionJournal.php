@@ -21,15 +21,15 @@
  */
 declare(strict_types=1);
 
-namespace FireflyIII\Models;
+namespace FinSphere\Models;
 
 use Carbon\Carbon;
-use FireflyIII\Casts\SeparateTimezoneCaster;
-use FireflyIII\Enums\TransactionTypeEnum;
-use FireflyIII\Handlers\Observer\DeletedTransactionJournalObserver;
-use FireflyIII\Support\Models\ReturnsIntegerIdTrait;
-use FireflyIII\Support\Models\ReturnsIntegerUserIdTrait;
-use FireflyIII\User;
+use FinSphere\Casts\SeparateTimezoneCaster;
+use FinSphere\Enums\TransactionTypeEnum;
+use FinSphere\Handlers\Observer\DeletedTransactionJournalObserver;
+use FinSphere\Support\Models\ReturnsIntegerIdTrait;
+use FinSphere\Support\Models\ReturnsIntegerUserIdTrait;
+use FinSphere\User;
 use Illuminate\Auth\AuthenticationException;
 use Illuminate\Database\Eloquent\Attributes\ObservedBy;
 use Illuminate\Database\Eloquent\Attributes\Scope;

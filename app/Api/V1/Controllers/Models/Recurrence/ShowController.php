@@ -22,14 +22,14 @@
 
 declare(strict_types=1);
 
-namespace FireflyIII\Api\V1\Controllers\Models\Recurrence;
+namespace FinSphere\Api\V1\Controllers\Models\Recurrence;
 
-use FireflyIII\Api\V1\Controllers\Controller;
-use FireflyIII\Models\Recurrence;
-use FireflyIII\Repositories\Recurring\RecurringRepositoryInterface;
-use FireflyIII\Support\JsonApi\Enrichments\RecurringEnrichment;
-use FireflyIII\Transformers\RecurrenceTransformer;
-use FireflyIII\User;
+use FinSphere\Api\V1\Controllers\Controller;
+use FinSphere\Models\Recurrence;
+use FinSphere\Repositories\Recurring\RecurringRepositoryInterface;
+use FinSphere\Support\JsonApi\Enrichments\RecurringEnrichment;
+use FinSphere\Transformers\RecurrenceTransformer;
+use FinSphere\User;
 use Illuminate\Http\JsonResponse;
 use Illuminate\Pagination\LengthAwarePaginator;
 use League\Fractal\Pagination\IlluminatePaginatorAdapter;

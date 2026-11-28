@@ -22,18 +22,18 @@
 
 declare(strict_types=1);
 
-namespace FireflyIII\Http\Requests;
+namespace FinSphere\Http\Requests;
 
-use FireflyIII\Enums\TransactionTypeEnum;
-use FireflyIII\Exceptions\FireflyException;
-use FireflyIII\Factory\CategoryFactory;
-use FireflyIII\Models\Recurrence;
-use FireflyIII\Rules\IsValidPositiveAmount;
-use FireflyIII\Rules\ValidRecurrenceRepetitionType;
-use FireflyIII\Rules\ValidRecurrenceRepetitionValue;
-use FireflyIII\Support\Request\ChecksLogin;
-use FireflyIII\Support\Request\ConvertsDataTypes;
-use FireflyIII\Validation\AccountValidator;
+use FinSphere\Enums\TransactionTypeEnum;
+use FinSphere\Exceptions\FinSphereException;
+use FinSphere\Factory\CategoryFactory;
+use FinSphere\Models\Recurrence;
+use FinSphere\Rules\IsValidPositiveAmount;
+use FinSphere\Rules\ValidRecurrenceRepetitionType;
+use FinSphere\Rules\ValidRecurrenceRepetitionValue;
+use FinSphere\Support\Request\ChecksLogin;
+use FinSphere\Support\Request\ConvertsDataTypes;
+use FinSphere\Validation\AccountValidator;
 use Illuminate\Contracts\Validation\Validator;
 use Illuminate\Foundation\Http\FormRequest;
 use Illuminate\Support\Facades\Log;
@@ -51,7 +51,7 @@ class RecurrenceFormRequest extends FormRequest
     /**
      * Get the data required by the controller.
      *
-     * @throws FireflyException
+     * @throws FinSphereException
      *
      * @SuppressWarnings("PHPMD.ExcessiveMethodLength")
      */
@@ -125,7 +125,7 @@ class RecurrenceFormRequest extends FormRequest
             $return['transactions'][0]['destination_id'] = $this->convertInteger('destination_id');
         }
         if ($throwError) {
-            throw new FireflyException(sprintf('Cannot handle transaction type "%s"', $this->convertString('transaction_type')));
+            throw new FinSphereException(sprintf('Cannot handle transaction type "%s"', $this->convertString('transaction_type')));
         }
 
         // replace category name with a new category:
@@ -238,7 +238,7 @@ class RecurrenceFormRequest extends FormRequest
     /**
      * Validates the given account information. Switches on given transaction type.
      *
-     * @throws FireflyException
+     * @throws FinSphereException
      */
     public function validateAccountInformation(Validator $validator): void
     {
@@ -275,7 +275,7 @@ class RecurrenceFormRequest extends FormRequest
             $destinationId = (int) ($data['destination_id'] ?? 0);
         }
         if ($throwError) {
-            throw new FireflyException(sprintf('Cannot handle transaction type "%s"', $this->convertString('transaction_type')));
+            throw new FinSphereException(sprintf('Cannot handle transaction type "%s"', $this->convertString('transaction_type')));
         }
 
         // validate source account.

@@ -22,9 +22,9 @@
 
 declare(strict_types=1);
 
-namespace FireflyIII\Notifications\Test;
+namespace FinSphere\Notifications\Test;
 
-use FireflyIII\Notifications\Notifiables\OwnerNotifiable;
+use FinSphere\Notifications\Notifiables\OwnerNotifiable;
 use Illuminate\Bus\Queueable;
 use Illuminate\Notifications\Messages\SlackMessage;
 use Illuminate\Notifications\Notification;

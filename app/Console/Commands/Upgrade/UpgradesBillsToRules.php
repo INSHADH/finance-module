@@ -22,20 +22,20 @@
 
 declare(strict_types=1);
 
-namespace FireflyIII\Console\Commands\Upgrade;
+namespace FinSphere\Console\Commands\Upgrade;
 
-use FireflyIII\Console\Commands\ShowsFriendlyMessages;
-use FireflyIII\Exceptions\FireflyException;
-use FireflyIII\Models\Bill;
-use FireflyIII\Models\Preference;
-use FireflyIII\Models\RuleGroup;
-use FireflyIII\Repositories\Bill\BillRepositoryInterface;
-use FireflyIII\Repositories\Rule\RuleRepositoryInterface;
-use FireflyIII\Repositories\RuleGroup\RuleGroupRepositoryInterface;
-use FireflyIII\Repositories\User\UserRepositoryInterface;
-use FireflyIII\Support\Facades\AppConfiguration;
-use FireflyIII\Support\Facades\Preferences;
-use FireflyIII\User;
+use FinSphere\Console\Commands\ShowsFriendlyMessages;
+use FinSphere\Exceptions\FinSphereException;
+use FinSphere\Models\Bill;
+use FinSphere\Models\Preference;
+use FinSphere\Models\RuleGroup;
+use FinSphere\Repositories\Bill\BillRepositoryInterface;
+use FinSphere\Repositories\Rule\RuleRepositoryInterface;
+use FinSphere\Repositories\RuleGroup\RuleGroupRepositoryInterface;
+use FinSphere\Repositories\User\UserRepositoryInterface;
+use FinSphere\Support\Facades\AppConfiguration;
+use FinSphere\Support\Facades\Preferences;
+use FinSphere\User;
 use Illuminate\Console\Command;
 
 class UpgradesBillsToRules extends Command
@@ -56,7 +56,7 @@ class UpgradesBillsToRules extends Command
     /**
      * Execute the console command.
      *
-     * @throws FireflyException
+     * @throws FinSphereException
      */
     public function handle(): int
     {

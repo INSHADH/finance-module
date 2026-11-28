@@ -22,15 +22,15 @@
 
 declare(strict_types=1);
 
-namespace FireflyIII\Api\V1\Controllers\Models\Budget;
+namespace FinSphere\Api\V1\Controllers\Models\Budget;
 
-use FireflyIII\Api\V1\Controllers\Controller;
-use FireflyIII\Api\V1\Requests\Models\Budget\StoreRequest;
-use FireflyIII\Exceptions\FireflyException;
-use FireflyIII\Repositories\Budget\BudgetRepositoryInterface;
-use FireflyIII\Support\JsonApi\Enrichments\BudgetEnrichment;
-use FireflyIII\Transformers\BudgetTransformer;
-use FireflyIII\User;
+use FinSphere\Api\V1\Controllers\Controller;
+use FinSphere\Api\V1\Requests\Models\Budget\StoreRequest;
+use FinSphere\Exceptions\FinSphereException;
+use FinSphere\Repositories\Budget\BudgetRepositoryInterface;
+use FinSphere\Support\JsonApi\Enrichments\BudgetEnrichment;
+use FinSphere\Transformers\BudgetTransformer;
+use FinSphere\User;
 use Illuminate\Http\JsonResponse;
 use League\Fractal\Resource\Item;
 
@@ -59,7 +59,7 @@ final class StoreController extends Controller
      *
      * Store a budget.
      *
-     * @throws FireflyException
+     * @throws FinSphereException
      */
     public function store(StoreRequest $request): JsonResponse
     {

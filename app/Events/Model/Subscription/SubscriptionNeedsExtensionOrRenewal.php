@@ -22,10 +22,10 @@
 
 declare(strict_types=1);
 
-namespace FireflyIII\Events\Model\Subscription;
+namespace FinSphere\Events\Model\Subscription;
 
-use FireflyIII\Events\Event;
-use FireflyIII\Models\Bill;
+use FinSphere\Events\Event;
+use FinSphere\Models\Bill;
 use Illuminate\Queue\SerializesModels;
 
 class SubscriptionNeedsExtensionOrRenewal extends Event

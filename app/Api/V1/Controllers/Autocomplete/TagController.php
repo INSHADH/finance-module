@@ -22,13 +22,13 @@
 
 declare(strict_types=1);
 
-namespace FireflyIII\Api\V1\Controllers\Autocomplete;
+namespace FinSphere\Api\V1\Controllers\Autocomplete;
 
-use FireflyIII\Api\V1\Controllers\Controller;
-use FireflyIII\Api\V1\Requests\Autocomplete\AutocompleteApiRequest;
-use FireflyIII\Enums\UserRoleEnum;
-use FireflyIII\Models\Tag;
-use FireflyIII\Repositories\Tag\TagRepositoryInterface;
+use FinSphere\Api\V1\Controllers\Controller;
+use FinSphere\Api\V1\Requests\Autocomplete\AutocompleteApiRequest;
+use FinSphere\Enums\UserRoleEnum;
+use FinSphere\Models\Tag;
+use FinSphere\Repositories\Tag\TagRepositoryInterface;
 use Illuminate\Http\JsonResponse;
 use Illuminate\Http\Request;
 use Override;

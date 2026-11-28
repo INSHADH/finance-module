@@ -21,14 +21,14 @@
  */
 declare(strict_types=1);
 
-namespace FireflyIII\Repositories\Tag;
+namespace FinSphere\Repositories\Tag;
 
 use Carbon\Carbon;
-use FireflyIII\Enums\UserRoleEnum;
-use FireflyIII\Models\Location;
-use FireflyIII\Models\Tag;
-use FireflyIII\Models\UserGroup;
-use FireflyIII\User;
+use FinSphere\Enums\UserRoleEnum;
+use FinSphere\Models\Location;
+use FinSphere\Models\Tag;
+use FinSphere\Models\UserGroup;
+use FinSphere\User;
 use Illuminate\Contracts\Auth\Authenticatable;
 use Illuminate\Support\Collection;
 

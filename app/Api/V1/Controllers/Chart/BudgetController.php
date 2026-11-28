@@ -22,24 +22,24 @@
 
 declare(strict_types=1);
 
-namespace FireflyIII\Api\V1\Controllers\Chart;
+namespace FinSphere\Api\V1\Controllers\Chart;
 
 use Carbon\Carbon;
-use FireflyIII\Api\V1\Controllers\Controller;
-use FireflyIII\Api\V1\Requests\Date\MandatoryDateRangeRequest;
-use FireflyIII\Api\V1\Requests\DateRangeRequest;
-use FireflyIII\Enums\UserRoleEnum;
-use FireflyIII\Exceptions\FireflyException;
-use FireflyIII\Models\Budget;
-use FireflyIII\Models\BudgetLimit;
-use FireflyIII\Repositories\Budget\BudgetLimitRepositoryInterface;
-use FireflyIII\Repositories\Budget\BudgetRepositoryInterface;
-use FireflyIII\Repositories\Budget\OperationsRepositoryInterface;
-use FireflyIII\Support\Facades\Amount;
-use FireflyIII\Support\Facades\Steam;
-use FireflyIII\Support\Http\Api\CleansChartData;
-use FireflyIII\Support\Http\Api\ExchangeRateConverter;
-use FireflyIII\Support\Http\Api\ValidatesUserGroupTrait;
+use FinSphere\Api\V1\Controllers\Controller;
+use FinSphere\Api\V1\Requests\Date\MandatoryDateRangeRequest;
+use FinSphere\Api\V1\Requests\DateRangeRequest;
+use FinSphere\Enums\UserRoleEnum;
+use FinSphere\Exceptions\FinSphereException;
+use FinSphere\Models\Budget;
+use FinSphere\Models\BudgetLimit;
+use FinSphere\Repositories\Budget\BudgetLimitRepositoryInterface;
+use FinSphere\Repositories\Budget\BudgetRepositoryInterface;
+use FinSphere\Repositories\Budget\OperationsRepositoryInterface;
+use FinSphere\Support\Facades\Amount;
+use FinSphere\Support\Facades\Steam;
+use FinSphere\Support\Http\Api\CleansChartData;
+use FinSphere\Support\Http\Api\ExchangeRateConverter;
+use FinSphere\Support\Http\Api\ValidatesUserGroupTrait;
 use Illuminate\Http\JsonResponse;
 use Illuminate\Http\Request;
 use Illuminate\Support\Collection;
@@ -82,7 +82,7 @@ final class BudgetController extends Controller
     }
 
     /**
-     * @throws FireflyException
+     * @throws FinSphereException
      */
     public function overview(DateRangeRequest $request): JsonResponse
     {
@@ -106,7 +106,7 @@ final class BudgetController extends Controller
     }
 
     /**
-     * @throws FireflyException
+     * @throws FinSphereException
      */
     public function overviewWithBudgetLimits(MandatoryDateRangeRequest $request): JsonResponse
     {
@@ -172,7 +172,7 @@ final class BudgetController extends Controller
     }
 
     /**
-     * @throws FireflyException
+     * @throws FinSphereException
      */
     private function processBudget(Budget $budget, Carbon $start, Carbon $end): array
     {
@@ -260,7 +260,7 @@ final class BudgetController extends Controller
     }
 
     /**
-     * @throws FireflyException
+     * @throws FinSphereException
      */
     private function processBudgetAndLimits(Budget $budget, Carbon $start, Carbon $end): array
     {
@@ -440,7 +440,7 @@ final class BudgetController extends Controller
      * Shared between the "noBudgetLimits" function and "processLimit". Will take a single set of expenses and return
      * its info.
      *
-     * @throws FireflyException
+     * @throws FinSphereException
      */
     private function processExpenses(int $budgetId, array $spent, Carbon $start, Carbon $end): array
     {

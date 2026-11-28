@@ -22,11 +22,11 @@
 
 declare(strict_types=1);
 
-namespace FireflyIII\Validation;
+namespace FinSphere\Validation;
 
 use Carbon\Carbon;
-use FireflyIII\Models\Recurrence;
-use FireflyIII\Models\RecurrenceTransaction;
+use FinSphere\Models\Recurrence;
+use FinSphere\Models\RecurrenceTransaction;
 use Illuminate\Contracts\Validation\Validator;
 use Illuminate\Support\Facades\Log;
 use InvalidArgumentException;

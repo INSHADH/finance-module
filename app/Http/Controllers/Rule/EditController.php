@@ -22,18 +22,18 @@
 
 declare(strict_types=1);
 
-namespace FireflyIII\Http\Controllers\Rule;
+namespace FinSphere\Http\Controllers\Rule;
 
-use FireflyIII\Exceptions\FireflyException;
-use FireflyIII\Http\Controllers\Controller;
-use FireflyIII\Http\Requests\RuleFormRequest;
-use FireflyIII\Models\Rule;
-use FireflyIII\Repositories\Rule\RuleRepositoryInterface;
-use FireflyIII\Support\Facades\Preferences;
-use FireflyIII\Support\Http\Controllers\RenderPartialViews;
-use FireflyIII\Support\Http\Controllers\RuleManagement;
-use FireflyIII\Support\Search\OperatorQuerySearch;
-use FireflyIII\Support\Search\SearchInterface;
+use FinSphere\Exceptions\FinSphereException;
+use FinSphere\Http\Controllers\Controller;
+use FinSphere\Http\Requests\RuleFormRequest;
+use FinSphere\Models\Rule;
+use FinSphere\Repositories\Rule\RuleRepositoryInterface;
+use FinSphere\Support\Facades\Preferences;
+use FinSphere\Support\Http\Controllers\RenderPartialViews;
+use FinSphere\Support\Http\Controllers\RuleManagement;
+use FinSphere\Support\Search\OperatorQuerySearch;
+use FinSphere\Support\Search\SearchInterface;
 use Illuminate\Contracts\View\Factory;
 use Illuminate\Http\RedirectResponse;
 use Illuminate\Http\Request;
@@ -73,7 +73,7 @@ final class EditController extends Controller
      *
      * @return Factory|View
      *
-     * @throws FireflyException
+     * @throws FinSphereException
      */
     public function edit(Request $request, Rule $rule): Factory|\Illuminate\Contracts\View\View
     {
@@ -179,7 +179,7 @@ final class EditController extends Controller
     }
 
     /**
-     * @throws FireflyException
+     * @throws FinSphereException
      */
     private function parseFromOperators(array $submittedOperators): array
     {
@@ -210,7 +210,7 @@ final class EditController extends Controller
                 Log::debug($message);
                 Log::error($e->getTraceAsString());
 
-                throw new FireflyException($message, 0, $e);
+                throw new FinSphereException($message, 0, $e);
             }
             ++$index;
         }

@@ -22,13 +22,13 @@
 
 declare(strict_types=1);
 
-namespace FireflyIII\Api\V1\Controllers\Models\Rule;
+namespace FinSphere\Api\V1\Controllers\Models\Rule;
 
-use FireflyIII\Api\V1\Controllers\Controller;
-use FireflyIII\Models\Rule;
-use FireflyIII\Repositories\Rule\RuleRepositoryInterface;
-use FireflyIII\Support\Facades\Preferences;
-use FireflyIII\User;
+use FinSphere\Api\V1\Controllers\Controller;
+use FinSphere\Models\Rule;
+use FinSphere\Repositories\Rule\RuleRepositoryInterface;
+use FinSphere\Support\Facades\Preferences;
+use FinSphere\User;
 use Illuminate\Http\JsonResponse;
 
 /**

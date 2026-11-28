@@ -22,11 +22,11 @@
 
 declare(strict_types=1);
 
-namespace FireflyIII\Console\Commands\Correction;
+namespace FinSphere\Console\Commands\Correction;
 
-use FireflyIII\Console\Commands\ShowsFriendlyMessages;
-use FireflyIII\Models\PiggyBankEvent;
-use FireflyIII\Models\TransactionJournal;
+use FinSphere\Console\Commands\ShowsFriendlyMessages;
+use FinSphere\Models\PiggyBankEvent;
+use FinSphere\Models\TransactionJournal;
 use Illuminate\Console\Command;
 
 class CorrectsPiggyBanks extends Command

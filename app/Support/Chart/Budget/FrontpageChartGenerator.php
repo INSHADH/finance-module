@@ -21,17 +21,17 @@
  */
 declare(strict_types=1);
 
-namespace FireflyIII\Support\Chart\Budget;
+namespace FinSphere\Support\Chart\Budget;
 
 use Carbon\Carbon;
-use FireflyIII\Models\Budget;
-use FireflyIII\Models\BudgetLimit;
-use FireflyIII\Models\TransactionCurrency;
-use FireflyIII\Repositories\Budget\BudgetLimitRepositoryInterface;
-use FireflyIII\Repositories\Budget\BudgetRepositoryInterface;
-use FireflyIII\Repositories\Budget\OperationsRepositoryInterface;
-use FireflyIII\Support\Facades\Steam;
-use FireflyIII\User;
+use FinSphere\Models\Budget;
+use FinSphere\Models\BudgetLimit;
+use FinSphere\Models\TransactionCurrency;
+use FinSphere\Repositories\Budget\BudgetLimitRepositoryInterface;
+use FinSphere\Repositories\Budget\BudgetRepositoryInterface;
+use FinSphere\Repositories\Budget\OperationsRepositoryInterface;
+use FinSphere\Support\Facades\Steam;
+use FinSphere\User;
 use Illuminate\Support\Collection;
 use Illuminate\Support\Facades\Log;
 

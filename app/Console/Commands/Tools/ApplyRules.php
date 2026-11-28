@@ -22,20 +22,20 @@
 
 declare(strict_types=1);
 
-namespace FireflyIII\Console\Commands\Tools;
+namespace FinSphere\Console\Commands\Tools;
 
 use Carbon\Carbon;
-use FireflyIII\Console\Commands\ShowsFriendlyMessages;
-use FireflyIII\Console\Commands\VerifiesAccessToken;
-use FireflyIII\Enums\AccountTypeEnum;
-use FireflyIII\Exceptions\FireflyException;
-use FireflyIII\Models\Rule;
-use FireflyIII\Models\RuleGroup;
-use FireflyIII\Repositories\Account\AccountRepositoryInterface;
-use FireflyIII\Repositories\Journal\JournalRepositoryInterface;
-use FireflyIII\Repositories\Rule\RuleRepositoryInterface;
-use FireflyIII\Repositories\RuleGroup\RuleGroupRepositoryInterface;
-use FireflyIII\TransactionRules\Engine\RuleEngineInterface;
+use FinSphere\Console\Commands\ShowsFriendlyMessages;
+use FinSphere\Console\Commands\VerifiesAccessToken;
+use FinSphere\Enums\AccountTypeEnum;
+use FinSphere\Exceptions\FinSphereException;
+use FinSphere\Models\Rule;
+use FinSphere\Models\RuleGroup;
+use FinSphere\Repositories\Account\AccountRepositoryInterface;
+use FinSphere\Repositories\Journal\JournalRepositoryInterface;
+use FinSphere\Repositories\Rule\RuleRepositoryInterface;
+use FinSphere\Repositories\RuleGroup\RuleGroupRepositoryInterface;
+use FinSphere\TransactionRules\Engine\RuleEngineInterface;
 use Illuminate\Console\Command;
 use Illuminate\Support\Collection;
 use Illuminate\Support\Facades\Log;
@@ -70,7 +70,7 @@ class ApplyRules extends Command
     /**
      * Execute the console command.
      *
-     * @throws FireflyException
+     * @throws FinSphereException
      */
     public function handle(): int
     {
@@ -202,7 +202,7 @@ class ApplyRules extends Command
     }
 
     /**
-     * @throws FireflyException
+     * @throws FinSphereException
      */
     private function verifyInput(): bool
     {
@@ -224,7 +224,7 @@ class ApplyRules extends Command
     }
 
     /**
-     * @throws FireflyException
+     * @throws FinSphereException
      */
     private function verifyInputAccounts(): bool
     {
@@ -273,7 +273,7 @@ class ApplyRules extends Command
     }
 
     /**
-     * @throws FireflyException
+     * @throws FinSphereException
      */
     private function verifyInputDates(): void
     {

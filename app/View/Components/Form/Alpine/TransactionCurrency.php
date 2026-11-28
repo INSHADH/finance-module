@@ -2,7 +2,7 @@
 
 declare(strict_types=1);
 
-namespace FireflyIII\View\Components\Form\Alpine;
+namespace FinSphere\View\Components\Form\Alpine;
 
 use Closure;
 use Illuminate\Contracts\View\View;

@@ -22,15 +22,15 @@
 
 declare(strict_types=1);
 
-namespace FireflyIII\Api\V1\Requests\Autocomplete;
+namespace FinSphere\Api\V1\Requests\Autocomplete;
 
-use FireflyIII\Api\V1\Requests\AggregateFormRequest;
-use FireflyIII\Api\V1\Requests\DateRequest;
-use FireflyIII\Api\V1\Requests\Generic\ObjectTypeApiRequest;
-use FireflyIII\Api\V1\Requests\Generic\QueryRequest;
-use FireflyIII\Api\V1\Requests\PaginationRequest;
-use FireflyIII\Models\Account;
-use FireflyIII\Models\Transaction;
+use FinSphere\Api\V1\Requests\AggregateFormRequest;
+use FinSphere\Api\V1\Requests\DateRequest;
+use FinSphere\Api\V1\Requests\Generic\ObjectTypeApiRequest;
+use FinSphere\Api\V1\Requests\Generic\QueryRequest;
+use FinSphere\Api\V1\Requests\PaginationRequest;
+use FinSphere\Models\Account;
+use FinSphere\Models\Transaction;
 use Override;
 
 class AutocompleteTransactionApiRequest extends AggregateFormRequest

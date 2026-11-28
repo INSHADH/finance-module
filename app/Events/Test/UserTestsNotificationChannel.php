@@ -22,9 +22,9 @@
 
 declare(strict_types=1);
 
-namespace FireflyIII\Events\Test;
+namespace FinSphere\Events\Test;
 
-use FireflyIII\User;
+use FinSphere\User;
 use Illuminate\Queue\SerializesModels;
 use Illuminate\Support\Facades\Log;
 

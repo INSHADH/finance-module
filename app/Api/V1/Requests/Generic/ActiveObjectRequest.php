@@ -21,10 +21,10 @@
 
 declare(strict_types=1);
 
-namespace FireflyIII\Api\V1\Requests\Generic;
+namespace FinSphere\Api\V1\Requests\Generic;
 
-use FireflyIII\Api\V1\Requests\ApiRequest;
-use FireflyIII\Rules\IsBoolean;
+use FinSphere\Api\V1\Requests\ApiRequest;
+use FinSphere\Rules\IsBoolean;
 use Illuminate\Contracts\Validation\Validator;
 
 class ActiveObjectRequest extends ApiRequest

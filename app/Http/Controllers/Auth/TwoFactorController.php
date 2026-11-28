@@ -21,16 +21,16 @@
  */
 declare(strict_types=1);
 
-namespace FireflyIII\Http\Controllers\Auth;
+namespace FinSphere\Http\Controllers\Auth;
 
 use Carbon\Carbon;
-use FireflyIII\Events\Security\User\UserHasFewMFABackupCodesLeft;
-use FireflyIII\Events\Security\User\UserHasNoMFABackupCodesLeft;
-use FireflyIII\Events\Security\User\UserHasUsedBackupCode;
-use FireflyIII\Events\Security\User\UserKeepsFailingMFA;
-use FireflyIII\Http\Controllers\Controller;
-use FireflyIII\Support\Facades\Preferences;
-use FireflyIII\User;
+use FinSphere\Events\Security\User\UserHasFewMFABackupCodesLeft;
+use FinSphere\Events\Security\User\UserHasNoMFABackupCodesLeft;
+use FinSphere\Events\Security\User\UserHasUsedBackupCode;
+use FinSphere\Events\Security\User\UserKeepsFailingMFA;
+use FinSphere\Http\Controllers\Controller;
+use FinSphere\Support\Facades\Preferences;
+use FinSphere\User;
 use Illuminate\Contracts\View\Factory;
 use Illuminate\Contracts\View\View;
 use Illuminate\Http\RedirectResponse;

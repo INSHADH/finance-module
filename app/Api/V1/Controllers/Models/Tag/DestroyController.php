@@ -22,13 +22,13 @@
 
 declare(strict_types=1);
 
-namespace FireflyIII\Api\V1\Controllers\Models\Tag;
+namespace FinSphere\Api\V1\Controllers\Models\Tag;
 
-use FireflyIII\Api\V1\Controllers\Controller;
-use FireflyIII\Models\Tag;
-use FireflyIII\Repositories\Tag\TagRepositoryInterface;
-use FireflyIII\Support\Facades\Preferences;
-use FireflyIII\User;
+use FinSphere\Api\V1\Controllers\Controller;
+use FinSphere\Models\Tag;
+use FinSphere\Repositories\Tag\TagRepositoryInterface;
+use FinSphere\Support\Facades\Preferences;
+use FinSphere\User;
 use Illuminate\Http\JsonResponse;
 
 /**

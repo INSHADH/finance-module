@@ -22,14 +22,14 @@
 
 declare(strict_types=1);
 
-namespace FireflyIII\Jobs;
+namespace FinSphere\Jobs;
 
 use Carbon\Carbon;
-use FireflyIII\Exceptions\FireflyException;
-use FireflyIII\Models\CurrencyExchangeRate;
-use FireflyIII\Models\TransactionCurrency;
-use FireflyIII\Repositories\Currency\CurrencyRepositoryInterface;
-use FireflyIII\User;
+use FinSphere\Exceptions\FinSphereException;
+use FinSphere\Models\CurrencyExchangeRate;
+use FinSphere\Models\TransactionCurrency;
+use FinSphere\Repositories\Currency\CurrencyRepositoryInterface;
+use FinSphere\User;
 use GuzzleHttp\Client;
 use GuzzleHttp\Exception\ConnectException;
 use GuzzleHttp\Exception\GuzzleException;
@@ -181,7 +181,7 @@ class DownloadExchangeRates implements ShouldQueue
 
                 try {
                     $this->repository->setExchangeRate($from, $to, $date, $rate);
-                } catch (FireflyException $e) {
+                } catch (FinSphereException $e) {
                     Log::warning(sprintf('Could not set exchange rate, but ignore this: %s', $e->getMessage()));
                 }
             }

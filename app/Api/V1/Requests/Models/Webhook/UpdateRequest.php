@@ -22,16 +22,16 @@
 
 declare(strict_types=1);
 
-namespace FireflyIII\Api\V1\Requests\Models\Webhook;
+namespace FinSphere\Api\V1\Requests\Models\Webhook;
 
-use FireflyIII\Exceptions\FireflyException;
-use FireflyIII\Models\Webhook;
-use FireflyIII\Rules\IsBoolean;
-use FireflyIII\Rules\Webhook\IsValidWebhookUrl;
-use FireflyIII\Support\Facades\AppConfiguration;
-use FireflyIII\Support\Request\ChecksLogin;
-use FireflyIII\Support\Request\ConvertsDataTypes;
-use FireflyIII\Support\Request\ValidatesWebhooks;
+use FinSphere\Exceptions\FinSphereException;
+use FinSphere\Models\Webhook;
+use FinSphere\Rules\IsBoolean;
+use FinSphere\Rules\Webhook\IsValidWebhookUrl;
+use FinSphere\Support\Facades\AppConfiguration;
+use FinSphere\Support\Request\ChecksLogin;
+use FinSphere\Support\Request\ConvertsDataTypes;
+use FinSphere\Support\Request\ValidatesWebhooks;
 use Illuminate\Foundation\Http\FormRequest;
 
 /**
@@ -54,7 +54,7 @@ class UpdateRequest extends FormRequest
         $deliveries           = $this->get('deliveries', []);
 
         if (in_array(0, [count($triggers), count($responses), count($deliveries)], strict: true)) {
-            throw new FireflyException('Unexpectedly got no responses, triggers or deliveries.');
+            throw new FinSphereException('Unexpectedly got no responses, triggers or deliveries.');
         }
 
         $return               = $this->getAllData($fields);

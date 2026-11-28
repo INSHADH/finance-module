@@ -21,19 +21,19 @@
  */
 declare(strict_types=1);
 
-namespace FireflyIII\Http\Controllers\Admin;
+namespace FinSphere\Http\Controllers\Admin;
 
-use FireflyIII\Events\Security\System\NewInvitationCreated;
-use FireflyIII\Exceptions\FireflyException;
-use FireflyIII\Http\Controllers\Controller;
-use FireflyIII\Http\Middleware\IsDemoUser;
-use FireflyIII\Http\Requests\InviteUserFormRequest;
-use FireflyIII\Http\Requests\UserFormRequest;
-use FireflyIII\Models\InvitedUser;
-use FireflyIII\Repositories\User\UserRepositoryInterface;
-use FireflyIII\Support\Facades\AppConfiguration;
-use FireflyIII\Support\Facades\Preferences;
-use FireflyIII\User;
+use FinSphere\Events\Security\System\NewInvitationCreated;
+use FinSphere\Exceptions\FinSphereException;
+use FinSphere\Http\Controllers\Controller;
+use FinSphere\Http\Middleware\IsDemoUser;
+use FinSphere\Http\Requests\InviteUserFormRequest;
+use FinSphere\Http\Requests\UserFormRequest;
+use FinSphere\Models\InvitedUser;
+use FinSphere\Repositories\User\UserRepositoryInterface;
+use FinSphere\Support\Facades\AppConfiguration;
+use FinSphere\Support\Facades\Preferences;
+use FinSphere\User;
 use Illuminate\Contracts\View\Factory;
 use Illuminate\Http\JsonResponse;
 use Illuminate\Http\RedirectResponse;
@@ -159,7 +159,7 @@ final class UserController extends Controller
      * @return Factory|View
      *
      * @throws ContainerExceptionInterface
-     * @throws FireflyException
+     * @throws FinSphereException
      * @throws NotFoundExceptionInterface
      */
     public function index(): Factory|\Illuminate\Contracts\View\View

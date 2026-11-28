@@ -21,18 +21,18 @@
  */
 declare(strict_types=1);
 
-namespace FireflyIII\Http\Controllers\Report;
+namespace FinSphere\Http\Controllers\Report;
 
 use Carbon\Carbon;
-use FireflyIII\Exceptions\FireflyException;
-use FireflyIII\Http\Controllers\Controller;
-use FireflyIII\Models\Account;
-use FireflyIII\Models\Budget;
-use FireflyIII\Repositories\Budget\OperationsRepositoryInterface;
-use FireflyIII\Support\CacheProperties;
-use FireflyIII\Support\Facades\Navigation;
-use FireflyIII\Support\Http\Controllers\BasicDataSupport;
-use FireflyIII\Support\Report\Budget\BudgetReportGenerator;
+use FinSphere\Exceptions\FinSphereException;
+use FinSphere\Http\Controllers\Controller;
+use FinSphere\Models\Account;
+use FinSphere\Models\Budget;
+use FinSphere\Repositories\Budget\OperationsRepositoryInterface;
+use FinSphere\Support\CacheProperties;
+use FinSphere\Support\Facades\Navigation;
+use FinSphere\Support\Http\Controllers\BasicDataSupport;
+use FinSphere\Support\Report\Budget\BudgetReportGenerator;
 use Illuminate\Contracts\View\Factory;
 use Illuminate\Support\Collection;
 use Illuminate\Support\Facades\Log;
@@ -66,7 +66,7 @@ final class BudgetController extends Controller
      *
      * @return Factory|View
      *
-     * @throws FireflyException
+     * @throws FinSphereException
      */
     public function accountPerBudget(Collection $accounts, Collection $budgets, Carbon $start, Carbon $end): Factory|\Illuminate\Contracts\View\View
     {
@@ -135,7 +135,7 @@ final class BudgetController extends Controller
     /**
      * @return string
      *
-     * @throws FireflyException
+     * @throws FinSphereException
      */
     public function avgExpenses(Collection $accounts, Collection $budgets, Carbon $start, Carbon $end)
     {
@@ -178,7 +178,7 @@ final class BudgetController extends Controller
             $result = sprintf('Could not render view: %s', $e->getMessage());
             Log::error($e->getTraceAsString());
 
-            throw new FireflyException($result, 0, $e);
+            throw new FinSphereException($result, 0, $e);
         }
 
         return $result;
@@ -252,7 +252,7 @@ final class BudgetController extends Controller
      *
      * @return string
      *
-     * @throws FireflyException
+     * @throws FinSphereException
      */
     public function general(Collection $accounts, Carbon $start, Carbon $end)
     {
@@ -275,7 +275,7 @@ final class BudgetController extends Controller
      *
      * @return mixed|string
      *
-     * @throws FireflyException
+     * @throws FinSphereException
      */
     public function period(Collection $accounts, Carbon $start, Carbon $end)
     {
@@ -339,7 +339,7 @@ final class BudgetController extends Controller
             Log::error($e->getTraceAsString());
             $result = sprintf('Could not render view: %s', $e->getMessage());
 
-            throw new FireflyException($result, 0, $e);
+            throw new FinSphereException($result, 0, $e);
         }
 
         $cache->store($result);
@@ -350,7 +350,7 @@ final class BudgetController extends Controller
     /**
      * @return string
      *
-     * @throws FireflyException
+     * @throws FinSphereException
      */
     public function topExpenses(Collection $accounts, Collection $budgets, Carbon $start, Carbon $end)
     {
@@ -391,7 +391,7 @@ final class BudgetController extends Controller
             Log::error(sprintf('Could not render reports.partials.budget-period: %s', $e->getMessage()));
             $result = sprintf('Could not render view: %s', $e->getMessage());
 
-            throw new FireflyException($result, 0, $e);
+            throw new FinSphereException($result, 0, $e);
         }
 
         return $result;

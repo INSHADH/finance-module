@@ -21,10 +21,10 @@
  */
 declare(strict_types=1);
 
-namespace FireflyIII\Api\V1\Middleware;
+namespace FinSphere\Api\V1\Middleware;
 
 use Closure;
-use FireflyIII\User;
+use FinSphere\User;
 use Illuminate\Http\Request;
 
 /**

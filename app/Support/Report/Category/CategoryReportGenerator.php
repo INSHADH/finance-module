@@ -22,12 +22,12 @@
 
 declare(strict_types=1);
 
-namespace FireflyIII\Support\Report\Category;
+namespace FinSphere\Support\Report\Category;
 
 use Carbon\Carbon;
-use FireflyIII\Repositories\Category\NoCategoryRepositoryInterface;
-use FireflyIII\Repositories\Category\OperationsRepositoryInterface;
-use FireflyIII\User;
+use FinSphere\Repositories\Category\NoCategoryRepositoryInterface;
+use FinSphere\Repositories\Category\OperationsRepositoryInterface;
+use FinSphere\User;
 use Illuminate\Support\Collection;
 
 /**

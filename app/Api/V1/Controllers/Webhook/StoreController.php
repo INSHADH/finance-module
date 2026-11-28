@@ -22,15 +22,15 @@
 
 declare(strict_types=1);
 
-namespace FireflyIII\Api\V1\Controllers\Webhook;
+namespace FinSphere\Api\V1\Controllers\Webhook;
 
-use FireflyIII\Api\V1\Controllers\Controller;
-use FireflyIII\Api\V1\Requests\Models\Webhook\CreateRequest;
-use FireflyIII\Repositories\Webhook\WebhookRepositoryInterface;
-use FireflyIII\Support\Facades\AppConfiguration;
-use FireflyIII\Support\JsonApi\Enrichments\WebhookEnrichment;
-use FireflyIII\Transformers\WebhookTransformer;
-use FireflyIII\User;
+use FinSphere\Api\V1\Controllers\Controller;
+use FinSphere\Api\V1\Requests\Models\Webhook\CreateRequest;
+use FinSphere\Repositories\Webhook\WebhookRepositoryInterface;
+use FinSphere\Support\Facades\AppConfiguration;
+use FinSphere\Support\JsonApi\Enrichments\WebhookEnrichment;
+use FinSphere\Transformers\WebhookTransformer;
+use FinSphere\User;
 use Illuminate\Http\JsonResponse;
 use Illuminate\Support\Facades\Log;
 use League\Fractal\Resource\Item;

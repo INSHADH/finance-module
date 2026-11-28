@@ -24,11 +24,11 @@ declare(strict_types=1);
 
 namespace Tests\unit\Support\Search\QueryParser;
 
-use FireflyIII\Support\Search\QueryParser\FieldNode;
-use FireflyIII\Support\Search\QueryParser\Node;
-use FireflyIII\Support\Search\QueryParser\NodeGroup;
-use FireflyIII\Support\Search\QueryParser\QueryParserInterface;
-use FireflyIII\Support\Search\QueryParser\StringNode;
+use FinSphere\Support\Search\QueryParser\FieldNode;
+use FinSphere\Support\Search\QueryParser\Node;
+use FinSphere\Support\Search\QueryParser\NodeGroup;
+use FinSphere\Support\Search\QueryParser\QueryParserInterface;
+use FinSphere\Support\Search\QueryParser\StringNode;
 use PHPUnit\Framework\Attributes\DataProvider;
 use Tests\integration\TestCase;
 

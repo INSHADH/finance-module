@@ -22,11 +22,11 @@
 
 declare(strict_types=1);
 
-namespace FireflyIII\Handlers\ExchangeRate;
+namespace FinSphere\Handlers\ExchangeRate;
 
 use Carbon\Carbon;
-use FireflyIII\Models\TransactionCurrency;
-use FireflyIII\User;
+use FinSphere\Models\TransactionCurrency;
+use FinSphere\User;
 use Illuminate\Database\Eloquent\Model;
 
 class ConversionParameters

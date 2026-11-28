@@ -22,11 +22,11 @@
 
 declare(strict_types=1);
 
-namespace FireflyIII\Console\Commands\System;
+namespace FinSphere\Console\Commands\System;
 
-use FireflyIII\Console\Commands\ShowsFriendlyMessages;
-use FireflyIII\Console\Commands\VerifiesAccessToken;
-use FireflyIII\Exceptions\FireflyException;
+use FinSphere\Console\Commands\ShowsFriendlyMessages;
+use FinSphere\Console\Commands\VerifiesAccessToken;
+use FinSphere\Exceptions\FinSphereException;
 use Illuminate\Console\Command;
 use Illuminate\Support\Facades\Artisan;
 use Illuminate\Support\Facades\DB;
@@ -47,7 +47,7 @@ class ForcesMigrations extends Command
     /**
      * Execute the console command.
      *
-     * @throws FireflyException
+     * @throws FinSphereException
      */
     public function handle(): int
     {

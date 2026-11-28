@@ -22,9 +22,9 @@
 
 declare(strict_types=1);
 
-namespace FireflyIII\Transformers;
+namespace FinSphere\Transformers;
 
-use FireflyIII\Models\Preference;
+use FinSphere\Models\Preference;
 
 /**
  * Class PreferenceTransformer

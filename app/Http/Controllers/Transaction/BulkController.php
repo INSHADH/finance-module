@@ -22,19 +22,19 @@
 
 declare(strict_types=1);
 
-namespace FireflyIII\Http\Controllers\Transaction;
+namespace FinSphere\Http\Controllers\Transaction;
 
-use FireflyIII\Events\Model\TransactionGroup\TransactionGroupEventFlags;
-use FireflyIII\Events\Model\TransactionGroup\TransactionGroupEventObjects;
-use FireflyIII\Events\Model\TransactionGroup\UpdatedSingleTransactionGroup;
-use FireflyIII\Events\Model\TransactionGroup\UserRequestedBatchProcessing;
-use FireflyIII\Events\Model\Webhook\WebhookMessagesRequestSending;
-use FireflyIII\Http\Controllers\Controller;
-use FireflyIII\Http\Requests\BulkEditJournalRequest;
-use FireflyIII\Models\TransactionJournal;
-use FireflyIII\Repositories\Budget\BudgetRepositoryInterface;
-use FireflyIII\Repositories\Journal\JournalRepositoryInterface;
-use FireflyIII\Support\Facades\Preferences;
+use FinSphere\Events\Model\TransactionGroup\TransactionGroupEventFlags;
+use FinSphere\Events\Model\TransactionGroup\TransactionGroupEventObjects;
+use FinSphere\Events\Model\TransactionGroup\UpdatedSingleTransactionGroup;
+use FinSphere\Events\Model\TransactionGroup\UserRequestedBatchProcessing;
+use FinSphere\Events\Model\Webhook\WebhookMessagesRequestSending;
+use FinSphere\Http\Controllers\Controller;
+use FinSphere\Http\Requests\BulkEditJournalRequest;
+use FinSphere\Models\TransactionJournal;
+use FinSphere\Repositories\Budget\BudgetRepositoryInterface;
+use FinSphere\Repositories\Journal\JournalRepositoryInterface;
+use FinSphere\Support\Facades\Preferences;
 use Illuminate\Contracts\View\Factory;
 use Illuminate\Http\RedirectResponse;
 use Illuminate\Support\Collection;

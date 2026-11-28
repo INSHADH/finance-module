@@ -22,16 +22,16 @@
 
 declare(strict_types=1);
 
-namespace FireflyIII\Api\V1\Controllers\Search;
+namespace FinSphere\Api\V1\Controllers\Search;
 
-use FireflyIII\Api\V1\Controllers\Controller;
-use FireflyIII\Api\V1\Requests\Search\CountRequest;
-use FireflyIII\Api\V1\Requests\Search\TransactionSearchRequest;
-use FireflyIII\Repositories\Journal\JournalRepositoryInterface;
-use FireflyIII\Support\JsonApi\Enrichments\TransactionGroupEnrichment;
-use FireflyIII\Support\Search\SearchInterface;
-use FireflyIII\Transformers\TransactionGroupTransformer;
-use FireflyIII\User;
+use FinSphere\Api\V1\Controllers\Controller;
+use FinSphere\Api\V1\Requests\Search\CountRequest;
+use FinSphere\Api\V1\Requests\Search\TransactionSearchRequest;
+use FinSphere\Repositories\Journal\JournalRepositoryInterface;
+use FinSphere\Support\JsonApi\Enrichments\TransactionGroupEnrichment;
+use FinSphere\Support\Search\SearchInterface;
+use FinSphere\Transformers\TransactionGroupTransformer;
+use FinSphere\User;
 use Illuminate\Http\JsonResponse;
 use Illuminate\Support\Facades\Log;
 use League\Fractal\Pagination\IlluminatePaginatorAdapter;

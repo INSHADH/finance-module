@@ -22,11 +22,11 @@
 
 declare(strict_types=1);
 
-namespace FireflyIII\Generator\Report\Tag;
+namespace FinSphere\Generator\Report\Tag;
 
 use Carbon\Carbon;
-use FireflyIII\Exceptions\FireflyException;
-use FireflyIII\Generator\Report\ReportGeneratorInterface;
+use FinSphere\Exceptions\FinSphereException;
+use FinSphere\Generator\Report\ReportGeneratorInterface;
 use Illuminate\Support\Collection;
 use Illuminate\Support\Facades\Log;
 use Throwable;
@@ -53,7 +53,7 @@ class MonthReportGenerator implements ReportGeneratorInterface
     /**
      * Generate the report.
      *
-     * @throws FireflyException
+     * @throws FinSphereException
      */
     public function generate(): string
     {
@@ -77,7 +77,7 @@ class MonthReportGenerator implements ReportGeneratorInterface
             Log::error($e->getTraceAsString());
             $result = sprintf('Could not render report view: %s', $e->getMessage());
 
-            throw new FireflyException($result, 0, $e);
+            throw new FinSphereException($result, 0, $e);
         }
 
         return $result;

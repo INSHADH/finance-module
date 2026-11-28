@@ -22,12 +22,12 @@
 
 declare(strict_types=1);
 
-namespace FireflyIII\Support\Http\Api;
+namespace FinSphere\Support\Http\Api;
 
-use FireflyIII\Enums\UserRoleEnum;
-use FireflyIII\Models\UserGroup;
-use FireflyIII\Repositories\UserGroup\UserGroupRepositoryInterface;
-use FireflyIII\User;
+use FinSphere\Enums\UserRoleEnum;
+use FinSphere\Models\UserGroup;
+use FinSphere\Repositories\UserGroup\UserGroupRepositoryInterface;
+use FinSphere\User;
 use Illuminate\Auth\Access\AuthorizationException;
 use Illuminate\Auth\AuthenticationException;
 use Illuminate\Http\Request;

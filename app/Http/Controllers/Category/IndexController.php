@@ -22,9 +22,9 @@
 
 declare(strict_types=1);
 
-namespace FireflyIII\Http\Controllers\Category;
+namespace FinSphere\Http\Controllers\Category;
 
-use FireflyIII\Http\Controllers\Controller;
+use FinSphere\Http\Controllers\Controller;
 use Illuminate\Contracts\View\Factory;
 use Illuminate\Contracts\View\View;
 

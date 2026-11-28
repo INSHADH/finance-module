@@ -22,10 +22,10 @@
 
 declare(strict_types=1);
 
-namespace FireflyIII\Rules\Webhook;
+namespace FinSphere\Rules\Webhook;
 
 use Closure;
-use FireflyIII\Support\Facades\AppConfiguration;
+use FinSphere\Support\Facades\AppConfiguration;
 use Illuminate\Contracts\Validation\ValidationRule;
 use Illuminate\Support\Facades\Log;
 use Symfony\Component\HttpFoundation\IpUtils;

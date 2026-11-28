@@ -21,16 +21,16 @@
  */
 declare(strict_types=1);
 
-namespace FireflyIII\Http\Controllers\Chart;
+namespace FinSphere\Http\Controllers\Chart;
 
-use FireflyIII\Exceptions\FireflyException;
-use FireflyIII\Generator\Chart\Basic\GeneratorInterface;
-use FireflyIII\Helpers\Collector\GroupCollectorInterface;
-use FireflyIII\Http\Controllers\Controller;
-use FireflyIII\Models\Bill;
-use FireflyIII\Repositories\Bill\BillRepositoryInterface;
-use FireflyIII\Support\CacheProperties;
-use FireflyIII\Support\Facades\Steam;
+use FinSphere\Exceptions\FinSphereException;
+use FinSphere\Generator\Chart\Basic\GeneratorInterface;
+use FinSphere\Helpers\Collector\GroupCollectorInterface;
+use FinSphere\Http\Controllers\Controller;
+use FinSphere\Models\Bill;
+use FinSphere\Repositories\Bill\BillRepositoryInterface;
+use FinSphere\Support\CacheProperties;
+use FinSphere\Support\Facades\Steam;
 use Illuminate\Http\JsonResponse;
 
 /**
@@ -95,7 +95,7 @@ final class BillController extends Controller
     /**
      * Shows overview for a single bill.
      *
-     * @throws FireflyException
+     * @throws FinSphereException
      */
     public function single(Bill $bill): JsonResponse
     {

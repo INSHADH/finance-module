@@ -21,7 +21,7 @@
 
 declare(strict_types=1);
 
-namespace FireflyIII\Api\V1\Requests;
+namespace FinSphere\Api\V1\Requests;
 
 use Illuminate\Contracts\Validation\Validator;
 

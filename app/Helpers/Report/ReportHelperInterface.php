@@ -21,7 +21,7 @@
  */
 declare(strict_types=1);
 
-namespace FireflyIII\Helpers\Report;
+namespace FinSphere\Helpers\Report;
 
 use Carbon\Carbon;
 use Illuminate\Support\Collection;

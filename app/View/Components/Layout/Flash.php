@@ -22,7 +22,7 @@
 
 declare(strict_types=1);
 
-namespace FireflyIII\View\Components\Layout;
+namespace FinSphere\View\Components\Layout;
 
 use Closure;
 use Illuminate\Contracts\View\View;

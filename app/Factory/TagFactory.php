@@ -22,12 +22,12 @@
 
 declare(strict_types=1);
 
-namespace FireflyIII\Factory;
+namespace FinSphere\Factory;
 
-use FireflyIII\Models\Location;
-use FireflyIII\Models\Tag;
-use FireflyIII\Models\UserGroup;
-use FireflyIII\User;
+use FinSphere\Models\Location;
+use FinSphere\Models\Tag;
+use FinSphere\Models\UserGroup;
+use FinSphere\User;
 use Illuminate\Support\Facades\Log;
 
 /**

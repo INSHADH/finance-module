@@ -22,11 +22,11 @@
 
 declare(strict_types=1);
 
-namespace FireflyIII\Support\Request;
+namespace FinSphere\Support\Request;
 
-use FireflyIII\Enums\UserRoleEnum;
-use FireflyIII\Models\UserGroup;
-use FireflyIII\User;
+use FinSphere\Enums\UserRoleEnum;
+use FinSphere\Models\UserGroup;
+use FinSphere\User;
 use Illuminate\Support\Facades\Log;
 
 /**

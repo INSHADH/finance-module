@@ -1,7 +1,7 @@
 <?php
 
 /**
- * FireflyServiceProvider.php
+ * FinSphereServiceProvider.php
  * Copyright (c) 2019 james@firefly-iii.org
  *
  * This file is part of Firefly III (https://github.com/firefly-iii).
@@ -21,60 +21,60 @@
  */
 declare(strict_types=1);
 
-namespace FireflyIII\Providers;
+namespace FinSphere\Providers;
 
-use FireflyIII\Generator\Chart\Basic\ChartJsGenerator;
-use FireflyIII\Generator\Chart\Basic\GeneratorInterface;
-use FireflyIII\Generator\Webhook\MessageGeneratorInterface;
-use FireflyIII\Generator\Webhook\StandardMessageGenerator;
-use FireflyIII\Helpers\Attachments\AttachmentHelper;
-use FireflyIII\Helpers\Attachments\AttachmentHelperInterface;
-use FireflyIII\Helpers\Fiscal\FiscalHelper;
-use FireflyIII\Helpers\Fiscal\FiscalHelperInterface;
-use FireflyIII\Helpers\Report\NetWorth;
-use FireflyIII\Helpers\Report\NetWorthInterface;
-use FireflyIII\Helpers\Report\PopupReport;
-use FireflyIII\Helpers\Report\PopupReportInterface;
-use FireflyIII\Helpers\Report\ReportHelper;
-use FireflyIII\Helpers\Report\ReportHelperInterface;
-use FireflyIII\Helpers\Webhook\Sha3SignatureGenerator;
-use FireflyIII\Helpers\Webhook\SignatureGeneratorInterface;
-use FireflyIII\Repositories\AuditLogEntry\ALERepository;
-use FireflyIII\Repositories\AuditLogEntry\ALERepositoryInterface;
-use FireflyIII\Repositories\ObjectGroup\ObjectGroupRepository;
-use FireflyIII\Repositories\ObjectGroup\ObjectGroupRepositoryInterface;
-use FireflyIII\Repositories\PeriodStatistic\PeriodStatisticRepository;
-use FireflyIII\Repositories\PeriodStatistic\PeriodStatisticRepositoryInterface;
-use FireflyIII\Repositories\TransactionType\TransactionTypeRepository;
-use FireflyIII\Repositories\TransactionType\TransactionTypeRepositoryInterface;
-use FireflyIII\Repositories\User\UserRepository;
-use FireflyIII\Repositories\User\UserRepositoryInterface;
-use FireflyIII\Repositories\UserGroup\UserGroupRepository;
-use FireflyIII\Repositories\UserGroup\UserGroupRepositoryInterface;
-use FireflyIII\Repositories\Webhook\WebhookRepository;
-use FireflyIII\Repositories\Webhook\WebhookRepositoryInterface;
-use FireflyIII\Services\FireflyIIIOrg\Update\GitHubUpdateRequest;
-use FireflyIII\Services\FireflyIIIOrg\Update\UpdateRequestInterface;
-use FireflyIII\Services\Password\PwndVerifierV2;
-use FireflyIII\Services\Password\Verifier;
-use FireflyIII\Services\Webhook\StandardWebhookSender;
-use FireflyIII\Services\Webhook\WebhookSenderInterface;
-use FireflyIII\Support\Amount;
-use FireflyIII\Support\AppConfiguration;
-use FireflyIII\Support\Balance;
-use FireflyIII\Support\ExpandedForm;
-use FireflyIII\Support\Form\AccountForm;
-use FireflyIII\Support\Form\CurrencyForm;
-use FireflyIII\Support\Form\PiggyBankForm;
-use FireflyIII\Support\Form\RuleForm;
-use FireflyIII\Support\Navigation;
-use FireflyIII\Support\Preferences;
-use FireflyIII\Support\Steam;
-use FireflyIII\TransactionRules\Engine\CustomExpressionLanguage;
-use FireflyIII\TransactionRules\Engine\RuleEngineInterface;
-use FireflyIII\TransactionRules\Engine\SearchRuleEngine;
-use FireflyIII\TransactionRules\Expressions\ActionExpressionLanguageProvider;
-use FireflyIII\Validation\FireflyValidator;
+use FinSphere\Generator\Chart\Basic\ChartJsGenerator;
+use FinSphere\Generator\Chart\Basic\GeneratorInterface;
+use FinSphere\Generator\Webhook\MessageGeneratorInterface;
+use FinSphere\Generator\Webhook\StandardMessageGenerator;
+use FinSphere\Helpers\Attachments\AttachmentHelper;
+use FinSphere\Helpers\Attachments\AttachmentHelperInterface;
+use FinSphere\Helpers\Fiscal\FiscalHelper;
+use FinSphere\Helpers\Fiscal\FiscalHelperInterface;
+use FinSphere\Helpers\Report\NetWorth;
+use FinSphere\Helpers\Report\NetWorthInterface;
+use FinSphere\Helpers\Report\PopupReport;
+use FinSphere\Helpers\Report\PopupReportInterface;
+use FinSphere\Helpers\Report\ReportHelper;
+use FinSphere\Helpers\Report\ReportHelperInterface;
+use FinSphere\Helpers\Webhook\Sha3SignatureGenerator;
+use FinSphere\Helpers\Webhook\SignatureGeneratorInterface;
+use FinSphere\Repositories\AuditLogEntry\ALERepository;
+use FinSphere\Repositories\AuditLogEntry\ALERepositoryInterface;
+use FinSphere\Repositories\ObjectGroup\ObjectGroupRepository;
+use FinSphere\Repositories\ObjectGroup\ObjectGroupRepositoryInterface;
+use FinSphere\Repositories\PeriodStatistic\PeriodStatisticRepository;
+use FinSphere\Repositories\PeriodStatistic\PeriodStatisticRepositoryInterface;
+use FinSphere\Repositories\TransactionType\TransactionTypeRepository;
+use FinSphere\Repositories\TransactionType\TransactionTypeRepositoryInterface;
+use FinSphere\Repositories\User\UserRepository;
+use FinSphere\Repositories\User\UserRepositoryInterface;
+use FinSphere\Repositories\UserGroup\UserGroupRepository;
+use FinSphere\Repositories\UserGroup\UserGroupRepositoryInterface;
+use FinSphere\Repositories\Webhook\WebhookRepository;
+use FinSphere\Repositories\Webhook\WebhookRepositoryInterface;
+use FinSphere\Services\FinSphere\Update\GitHubUpdateRequest;
+use FinSphere\Services\FinSphere\Update\UpdateRequestInterface;
+use FinSphere\Services\Password\PwndVerifierV2;
+use FinSphere\Services\Password\Verifier;
+use FinSphere\Services\Webhook\StandardWebhookSender;
+use FinSphere\Services\Webhook\WebhookSenderInterface;
+use FinSphere\Support\Amount;
+use FinSphere\Support\AppConfiguration;
+use FinSphere\Support\Balance;
+use FinSphere\Support\ExpandedForm;
+use FinSphere\Support\Form\AccountForm;
+use FinSphere\Support\Form\CurrencyForm;
+use FinSphere\Support\Form\PiggyBankForm;
+use FinSphere\Support\Form\RuleForm;
+use FinSphere\Support\Navigation;
+use FinSphere\Support\Preferences;
+use FinSphere\Support\Steam;
+use FinSphere\TransactionRules\Engine\CustomExpressionLanguage;
+use FinSphere\TransactionRules\Engine\RuleEngineInterface;
+use FinSphere\TransactionRules\Engine\SearchRuleEngine;
+use FinSphere\TransactionRules\Expressions\ActionExpressionLanguageProvider;
+use FinSphere\Validation\FinSphereValidator;
 use Illuminate\Foundation\Application;
 use Illuminate\Support\Facades\Validator;
 use Illuminate\Support\ServiceProvider;
@@ -82,18 +82,18 @@ use Override;
 use Symfony\Component\ExpressionLanguage\ExpressionLanguage;
 
 /**
- * Class FireflyServiceProvider.
+ * Class FinSphereServiceProvider.
  *
  * @SuppressWarnings("PHPMD.CouplingBetweenObjects")
  */
-class FireflyServiceProvider extends ServiceProvider
+class FinSphereServiceProvider extends ServiceProvider
 {
     /**
      * Start provider.
      */
     public function boot(): void
     {
-        Validator::resolver(static fn ($translator, $data, $rules, $messages): FireflyValidator => new FireflyValidator($translator, $data, $rules, $messages));
+        Validator::resolver(static fn ($translator, $data, $rules, $messages): FinSphereValidator => new FinSphereValidator($translator, $data, $rules, $messages));
     }
 
     /**

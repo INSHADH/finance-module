@@ -22,15 +22,15 @@
 
 declare(strict_types=1);
 
-namespace FireflyIII\Http\Controllers\PiggyBank;
+namespace FinSphere\Http\Controllers\PiggyBank;
 
-use FireflyIII\Helpers\Attachments\AttachmentHelperInterface;
-use FireflyIII\Http\Controllers\Controller;
-use FireflyIII\Http\Requests\PiggyBankUpdateRequest;
-use FireflyIII\Models\PiggyBank;
-use FireflyIII\Repositories\PiggyBank\PiggyBankRepositoryInterface;
-use FireflyIII\Support\Facades\Preferences;
-use FireflyIII\Support\Facades\Steam;
+use FinSphere\Helpers\Attachments\AttachmentHelperInterface;
+use FinSphere\Http\Controllers\Controller;
+use FinSphere\Http\Requests\PiggyBankUpdateRequest;
+use FinSphere\Models\PiggyBank;
+use FinSphere\Repositories\PiggyBank\PiggyBankRepositoryInterface;
+use FinSphere\Support\Facades\Preferences;
+use FinSphere\Support\Facades\Steam;
 use Illuminate\Contracts\View\Factory;
 use Illuminate\Http\RedirectResponse;
 use Illuminate\Support\Facades\Log;

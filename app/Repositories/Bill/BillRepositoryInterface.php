@@ -21,14 +21,14 @@
  */
 declare(strict_types=1);
 
-namespace FireflyIII\Repositories\Bill;
+namespace FinSphere\Repositories\Bill;
 
 use Carbon\Carbon;
-use FireflyIII\Enums\UserRoleEnum;
-use FireflyIII\Exceptions\FireflyException;
-use FireflyIII\Models\Bill;
-use FireflyIII\Models\UserGroup;
-use FireflyIII\User;
+use FinSphere\Enums\UserRoleEnum;
+use FinSphere\Exceptions\FinSphereException;
+use FinSphere\Models\Bill;
+use FinSphere\Models\UserGroup;
+use FinSphere\User;
 use Illuminate\Contracts\Auth\Authenticatable;
 use Illuminate\Pagination\LengthAwarePaginator;
 use Illuminate\Support\Collection;
@@ -150,7 +150,7 @@ interface BillRepositoryInterface
     public function setOrder(Bill $bill, int $order): void;
 
     /**
-     * @throws FireflyException
+     * @throws FinSphereException
      */
     public function store(array $data): Bill;
 

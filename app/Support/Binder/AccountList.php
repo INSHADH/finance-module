@@ -21,9 +21,9 @@
  */
 declare(strict_types=1);
 
-namespace FireflyIII\Support\Binder;
+namespace FinSphere\Support\Binder;
 
-use FireflyIII\Enums\AccountTypeEnum;
+use FinSphere\Enums\AccountTypeEnum;
 use Illuminate\Routing\Route;
 use Illuminate\Support\Collection;
 use Illuminate\Support\Facades\Log;

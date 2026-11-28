@@ -22,16 +22,16 @@
 
 declare(strict_types=1);
 
-namespace FireflyIII\Repositories\Recurring;
+namespace FinSphere\Repositories\Recurring;
 
 use Carbon\Carbon;
-use FireflyIII\Enums\UserRoleEnum;
-use FireflyIII\Exceptions\FireflyException;
-use FireflyIII\Models\Recurrence;
-use FireflyIII\Models\RecurrenceRepetition;
-use FireflyIII\Models\RecurrenceTransaction;
-use FireflyIII\Models\UserGroup;
-use FireflyIII\User;
+use FinSphere\Enums\UserRoleEnum;
+use FinSphere\Exceptions\FinSphereException;
+use FinSphere\Models\Recurrence;
+use FinSphere\Models\RecurrenceRepetition;
+use FinSphere\Models\RecurrenceTransaction;
+use FinSphere\Models\UserGroup;
+use FinSphere\User;
 use Illuminate\Contracts\Auth\Authenticatable;
 use Illuminate\Pagination\LengthAwarePaginator;
 use Illuminate\Support\Collection;
@@ -125,7 +125,7 @@ interface RecurringRepositoryInterface
      * Calculate the next X iterations starting on the date given in $date.
      * Returns an array of Carbon objects.
      *
-     * @throws FireflyException
+     * @throws FinSphereException
      */
     public function getXOccurrences(RecurrenceRepetition $repetition, Carbon $date, int $count): array;
 
@@ -135,7 +135,7 @@ interface RecurringRepositoryInterface
      *
      * Only returns them of they are after $afterDate
      *
-     * @throws FireflyException
+     * @throws FinSphereException
      */
     public function getXOccurrencesSince(RecurrenceRepetition $repetition, Carbon $date, Carbon $afterDate, int $count): array;
 
@@ -153,7 +153,7 @@ interface RecurringRepositoryInterface
     /**
      * Store a new recurring transaction.
      *
-     * @throws FireflyException
+     * @throws FinSphereException
      */
     public function store(array $data): Recurrence;
 

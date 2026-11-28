@@ -22,25 +22,25 @@
 
 declare(strict_types=1);
 
-namespace FireflyIII\Rules;
+namespace FinSphere\Rules;
 
 use Closure;
-use FireflyIII\Models\Account;
-use FireflyIII\Models\Bill;
-use FireflyIII\Models\Budget;
-use FireflyIII\Models\Category;
-use FireflyIII\Models\PiggyBank;
-use FireflyIII\Models\Tag;
-use FireflyIII\Models\Transaction;
-use FireflyIII\Models\TransactionJournal;
-use FireflyIII\Repositories\Account\AccountRepositoryInterface;
-use FireflyIII\Repositories\Bill\BillRepositoryInterface;
-use FireflyIII\Repositories\Budget\BudgetRepositoryInterface;
-use FireflyIII\Repositories\Category\CategoryRepositoryInterface;
-use FireflyIII\Repositories\Journal\JournalAPIRepositoryInterface;
-use FireflyIII\Repositories\Journal\JournalRepositoryInterface;
-use FireflyIII\Repositories\PiggyBank\PiggyBankRepositoryInterface;
-use FireflyIII\Repositories\Tag\TagRepositoryInterface;
+use FinSphere\Models\Account;
+use FinSphere\Models\Bill;
+use FinSphere\Models\Budget;
+use FinSphere\Models\Category;
+use FinSphere\Models\PiggyBank;
+use FinSphere\Models\Tag;
+use FinSphere\Models\Transaction;
+use FinSphere\Models\TransactionJournal;
+use FinSphere\Repositories\Account\AccountRepositoryInterface;
+use FinSphere\Repositories\Bill\BillRepositoryInterface;
+use FinSphere\Repositories\Budget\BudgetRepositoryInterface;
+use FinSphere\Repositories\Category\CategoryRepositoryInterface;
+use FinSphere\Repositories\Journal\JournalAPIRepositoryInterface;
+use FinSphere\Repositories\Journal\JournalRepositoryInterface;
+use FinSphere\Repositories\PiggyBank\PiggyBankRepositoryInterface;
+use FinSphere\Repositories\Tag\TagRepositoryInterface;
 use Illuminate\Contracts\Validation\ValidationRule;
 
 /**
@@ -88,11 +88,11 @@ class IsValidAttachmentModel implements ValidationRule
 
     private function normalizeModel(string $model): string
     {
-        $search  = ['FireflyIII\Models\\'];
+        $search  = ['FinSphere\Models\\'];
         $replace = '';
         $model   = str_replace($search, $replace, $model);
 
-        return sprintf('FireflyIII\Models\%s', $model);
+        return sprintf('FinSphere\Models\%s', $model);
     }
 
     private function validateAccount(int $value): bool

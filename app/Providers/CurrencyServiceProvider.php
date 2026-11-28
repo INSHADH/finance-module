@@ -21,13 +21,13 @@
  */
 declare(strict_types=1);
 
-namespace FireflyIII\Providers;
+namespace FinSphere\Providers;
 
-use FireflyIII\Repositories\Currency\CurrencyRepository;
-use FireflyIII\Repositories\Currency\CurrencyRepository as GroupCurrencyRepository;
-use FireflyIII\Repositories\Currency\CurrencyRepositoryInterface as GroupCurrencyRepositoryInterface;
-use FireflyIII\Repositories\ExchangeRate\ExchangeRateRepository;
-use FireflyIII\Repositories\ExchangeRate\ExchangeRateRepositoryInterface;
+use FinSphere\Repositories\Currency\CurrencyRepository;
+use FinSphere\Repositories\Currency\CurrencyRepository as GroupCurrencyRepository;
+use FinSphere\Repositories\Currency\CurrencyRepositoryInterface as GroupCurrencyRepositoryInterface;
+use FinSphere\Repositories\ExchangeRate\ExchangeRateRepository;
+use FinSphere\Repositories\ExchangeRate\ExchangeRateRepositoryInterface;
 use Illuminate\Foundation\Application;
 use Illuminate\Support\ServiceProvider;
 use Override;

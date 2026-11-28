@@ -22,9 +22,9 @@
 
 declare(strict_types=1);
 
-namespace FireflyIII\TransactionRules\Engine;
+namespace FinSphere\TransactionRules\Engine;
 
-use FireflyIII\User;
+use FinSphere\User;
 use Illuminate\Support\Collection;
 
 /**

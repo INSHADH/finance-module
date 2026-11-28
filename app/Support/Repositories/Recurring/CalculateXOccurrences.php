@@ -22,7 +22,7 @@
 
 declare(strict_types=1);
 
-namespace FireflyIII\Support\Repositories\Recurring;
+namespace FinSphere\Support\Repositories\Recurring;
 
 use Carbon\Carbon;
 

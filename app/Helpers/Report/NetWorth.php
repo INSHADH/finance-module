@@ -22,17 +22,17 @@
 
 declare(strict_types=1);
 
-namespace FireflyIII\Helpers\Report;
+namespace FinSphere\Helpers\Report;
 
 use Carbon\Carbon;
-use FireflyIII\Exceptions\FireflyException;
-use FireflyIII\Models\Account;
-use FireflyIII\Models\UserGroup;
-use FireflyIII\Repositories\Account\AccountRepositoryInterface;
-use FireflyIII\Support\CacheProperties;
-use FireflyIII\Support\Facades\Amount;
-use FireflyIII\Support\Facades\Steam;
-use FireflyIII\User;
+use FinSphere\Exceptions\FinSphereException;
+use FinSphere\Models\Account;
+use FinSphere\Models\UserGroup;
+use FinSphere\Repositories\Account\AccountRepositoryInterface;
+use FinSphere\Support\CacheProperties;
+use FinSphere\Support\Facades\Amount;
+use FinSphere\Support\Facades\Steam;
+use FinSphere\User;
 use Illuminate\Contracts\Auth\Authenticatable;
 use Illuminate\Support\Collection;
 use Illuminate\Support\Facades\Log;
@@ -53,7 +53,7 @@ class NetWorth implements NetWorthInterface
      *
      * The set of accounts has to be fed to it.
      *
-     * @throws FireflyException
+     * @throws FinSphereException
      */
     public function byAccounts(Collection $accounts, Carbon $date): array
     {

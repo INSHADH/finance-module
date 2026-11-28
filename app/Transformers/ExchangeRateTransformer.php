@@ -22,9 +22,9 @@
 
 declare(strict_types=1);
 
-namespace FireflyIII\Transformers;
+namespace FinSphere\Transformers;
 
-use FireflyIII\Models\CurrencyExchangeRate;
+use FinSphere\Models\CurrencyExchangeRate;
 use Illuminate\Support\Collection;
 
 class ExchangeRateTransformer extends AbstractTransformer

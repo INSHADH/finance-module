@@ -22,11 +22,11 @@
 
 declare(strict_types=1);
 
-namespace FireflyIII\Http\Controllers\ExchangeRates;
+namespace FinSphere\Http\Controllers\ExchangeRates;
 
-use FireflyIII\Http\Controllers\Controller;
-use FireflyIII\Models\TransactionCurrency;
-use FireflyIII\Support\Facades\AppConfiguration;
+use FinSphere\Http\Controllers\Controller;
+use FinSphere\Models\TransactionCurrency;
+use FinSphere\Support\Facades\AppConfiguration;
 use Illuminate\View\View;
 use Symfony\Component\HttpKernel\Exception\NotFoundHttpException;
 

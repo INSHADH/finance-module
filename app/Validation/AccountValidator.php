@@ -22,20 +22,20 @@
 
 declare(strict_types=1);
 
-namespace FireflyIII\Validation;
+namespace FinSphere\Validation;
 
-use FireflyIII\Enums\AccountTypeEnum;
-use FireflyIII\Enums\TransactionTypeEnum;
-use FireflyIII\Models\Account;
-use FireflyIII\Models\UserGroup;
-use FireflyIII\Repositories\Account\AccountRepositoryInterface;
-use FireflyIII\User;
-use FireflyIII\Validation\Account\DepositValidation;
-use FireflyIII\Validation\Account\LiabilityValidation;
-use FireflyIII\Validation\Account\OBValidation;
-use FireflyIII\Validation\Account\ReconciliationValidation;
-use FireflyIII\Validation\Account\TransferValidation;
-use FireflyIII\Validation\Account\WithdrawalValidation;
+use FinSphere\Enums\AccountTypeEnum;
+use FinSphere\Enums\TransactionTypeEnum;
+use FinSphere\Models\Account;
+use FinSphere\Models\UserGroup;
+use FinSphere\Repositories\Account\AccountRepositoryInterface;
+use FinSphere\User;
+use FinSphere\Validation\Account\DepositValidation;
+use FinSphere\Validation\Account\LiabilityValidation;
+use FinSphere\Validation\Account\OBValidation;
+use FinSphere\Validation\Account\ReconciliationValidation;
+use FinSphere\Validation\Account\TransferValidation;
+use FinSphere\Validation\Account\WithdrawalValidation;
 use Illuminate\Support\Facades\Log;
 
 /**

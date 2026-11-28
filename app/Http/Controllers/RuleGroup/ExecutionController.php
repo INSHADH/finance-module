@@ -22,17 +22,17 @@
 
 declare(strict_types=1);
 
-namespace FireflyIII\Http\Controllers\RuleGroup;
+namespace FinSphere\Http\Controllers\RuleGroup;
 
 use Carbon\Carbon;
 use Exception;
-use FireflyIII\Http\Controllers\Controller;
-use FireflyIII\Http\Requests\SelectTransactionsRequest;
-use FireflyIII\Models\RuleGroup;
-use FireflyIII\Repositories\Account\AccountRepositoryInterface;
-use FireflyIII\Repositories\RuleGroup\RuleGroupRepositoryInterface;
-use FireflyIII\TransactionRules\Engine\RuleEngineInterface;
-use FireflyIII\User;
+use FinSphere\Http\Controllers\Controller;
+use FinSphere\Http\Requests\SelectTransactionsRequest;
+use FinSphere\Models\RuleGroup;
+use FinSphere\Repositories\Account\AccountRepositoryInterface;
+use FinSphere\Repositories\RuleGroup\RuleGroupRepositoryInterface;
+use FinSphere\TransactionRules\Engine\RuleEngineInterface;
+use FinSphere\User;
 use Illuminate\Contracts\View\Factory;
 use Illuminate\Http\RedirectResponse;
 use Illuminate\Support\Facades\Log;

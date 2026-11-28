@@ -22,12 +22,12 @@
 
 declare(strict_types=1);
 
-namespace FireflyIII\Http\Controllers\Bill;
+namespace FinSphere\Http\Controllers\Bill;
 
-use FireflyIII\Http\Controllers\Controller;
-use FireflyIII\Models\Bill;
-use FireflyIII\Repositories\Bill\BillRepositoryInterface;
-use FireflyIII\Support\Facades\Preferences;
+use FinSphere\Http\Controllers\Controller;
+use FinSphere\Models\Bill;
+use FinSphere\Repositories\Bill\BillRepositoryInterface;
+use FinSphere\Support\Facades\Preferences;
 use Illuminate\Contracts\View\Factory;
 use Illuminate\Http\RedirectResponse;
 use Illuminate\Http\Request;

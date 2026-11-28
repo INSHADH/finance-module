@@ -21,18 +21,18 @@
  */
 declare(strict_types=1);
 
-namespace FireflyIII\Support;
+namespace FinSphere\Support;
 
-use FireflyIII\Exceptions\FireflyException;
-use FireflyIII\Models\Transaction;
-use FireflyIII\Models\TransactionCurrency;
-use FireflyIII\Models\TransactionJournal;
-use FireflyIII\Models\UserGroup;
-use FireflyIII\Support\Facades\AppConfiguration;
-use FireflyIII\Support\Facades\Preferences;
-use FireflyIII\Support\Facades\Steam;
-use FireflyIII\Support\Singleton\PreferencesSingleton;
-use FireflyIII\User;
+use FinSphere\Exceptions\FinSphereException;
+use FinSphere\Models\Transaction;
+use FinSphere\Models\TransactionCurrency;
+use FinSphere\Models\TransactionJournal;
+use FinSphere\Models\UserGroup;
+use FinSphere\Support\Facades\AppConfiguration;
+use FinSphere\Support\Facades\Preferences;
+use FinSphere\Support\Facades\Steam;
+use FinSphere\Support\Singleton\PreferencesSingleton;
+use FinSphere\User;
 use Illuminate\Support\Collection;
 use Illuminate\Support\Facades\Log;
 use NumberFormatter;
@@ -146,7 +146,7 @@ class Amount
      * This method will properly format the given number, in color or "black and white",
      * as a currency, given two things: the currency required and the current locale.
      *
-     * @throws FireflyException
+     * @throws FinSphereException
      */
     public function formatAnything(TransactionCurrency $format, string $amount, ?bool $coloured = null): string
     {
@@ -164,7 +164,7 @@ class Amount
      * This method will properly format the given number, in color or "black and white",
      * as a currency, given two things: the currency required and the current locale.
      *
-     * @throws FireflyException
+     * @throws FinSphereException
      */
     public function formatFlat(string $symbol, int $decimalPlaces, string $amount, ?bool $coloured = null): string
     {
@@ -274,7 +274,7 @@ class Amount
      *
      * Used only in one place.
      *
-     * @throws FireflyException
+     * @throws FinSphereException
      */
     public function getJsConfig(): array
     {
@@ -345,7 +345,7 @@ class Amount
             $message = sprintf('Could not find a transaction currency with code "%s" in %s', $code, __METHOD__);
             // Log::error($message);
 
-            throw new FireflyException($message);
+            throw new FinSphereException($message);
         }
         $instance->setPreference($key, $currency);
 
@@ -357,7 +357,7 @@ class Amount
         if (0 === $currencyId) {
             Log::debug('Could never find a currency with ID zero. Throw error.');
 
-            throw new FireflyException('Could never find a currency with ID zero. Throw error.');
+            throw new FinSphereException('Could never find a currency with ID zero. Throw error.');
         }
         $instance = PreferencesSingleton::getInstance();
         $key      = sprintf('transaction_currency_%d', $currencyId);
@@ -372,7 +372,7 @@ class Amount
             $message = sprintf('Could not find a transaction currency with ID #%d in %s', $currencyId, __METHOD__);
             // Log::error($message);
 
-            throw new FireflyException($message);
+            throw new FinSphereException($message);
         }
         $instance->setPreference($key, $currency);
 
@@ -385,7 +385,7 @@ class Amount
     }
 
     /**
-     * @throws FireflyException
+     * @throws FinSphereException
      */
     private function getLocaleInfo(): array
     {

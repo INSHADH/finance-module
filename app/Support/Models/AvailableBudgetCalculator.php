@@ -22,15 +22,15 @@
 
 declare(strict_types=1);
 
-namespace FireflyIII\Support\Models;
+namespace FinSphere\Support\Models;
 
 use Carbon\Carbon;
-use FireflyIII\Models\TransactionCurrency;
-use FireflyIII\Repositories\Budget\AvailableBudgetRepositoryInterface;
-use FireflyIII\Repositories\Budget\BudgetLimitRepositoryInterface;
-use FireflyIII\Support\Facades\Navigation;
-use FireflyIII\Support\Facades\Preferences;
-use FireflyIII\User;
+use FinSphere\Models\TransactionCurrency;
+use FinSphere\Repositories\Budget\AvailableBudgetRepositoryInterface;
+use FinSphere\Repositories\Budget\BudgetLimitRepositoryInterface;
+use FinSphere\Support\Facades\Navigation;
+use FinSphere\Support\Facades\Preferences;
+use FinSphere\User;
 use Illuminate\Support\Facades\Log;
 
 class AvailableBudgetCalculator

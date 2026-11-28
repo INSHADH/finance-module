@@ -22,10 +22,10 @@
 
 declare(strict_types=1);
 
-namespace FireflyIII\Support\System;
+namespace FinSphere\Support\System;
 
-use FireflyIII\Exceptions\FireflyException;
-use FireflyIII\Support\Facades\AppConfiguration;
+use FinSphere\Exceptions\FinSphereException;
+use FinSphere\Support\Facades\AppConfiguration;
 use Illuminate\Contracts\Encryption\DecryptException;
 use Illuminate\Support\Facades\Artisan;
 use Illuminate\Support\Facades\Crypt;
@@ -87,7 +87,7 @@ class OAuthKeys
             try {
                 $privateKey = trim((string) AppConfiguration::get(self::PRIVATE_KEY)?->data);
                 $publicKey  = trim((string) AppConfiguration::get(self::PUBLIC_KEY)?->data);
-            } catch (ContainerExceptionInterface|FireflyException|NotFoundExceptionInterface $e) {
+            } catch (ContainerExceptionInterface|FinSphereException|NotFoundExceptionInterface $e) {
                 Log::error(sprintf('Could not validate keysInDatabase(): %s', $e->getMessage()));
                 Log::error($e->getTraceAsString());
             }
@@ -112,7 +112,7 @@ class OAuthKeys
 
     /**
      * @throws ContainerExceptionInterface
-     * @throws FireflyException
+     * @throws FinSphereException
      * @throws NotFoundExceptionInterface
      * @throws FilesystemException
      */

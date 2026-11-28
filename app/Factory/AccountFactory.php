@@ -22,21 +22,21 @@
 
 declare(strict_types=1);
 
-namespace FireflyIII\Factory;
+namespace FinSphere\Factory;
 
-use FireflyIII\Enums\AccountTypeEnum;
-use FireflyIII\Events\Model\Account\CreatedNewAccount;
-use FireflyIII\Exceptions\FireflyException;
-use FireflyIII\Models\Account;
-use FireflyIII\Models\AccountType;
-use FireflyIII\Models\ObjectGroup;
-use FireflyIII\Models\UserGroup;
-use FireflyIII\Repositories\Account\AccountRepositoryInterface;
-use FireflyIII\Repositories\ObjectGroup\CreatesObjectGroups;
-use FireflyIII\Services\Internal\Support\AccountServiceTrait;
-use FireflyIII\Services\Internal\Support\LocationServiceTrait;
-use FireflyIII\Services\Internal\Update\AccountUpdateService;
-use FireflyIII\User;
+use FinSphere\Enums\AccountTypeEnum;
+use FinSphere\Events\Model\Account\CreatedNewAccount;
+use FinSphere\Exceptions\FinSphereException;
+use FinSphere\Models\Account;
+use FinSphere\Models\AccountType;
+use FinSphere\Models\ObjectGroup;
+use FinSphere\Models\UserGroup;
+use FinSphere\Repositories\Account\AccountRepositoryInterface;
+use FinSphere\Repositories\ObjectGroup\CreatesObjectGroups;
+use FinSphere\Services\Internal\Support\AccountServiceTrait;
+use FinSphere\Services\Internal\Support\LocationServiceTrait;
+use FinSphere\Services\Internal\Update\AccountUpdateService;
+use FinSphere\User;
 use Illuminate\Support\Facades\Log;
 
 /**
@@ -73,7 +73,7 @@ class AccountFactory
     }
 
     /**
-     * @throws FireflyException
+     * @throws FinSphereException
      */
     public function create(array $data): Account
     {
@@ -105,7 +105,7 @@ class AccountFactory
     }
 
     /**
-     * @throws FireflyException
+     * @throws FinSphereException
      */
     public function findOrCreate(string $accountName, string $accountType): Account
     {
@@ -113,7 +113,7 @@ class AccountFactory
 
         $type   = $this->accountRepository->getAccountTypeByType($accountType);
         if (!$type instanceof AccountType) {
-            throw new FireflyException(sprintf('Cannot find account type "%s"', $accountType));
+            throw new FinSphereException(sprintf('Cannot find account type "%s"', $accountType));
         }
 
         /** @var null|Account $return */
@@ -151,7 +151,7 @@ class AccountFactory
     }
 
     /**
-     * @throws FireflyException
+     * @throws FinSphereException
      */
     protected function getAccountType(array $data): ?AccountType
     {
@@ -176,7 +176,7 @@ class AccountFactory
         if (null === $result) {
             Log::warning(sprintf('Found NO account type based on %d and "%s"', $accountTypeId, $accountTypeName));
 
-            throw new FireflyException(sprintf('AccountFactory::create() was unable to find account type #%d ("%s").', $accountTypeId, $accountTypeName));
+            throw new FinSphereException(sprintf('AccountFactory::create() was unable to find account type #%d ("%s").', $accountTypeId, $accountTypeName));
         }
         Log::debug(sprintf('Found account type based on %d and "%s": "%s"', $accountTypeId, $accountTypeName, $result->type));
 
@@ -184,7 +184,7 @@ class AccountFactory
     }
 
     /**
-     * @throws FireflyException
+     * @throws FinSphereException
      */
     private function cleanMetaDataArray(Account $account, array $data): array
     {
@@ -208,7 +208,7 @@ class AccountFactory
     }
 
     /**
-     * @throws FireflyException
+     * @throws FinSphereException
      */
     private function createAccount(AccountType $type, array $data): Account
     {
@@ -246,7 +246,7 @@ class AccountFactory
         // create opening balance (only asset accounts)
         try {
             $this->storeOpeningBalance($account, $data);
-        } catch (FireflyException $e) {
+        } catch (FinSphereException $e) {
             Log::error($e->getMessage());
             Log::error($e->getTraceAsString());
         }
@@ -254,7 +254,7 @@ class AccountFactory
         // create credit liability data (only liabilities)
         try {
             $this->storeCreditLiability($account, $data);
-        } catch (FireflyException $e) {
+        } catch (FinSphereException $e) {
             Log::error($e->getMessage());
             Log::error($e->getTraceAsString());
         }
@@ -293,7 +293,7 @@ class AccountFactory
     }
 
     /**
-     * @throws FireflyException
+     * @throws FinSphereException
      */
     private function storeCreditLiability(Account $account, array $data): void
     {
@@ -358,7 +358,7 @@ class AccountFactory
     }
 
     /**
-     * @throws FireflyException
+     * @throws FinSphereException
      */
     private function storeOpeningBalance(Account $account, array $data): void
     {
@@ -377,7 +377,7 @@ class AccountFactory
     }
 
     /**
-     * @throws FireflyException
+     * @throws FinSphereException
      */
     private function storeOrder(Account $account, array $data): void
     {

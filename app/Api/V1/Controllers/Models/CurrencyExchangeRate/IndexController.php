@@ -22,13 +22,13 @@
 
 declare(strict_types=1);
 
-namespace FireflyIII\Api\V1\Controllers\Models\CurrencyExchangeRate;
+namespace FinSphere\Api\V1\Controllers\Models\CurrencyExchangeRate;
 
-use FireflyIII\Api\V1\Controllers\Controller;
-use FireflyIII\Enums\UserRoleEnum;
-use FireflyIII\Repositories\ExchangeRate\ExchangeRateRepositoryInterface;
-use FireflyIII\Support\Http\Api\ValidatesUserGroupTrait;
-use FireflyIII\Transformers\ExchangeRateTransformer;
+use FinSphere\Api\V1\Controllers\Controller;
+use FinSphere\Enums\UserRoleEnum;
+use FinSphere\Repositories\ExchangeRate\ExchangeRateRepositoryInterface;
+use FinSphere\Support\Http\Api\ValidatesUserGroupTrait;
+use FinSphere\Transformers\ExchangeRateTransformer;
 use Illuminate\Http\JsonResponse;
 use Illuminate\Http\Request;
 use Illuminate\Pagination\LengthAwarePaginator;

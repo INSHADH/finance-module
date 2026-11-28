@@ -24,8 +24,8 @@ declare(strict_types=1);
 
 namespace Tests\integration\Api\Autocomplete;
 
-use FireflyIII\Models\Tag;
-use FireflyIII\User;
+use FinSphere\Models\Tag;
+use FinSphere\User;
 use Illuminate\Foundation\Testing\RefreshDatabase;
 use Tests\integration\TestCase;
 
@@ -37,7 +37,7 @@ use Tests\integration\TestCase;
 final class TagControllerTest extends TestCase
 {
     /**
-     * @covers \FireflyIII\Api\V1\Controllers\Autocomplete\RecurrenceController
+     * @covers \FinSphere\Api\V1\Controllers\Autocomplete\RecurrenceController
      */
     use RefreshDatabase;
 

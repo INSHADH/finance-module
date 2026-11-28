@@ -22,13 +22,13 @@
 
 declare(strict_types=1);
 
-namespace FireflyIII\Console\Commands\Upgrade;
+namespace FinSphere\Console\Commands\Upgrade;
 
-use FireflyIII\Console\Commands\ShowsFriendlyMessages;
-use FireflyIII\Models\Recurrence;
-use FireflyIII\Models\RecurrenceMeta;
-use FireflyIII\Models\RecurrenceTransactionMeta;
-use FireflyIII\Support\Facades\AppConfiguration;
+use FinSphere\Console\Commands\ShowsFriendlyMessages;
+use FinSphere\Models\Recurrence;
+use FinSphere\Models\RecurrenceMeta;
+use FinSphere\Models\RecurrenceTransactionMeta;
+use FinSphere\Support\Facades\AppConfiguration;
 use Illuminate\Console\Command;
 
 use function Safe\json_encode;

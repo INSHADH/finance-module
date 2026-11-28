@@ -22,23 +22,23 @@
 
 declare(strict_types=1);
 
-namespace FireflyIII\Repositories\Budget;
+namespace FinSphere\Repositories\Budget;
 
 use Carbon\Carbon;
 use Deprecated;
-use FireflyIII\Enums\TransactionTypeEnum;
-use FireflyIII\Helpers\Collector\GroupCollectorInterface;
-use FireflyIII\Models\Account;
-use FireflyIII\Models\Budget;
-use FireflyIII\Models\TransactionCurrency;
-use FireflyIII\Repositories\Account\AccountRepositoryInterface;
-use FireflyIII\Support\Facades\Amount;
-use FireflyIII\Support\Facades\Navigation;
-use FireflyIII\Support\Facades\Steam;
-use FireflyIII\Support\Http\Api\ExchangeRateConverter;
-use FireflyIII\Support\Report\Summarizer\TransactionSummarizer;
-use FireflyIII\Support\Repositories\UserGroup\UserGroupInterface;
-use FireflyIII\Support\Repositories\UserGroup\UserGroupTrait;
+use FinSphere\Enums\TransactionTypeEnum;
+use FinSphere\Helpers\Collector\GroupCollectorInterface;
+use FinSphere\Models\Account;
+use FinSphere\Models\Budget;
+use FinSphere\Models\TransactionCurrency;
+use FinSphere\Repositories\Account\AccountRepositoryInterface;
+use FinSphere\Support\Facades\Amount;
+use FinSphere\Support\Facades\Navigation;
+use FinSphere\Support\Facades\Steam;
+use FinSphere\Support\Http\Api\ExchangeRateConverter;
+use FinSphere\Support\Report\Summarizer\TransactionSummarizer;
+use FinSphere\Support\Repositories\UserGroup\UserGroupInterface;
+use FinSphere\Support\Repositories\UserGroup\UserGroupTrait;
 use Illuminate\Support\Collection;
 use Illuminate\Support\Facades\Log;
 use Override;

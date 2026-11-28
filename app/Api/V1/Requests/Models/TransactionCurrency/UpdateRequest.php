@@ -22,13 +22,13 @@
 
 declare(strict_types=1);
 
-namespace FireflyIII\Api\V1\Requests\Models\TransactionCurrency;
+namespace FinSphere\Api\V1\Requests\Models\TransactionCurrency;
 
-use FireflyIII\Models\TransactionCurrency;
-use FireflyIII\Rules\IsBoolean;
-use FireflyIII\Support\Request\ChecksLogin;
-use FireflyIII\Support\Request\ConvertsDataTypes;
-use FireflyIII\User;
+use FinSphere\Models\TransactionCurrency;
+use FinSphere\Rules\IsBoolean;
+use FinSphere\Support\Request\ChecksLogin;
+use FinSphere\Support\Request\ConvertsDataTypes;
+use FinSphere\User;
 use Illuminate\Foundation\Http\FormRequest;
 
 /**

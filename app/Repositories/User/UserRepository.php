@@ -21,18 +21,18 @@
  */
 declare(strict_types=1);
 
-namespace FireflyIII\Repositories\User;
+namespace FinSphere\Repositories\User;
 
 use Carbon\Carbon;
 use Exception;
-use FireflyIII\Exceptions\FireflyException;
-use FireflyIII\Models\BudgetLimit;
-use FireflyIII\Models\GroupMembership;
-use FireflyIII\Models\InvitedUser;
-use FireflyIII\Models\Role;
-use FireflyIII\Models\UserGroup;
-use FireflyIII\Support\Facades\Preferences;
-use FireflyIII\User;
+use FinSphere\Exceptions\FinSphereException;
+use FinSphere\Models\BudgetLimit;
+use FinSphere\Models\GroupMembership;
+use FinSphere\Models\InvitedUser;
+use FinSphere\Models\Role;
+use FinSphere\Models\UserGroup;
+use FinSphere\Support\Facades\Preferences;
+use FinSphere\User;
 use Illuminate\Contracts\Auth\Authenticatable;
 use Illuminate\Database\QueryException;
 use Illuminate\Support\Collection;
@@ -203,14 +203,14 @@ class UserRepository implements UserRepositoryInterface
     }
 
     /**
-     * @throws FireflyException
+     * @throws FinSphereException
      */
     public function getRolesInGroup(User $user, int $groupId): array
     {
         /** @var null|UserGroup $group */
         $group       = UserGroup::find($groupId);
         if (null === $group) {
-            throw new FireflyException(sprintf('Could not find group #%d', $groupId));
+            throw new FinSphereException(sprintf('Could not find group #%d', $groupId));
         }
         $memberships = $group->groupMemberships()->where('user_id', $user->id)->get();
         $roles       = [];
@@ -308,7 +308,7 @@ class UserRepository implements UserRepositoryInterface
     public function inviteUser(Authenticatable|User|null $user, string $email): InvitedUser
     {
         if (!$user instanceof User) {
-            throw new FireflyException('User is not a User object.');
+            throw new FinSphereException('User is not a User object.');
         }
         $now                  = now(config('app.timezone'));
         $now->addDays(2);
@@ -380,7 +380,7 @@ class UserRepository implements UserRepositoryInterface
     /**
      * Update user info.
      *
-     * @throws FireflyException
+     * @throws FinSphereException
      */
     public function update(User $user, array $data): User
     {

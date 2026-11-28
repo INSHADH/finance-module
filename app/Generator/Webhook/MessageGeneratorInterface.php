@@ -22,10 +22,10 @@
 
 declare(strict_types=1);
 
-namespace FireflyIII\Generator\Webhook;
+namespace FinSphere\Generator\Webhook;
 
-use FireflyIII\Enums\WebhookTrigger;
-use FireflyIII\User;
+use FinSphere\Enums\WebhookTrigger;
+use FinSphere\User;
 use Illuminate\Support\Collection;
 
 /**

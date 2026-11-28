@@ -22,11 +22,11 @@
 
 declare(strict_types=1);
 
-namespace FireflyIII\Console\Commands;
+namespace FinSphere\Console\Commands;
 
-use FireflyIII\Events\Test\OwnerTestsNotificationChannel;
-use FireflyIII\Notifications\Notifiables\OwnerNotifiable;
-use FireflyIII\Support\Facades\AppConfiguration;
+use FinSphere\Events\Test\OwnerTestsNotificationChannel;
+use FinSphere\Notifications\Notifiables\OwnerNotifiable;
+use FinSphere\Support\Facades\AppConfiguration;
 use Illuminate\Console\Command;
 
 class SendTestEmail extends Command

@@ -21,7 +21,7 @@
  */
 declare(strict_types=1);
 
-namespace FireflyIII\Generator\Report;
+namespace FinSphere\Generator\Report;
 
 use Carbon\Carbon;
 use Illuminate\Support\Collection;

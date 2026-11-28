@@ -22,16 +22,16 @@
 
 declare(strict_types=1);
 
-namespace FireflyIII\Api\V1\Controllers\Models\TransactionLinkType;
+namespace FinSphere\Api\V1\Controllers\Models\TransactionLinkType;
 
-use FireflyIII\Api\V1\Controllers\Controller;
-use FireflyIII\Api\V1\Requests\Models\TransactionLinkType\UpdateRequest;
-use FireflyIII\Exceptions\FireflyException;
-use FireflyIII\Models\LinkType;
-use FireflyIII\Repositories\LinkType\LinkTypeRepositoryInterface;
-use FireflyIII\Support\Http\Api\TransactionFilter;
-use FireflyIII\Transformers\LinkTypeTransformer;
-use FireflyIII\User;
+use FinSphere\Api\V1\Controllers\Controller;
+use FinSphere\Api\V1\Requests\Models\TransactionLinkType\UpdateRequest;
+use FinSphere\Exceptions\FinSphereException;
+use FinSphere\Models\LinkType;
+use FinSphere\Repositories\LinkType\LinkTypeRepositoryInterface;
+use FinSphere\Support\Http\Api\TransactionFilter;
+use FinSphere\Transformers\LinkTypeTransformer;
+use FinSphere\User;
 use Illuminate\Http\JsonResponse;
 use Illuminate\Validation\ValidationException;
 use League\Fractal\Resource\Item;
@@ -65,13 +65,13 @@ final class UpdateController extends Controller
      *
      * Update object.
      *
-     * @throws FireflyException
+     * @throws FinSphereException
      * @throws ValidationException
      */
     public function update(UpdateRequest $request, LinkType $linkType): JsonResponse
     {
         if (false === $linkType->editable) {
-            throw new FireflyException('200020: Link type cannot be changed.');
+            throw new FinSphereException('200020: Link type cannot be changed.');
         }
 
         $data        = $request->getAll();

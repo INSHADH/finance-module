@@ -21,22 +21,22 @@
  */
 declare(strict_types=1);
 
-namespace FireflyIII\Http\Controllers\Json;
+namespace FinSphere\Http\Controllers\Json;
 
 use Carbon\Carbon;
 use Deprecated;
-use FireflyIII\Enums\AccountTypeEnum;
-use FireflyIII\Enums\TransactionTypeEnum;
-use FireflyIII\Helpers\Collector\GroupCollectorInterface;
-use FireflyIII\Helpers\Report\NetWorthInterface;
-use FireflyIII\Http\Controllers\Controller;
-use FireflyIII\Models\Account;
-use FireflyIII\Repositories\Account\AccountRepositoryInterface;
-use FireflyIII\Repositories\Currency\CurrencyRepositoryInterface;
-use FireflyIII\Support\CacheProperties;
-use FireflyIII\Support\Facades\Amount;
-use FireflyIII\Support\Facades\Steam;
-use FireflyIII\Support\Http\Controllers\DateCalculation;
+use FinSphere\Enums\AccountTypeEnum;
+use FinSphere\Enums\TransactionTypeEnum;
+use FinSphere\Helpers\Collector\GroupCollectorInterface;
+use FinSphere\Helpers\Report\NetWorthInterface;
+use FinSphere\Http\Controllers\Controller;
+use FinSphere\Models\Account;
+use FinSphere\Repositories\Account\AccountRepositoryInterface;
+use FinSphere\Repositories\Currency\CurrencyRepositoryInterface;
+use FinSphere\Support\CacheProperties;
+use FinSphere\Support\Facades\Amount;
+use FinSphere\Support\Facades\Steam;
+use FinSphere\Support\Http\Controllers\DateCalculation;
 use Illuminate\Http\JsonResponse;
 use Illuminate\Support\Facades\Log;
 

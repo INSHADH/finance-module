@@ -22,13 +22,13 @@
 
 declare(strict_types=1);
 
-namespace FireflyIII\Services\Internal\Destroy;
+namespace FinSphere\Services\Internal\Destroy;
 
-use FireflyIII\Events\Model\TransactionGroup\DestroyedSingleTransactionGroup;
-use FireflyIII\Events\Model\TransactionGroup\TransactionGroupEventFlags;
-use FireflyIII\Events\Model\TransactionGroup\TransactionGroupEventObjects;
-use FireflyIII\Events\Model\Webhook\WebhookMessagesRequestSending;
-use FireflyIII\Models\TransactionGroup;
+use FinSphere\Events\Model\TransactionGroup\DestroyedSingleTransactionGroup;
+use FinSphere\Events\Model\TransactionGroup\TransactionGroupEventFlags;
+use FinSphere\Events\Model\TransactionGroup\TransactionGroupEventObjects;
+use FinSphere\Events\Model\Webhook\WebhookMessagesRequestSending;
+use FinSphere\Models\TransactionGroup;
 use Illuminate\Support\Facades\Log;
 
 /**

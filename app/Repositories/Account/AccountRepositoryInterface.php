@@ -21,18 +21,18 @@
  */
 declare(strict_types=1);
 
-namespace FireflyIII\Repositories\Account;
+namespace FinSphere\Repositories\Account;
 
 use Carbon\Carbon;
-use FireflyIII\Enums\UserRoleEnum;
-use FireflyIII\Models\Account;
-use FireflyIII\Models\AccountType;
-use FireflyIII\Models\Location;
-use FireflyIII\Models\TransactionCurrency;
-use FireflyIII\Models\TransactionGroup;
-use FireflyIII\Models\TransactionJournal;
-use FireflyIII\Models\UserGroup;
-use FireflyIII\User;
+use FinSphere\Enums\UserRoleEnum;
+use FinSphere\Models\Account;
+use FinSphere\Models\AccountType;
+use FinSphere\Models\Location;
+use FinSphere\Models\TransactionCurrency;
+use FinSphere\Models\TransactionGroup;
+use FinSphere\Models\TransactionJournal;
+use FinSphere\Models\UserGroup;
+use FinSphere\User;
 use Illuminate\Contracts\Auth\Authenticatable;
 use Illuminate\Support\Collection;
 

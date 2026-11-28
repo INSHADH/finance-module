@@ -21,11 +21,11 @@
  */
 declare(strict_types=1);
 
-namespace FireflyIII\Models;
+namespace FinSphere\Models;
 
 use Carbon\Carbon;
-use FireflyIII\Casts\SeparateTimezoneCaster;
-use FireflyIII\Support\Models\ReturnsIntegerIdTrait;
+use FinSphere\Casts\SeparateTimezoneCaster;
+use FinSphere\Support\Models\ReturnsIntegerIdTrait;
 use Illuminate\Database\Eloquent\Attributes\Scope;
 use Illuminate\Database\Eloquent\Builder as EloquentBuilder;
 use Illuminate\Database\Eloquent\Casts\Attribute;

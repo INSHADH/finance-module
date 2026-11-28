@@ -22,15 +22,15 @@
 
 declare(strict_types=1);
 
-namespace FireflyIII\Api\V1\Controllers\Models\Recurrence;
+namespace FinSphere\Api\V1\Controllers\Models\Recurrence;
 
-use FireflyIII\Api\V1\Controllers\Controller;
-use FireflyIII\Api\V1\Requests\Models\Recurrence\StoreRequest;
-use FireflyIII\Exceptions\FireflyException;
-use FireflyIII\Repositories\Recurring\RecurringRepositoryInterface;
-use FireflyIII\Support\JsonApi\Enrichments\RecurringEnrichment;
-use FireflyIII\Transformers\RecurrenceTransformer;
-use FireflyIII\User;
+use FinSphere\Api\V1\Controllers\Controller;
+use FinSphere\Api\V1\Requests\Models\Recurrence\StoreRequest;
+use FinSphere\Exceptions\FinSphereException;
+use FinSphere\Repositories\Recurring\RecurringRepositoryInterface;
+use FinSphere\Support\JsonApi\Enrichments\RecurringEnrichment;
+use FinSphere\Transformers\RecurrenceTransformer;
+use FinSphere\User;
 use Illuminate\Http\JsonResponse;
 use League\Fractal\Resource\Item;
 
@@ -59,7 +59,7 @@ final class StoreController extends Controller
      *
      * Store new object.
      *
-     * @throws FireflyException
+     * @throws FinSphereException
      */
     public function store(StoreRequest $request): JsonResponse
     {

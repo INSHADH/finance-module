@@ -22,12 +22,12 @@
 
 declare(strict_types=1);
 
-namespace FireflyIII\Helpers\Update;
+namespace FinSphere\Helpers\Update;
 
 use Carbon\Carbon;
-use FireflyIII\Services\FireflyIIIOrg\Update\UpdateRequestInterface;
-use FireflyIII\Services\FireflyIIIOrg\Update\UpdateResponse;
-use FireflyIII\Support\Facades\AppConfiguration;
+use FinSphere\Services\FinSphere\Update\UpdateRequestInterface;
+use FinSphere\Services\FinSphere\Update\UpdateResponse;
+use FinSphere\Support\Facades\AppConfiguration;
 use Illuminate\Support\Facades\Log;
 
 /**

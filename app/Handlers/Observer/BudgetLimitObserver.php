@@ -22,11 +22,11 @@
 
 declare(strict_types=1);
 
-namespace FireflyIII\Handlers\Observer;
+namespace FinSphere\Handlers\Observer;
 
-use FireflyIII\Handlers\ExchangeRate\ConversionParameters;
-use FireflyIII\Handlers\ExchangeRate\ConvertsAmountToPrimaryAmount;
-use FireflyIII\Models\BudgetLimit;
+use FinSphere\Handlers\ExchangeRate\ConversionParameters;
+use FinSphere\Handlers\ExchangeRate\ConvertsAmountToPrimaryAmount;
+use FinSphere\Models\BudgetLimit;
 use Illuminate\Support\Facades\Log;
 
 class BudgetLimitObserver

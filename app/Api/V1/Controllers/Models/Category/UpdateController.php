@@ -22,15 +22,15 @@
 
 declare(strict_types=1);
 
-namespace FireflyIII\Api\V1\Controllers\Models\Category;
+namespace FinSphere\Api\V1\Controllers\Models\Category;
 
-use FireflyIII\Api\V1\Controllers\Controller;
-use FireflyIII\Api\V1\Requests\Models\Category\UpdateRequest;
-use FireflyIII\Models\Category;
-use FireflyIII\Repositories\Category\CategoryRepositoryInterface;
-use FireflyIII\Support\JsonApi\Enrichments\CategoryEnrichment;
-use FireflyIII\Transformers\CategoryTransformer;
-use FireflyIII\User;
+use FinSphere\Api\V1\Controllers\Controller;
+use FinSphere\Api\V1\Requests\Models\Category\UpdateRequest;
+use FinSphere\Models\Category;
+use FinSphere\Repositories\Category\CategoryRepositoryInterface;
+use FinSphere\Support\JsonApi\Enrichments\CategoryEnrichment;
+use FinSphere\Transformers\CategoryTransformer;
+use FinSphere\User;
 use Illuminate\Http\JsonResponse;
 use League\Fractal\Resource\Item;
 

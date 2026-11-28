@@ -22,18 +22,18 @@
 
 declare(strict_types=1);
 
-namespace FireflyIII\Http\Controllers\Rule;
+namespace FinSphere\Http\Controllers\Rule;
 
 use Carbon\Carbon;
-use FireflyIII\Exceptions\FireflyException;
-use FireflyIII\Http\Controllers\Controller;
-use FireflyIII\Http\Requests\SelectTransactionsRequest;
-use FireflyIII\Http\Requests\TestRuleFormRequest;
-use FireflyIII\Models\Rule;
-use FireflyIII\Models\RuleTrigger;
-use FireflyIII\Support\Http\Controllers\RuleManagement;
-use FireflyIII\TransactionRules\Engine\RuleEngineInterface;
-use FireflyIII\User;
+use FinSphere\Exceptions\FinSphereException;
+use FinSphere\Http\Controllers\Controller;
+use FinSphere\Http\Requests\SelectTransactionsRequest;
+use FinSphere\Http\Requests\TestRuleFormRequest;
+use FinSphere\Models\Rule;
+use FinSphere\Models\RuleTrigger;
+use FinSphere\Support\Http\Controllers\RuleManagement;
+use FinSphere\TransactionRules\Engine\RuleEngineInterface;
+use FinSphere\User;
 use Illuminate\Contracts\View\Factory;
 use Illuminate\Http\JsonResponse;
 use Illuminate\Http\RedirectResponse;
@@ -120,7 +120,7 @@ final class SelectController extends Controller
      * This method allows the user to test a certain set of rule triggers. The rule triggers are passed along
      * using the URL parameters (GET), and are usually put there using a Javascript thing.
      *
-     * @throws FireflyException
+     * @throws FinSphereException
      */
     public function testTriggers(TestRuleFormRequest $request): JsonResponse
     {
@@ -182,7 +182,7 @@ final class SelectController extends Controller
             Log::error($exception->getTraceAsString());
             $view = sprintf('Could not render list.journals-tiny: %s', $exception->getMessage());
 
-            throw new FireflyException($view, 0, $exception);
+            throw new FinSphereException($view, 0, $exception);
         }
 
         return response()->json(['html' => $view, 'warning' => $warning]);
@@ -192,7 +192,7 @@ final class SelectController extends Controller
      * This method allows the user to test a certain set of rule triggers. The rule triggers are grabbed from
      * the rule itself.
      *
-     * @throws FireflyException
+     * @throws FinSphereException
      */
     public function testTriggersByRule(Rule $rule): JsonResponse
     {
@@ -221,7 +221,7 @@ final class SelectController extends Controller
             Log::error($message);
             Log::error($exception->getTraceAsString());
 
-            throw new FireflyException($message, 0, $exception);
+            throw new FinSphereException($message, 0, $exception);
         }
 
         return response()->json(['html' => $view, 'warning' => $warning]);

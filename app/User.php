@@ -22,41 +22,41 @@
 
 declare(strict_types=1);
 
-namespace FireflyIII;
+namespace FinSphere;
 
 use Deprecated;
 use Exception;
-use FireflyIII\Enums\UserRoleEnum;
-use FireflyIII\Events\Security\User\UserRequestedNewPassword;
-use FireflyIII\Exceptions\FireflyException;
-use FireflyIII\Models\Account;
-use FireflyIII\Models\Attachment;
-use FireflyIII\Models\AvailableBudget;
-use FireflyIII\Models\Bill;
-use FireflyIII\Models\Budget;
-use FireflyIII\Models\Category;
-use FireflyIII\Models\CurrencyExchangeRate;
-use FireflyIII\Models\GroupMembership;
-use FireflyIII\Models\ObjectGroup;
-use FireflyIII\Models\PiggyBank;
-use FireflyIII\Models\Preference;
-use FireflyIII\Models\Recurrence;
-use FireflyIII\Models\Role;
-use FireflyIII\Models\Rule;
-use FireflyIII\Models\RuleGroup;
-use FireflyIII\Models\Tag;
-use FireflyIII\Models\Transaction;
-use FireflyIII\Models\TransactionCurrency;
-use FireflyIII\Models\TransactionGroup;
-use FireflyIII\Models\TransactionJournal;
-use FireflyIII\Models\UserGroup;
-use FireflyIII\Models\UserRole;
-use FireflyIII\Models\Webhook;
-use FireflyIII\Notifications\Admin\UserRegistration;
-use FireflyIII\Notifications\Admin\VersionCheckResult;
-use FireflyIII\Support\Facades\AppConfiguration;
-use FireflyIII\Support\Facades\Preferences;
-use FireflyIII\Support\Models\ReturnsIntegerIdTrait;
+use FinSphere\Enums\UserRoleEnum;
+use FinSphere\Events\Security\User\UserRequestedNewPassword;
+use FinSphere\Exceptions\FinSphereException;
+use FinSphere\Models\Account;
+use FinSphere\Models\Attachment;
+use FinSphere\Models\AvailableBudget;
+use FinSphere\Models\Bill;
+use FinSphere\Models\Budget;
+use FinSphere\Models\Category;
+use FinSphere\Models\CurrencyExchangeRate;
+use FinSphere\Models\GroupMembership;
+use FinSphere\Models\ObjectGroup;
+use FinSphere\Models\PiggyBank;
+use FinSphere\Models\Preference;
+use FinSphere\Models\Recurrence;
+use FinSphere\Models\Role;
+use FinSphere\Models\Rule;
+use FinSphere\Models\RuleGroup;
+use FinSphere\Models\Tag;
+use FinSphere\Models\Transaction;
+use FinSphere\Models\TransactionCurrency;
+use FinSphere\Models\TransactionGroup;
+use FinSphere\Models\TransactionJournal;
+use FinSphere\Models\UserGroup;
+use FinSphere\Models\UserRole;
+use FinSphere\Models\Webhook;
+use FinSphere\Notifications\Admin\UserRegistration;
+use FinSphere\Notifications\Admin\VersionCheckResult;
+use FinSphere\Support\Facades\AppConfiguration;
+use FinSphere\Support\Facades\Preferences;
+use FinSphere\Support\Models\ReturnsIntegerIdTrait;
 use Illuminate\Database\Eloquent\Relations\BelongsTo;
 use Illuminate\Database\Eloquent\Relations\BelongsToMany;
 use Illuminate\Database\Eloquent\Relations\HasMany;
@@ -189,13 +189,13 @@ class User extends Authenticatable implements OAuthenticatable
     /**
      * A safe method that returns the user's current administration ID (group ID).
      *
-     * @throws FireflyException
+     * @throws FinSphereException
      */
     public function getAdministrationId(): int
     {
         $groupId = (int) $this->user_group_id;
         if (0 === $groupId) {
-            throw new FireflyException('User has no administration ID.');
+            throw new FinSphereException('User has no administration ID.');
         }
 
         return $groupId;

@@ -21,12 +21,12 @@
  */
 declare(strict_types=1);
 
-namespace FireflyIII\Http\Controllers;
+namespace FinSphere\Http\Controllers;
 
-use FireflyIII\Exceptions\FireflyException;
-use FireflyIII\Repositories\Rule\RuleRepositoryInterface;
-use FireflyIII\Rules\System\IsValidOriginUrl;
-use FireflyIII\Support\Search\SearchInterface;
+use FinSphere\Exceptions\FinSphereException;
+use FinSphere\Repositories\Rule\RuleRepositoryInterface;
+use FinSphere\Rules\System\IsValidOriginUrl;
+use FinSphere\Support\Search\SearchInterface;
 use Illuminate\Contracts\View\Factory;
 use Illuminate\Contracts\View\View;
 use Illuminate\Http\JsonResponse;
@@ -111,7 +111,7 @@ final class SearchController extends Controller
     /**
      * JSON request that does the work.
      *
-     * @throws FireflyException
+     * @throws FinSphereException
      */
     public function search(Request $request, SearchInterface $searcher): JsonResponse
     {
@@ -127,7 +127,7 @@ final class SearchController extends Controller
         $from       = $request->input('_from');
         $validator  = validator(['_from' => $from], ['nullable', 'max:255', new IsValidOriginUrl()]);
         if ($validator->fails()) {
-            throw new FireflyException(trans('validation.bad_url_parts'));
+            throw new FinSphereException(trans('validation.bad_url_parts'));
         }
 
         $searcher->parseQuery($fullQuery);
@@ -149,7 +149,7 @@ final class SearchController extends Controller
             Log::error($e->getTraceAsString());
             $html = sprintf('Could not render view: %s', $e->getMessage());
 
-            throw new FireflyException($html, 0, $e);
+            throw new FinSphereException($html, 0, $e);
         }
 
         return response()->json(['count' => $groups->count(), 'html' => $html]);

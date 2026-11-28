@@ -22,10 +22,10 @@
 
 declare(strict_types=1);
 
-namespace FireflyIII\Handlers\ExchangeRate;
+namespace FinSphere\Handlers\ExchangeRate;
 
-use FireflyIII\Support\Facades\Amount;
-use FireflyIII\Support\Http\Api\ExchangeRateConverter;
+use FinSphere\Support\Facades\Amount;
+use FinSphere\Support\Http\Api\ExchangeRateConverter;
 use Illuminate\Support\Facades\Log;
 
 class ConvertsAmountToPrimaryAmount

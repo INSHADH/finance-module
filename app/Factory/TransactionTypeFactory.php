@@ -22,9 +22,9 @@
 
 declare(strict_types=1);
 
-namespace FireflyIII\Factory;
+namespace FinSphere\Factory;
 
-use FireflyIII\Models\TransactionType;
+use FinSphere\Models\TransactionType;
 
 /**
  * Class TransactionTypeFactory

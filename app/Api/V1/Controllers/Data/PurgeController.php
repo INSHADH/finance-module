@@ -22,23 +22,23 @@
 
 declare(strict_types=1);
 
-namespace FireflyIII\Api\V1\Controllers\Data;
+namespace FinSphere\Api\V1\Controllers\Data;
 
-use FireflyIII\Api\V1\Controllers\Controller;
-use FireflyIII\Enums\UserRoleEnum;
-use FireflyIII\Models\Account;
-use FireflyIII\Models\Bill;
-use FireflyIII\Models\Budget;
-use FireflyIII\Models\Category;
-use FireflyIII\Models\Note;
-use FireflyIII\Models\Recurrence;
-use FireflyIII\Models\Rule;
-use FireflyIII\Models\RuleGroup;
-use FireflyIII\Models\Tag;
-use FireflyIII\Models\TransactionGroup;
-use FireflyIII\Models\TransactionJournal;
-use FireflyIII\Repositories\PiggyBank\PiggyBankRepositoryInterface;
-use FireflyIII\User;
+use FinSphere\Api\V1\Controllers\Controller;
+use FinSphere\Enums\UserRoleEnum;
+use FinSphere\Models\Account;
+use FinSphere\Models\Bill;
+use FinSphere\Models\Budget;
+use FinSphere\Models\Category;
+use FinSphere\Models\Note;
+use FinSphere\Models\Recurrence;
+use FinSphere\Models\Rule;
+use FinSphere\Models\RuleGroup;
+use FinSphere\Models\Tag;
+use FinSphere\Models\TransactionGroup;
+use FinSphere\Models\TransactionJournal;
+use FinSphere\Repositories\PiggyBank\PiggyBankRepositoryInterface;
+use FinSphere\User;
 use Illuminate\Http\JsonResponse;
 use Illuminate\Http\Request;
 use Override;

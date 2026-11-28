@@ -22,17 +22,17 @@
 
 declare(strict_types=1);
 
-namespace FireflyIII\Api\V1\Controllers\Models\Attachment;
+namespace FinSphere\Api\V1\Controllers\Models\Attachment;
 
-use FireflyIII\Api\V1\Controllers\Controller;
-use FireflyIII\Api\V1\Middleware\ApiDemoUser;
-use FireflyIII\Api\V1\Requests\Models\Attachment\StoreRequest;
-use FireflyIII\Exceptions\FireflyException;
-use FireflyIII\Helpers\Attachments\AttachmentHelperInterface;
-use FireflyIII\Models\Attachment;
-use FireflyIII\Repositories\Attachment\AttachmentRepositoryInterface;
-use FireflyIII\Transformers\AttachmentTransformer;
-use FireflyIII\User;
+use FinSphere\Api\V1\Controllers\Controller;
+use FinSphere\Api\V1\Middleware\ApiDemoUser;
+use FinSphere\Api\V1\Requests\Models\Attachment\StoreRequest;
+use FinSphere\Exceptions\FinSphereException;
+use FinSphere\Helpers\Attachments\AttachmentHelperInterface;
+use FinSphere\Models\Attachment;
+use FinSphere\Repositories\Attachment\AttachmentRepositoryInterface;
+use FinSphere\Transformers\AttachmentTransformer;
+use FinSphere\User;
 use Illuminate\Http\JsonResponse;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Log;
@@ -67,7 +67,7 @@ final class StoreController extends Controller
      *
      * Store a newly created resource in storage.
      *
-     * @throws FireflyException
+     * @throws FinSphereException
      */
     public function store(StoreRequest $request): JsonResponse
     {

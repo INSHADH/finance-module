@@ -22,12 +22,12 @@
 
 declare(strict_types=1);
 
-namespace FireflyIII\Support\Cronjobs;
+namespace FinSphere\Support\Cronjobs;
 
 use Carbon\Carbon;
-use FireflyIII\Helpers\Update\UpdateTrait;
-use FireflyIII\Models\Configuration;
-use FireflyIII\Support\Facades\AppConfiguration;
+use FinSphere\Helpers\Update\UpdateTrait;
+use FinSphere\Models\Configuration;
+use FinSphere\Support\Facades\AppConfiguration;
 use Illuminate\Support\Facades\Log;
 use Override;
 

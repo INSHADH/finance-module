@@ -21,15 +21,15 @@
  */
 declare(strict_types=1);
 
-namespace FireflyIII\Repositories\Budget;
+namespace FinSphere\Repositories\Budget;
 
 use Carbon\Carbon;
-use FireflyIII\Enums\UserRoleEnum;
-use FireflyIII\Exceptions\FireflyException;
-use FireflyIII\Models\AutoBudget;
-use FireflyIII\Models\Budget;
-use FireflyIII\Models\UserGroup;
-use FireflyIII\User;
+use FinSphere\Enums\UserRoleEnum;
+use FinSphere\Exceptions\FinSphereException;
+use FinSphere\Models\AutoBudget;
+use FinSphere\Models\Budget;
+use FinSphere\Models\UserGroup;
+use FinSphere\User;
 use Illuminate\Contracts\Auth\Authenticatable;
 use Illuminate\Support\Collection;
 
@@ -119,7 +119,7 @@ interface BudgetRepositoryInterface
     public function spentInPeriodForBudget(Budget $budget, Carbon $start, Carbon $end): array;
 
     /**
-     * @throws FireflyException
+     * @throws FinSphereException
      */
     public function store(array $data): Budget;
 

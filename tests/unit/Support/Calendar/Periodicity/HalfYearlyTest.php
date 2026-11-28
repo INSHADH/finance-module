@@ -25,8 +25,8 @@ declare(strict_types=1);
 namespace Tests\unit\Support\Calendar\Periodicity;
 
 use Carbon\Carbon;
-use FireflyIII\Support\Calendar\Periodicity;
-use FireflyIII\Support\Calendar\Periodicity\HalfYearly;
+use FinSphere\Support\Calendar\Periodicity;
+use FinSphere\Support\Calendar\Periodicity\HalfYearly;
 
 /**
  * @group unit-test

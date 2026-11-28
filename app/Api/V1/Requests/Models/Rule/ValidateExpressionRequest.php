@@ -22,10 +22,10 @@
 
 declare(strict_types=1);
 
-namespace FireflyIII\Api\V1\Requests\Models\Rule;
+namespace FinSphere\Api\V1\Requests\Models\Rule;
 
-use FireflyIII\Rules\IsValidActionExpression;
-use FireflyIII\Support\Request\ChecksLogin;
+use FinSphere\Rules\IsValidActionExpression;
+use FinSphere\Support\Request\ChecksLogin;
 use Illuminate\Foundation\Http\FormRequest;
 
 /**

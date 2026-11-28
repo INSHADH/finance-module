@@ -22,7 +22,7 @@
 
 declare(strict_types=1);
 
-namespace FireflyIII\Support\Logging;
+namespace FinSphere\Support\Logging;
 
 use Illuminate\Log\Logger;
 use Monolog\Formatter\LineFormatter;

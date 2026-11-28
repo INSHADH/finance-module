@@ -22,12 +22,12 @@
 
 declare(strict_types=1);
 
-namespace FireflyIII\Api\V1\Controllers\Models\Account;
+namespace FinSphere\Api\V1\Controllers\Models\Account;
 
-use FireflyIII\Api\V1\Controllers\Controller;
-use FireflyIII\Models\Account;
-use FireflyIII\Repositories\Account\AccountRepositoryInterface;
-use FireflyIII\Support\Facades\Preferences;
+use FinSphere\Api\V1\Controllers\Controller;
+use FinSphere\Models\Account;
+use FinSphere\Repositories\Account\AccountRepositoryInterface;
+use FinSphere\Support\Facades\Preferences;
 use Illuminate\Http\JsonResponse;
 
 /**

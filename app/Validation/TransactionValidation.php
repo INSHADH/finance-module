@@ -22,20 +22,20 @@
 
 declare(strict_types=1);
 
-namespace FireflyIII\Validation;
+namespace FinSphere\Validation;
 
-use FireflyIII\Enums\AccountTypeEnum;
-use FireflyIII\Enums\TransactionTypeEnum;
-use FireflyIII\Exceptions\FireflyException;
-use FireflyIII\Models\Account;
-use FireflyIII\Models\Transaction;
-use FireflyIII\Models\TransactionGroup;
-use FireflyIII\Models\TransactionJournal;
-use FireflyIII\Models\UserGroup;
-use FireflyIII\Repositories\Account\AccountRepository;
-use FireflyIII\Repositories\Account\AccountRepositoryInterface;
-use FireflyIII\Support\Facades\Amount;
-use FireflyIII\User;
+use FinSphere\Enums\AccountTypeEnum;
+use FinSphere\Enums\TransactionTypeEnum;
+use FinSphere\Exceptions\FinSphereException;
+use FinSphere\Models\Account;
+use FinSphere\Models\Transaction;
+use FinSphere\Models\TransactionGroup;
+use FinSphere\Models\TransactionJournal;
+use FinSphere\Models\UserGroup;
+use FinSphere\Repositories\Account\AccountRepository;
+use FinSphere\Repositories\Account\AccountRepositoryInterface;
+use FinSphere\Support\Facades\Amount;
+use FinSphere\User;
 use Illuminate\Contracts\Validation\Validator;
 use Illuminate\Support\Facades\Log;
 
@@ -78,7 +78,7 @@ trait TransactionValidation
     /**
      * Validates the given account information. Switches on given transaction type.
      *
-     * @throws FireflyException
+     * @throws FinSphereException
      */
     public function validateAccountInformationUpdate(Validator $validator, TransactionGroup $transactionGroup): void
     {
@@ -97,7 +97,7 @@ trait TransactionValidation
          */
         foreach ($transactions as $index => $transaction) {
             if (!is_int($index)) {
-                throw new FireflyException('Invalid data submitted: transaction is not array.');
+                throw new FinSphereException('Invalid data submitted: transaction is not array.');
             }
             $this->validateSingleUpdate($validator, $index, $transaction, $transactionGroup);
         }

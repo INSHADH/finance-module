@@ -22,19 +22,19 @@
 
 declare(strict_types=1);
 
-namespace FireflyIII\Api\V1\Controllers\Webhook;
+namespace FinSphere\Api\V1\Controllers\Webhook;
 
-use FireflyIII\Api\V1\Controllers\Controller;
-use FireflyIII\Enums\WebhookTrigger;
-use FireflyIII\Events\Model\Webhook\WebhookMessagesRequestSending;
-use FireflyIII\Generator\Webhook\MessageGeneratorInterface;
-use FireflyIII\Models\TransactionGroup;
-use FireflyIII\Models\Webhook;
-use FireflyIII\Repositories\Webhook\WebhookRepositoryInterface;
-use FireflyIII\Support\Facades\AppConfiguration;
-use FireflyIII\Support\JsonApi\Enrichments\WebhookEnrichment;
-use FireflyIII\Transformers\WebhookTransformer;
-use FireflyIII\User;
+use FinSphere\Api\V1\Controllers\Controller;
+use FinSphere\Enums\WebhookTrigger;
+use FinSphere\Events\Model\Webhook\WebhookMessagesRequestSending;
+use FinSphere\Generator\Webhook\MessageGeneratorInterface;
+use FinSphere\Models\TransactionGroup;
+use FinSphere\Models\Webhook;
+use FinSphere\Repositories\Webhook\WebhookRepositoryInterface;
+use FinSphere\Support\Facades\AppConfiguration;
+use FinSphere\Support\JsonApi\Enrichments\WebhookEnrichment;
+use FinSphere\Transformers\WebhookTransformer;
+use FinSphere\User;
 use Illuminate\Http\JsonResponse;
 use Illuminate\Pagination\LengthAwarePaginator;
 use Illuminate\Support\Collection;
@@ -153,7 +153,7 @@ final class ShowController extends Controller
         Log::debug(sprintf('Now in triggerTransaction(%d, %d)', $webhook->id, $group->id));
         Log::channel('audit')->info(sprintf('User triggers webhook #%d on transaction group #%d.', $webhook->id, $group->id));
 
-        /** @var \FireflyIII\Models\WebhookTrigger $trigger */
+        /** @var \FinSphere\Models\WebhookTrigger $trigger */
         foreach ($webhook->webhookTriggers as $trigger) {
             /** @var MessageGeneratorInterface $engine */
             $engine = app(MessageGeneratorInterface::class);

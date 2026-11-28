@@ -22,16 +22,16 @@
 
 declare(strict_types=1);
 
-namespace FireflyIII\Factory;
+namespace FinSphere\Factory;
 
-use FireflyIII\Exceptions\FireflyException;
-use FireflyIII\Models\Account;
-use FireflyIII\Models\Transaction;
-use FireflyIII\Models\TransactionCurrency;
-use FireflyIII\Models\TransactionJournal;
-use FireflyIII\Rules\UniqueIban;
-use FireflyIII\Services\Internal\Update\AccountUpdateService;
-use FireflyIII\Support\Facades\Steam;
+use FinSphere\Exceptions\FinSphereException;
+use FinSphere\Models\Account;
+use FinSphere\Models\Transaction;
+use FinSphere\Models\TransactionCurrency;
+use FinSphere\Models\TransactionJournal;
+use FinSphere\Rules\UniqueIban;
+use FinSphere\Services\Internal\Update\AccountUpdateService;
+use FinSphere\Support\Facades\Steam;
 use Illuminate\Database\QueryException;
 use Illuminate\Support\Facades\Log;
 use Illuminate\Support\Facades\Validator;
@@ -51,7 +51,7 @@ class TransactionFactory
     /**
      * Create transaction with negative amount (for source accounts).
      *
-     * @throws FireflyException
+     * @throws FinSphereException
      */
     public function createNegative(string $amount, ?string $foreignAmount): Transaction
     {
@@ -68,7 +68,7 @@ class TransactionFactory
     /**
      * Create transaction with positive amount (for destination accounts).
      *
-     * @throws FireflyException
+     * @throws FinSphereException
      */
     public function createPositive(string $amount, ?string $foreignAmount): Transaction
     {
@@ -116,7 +116,7 @@ class TransactionFactory
     }
 
     /**
-     * @throws FireflyException
+     * @throws FinSphereException
      */
     private function create(string $amount, ?string $foreignAmount): Transaction
     {
@@ -143,10 +143,10 @@ class TransactionFactory
             Log::error($e->getMessage());
             Log::error($e->getTraceAsString());
 
-            throw new FireflyException(sprintf('Query exception when creating transaction: %s', $e->getMessage()), 0, $e);
+            throw new FinSphereException(sprintf('Query exception when creating transaction: %s', $e->getMessage()), 0, $e);
         }
         if (null === $result) {
-            throw new FireflyException('Transaction is NULL.');
+            throw new FinSphereException('Transaction is NULL.');
         }
 
         Log::debug(sprintf(
@@ -172,7 +172,7 @@ class TransactionFactory
     }
 
     /**
-     * @throws FireflyException
+     * @throws FinSphereException
      */
     private function updateAccountInformation(): void
     {

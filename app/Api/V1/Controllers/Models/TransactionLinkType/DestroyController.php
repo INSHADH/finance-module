@@ -22,15 +22,15 @@
 
 declare(strict_types=1);
 
-namespace FireflyIII\Api\V1\Controllers\Models\TransactionLinkType;
+namespace FinSphere\Api\V1\Controllers\Models\TransactionLinkType;
 
-use FireflyIII\Api\V1\Controllers\Controller;
-use FireflyIII\Exceptions\FireflyException;
-use FireflyIII\Models\LinkType;
-use FireflyIII\Repositories\LinkType\LinkTypeRepositoryInterface;
-use FireflyIII\Support\Facades\Preferences;
-use FireflyIII\Support\Http\Api\TransactionFilter;
-use FireflyIII\User;
+use FinSphere\Api\V1\Controllers\Controller;
+use FinSphere\Exceptions\FinSphereException;
+use FinSphere\Models\LinkType;
+use FinSphere\Repositories\LinkType\LinkTypeRepositoryInterface;
+use FinSphere\Support\Facades\Preferences;
+use FinSphere\Support\Http\Api\TransactionFilter;
+use FinSphere\User;
 use Illuminate\Http\JsonResponse;
 
 /**
@@ -62,12 +62,12 @@ final class DestroyController extends Controller
      *
      * Delete the resource.
      *
-     * @throws FireflyException
+     * @throws FinSphereException
      */
     public function destroy(LinkType $linkType): JsonResponse
     {
         if (false === $linkType->editable) {
-            throw new FireflyException('200020: Link type cannot be changed.');
+            throw new FinSphereException('200020: Link type cannot be changed.');
         }
 
         $this->repository->destroy($linkType);

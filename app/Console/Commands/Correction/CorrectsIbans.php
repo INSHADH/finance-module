@@ -22,12 +22,12 @@
 
 declare(strict_types=1);
 
-namespace FireflyIII\Console\Commands\Correction;
+namespace FinSphere\Console\Commands\Correction;
 
-use FireflyIII\Console\Commands\ShowsFriendlyMessages;
-use FireflyIII\Enums\AccountTypeEnum;
-use FireflyIII\Models\Account;
-use FireflyIII\Support\Facades\Steam;
+use FinSphere\Console\Commands\ShowsFriendlyMessages;
+use FinSphere\Enums\AccountTypeEnum;
+use FinSphere\Models\Account;
+use FinSphere\Support\Facades\Steam;
 use Illuminate\Console\Command;
 use Illuminate\Support\Collection;
 

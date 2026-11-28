@@ -22,11 +22,11 @@
 
 declare(strict_types=1);
 
-namespace FireflyIII\Console\Commands\Correction;
+namespace FinSphere\Console\Commands\Correction;
 
 use Carbon\Carbon;
-use FireflyIII\Console\Commands\ShowsFriendlyMessages;
-use FireflyIII\Support\Facades\AppConfiguration;
+use FinSphere\Console\Commands\ShowsFriendlyMessages;
+use FinSphere\Support\Facades\AppConfiguration;
 use Illuminate\Console\Command;
 use Illuminate\Database\Eloquent\Model;
 use Illuminate\Database\QueryException;
@@ -66,7 +66,7 @@ class ConvertsDatesToUTC extends Command
     private function convertFieldtoUTC(string $model, string $field): void
     {
         $this->info(sprintf('Converting %s.%s to UTC', $model, $field));
-        $shortModel    = str_replace('FireflyIII\Models\\', '', $model);
+        $shortModel    = str_replace('FinSphere\Models\\', '', $model);
         $timezoneField = sprintf('%s_tz', $field);
         $items         = new Collection();
         $timeZone      = config('app.timezone');

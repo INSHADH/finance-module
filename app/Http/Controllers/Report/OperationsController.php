@@ -21,13 +21,13 @@
  */
 declare(strict_types=1);
 
-namespace FireflyIII\Http\Controllers\Report;
+namespace FinSphere\Http\Controllers\Report;
 
 use Carbon\Carbon;
-use FireflyIII\Exceptions\FireflyException;
-use FireflyIII\Http\Controllers\Controller;
-use FireflyIII\Repositories\Account\AccountTaskerInterface;
-use FireflyIII\Support\CacheProperties;
+use FinSphere\Exceptions\FinSphereException;
+use FinSphere\Http\Controllers\Controller;
+use FinSphere\Repositories\Account\AccountTaskerInterface;
+use FinSphere\Support\CacheProperties;
 use Illuminate\Support\Collection;
 use Illuminate\Support\Facades\Log;
 use Throwable;
@@ -60,7 +60,7 @@ final class OperationsController extends Controller
      *
      * @return mixed|string
      *
-     * @throws FireflyException
+     * @throws FinSphereException
      */
     public function expenses(Collection $accounts, Carbon $start, Carbon $end)
     {
@@ -84,7 +84,7 @@ final class OperationsController extends Controller
             Log::error($e->getTraceAsString());
             $result = sprintf('Could not render view: %s', $e->getMessage());
 
-            throw new FireflyException($result, 0, $e);
+            throw new FinSphereException($result, 0, $e);
         }
 
         $cache->store($result);
@@ -95,7 +95,7 @@ final class OperationsController extends Controller
     /**
      * View of income.
      *
-     * @throws FireflyException
+     * @throws FinSphereException
      */
     public function income(Collection $accounts, Carbon $start, Carbon $end): string
     {
@@ -119,7 +119,7 @@ final class OperationsController extends Controller
             Log::error($e->getTraceAsString());
             $result = sprintf('Could not render view: %s', $e->getMessage());
 
-            throw new FireflyException($result, 0, $e);
+            throw new FinSphereException($result, 0, $e);
         }
 
         $cache->store($result);
@@ -132,7 +132,7 @@ final class OperationsController extends Controller
      *
      * @return mixed|string
      *
-     * @throws FireflyException
+     * @throws FinSphereException
      */
     public function operations(Collection $accounts, Carbon $start, Carbon $end)
     {
@@ -174,7 +174,7 @@ final class OperationsController extends Controller
             Log::error($e->getTraceAsString());
             $result = sprintf('Could not render view: %s', $e->getMessage());
 
-            throw new FireflyException($result, 0, $e);
+            throw new FinSphereException($result, 0, $e);
         }
         $cache->store($result);
 

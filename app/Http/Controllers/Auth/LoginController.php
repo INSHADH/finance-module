@@ -21,19 +21,19 @@
  */
 declare(strict_types=1);
 
-namespace FireflyIII\Http\Controllers\Auth;
+namespace FinSphere\Http\Controllers\Auth;
 
 use Carbon\Carbon;
-use FireflyIII\Events\Security\System\UnknownUserTriedLogin;
-use FireflyIII\Events\Security\User\UserFailedLoginAttempt;
-use FireflyIII\Events\Security\User\UserSuccessfullyLoggedIn;
-use FireflyIII\Exceptions\LockedOutException;
-use FireflyIII\Http\Controllers\Controller;
-use FireflyIII\Providers\RouteServiceProvider;
-use FireflyIII\Repositories\User\UserRepositoryInterface;
-use FireflyIII\Support\Facades\AppConfiguration;
-use FireflyIII\Support\Facades\Steam;
-use FireflyIII\User;
+use FinSphere\Events\Security\System\UnknownUserTriedLogin;
+use FinSphere\Events\Security\User\UserFailedLoginAttempt;
+use FinSphere\Events\Security\User\UserSuccessfullyLoggedIn;
+use FinSphere\Exceptions\LockedOutException;
+use FinSphere\Http\Controllers\Controller;
+use FinSphere\Providers\RouteServiceProvider;
+use FinSphere\Repositories\User\UserRepositoryInterface;
+use FinSphere\Support\Facades\AppConfiguration;
+use FinSphere\Support\Facades\Steam;
+use FinSphere\User;
 use Illuminate\Contracts\View\Factory;
 use Illuminate\Contracts\View\View;
 use Illuminate\Foundation\Auth\AuthenticatesUsers;

@@ -21,11 +21,11 @@
  */
 declare(strict_types=1);
 
-namespace FireflyIII\TransactionRules\Actions;
+namespace FinSphere\TransactionRules\Actions;
 
-use FireflyIII\Events\Model\TransactionGroup\TransactionGroupRequestsAuditLogEntry;
-use FireflyIII\Models\RuleAction;
-use FireflyIII\Models\TransactionJournal;
+use FinSphere\Events\Model\TransactionGroup\TransactionGroupRequestsAuditLogEntry;
+use FinSphere\Models\RuleAction;
+use FinSphere\Models\TransactionJournal;
 use Illuminate\Support\Facades\DB;
 
 /**

@@ -22,10 +22,10 @@
 
 declare(strict_types=1);
 
-namespace FireflyIII\Console\Commands\Correction;
+namespace FinSphere\Console\Commands\Correction;
 
-use FireflyIII\Models\Account;
-use FireflyIII\Services\Internal\Support\CreditRecalculateService;
+use FinSphere\Models\Account;
+use FinSphere\Services\Internal\Support\CreditRecalculateService;
 use Illuminate\Console\Command;
 
 class TriggersCreditCalculation extends Command

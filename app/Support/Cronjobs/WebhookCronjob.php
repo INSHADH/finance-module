@@ -22,15 +22,15 @@
 
 declare(strict_types=1);
 
-namespace FireflyIII\Support\Cronjobs;
+namespace FinSphere\Support\Cronjobs;
 
 use Carbon\Carbon;
-use FireflyIII\Events\Model\Webhook\WebhookMessagesRequestSending;
-use FireflyIII\Exceptions\FireflyException;
-use FireflyIII\Models\Configuration;
-use FireflyIII\Support\Facades\AppConfiguration;
-use FireflyIII\Support\Facades\Preferences;
-use FireflyIII\User;
+use FinSphere\Events\Model\Webhook\WebhookMessagesRequestSending;
+use FinSphere\Exceptions\FinSphereException;
+use FinSphere\Models\Configuration;
+use FinSphere\Support\Facades\AppConfiguration;
+use FinSphere\Support\Facades\Preferences;
+use FinSphere\User;
 use Illuminate\Support\Facades\Log;
 
 /**
@@ -39,7 +39,7 @@ use Illuminate\Support\Facades\Log;
 class WebhookCronjob extends AbstractCronjob
 {
     /**
-     * @throws FireflyException
+     * @throws FinSphereException
      */
     public function fire(): void
     {

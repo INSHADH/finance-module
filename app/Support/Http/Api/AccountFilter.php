@@ -22,9 +22,9 @@
 
 declare(strict_types=1);
 
-namespace FireflyIII\Support\Http\Api;
+namespace FinSphere\Support\Http\Api;
 
-use FireflyIII\Enums\AccountTypeEnum;
+use FinSphere\Enums\AccountTypeEnum;
 
 /**
  * Trait AccountFilter

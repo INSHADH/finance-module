@@ -22,14 +22,14 @@
 
 declare(strict_types=1);
 
-namespace FireflyIII\Listeners\Security\User;
+namespace FinSphere\Listeners\Security\User;
 
 use Exception;
-use FireflyIII\Events\Security\User\UserChangedEmailAddress;
-use FireflyIII\Exceptions\FireflyException;
-use FireflyIII\Mail\ConfirmEmailChangeMail;
-use FireflyIII\Mail\UndoEmailChangeMail;
-use FireflyIII\Support\Facades\Preferences;
+use FinSphere\Events\Security\User\UserChangedEmailAddress;
+use FinSphere\Exceptions\FinSphereException;
+use FinSphere\Mail\ConfirmEmailChangeMail;
+use FinSphere\Mail\UndoEmailChangeMail;
+use FinSphere\Support\Facades\Preferences;
 use Illuminate\Contracts\Queue\ShouldQueue;
 use Illuminate\Support\Facades\Log;
 use Illuminate\Support\Facades\Mail;
@@ -46,7 +46,7 @@ class HandlesChangeOfUserEmailAddress implements ShouldQueue
      * Send email to confirm email change. Will not be made into a notification, because
      * this requires some custom fields from the user and not just the "user" object.
      *
-     * @throws FireflyException
+     * @throws FinSphereException
      */
     private function sendEmailChangeConfirmMail(UserChangedEmailAddress $event): void
     {
@@ -62,7 +62,7 @@ class HandlesChangeOfUserEmailAddress implements ShouldQueue
             Log::error($e->getMessage());
             Log::error($e->getTraceAsString());
 
-            throw new FireflyException($e->getMessage(), 0, $e);
+            throw new FinSphereException($e->getMessage(), 0, $e);
         }
     }
 
@@ -70,7 +70,7 @@ class HandlesChangeOfUserEmailAddress implements ShouldQueue
      * Send email to be able to undo email change. Will not be made into a notification, because
      * this requires some custom fields from the user and not just the "user" object.
      *
-     * @throws FireflyException
+     * @throws FinSphereException
      */
     private function sendEmailChangeUndoMail(UserChangedEmailAddress $event): void
     {
@@ -87,7 +87,7 @@ class HandlesChangeOfUserEmailAddress implements ShouldQueue
             Log::error($e->getMessage());
             Log::error($e->getTraceAsString());
 
-            throw new FireflyException($e->getMessage(), 0, $e);
+            throw new FinSphereException($e->getMessage(), 0, $e);
         }
     }
 }

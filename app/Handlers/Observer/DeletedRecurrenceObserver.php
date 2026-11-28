@@ -21,11 +21,11 @@
  */
 declare(strict_types=1);
 
-namespace FireflyIII\Handlers\Observer;
+namespace FinSphere\Handlers\Observer;
 
-use FireflyIII\Models\Attachment;
-use FireflyIII\Models\Recurrence;
-use FireflyIII\Repositories\Attachment\AttachmentRepositoryInterface;
+use FinSphere\Models\Attachment;
+use FinSphere\Models\Recurrence;
+use FinSphere\Repositories\Attachment\AttachmentRepositoryInterface;
 use Illuminate\Support\Facades\Log;
 
 /**

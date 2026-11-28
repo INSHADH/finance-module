@@ -22,16 +22,16 @@
 
 declare(strict_types=1);
 
-namespace FireflyIII\Api\V1\Controllers\System;
+namespace FinSphere\Api\V1\Controllers\System;
 
-use FireflyIII\Api\V1\Controllers\Controller;
-use FireflyIII\Api\V1\Requests\System\UpdateRequest;
-use FireflyIII\Enums\WebhookDelivery;
-use FireflyIII\Enums\WebhookResponse;
-use FireflyIII\Enums\WebhookTrigger;
-use FireflyIII\Exceptions\FireflyException;
-use FireflyIII\Support\Binder\EitherConfigKey;
-use FireflyIII\Support\Facades\AppConfiguration;
+use FinSphere\Api\V1\Controllers\Controller;
+use FinSphere\Api\V1\Requests\System\UpdateRequest;
+use FinSphere\Enums\WebhookDelivery;
+use FinSphere\Enums\WebhookResponse;
+use FinSphere\Enums\WebhookTrigger;
+use FinSphere\Exceptions\FinSphereException;
+use FinSphere\Support\Binder\EitherConfigKey;
+use FinSphere\Support\Facades\AppConfiguration;
 use Illuminate\Http\JsonResponse;
 use Illuminate\Support\Facades\Log;
 use Illuminate\Validation\ValidationException;
@@ -42,17 +42,17 @@ use Illuminate\Validation\ValidationException;
 final class ConfigurationController extends Controller
 {
     /**
-     * @throws FireflyException
+     * @throws FinSphereException
      */
     public function index(): JsonResponse
     {
         try {
             $dynamicData = $this->getDynamicConfiguration();
-        } catch (FireflyException $e) {
+        } catch (FinSphereException $e) {
             Log::error($e->getMessage());
             Log::error($e->getTraceAsString());
 
-            throw new FireflyException('200030: Could not load config variables.', 0, $e);
+            throw new FinSphereException('200030: Could not load config variables.', 0, $e);
         }
         $staticData = $this->getStaticConfiguration();
         $return     = [];
@@ -113,7 +113,7 @@ final class ConfigurationController extends Controller
      *
      * Update the configuration.
      *
-     * @throws FireflyException
+     * @throws FinSphereException
      * @throws ValidationException
      */
     public function update(UpdateRequest $request, string $name): JsonResponse
@@ -137,7 +137,7 @@ final class ConfigurationController extends Controller
     /**
      * Get all config values.
      *
-     * @throws FireflyException
+     * @throws FinSphereException
      */
     private function getDynamicConfiguration(): array
     {
@@ -210,7 +210,7 @@ final class ConfigurationController extends Controller
                 return $data;
 
             default:
-                throw new FireflyException(sprintf('Unknown webhook configuration key "%s".', $configKey));
+                throw new FinSphereException(sprintf('Unknown webhook configuration key "%s".', $configKey));
         }
     }
 }

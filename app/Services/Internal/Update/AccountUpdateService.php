@@ -22,22 +22,22 @@
 
 declare(strict_types=1);
 
-namespace FireflyIII\Services\Internal\Update;
+namespace FinSphere\Services\Internal\Update;
 
-use FireflyIII\Enums\AccountTypeEnum;
-use FireflyIII\Events\Model\Account\UpdatedExistingAccount;
-use FireflyIII\Exceptions\FireflyException;
-use FireflyIII\Models\Account;
-use FireflyIII\Models\AccountType;
-use FireflyIII\Models\Location;
-use FireflyIII\Models\ObjectGroup;
-use FireflyIII\Models\UserGroup;
-use FireflyIII\Repositories\Account\AccountRepositoryInterface;
-use FireflyIII\Repositories\ObjectGroup\CreatesObjectGroups;
-use FireflyIII\Services\Internal\Support\AccountServiceTrait;
-use FireflyIII\Support\Facades\Preferences;
-use FireflyIII\Support\Facades\Steam;
-use FireflyIII\User;
+use FinSphere\Enums\AccountTypeEnum;
+use FinSphere\Events\Model\Account\UpdatedExistingAccount;
+use FinSphere\Exceptions\FinSphereException;
+use FinSphere\Models\Account;
+use FinSphere\Models\AccountType;
+use FinSphere\Models\Location;
+use FinSphere\Models\ObjectGroup;
+use FinSphere\Models\UserGroup;
+use FinSphere\Repositories\Account\AccountRepositoryInterface;
+use FinSphere\Repositories\ObjectGroup\CreatesObjectGroups;
+use FinSphere\Services\Internal\Support\AccountServiceTrait;
+use FinSphere\Support\Facades\Preferences;
+use FinSphere\Support\Facades\Steam;
+use FinSphere\User;
 use Illuminate\Support\Facades\Log;
 
 /**
@@ -83,7 +83,7 @@ class AccountUpdateService
     /**
      * Update account data.
      *
-     * @throws FireflyException
+     * @throws FinSphereException
      */
     public function update(Account $account, array $data): Account
     {
@@ -309,7 +309,7 @@ class AccountUpdateService
     }
 
     /**
-     * @throws FireflyException
+     * @throws FinSphereException
      */
     private function updateOpeningBalance(Account $account, array $data): void
     {

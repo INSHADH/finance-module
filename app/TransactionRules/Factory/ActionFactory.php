@@ -21,12 +21,12 @@
  */
 declare(strict_types=1);
 
-namespace FireflyIII\TransactionRules\Factory;
+namespace FinSphere\TransactionRules\Factory;
 
-use FireflyIII\Exceptions\FireflyException;
-use FireflyIII\Models\RuleAction;
-use FireflyIII\Support\Domain;
-use FireflyIII\TransactionRules\Actions\ActionInterface;
+use FinSphere\Exceptions\FinSphereException;
+use FinSphere\Models\RuleAction;
+use FinSphere\Support\Domain;
+use FinSphere\TransactionRules\Actions\ActionInterface;
 use Illuminate\Support\Facades\Log;
 
 /**
@@ -43,7 +43,7 @@ class ActionFactory
      * with value "Groceries" this method will return a corresponding SetCategory object preset
      * to "Groceries". Any transaction journal then fed to this object will have its category changed.
      *
-     * @throws FireflyException
+     * @throws FinSphereException
      */
     public static function getAction(RuleAction $action): ActionInterface
     {
@@ -58,19 +58,19 @@ class ActionFactory
      * that will match the given action type (ie. "change_category") to the matching class name
      * (SetCategory) using the configuration (firefly.php).
      *
-     * @throws FireflyException
+     * @throws FinSphereException
      */
     public static function getActionClass(string $actionType): string
     {
         $actionTypes = self::getActionTypes();
 
         if (!array_key_exists($actionType, $actionTypes)) {
-            throw new FireflyException('No such action exists ("'.e($actionType).'").');
+            throw new FinSphereException('No such action exists ("'.e($actionType).'").');
         }
 
         $class       = $actionTypes[$actionType];
         if (!class_exists($class)) {
-            throw new FireflyException('Could not instantiate class for rule action type "'.e($actionType).'" ('.e($class).').');
+            throw new FinSphereException('Could not instantiate class for rule action type "'.e($actionType).'" ('.e($class).').');
         }
 
         return $class;

@@ -22,10 +22,10 @@
 
 declare(strict_types=1);
 
-namespace FireflyIII\Factory;
+namespace FinSphere\Factory;
 
 use Carbon\Carbon;
-use FireflyIII\Models\TransactionJournalMeta;
+use FinSphere\Models\TransactionJournalMeta;
 use Illuminate\Support\Facades\Log;
 
 /**

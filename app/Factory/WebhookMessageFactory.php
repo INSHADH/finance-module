@@ -22,10 +22,10 @@
 
 declare(strict_types=1);
 
-namespace FireflyIII\Factory;
+namespace FinSphere\Factory;
 
-use FireflyIII\Models\Webhook;
-use FireflyIII\Models\WebhookMessage;
+use FinSphere\Models\Webhook;
+use FinSphere\Models\WebhookMessage;
 use Illuminate\Support\Facades\Log;
 
 class WebhookMessageFactory

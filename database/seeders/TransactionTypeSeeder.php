@@ -23,8 +23,8 @@ declare(strict_types=1);
 
 namespace Database\Seeders;
 
-use FireflyIII\Enums\TransactionTypeEnum;
-use FireflyIII\Models\TransactionType;
+use FinSphere\Enums\TransactionTypeEnum;
+use FinSphere\Models\TransactionType;
 use Illuminate\Database\Seeder;
 use Illuminate\Support\Facades\Log;
 use PDOException;

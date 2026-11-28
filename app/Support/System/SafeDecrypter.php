@@ -22,7 +22,7 @@ declare(strict_types=1);
  * along with this program.  If not, see <https://www.gnu.org/licenses/>.
  */
 
-namespace FireflyIII\Support\System;
+namespace FinSphere\Support\System;
 
 use ErrorException;
 use Illuminate\Contracts\Encryption\DecryptException;

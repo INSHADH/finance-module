@@ -21,11 +21,11 @@
  */
 declare(strict_types=1);
 
-namespace FireflyIII\Factory;
+namespace FinSphere\Factory;
 
-use FireflyIII\Exceptions\FireflyException;
-use FireflyIII\Models\Category;
-use FireflyIII\User;
+use FinSphere\Exceptions\FinSphereException;
+use FinSphere\Models\Category;
+use FinSphere\User;
 use Illuminate\Database\QueryException;
 use Illuminate\Support\Facades\Log;
 
@@ -43,7 +43,7 @@ class CategoryFactory
     }
 
     /**
-     * @throws FireflyException
+     * @throws FinSphereException
      */
     public function findOrCreate(?int $categoryId, ?string $categoryName, ?string $color = null): ?Category
     {
@@ -81,7 +81,7 @@ class CategoryFactory
                 Log::error($e->getMessage());
                 Log::error($e->getTraceAsString());
 
-                throw new FireflyException('400003: Could not store new category.', 0, $e);
+                throw new FinSphereException('400003: Could not store new category.', 0, $e);
             }
         }
 

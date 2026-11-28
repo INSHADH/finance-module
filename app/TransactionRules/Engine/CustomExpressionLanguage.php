@@ -22,7 +22,7 @@
 
 declare(strict_types=1);
 
-namespace FireflyIII\TransactionRules\Engine;
+namespace FinSphere\TransactionRules\Engine;
 
 use Symfony\Component\ExpressionLanguage\ExpressionFunction;
 use Symfony\Component\ExpressionLanguage\ExpressionLanguage;

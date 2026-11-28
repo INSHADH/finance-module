@@ -22,11 +22,11 @@
 
 declare(strict_types=1);
 
-namespace FireflyIII\Events\Admin;
+namespace FinSphere\Events\Admin;
 
-use FireflyIII\Events\Event;
-use FireflyIII\Models\InvitedUser;
-use FireflyIII\Models\TransactionGroup;
+use FinSphere\Events\Event;
+use FinSphere\Models\InvitedUser;
+use FinSphere\Models\TransactionGroup;
 use Illuminate\Queue\SerializesModels;
 
 /**

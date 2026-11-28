@@ -21,18 +21,18 @@
  */
 declare(strict_types=1);
 
-namespace FireflyIII\Http\Requests;
+namespace FinSphere\Http\Requests;
 
-use FireflyIII\Enums\UserRoleEnum;
-use FireflyIII\Models\Account;
-use FireflyIII\Models\Location;
-use FireflyIII\Rules\IsValidAmount;
-use FireflyIII\Rules\System\IsValidOriginUrl;
-use FireflyIII\Rules\UniqueIban;
-use FireflyIII\Support\Facades\Steam;
-use FireflyIII\Support\Request\AppendsLocationData;
-use FireflyIII\Support\Request\ChecksLogin;
-use FireflyIII\Support\Request\ConvertsDataTypes;
+use FinSphere\Enums\UserRoleEnum;
+use FinSphere\Models\Account;
+use FinSphere\Models\Location;
+use FinSphere\Rules\IsValidAmount;
+use FinSphere\Rules\System\IsValidOriginUrl;
+use FinSphere\Rules\UniqueIban;
+use FinSphere\Support\Facades\Steam;
+use FinSphere\Support\Request\AppendsLocationData;
+use FinSphere\Support\Request\ChecksLogin;
+use FinSphere\Support\Request\ConvertsDataTypes;
 use Illuminate\Contracts\Validation\Validator;
 use Illuminate\Foundation\Http\FormRequest;
 use Illuminate\Support\Facades\Log;

@@ -22,10 +22,10 @@
 
 declare(strict_types=1);
 
-namespace FireflyIII\Support\Form;
+namespace FinSphere\Support\Form;
 
-use FireflyIII\Models\PiggyBank;
-use FireflyIII\Repositories\PiggyBank\PiggyBankRepositoryInterface;
+use FinSphere\Models\PiggyBank;
+use FinSphere\Repositories\PiggyBank\PiggyBankRepositoryInterface;
 
 /**
  * Class PiggyBankForm

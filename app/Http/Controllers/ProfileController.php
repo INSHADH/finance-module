@@ -21,21 +21,21 @@
  */
 declare(strict_types=1);
 
-namespace FireflyIII\Http\Controllers;
+namespace FinSphere\Http\Controllers;
 
 use Exception;
-use FireflyIII\Events\Security\User\UserChangedEmailAddress;
-use FireflyIII\Exceptions\FireflyException;
-use FireflyIII\Exceptions\ValidationException;
-use FireflyIII\Http\Middleware\IsDemoUser;
-use FireflyIII\Http\Requests\DeleteAccountFormRequest;
-use FireflyIII\Http\Requests\EmailFormRequest;
-use FireflyIII\Http\Requests\ProfileFormRequest;
-use FireflyIII\Models\Preference;
-use FireflyIII\Repositories\User\UserRepositoryInterface;
-use FireflyIII\Support\Facades\Preferences;
-use FireflyIII\Support\Http\Controllers\CreateStuff;
-use FireflyIII\User;
+use FinSphere\Events\Security\User\UserChangedEmailAddress;
+use FinSphere\Exceptions\FinSphereException;
+use FinSphere\Exceptions\ValidationException;
+use FinSphere\Http\Middleware\IsDemoUser;
+use FinSphere\Http\Requests\DeleteAccountFormRequest;
+use FinSphere\Http\Requests\EmailFormRequest;
+use FinSphere\Http\Requests\ProfileFormRequest;
+use FinSphere\Models\Preference;
+use FinSphere\Repositories\User\UserRepositoryInterface;
+use FinSphere\Support\Facades\Preferences;
+use FinSphere\Support\Http\Controllers\CreateStuff;
+use FinSphere\User;
 use Illuminate\Auth\AuthenticationException;
 use Illuminate\Contracts\Auth\Guard;
 use Illuminate\Contracts\Validation\Factory as ValidationFactory;
@@ -126,12 +126,12 @@ final class ProfileController extends Controller
     /**
      * Screen to confirm email change.
      *
-     * @throws FireflyException
+     * @throws FinSphereException
      */
     public function confirmEmailChange(UserRepositoryInterface $repository, #[SensitiveParameter] string $token): RedirectResponse
     {
         if (!$this->internalAuth) {
-            throw new FireflyException(trans('firefly.external_user_mgt_disabled'));
+            throw new FinSphereException(trans('firefly.external_user_mgt_disabled'));
         }
 
         // find preference with this token value.
@@ -149,10 +149,10 @@ final class ProfileController extends Controller
         }
         // update user to clear blocked and blocked_code.
         if (null === $user) {
-            throw new FireflyException('[a] Invalid token.');
+            throw new FinSphereException('[a] Invalid token.');
         }
         if ('email_changed' !== $user->blocked_code) {
-            throw new FireflyException('[b] Invalid token.');
+            throw new FinSphereException('[b] Invalid token.');
         }
         $repository->unblockUser($user);
         // also remove the "remote_guard_alt_email" preference.
@@ -391,12 +391,12 @@ final class ProfileController extends Controller
     /**
      * Undo change of user email address.
      *
-     * @throws FireflyException
+     * @throws FinSphereException
      */
     public function undoEmailChange(UserRepositoryInterface $repository, #[SensitiveParameter] string $token, string $hash): RedirectResponse
     {
         if (!$this->internalAuth) {
-            throw new FireflyException(trans('firefly.external_user_mgt_disabled'));
+            throw new FinSphereException(trans('firefly.external_user_mgt_disabled'));
         }
 
         // find preference with this token value.
@@ -410,7 +410,7 @@ final class ProfileController extends Controller
             }
         }
         if (null === $user) {
-            throw new FireflyException('Invalid token.');
+            throw new FinSphereException('Invalid token.');
         }
 
         // found user.which email address to return to?
@@ -427,7 +427,7 @@ final class ProfileController extends Controller
             }
         }
         if (null === $match) {
-            throw new FireflyException('Invalid token.');
+            throw new FinSphereException('Invalid token.');
         }
         // change user back
         // now actually update user:

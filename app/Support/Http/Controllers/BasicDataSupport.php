@@ -22,7 +22,7 @@
 
 declare(strict_types=1);
 
-namespace FireflyIII\Support\Http\Controllers;
+namespace FinSphere\Support\Http\Controllers;
 
 use Carbon\Carbon;
 

@@ -22,7 +22,7 @@
 
 declare(strict_types=1);
 
-namespace FireflyIII\Rules;
+namespace FinSphere\Rules;
 
 use Closure;
 use Illuminate\Contracts\Validation\ValidationRule;
@@ -35,7 +35,7 @@ class IsValidSortInstruction implements ValidationRule
 
     public function validate(string $attribute, mixed $value, Closure $fail): void
     {
-        $shortClass      = str_replace('FireflyIII\Models\\', '', $this->class);
+        $shortClass      = str_replace('FinSphere\Models\\', '', $this->class);
         if (!is_string($value)) {
             $fail('validation.invalid_sort_instruction')->translate(['object' => $shortClass]);
 

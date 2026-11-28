@@ -22,9 +22,9 @@
 
 declare(strict_types=1);
 
-namespace FireflyIII\Support\Chart;
+namespace FinSphere\Support\Chart;
 
-use FireflyIII\Exceptions\FireflyException;
+use FinSphere\Exceptions\FinSphereException;
 
 /**
  * @deprecated
@@ -34,7 +34,7 @@ class ChartData
     private array $series = [];
 
     /**
-     * @throws FireflyException
+     * @throws FinSphereException
      */
     public function add(array $data): void
     {
@@ -47,7 +47,7 @@ class ChartData
         $required       = ['start', 'date', 'end', 'entries'];
         foreach ($required as $field) {
             if (!array_key_exists($field, $data)) {
-                throw new FireflyException(sprintf('Data-set is missing the "%s"-variable.', $field));
+                throw new FinSphereException(sprintf('Data-set is missing the "%s"-variable.', $field));
             }
         }
 
@@ -57,7 +57,7 @@ class ChartData
     public function render(): array
     {
         if (0 === count($this->series)) {
-            throw new FireflyException('No series added to chart');
+            throw new FinSphereException('No series added to chart');
         }
 
         return $this->series;

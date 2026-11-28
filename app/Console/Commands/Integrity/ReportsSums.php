@@ -22,12 +22,12 @@
 
 declare(strict_types=1);
 
-namespace FireflyIII\Console\Commands\Integrity;
+namespace FinSphere\Console\Commands\Integrity;
 
-use FireflyIII\Console\Commands\ShowsFriendlyMessages;
-use FireflyIII\Repositories\User\UserRepositoryInterface;
-use FireflyIII\Support\Facades\Steam;
-use FireflyIII\User;
+use FinSphere\Console\Commands\ShowsFriendlyMessages;
+use FinSphere\Repositories\User\UserRepositoryInterface;
+use FinSphere\Support\Facades\Steam;
+use FinSphere\User;
 use Illuminate\Console\Command;
 
 class ReportsSums extends Command

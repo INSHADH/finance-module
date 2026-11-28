@@ -22,12 +22,12 @@
 
 declare(strict_types=1);
 
-namespace FireflyIII\Console\Commands\Upgrade;
+namespace FinSphere\Console\Commands\Upgrade;
 
-use FireflyIII\Console\Commands\ShowsFriendlyMessages;
-use FireflyIII\Models\Location;
-use FireflyIII\Models\Tag;
-use FireflyIII\Support\Facades\AppConfiguration;
+use FinSphere\Console\Commands\ShowsFriendlyMessages;
+use FinSphere\Models\Location;
+use FinSphere\Models\Tag;
+use FinSphere\Support\Facades\AppConfiguration;
 use Illuminate\Console\Command;
 
 class UpgradesTagLocations extends Command

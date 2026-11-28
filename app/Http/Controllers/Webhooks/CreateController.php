@@ -22,10 +22,10 @@
 
 declare(strict_types=1);
 
-namespace FireflyIII\Http\Controllers\Webhooks;
+namespace FinSphere\Http\Controllers\Webhooks;
 
-use FireflyIII\Http\Controllers\Controller;
-use FireflyIII\Support\Facades\AppConfiguration;
+use FinSphere\Http\Controllers\Controller;
+use FinSphere\Support\Facades\AppConfiguration;
 use Illuminate\Contracts\View\Factory;
 use Illuminate\Support\Facades\Log;
 use Illuminate\View\View;

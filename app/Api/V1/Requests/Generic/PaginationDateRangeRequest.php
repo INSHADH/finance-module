@@ -22,12 +22,12 @@
 
 declare(strict_types=1);
 
-namespace FireflyIII\Api\V1\Requests\Generic;
+namespace FinSphere\Api\V1\Requests\Generic;
 
-use FireflyIII\Api\V1\Requests\AggregateFormRequest;
-use FireflyIII\Api\V1\Requests\DateRangeRequest;
-use FireflyIII\Api\V1\Requests\PaginationRequest;
-use FireflyIII\Models\Transaction;
+use FinSphere\Api\V1\Requests\AggregateFormRequest;
+use FinSphere\Api\V1\Requests\DateRangeRequest;
+use FinSphere\Api\V1\Requests\PaginationRequest;
+use FinSphere\Models\Transaction;
 use Override;
 
 /**

@@ -22,7 +22,7 @@
 
 declare(strict_types=1);
 
-namespace FireflyIII\Enums;
+namespace FinSphere\Enums;
 
 /**
  * Class WebhookDelivery

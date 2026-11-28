@@ -21,26 +21,26 @@
  */
 declare(strict_types=1);
 
-namespace FireflyIII\Repositories\PiggyBank;
+namespace FinSphere\Repositories\PiggyBank;
 
 use Carbon\Carbon;
-use FireflyIII\Events\Model\PiggyBank\PiggyBankAmountIsChanged;
-use FireflyIII\Exceptions\FireflyException;
-use FireflyIII\Factory\PiggyBankFactory;
-use FireflyIII\Models\Account;
-use FireflyIII\Models\Attachment;
-use FireflyIII\Models\Note;
-use FireflyIII\Models\PiggyBank;
-use FireflyIII\Models\PiggyBankRepetition;
-use FireflyIII\Models\Transaction;
-use FireflyIII\Models\TransactionJournal;
-use FireflyIII\Repositories\Account\AccountRepositoryInterface;
-use FireflyIII\Repositories\Journal\JournalRepositoryInterface;
-use FireflyIII\Support\Facades\Amount;
-use FireflyIII\Support\Facades\Steam;
-use FireflyIII\Support\Repositories\UserGroup\UserGroupInterface;
-use FireflyIII\Support\Repositories\UserGroup\UserGroupTrait;
-use FireflyIII\User;
+use FinSphere\Events\Model\PiggyBank\PiggyBankAmountIsChanged;
+use FinSphere\Exceptions\FinSphereException;
+use FinSphere\Factory\PiggyBankFactory;
+use FinSphere\Models\Account;
+use FinSphere\Models\Attachment;
+use FinSphere\Models\Note;
+use FinSphere\Models\PiggyBank;
+use FinSphere\Models\PiggyBankRepetition;
+use FinSphere\Models\Transaction;
+use FinSphere\Models\TransactionJournal;
+use FinSphere\Repositories\Account\AccountRepositoryInterface;
+use FinSphere\Repositories\Journal\JournalRepositoryInterface;
+use FinSphere\Support\Facades\Amount;
+use FinSphere\Support\Facades\Steam;
+use FinSphere\Support\Repositories\UserGroup\UserGroupInterface;
+use FinSphere\Support\Repositories\UserGroup\UserGroupTrait;
+use FinSphere\User;
 use Illuminate\Support\Collection;
 use Illuminate\Support\Facades\Log;
 use Illuminate\Support\Facades\Storage;
@@ -180,7 +180,7 @@ class PiggyBankRepository implements PiggyBankRepositoryInterface, UserGroupInte
     /**
      * Used for connecting to a piggy bank.
      *
-     * @throws FireflyException
+     * @throws FinSphereException
      */
     public function getExactAmount(PiggyBank $piggyBank, TransactionJournal $journal): string
     {
@@ -334,7 +334,7 @@ class PiggyBankRepository implements PiggyBankRepositoryInterface, UserGroupInte
     public function getRepetition(PiggyBank $piggyBank, bool $overrule = false): ?PiggyBankRepetition
     {
         if (false === $overrule) {
-            throw new FireflyException('[b] Piggy bank repetitions are EOL.');
+            throw new FinSphereException('[b] Piggy bank repetitions are EOL.');
         }
         Log::warning('Piggy bank repetitions are EOL.');
 

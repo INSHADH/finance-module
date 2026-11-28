@@ -22,17 +22,17 @@
 
 declare(strict_types=1);
 
-namespace FireflyIII\Http\Controllers\Json;
+namespace FinSphere\Http\Controllers\Json;
 
 use Carbon\Carbon;
-use FireflyIII\Http\Controllers\Controller;
-use FireflyIII\Models\AvailableBudget;
-use FireflyIII\Models\TransactionCurrency;
-use FireflyIII\Repositories\Budget\AvailableBudgetRepositoryInterface;
-use FireflyIII\Repositories\Budget\BudgetLimitRepositoryInterface;
-use FireflyIII\Repositories\Budget\BudgetRepositoryInterface;
-use FireflyIII\Support\Facades\Amount;
-use FireflyIII\Support\Http\Controllers\DateCalculation;
+use FinSphere\Http\Controllers\Controller;
+use FinSphere\Models\AvailableBudget;
+use FinSphere\Models\TransactionCurrency;
+use FinSphere\Repositories\Budget\AvailableBudgetRepositoryInterface;
+use FinSphere\Repositories\Budget\BudgetLimitRepositoryInterface;
+use FinSphere\Repositories\Budget\BudgetRepositoryInterface;
+use FinSphere\Support\Facades\Amount;
+use FinSphere\Support\Http\Controllers\DateCalculation;
 use Illuminate\Http\JsonResponse;
 
 /**

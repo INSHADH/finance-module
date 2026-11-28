@@ -22,7 +22,7 @@
 
 declare(strict_types=1);
 
-namespace FireflyIII\Services\FireflyIIIOrg\Update;
+namespace FinSphere\Services\FinSphere\Update;
 
 use Carbon\Carbon;
 use Exception;

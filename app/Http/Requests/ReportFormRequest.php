@@ -21,16 +21,16 @@
  */
 declare(strict_types=1);
 
-namespace FireflyIII\Http\Requests;
+namespace FinSphere\Http\Requests;
 
 use Carbon\Carbon;
 use Exception;
-use FireflyIII\Exceptions\FireflyException;
-use FireflyIII\Repositories\Account\AccountRepositoryInterface;
-use FireflyIII\Repositories\Budget\BudgetRepositoryInterface;
-use FireflyIII\Repositories\Category\CategoryRepositoryInterface;
-use FireflyIII\Repositories\Tag\TagRepositoryInterface;
-use FireflyIII\Support\Request\ChecksLogin;
+use FinSphere\Exceptions\FinSphereException;
+use FinSphere\Repositories\Account\AccountRepositoryInterface;
+use FinSphere\Repositories\Budget\BudgetRepositoryInterface;
+use FinSphere\Repositories\Category\CategoryRepositoryInterface;
+use FinSphere\Repositories\Tag\TagRepositoryInterface;
+use FinSphere\Support\Request\ChecksLogin;
 use Illuminate\Contracts\Validation\Validator;
 use Illuminate\Foundation\Http\FormRequest;
 use Illuminate\Support\Collection;
@@ -136,7 +136,7 @@ class ReportFormRequest extends FormRequest
     /**
      * Validate end date.
      *
-     * @throws FireflyException
+     * @throws FinSphereException
      * @throws PcreException
      */
     public function getEndDate(): Carbon
@@ -155,7 +155,7 @@ class ReportFormRequest extends FormRequest
                 Log::error($error);
                 Log::error($e->getTraceAsString());
 
-                throw new FireflyException($error, 0, $e);
+                throw new FinSphereException($error, 0, $e);
             }
 
             return $date;
@@ -167,7 +167,7 @@ class ReportFormRequest extends FormRequest
     /**
      * Validate start date.
      *
-     * @throws FireflyException
+     * @throws FinSphereException
      * @throws PcreException
      */
     public function getStartDate(): Carbon
@@ -186,7 +186,7 @@ class ReportFormRequest extends FormRequest
                 Log::error($error);
                 Log::error($e->getTraceAsString());
 
-                throw new FireflyException($error, 0, $e);
+                throw new FinSphereException($error, 0, $e);
             }
 
             return $date;

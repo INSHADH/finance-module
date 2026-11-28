@@ -22,13 +22,13 @@
 
 declare(strict_types=1);
 
-namespace FireflyIII\Api\V1\Requests\Data\Bulk;
+namespace FinSphere\Api\V1\Requests\Data\Bulk;
 
-use FireflyIII\Enums\ClauseType;
-use FireflyIII\Rules\IsValidBulkClause;
-use FireflyIII\Support\Request\ChecksLogin;
-use FireflyIII\Support\Request\ConvertsDataTypes;
-use FireflyIII\Validation\Api\Data\Bulk\ValidatesBulkTransactionQuery;
+use FinSphere\Enums\ClauseType;
+use FinSphere\Rules\IsValidBulkClause;
+use FinSphere\Support\Request\ChecksLogin;
+use FinSphere\Support\Request\ConvertsDataTypes;
+use FinSphere\Validation\Api\Data\Bulk\ValidatesBulkTransactionQuery;
 use Illuminate\Contracts\Validation\Validator;
 use Illuminate\Foundation\Http\FormRequest;
 use Illuminate\Support\Facades\Log;

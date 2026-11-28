@@ -22,10 +22,10 @@
 
 declare(strict_types=1);
 
-namespace FireflyIII\Events\Model\Rule;
+namespace FinSphere\Events\Model\Rule;
 
-use FireflyIII\Models\RuleAction;
-use FireflyIII\Models\TransactionJournal;
+use FinSphere\Models\RuleAction;
+use FinSphere\Models\TransactionJournal;
 use Illuminate\Queue\SerializesModels;
 use Illuminate\Support\Facades\Log;
 

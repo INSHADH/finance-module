@@ -22,10 +22,10 @@
 
 declare(strict_types=1);
 
-namespace FireflyIII\Support\Models;
+namespace FinSphere\Support\Models;
 
 use Carbon\Carbon;
-use FireflyIII\Support\Facades\Navigation;
+use FinSphere\Support\Facades\Navigation;
 use Illuminate\Support\Collection;
 use Illuminate\Support\Facades\Log;
 

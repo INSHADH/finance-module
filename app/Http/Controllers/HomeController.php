@@ -21,20 +21,20 @@
  */
 declare(strict_types=1);
 
-namespace FireflyIII\Http\Controllers;
+namespace FinSphere\Http\Controllers;
 
 use Carbon\Carbon;
 use Carbon\Exceptions\InvalidFormatException;
 use Exception;
-use FireflyIII\Enums\AccountTypeEnum;
-use FireflyIII\Events\Security\System\SystemRequestedVersionCheck;
-use FireflyIII\Exceptions\FireflyException;
-use FireflyIII\Helpers\Collector\GroupCollectorInterface;
-use FireflyIII\Http\Middleware\Installer;
-use FireflyIII\Repositories\Account\AccountRepositoryInterface;
-use FireflyIII\Repositories\Bill\BillRepositoryInterface;
-use FireflyIII\Support\Facades\Preferences;
-use FireflyIII\User;
+use FinSphere\Enums\AccountTypeEnum;
+use FinSphere\Events\Security\System\SystemRequestedVersionCheck;
+use FinSphere\Exceptions\FinSphereException;
+use FinSphere\Helpers\Collector\GroupCollectorInterface;
+use FinSphere\Http\Middleware\Installer;
+use FinSphere\Repositories\Account\AccountRepositoryInterface;
+use FinSphere\Repositories\Bill\BillRepositoryInterface;
+use FinSphere\Support\Facades\Preferences;
+use FinSphere\User;
 use Illuminate\Http\JsonResponse;
 use Illuminate\Http\RedirectResponse;
 use Illuminate\Http\Request;
@@ -124,7 +124,7 @@ final class HomeController extends Controller
     /**
      * Show index.
      *
-     * @throws FireflyException
+     * @throws FinSphereException
      */
     public function index(AccountRepositoryInterface $repository): mixed
     {

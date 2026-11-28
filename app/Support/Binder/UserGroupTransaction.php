@@ -21,10 +21,10 @@
  */
 declare(strict_types=1);
 
-namespace FireflyIII\Support\Binder;
+namespace FinSphere\Support\Binder;
 
-use FireflyIII\Models\TransactionGroup;
-use FireflyIII\User;
+use FinSphere\Models\TransactionGroup;
+use FinSphere\User;
 use Illuminate\Routing\Route;
 use Symfony\Component\HttpKernel\Exception\NotFoundHttpException;
 

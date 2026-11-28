@@ -22,15 +22,15 @@
 
 declare(strict_types=1);
 
-namespace FireflyIII\Http\Controllers\Account;
+namespace FinSphere\Http\Controllers\Account;
 
-use FireflyIII\Enums\AccountTypeEnum;
-use FireflyIII\Helpers\Attachments\AttachmentHelperInterface;
-use FireflyIII\Http\Controllers\Controller;
-use FireflyIII\Http\Requests\AccountFormRequest;
-use FireflyIII\Repositories\Account\AccountRepositoryInterface;
-use FireflyIII\Support\Facades\Preferences;
-use FireflyIII\Support\Http\Controllers\ModelInformation;
+use FinSphere\Enums\AccountTypeEnum;
+use FinSphere\Helpers\Attachments\AttachmentHelperInterface;
+use FinSphere\Http\Controllers\Controller;
+use FinSphere\Http\Requests\AccountFormRequest;
+use FinSphere\Repositories\Account\AccountRepositoryInterface;
+use FinSphere\Support\Facades\Preferences;
+use FinSphere\Support\Http\Controllers\ModelInformation;
 use Illuminate\Contracts\View\Factory;
 use Illuminate\Http\RedirectResponse;
 use Illuminate\Http\Request;

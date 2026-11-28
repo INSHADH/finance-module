@@ -21,17 +21,17 @@
  */
 declare(strict_types=1);
 
-namespace FireflyIII\Repositories\Attachment;
+namespace FinSphere\Repositories\Attachment;
 
 use Exception;
-use FireflyIII\Exceptions\FireflyException;
-use FireflyIII\Factory\AttachmentFactory;
-use FireflyIII\Helpers\Attachments\AttachmentHelperInterface;
-use FireflyIII\Models\Attachment;
-use FireflyIII\Models\Note;
-use FireflyIII\Support\Repositories\UserGroup\UserGroupInterface;
-use FireflyIII\Support\Repositories\UserGroup\UserGroupTrait;
-use FireflyIII\Support\System\SafeDecrypter;
+use FinSphere\Exceptions\FinSphereException;
+use FinSphere\Factory\AttachmentFactory;
+use FinSphere\Helpers\Attachments\AttachmentHelperInterface;
+use FinSphere\Models\Attachment;
+use FinSphere\Models\Note;
+use FinSphere\Support\Repositories\UserGroup\UserGroupInterface;
+use FinSphere\Support\Repositories\UserGroup\UserGroupTrait;
+use FinSphere\Support\System\SafeDecrypter;
 use Illuminate\Contracts\Encryption\DecryptException;
 use Illuminate\Support\Collection;
 use Illuminate\Support\Facades\Log;
@@ -114,7 +114,7 @@ class AttachmentRepository implements AttachmentRepositoryInterface, UserGroupIn
     }
 
     /**
-     * @throws FireflyException
+     * @throws FinSphereException
      */
     public function store(array $data): Attachment
     {
@@ -123,7 +123,7 @@ class AttachmentRepository implements AttachmentRepositoryInterface, UserGroupIn
         $factory->setUser($this->user);
         $result  = $factory->create($data);
         if (null === $result) {
-            throw new FireflyException('Could not store attachment.');
+            throw new FinSphereException('Could not store attachment.');
         }
 
         return $result;
@@ -142,7 +142,7 @@ class AttachmentRepository implements AttachmentRepositoryInterface, UserGroupIn
         // should be validated already:
         if (array_key_exists('attachable_type', $data) && array_key_exists('attachable_id', $data)) {
             $attachment->attachable_id   = (int) $data['attachable_id'];
-            $attachment->attachable_type = sprintf('FireflyIII\Models\%s', $data['attachable_type']);
+            $attachment->attachable_type = sprintf('FinSphere\Models\%s', $data['attachable_type']);
         }
 
         $attachment->save();

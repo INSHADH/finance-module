@@ -22,15 +22,15 @@
 
 declare(strict_types=1);
 
-namespace FireflyIII\Repositories\Budget;
+namespace FinSphere\Repositories\Budget;
 
 use Carbon\Carbon;
 use Deprecated;
-use FireflyIII\Enums\UserRoleEnum;
-use FireflyIII\Models\AvailableBudget;
-use FireflyIII\Models\TransactionCurrency;
-use FireflyIII\Models\UserGroup;
-use FireflyIII\User;
+use FinSphere\Enums\UserRoleEnum;
+use FinSphere\Models\AvailableBudget;
+use FinSphere\Models\TransactionCurrency;
+use FinSphere\Models\UserGroup;
+use FinSphere\User;
 use Illuminate\Contracts\Auth\Authenticatable;
 use Illuminate\Support\Collection;
 

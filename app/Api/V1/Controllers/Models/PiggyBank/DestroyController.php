@@ -22,12 +22,12 @@
 
 declare(strict_types=1);
 
-namespace FireflyIII\Api\V1\Controllers\Models\PiggyBank;
+namespace FinSphere\Api\V1\Controllers\Models\PiggyBank;
 
-use FireflyIII\Api\V1\Controllers\Controller;
-use FireflyIII\Models\PiggyBank;
-use FireflyIII\Repositories\PiggyBank\PiggyBankRepositoryInterface;
-use FireflyIII\Support\Facades\Preferences;
+use FinSphere\Api\V1\Controllers\Controller;
+use FinSphere\Models\PiggyBank;
+use FinSphere\Repositories\PiggyBank\PiggyBankRepositoryInterface;
+use FinSphere\Support\Facades\Preferences;
 use Illuminate\Http\JsonResponse;
 
 /**

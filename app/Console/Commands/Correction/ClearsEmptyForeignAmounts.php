@@ -22,10 +22,10 @@
 
 declare(strict_types=1);
 
-namespace FireflyIII\Console\Commands\Correction;
+namespace FinSphere\Console\Commands\Correction;
 
-use FireflyIII\Console\Commands\ShowsFriendlyMessages;
-use FireflyIII\Models\Transaction;
+use FinSphere\Console\Commands\ShowsFriendlyMessages;
+use FinSphere\Models\Transaction;
 use Illuminate\Console\Command;
 
 class ClearsEmptyForeignAmounts extends Command

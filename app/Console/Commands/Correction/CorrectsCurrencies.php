@@ -22,17 +22,17 @@
 
 declare(strict_types=1);
 
-namespace FireflyIII\Console\Commands\Correction;
+namespace FinSphere\Console\Commands\Correction;
 
-use FireflyIII\Console\Commands\ShowsFriendlyMessages;
-use FireflyIII\Models\AccountMeta;
-use FireflyIII\Models\BudgetLimit;
-use FireflyIII\Models\GroupMembership;
-use FireflyIII\Models\Transaction;
-use FireflyIII\Models\TransactionJournal;
-use FireflyIII\Models\UserGroup;
-use FireflyIII\Repositories\Currency\CurrencyRepositoryInterface;
-use FireflyIII\Support\Facades\Amount;
+use FinSphere\Console\Commands\ShowsFriendlyMessages;
+use FinSphere\Models\AccountMeta;
+use FinSphere\Models\BudgetLimit;
+use FinSphere\Models\GroupMembership;
+use FinSphere\Models\Transaction;
+use FinSphere\Models\TransactionJournal;
+use FinSphere\Models\UserGroup;
+use FinSphere\Repositories\Currency\CurrencyRepositoryInterface;
+use FinSphere\Support\Facades\Amount;
 use Illuminate\Console\Command;
 use Illuminate\Support\Collection;
 use Illuminate\Support\Facades\Log;

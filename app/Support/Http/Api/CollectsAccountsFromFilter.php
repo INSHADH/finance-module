@@ -22,10 +22,10 @@
 
 declare(strict_types=1);
 
-namespace FireflyIII\Support\Http\Api;
+namespace FinSphere\Support\Http\Api;
 
-use FireflyIII\Enums\AccountTypeEnum;
-use FireflyIII\Support\Facades\Preferences;
+use FinSphere\Enums\AccountTypeEnum;
+use FinSphere\Support\Facades\Preferences;
 use Illuminate\Support\Collection;
 
 trait CollectsAccountsFromFilter

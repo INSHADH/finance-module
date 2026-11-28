@@ -22,17 +22,17 @@
 
 declare(strict_types=1);
 
-namespace FireflyIII\Listeners\Model\BudgetLimit;
+namespace FinSphere\Listeners\Model\BudgetLimit;
 
-use FireflyIII\Enums\WebhookTrigger;
-use FireflyIII\Events\Model\BudgetLimit\CreatedBudgetLimit;
-use FireflyIII\Events\Model\BudgetLimit\DestroyedBudgetLimit;
-use FireflyIII\Events\Model\BudgetLimit\UpdatedBudgetLimit;
-use FireflyIII\Generator\Webhook\MessageGeneratorInterface;
-use FireflyIII\Models\Budget;
-use FireflyIII\Support\Facades\Amount;
-use FireflyIII\Support\Models\AvailableBudgetCalculator;
-use FireflyIII\User;
+use FinSphere\Enums\WebhookTrigger;
+use FinSphere\Events\Model\BudgetLimit\CreatedBudgetLimit;
+use FinSphere\Events\Model\BudgetLimit\DestroyedBudgetLimit;
+use FinSphere\Events\Model\BudgetLimit\UpdatedBudgetLimit;
+use FinSphere\Generator\Webhook\MessageGeneratorInterface;
+use FinSphere\Models\Budget;
+use FinSphere\Support\Facades\Amount;
+use FinSphere\Support\Models\AvailableBudgetCalculator;
+use FinSphere\User;
 use Illuminate\Contracts\Queue\ShouldQueue;
 use Illuminate\Support\Collection;
 use Illuminate\Support\Facades\Log;

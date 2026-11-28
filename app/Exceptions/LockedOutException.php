@@ -22,6 +22,6 @@
 
 declare(strict_types=1);
 
-namespace FireflyIII\Exceptions;
+namespace FinSphere\Exceptions;
 
-class LockedOutException extends FireflyException {}
+class LockedOutException extends FinSphereException {}

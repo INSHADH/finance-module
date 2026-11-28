@@ -22,10 +22,10 @@
 
 declare(strict_types=1);
 
-namespace FireflyIII\Rules\Account;
+namespace FinSphere\Rules\Account;
 
 use Closure;
-use FireflyIII\Support\Http\Api\AccountFilter;
+use FinSphere\Support\Http\Api\AccountFilter;
 use Illuminate\Contracts\Validation\ValidationRule;
 use Override;
 

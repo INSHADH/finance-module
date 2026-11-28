@@ -22,14 +22,14 @@
 
 declare(strict_types=1);
 
-namespace FireflyIII\Api\V1\Controllers\Models\UserGroup;
+namespace FinSphere\Api\V1\Controllers\Models\UserGroup;
 
-use FireflyIII\Api\V1\Controllers\Controller;
-use FireflyIII\Api\V1\Requests\Models\UserGroup\UpdateRequest;
-use FireflyIII\Models\UserGroup;
-use FireflyIII\Repositories\UserGroup\UserGroupRepositoryInterface;
-use FireflyIII\Support\Facades\Preferences;
-use FireflyIII\Transformers\UserGroupTransformer;
+use FinSphere\Api\V1\Controllers\Controller;
+use FinSphere\Api\V1\Requests\Models\UserGroup\UpdateRequest;
+use FinSphere\Models\UserGroup;
+use FinSphere\Repositories\UserGroup\UserGroupRepositoryInterface;
+use FinSphere\Support\Facades\Preferences;
+use FinSphere\Transformers\UserGroupTransformer;
 use Illuminate\Http\JsonResponse;
 use Illuminate\Support\Facades\Log;
 

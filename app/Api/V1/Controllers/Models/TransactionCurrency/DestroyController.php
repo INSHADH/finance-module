@@ -22,13 +22,13 @@
 
 declare(strict_types=1);
 
-namespace FireflyIII\Api\V1\Controllers\Models\TransactionCurrency;
+namespace FinSphere\Api\V1\Controllers\Models\TransactionCurrency;
 
-use FireflyIII\Api\V1\Controllers\Controller;
-use FireflyIII\Exceptions\FireflyException;
-use FireflyIII\Models\TransactionCurrency;
-use FireflyIII\Repositories\Currency\CurrencyRepositoryInterface;
-use FireflyIII\Support\Facades\Preferences;
+use FinSphere\Api\V1\Controllers\Controller;
+use FinSphere\Exceptions\FinSphereException;
+use FinSphere\Models\TransactionCurrency;
+use FinSphere\Repositories\Currency\CurrencyRepositoryInterface;
+use FinSphere\Support\Facades\Preferences;
 use Illuminate\Http\JsonResponse;
 use Illuminate\Support\Facades\Validator;
 use Illuminate\Validation\ValidationException;
@@ -58,7 +58,7 @@ final class DestroyController extends Controller
      *
      * Remove the specified resource from storage.
      *
-     * @throws FireflyException
+     * @throws FinSphereException
      * @throws ValidationException
      */
     public function destroy(TransactionCurrency $currency): JsonResponse

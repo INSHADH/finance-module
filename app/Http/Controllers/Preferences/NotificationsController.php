@@ -22,8 +22,8 @@
 
 declare(strict_types=1);
 
-namespace FireflyIII\Http\Controllers\Preferences;
+namespace FinSphere\Http\Controllers\Preferences;
 
-use FireflyIII\Http\Controllers\Controller;
+use FinSphere\Http\Controllers\Controller;
 
 final class NotificationsController extends Controller {}

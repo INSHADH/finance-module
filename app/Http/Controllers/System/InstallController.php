@@ -22,15 +22,15 @@
 
 declare(strict_types=1);
 
-namespace FireflyIII\Http\Controllers\System;
+namespace FinSphere\Http\Controllers\System;
 
 use Carbon\Carbon;
 use Exception;
-use FireflyIII\Exceptions\FireflyException;
-use FireflyIII\Http\Controllers\Controller;
-use FireflyIII\Support\Facades\AppConfiguration;
-use FireflyIII\Support\Http\Controllers\GetConfigurationData;
-use FireflyIII\Support\System\IsOldVersion;
+use FinSphere\Exceptions\FinSphereException;
+use FinSphere\Http\Controllers\Controller;
+use FinSphere\Support\Facades\AppConfiguration;
+use FinSphere\Support\Http\Controllers\GetConfigurationData;
+use FinSphere\Support\System\IsOldVersion;
 use Illuminate\Contracts\View\Factory;
 use Illuminate\Contracts\View\View;
 use Illuminate\Http\JsonResponse;
@@ -100,7 +100,7 @@ final class InstallController extends Controller
 
                 try {
                     $result = $this->executeCommand($command, $parameters);
-                } catch (FireflyException $e) {
+                } catch (FinSphereException $e) {
                     Log::error(sprintf('%s when trying %s', $e->getMessage(), $command));
                     Log::error($e->getTraceAsString());
                     if (str_contains($e->getMessage(), 'open_basedir restriction in effect')) {
@@ -123,7 +123,7 @@ final class InstallController extends Controller
                     try {
                         AppConfiguration::set('ff3_version', (string) config('firefly.version'));
                         AppConfiguration::set('ff3_build_time', (int) config('firefly.build_time'));
-                    } catch (FireflyException $e) {
+                    } catch (FinSphereException $e) {
                         Log::warning($e->getMessage());
                     }
                 }
@@ -136,7 +136,7 @@ final class InstallController extends Controller
     }
 
     /**
-     * @throws FireflyException
+     * @throws FinSphereException
      */
     private function executeCommand(string $command, array $args): bool
     {
@@ -146,7 +146,7 @@ final class InstallController extends Controller
             $time = Cache::get($key);
             $diff = Carbon::now()->timestamp - $time;
             if ($diff < 120) {
-                throw new FireflyException(sprintf(
+                throw new FinSphereException(sprintf(
                     'This command was called recently, please wait two minutes before you try again (wait time is another %d sec).',
                     120 - $diff
                 ));
@@ -170,7 +170,7 @@ final class InstallController extends Controller
         } catch (Exception $e) { // intentional generic exception
             Cache::clear();
 
-            throw new FireflyException($e->getMessage(), 0, $e);
+            throw new FinSphereException($e->getMessage(), 0, $e);
         }
         Cache::set($key, Carbon::now()->timestamp);
 

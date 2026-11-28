@@ -22,17 +22,17 @@
 
 declare(strict_types=1);
 
-namespace FireflyIII\Api\V1\Controllers\System;
+namespace FinSphere\Api\V1\Controllers\System;
 
-use FireflyIII\Api\V1\Controllers\Controller;
-use FireflyIII\Api\V1\Requests\System\UserStoreRequest;
-use FireflyIII\Api\V1\Requests\System\UserUpdateRequest;
-use FireflyIII\Events\Security\System\NewUserRegistered;
-use FireflyIII\Exceptions\FireflyException;
-use FireflyIII\Notifications\Notifiables\OwnerNotifiable;
-use FireflyIII\Repositories\User\UserRepositoryInterface;
-use FireflyIII\Transformers\UserTransformer;
-use FireflyIII\User;
+use FinSphere\Api\V1\Controllers\Controller;
+use FinSphere\Api\V1\Requests\System\UserStoreRequest;
+use FinSphere\Api\V1\Requests\System\UserUpdateRequest;
+use FinSphere\Events\Security\System\NewUserRegistered;
+use FinSphere\Exceptions\FinSphereException;
+use FinSphere\Notifications\Notifiables\OwnerNotifiable;
+use FinSphere\Repositories\User\UserRepositoryInterface;
+use FinSphere\Transformers\UserTransformer;
+use FinSphere\User;
 use Illuminate\Http\JsonResponse;
 use Illuminate\Pagination\LengthAwarePaginator;
 use Illuminate\Support\Facades\Log;
@@ -64,7 +64,7 @@ final class UserController extends Controller
      *
      * Remove the specified resource from storage.
      *
-     * @throws FireflyException
+     * @throws FinSphereException
      */
     public function destroy(User $user): JsonResponse
     {

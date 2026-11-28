@@ -22,12 +22,12 @@
 
 declare(strict_types=1);
 
-namespace FireflyIII\Notifications;
+namespace FinSphere\Notifications;
 
-use FireflyIII\Exceptions\FireflyException;
-use FireflyIII\Support\Facades\AppConfiguration;
-use FireflyIII\Support\Facades\Preferences;
-use FireflyIII\User;
+use FinSphere\Exceptions\FinSphereException;
+use FinSphere\Support\Facades\AppConfiguration;
+use FinSphere\Support\Facades\Preferences;
+use FinSphere\User;
 use Illuminate\Support\Facades\Log;
 
 class ReturnsSettings
@@ -38,7 +38,7 @@ class ReturnsSettings
             return self::getNtfySettings($type, $user);
         }
 
-        throw new FireflyException(sprintf('Cannot handle channel "%s"', $channel));
+        throw new FinSphereException(sprintf('Cannot handle channel "%s"', $channel));
     }
 
     private static function getNtfySettings(string $type, ?User $user): array

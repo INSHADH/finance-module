@@ -22,12 +22,12 @@
 
 declare(strict_types=1);
 
-namespace FireflyIII\Console\Commands\Tools;
+namespace FinSphere\Console\Commands\Tools;
 
 use Carbon\Carbon;
-use FireflyIII\Console\Commands\ShowsFriendlyMessages;
-use FireflyIII\Services\FireflyIIIOrg\Update\UpdateRequestInterface;
-use FireflyIII\Support\Facades\AppConfiguration;
+use FinSphere\Console\Commands\ShowsFriendlyMessages;
+use FinSphere\Services\FinSphere\Update\UpdateRequestInterface;
+use FinSphere\Support\Facades\AppConfiguration;
 use Illuminate\Console\Command;
 
 class ChecksForUpdates extends Command

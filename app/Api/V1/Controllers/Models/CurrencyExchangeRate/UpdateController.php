@@ -22,18 +22,18 @@
 
 declare(strict_types=1);
 
-namespace FireflyIII\Api\V1\Controllers\Models\CurrencyExchangeRate;
+namespace FinSphere\Api\V1\Controllers\Models\CurrencyExchangeRate;
 
 use Carbon\Carbon;
-use FireflyIII\Api\V1\Controllers\Controller;
-use FireflyIII\Api\V1\Requests\Models\CurrencyExchangeRate\UpdateRequest;
-use FireflyIII\Enums\UserRoleEnum;
-use FireflyIII\Events\Model\CurrencyExchangeRate\UpdatedCurrencyExchangeRate;
-use FireflyIII\Models\CurrencyExchangeRate;
-use FireflyIII\Models\TransactionCurrency;
-use FireflyIII\Repositories\ExchangeRate\ExchangeRateRepositoryInterface;
-use FireflyIII\Support\Http\Api\ValidatesUserGroupTrait;
-use FireflyIII\Transformers\ExchangeRateTransformer;
+use FinSphere\Api\V1\Controllers\Controller;
+use FinSphere\Api\V1\Requests\Models\CurrencyExchangeRate\UpdateRequest;
+use FinSphere\Enums\UserRoleEnum;
+use FinSphere\Events\Model\CurrencyExchangeRate\UpdatedCurrencyExchangeRate;
+use FinSphere\Models\CurrencyExchangeRate;
+use FinSphere\Models\TransactionCurrency;
+use FinSphere\Repositories\ExchangeRate\ExchangeRateRepositoryInterface;
+use FinSphere\Support\Http\Api\ValidatesUserGroupTrait;
+use FinSphere\Transformers\ExchangeRateTransformer;
 use Illuminate\Http\JsonResponse;
 use Illuminate\Http\Request;
 use Override;

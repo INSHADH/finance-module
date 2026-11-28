@@ -22,22 +22,22 @@
 
 declare(strict_types=1);
 
-namespace FireflyIII\Http\Controllers\Budget;
+namespace FinSphere\Http\Controllers\Budget;
 
 use Carbon\Carbon;
-use FireflyIII\Exceptions\FireflyException;
-use FireflyIII\Http\Controllers\Controller;
-use FireflyIII\Models\Budget;
-use FireflyIII\Models\BudgetLimit;
-use FireflyIII\Models\TransactionCurrency;
-use FireflyIII\Repositories\Budget\BudgetLimitRepositoryInterface;
-use FireflyIII\Repositories\Budget\BudgetRepositoryInterface;
-use FireflyIII\Repositories\Budget\OperationsRepositoryInterface;
-use FireflyIII\Repositories\Currency\CurrencyRepositoryInterface;
-use FireflyIII\Support\Facades\Amount;
-use FireflyIII\Support\Facades\Preferences;
-use FireflyIII\Support\Facades\Steam;
-use FireflyIII\Support\Http\Controllers\DateCalculation;
+use FinSphere\Exceptions\FinSphereException;
+use FinSphere\Http\Controllers\Controller;
+use FinSphere\Models\Budget;
+use FinSphere\Models\BudgetLimit;
+use FinSphere\Models\TransactionCurrency;
+use FinSphere\Repositories\Budget\BudgetLimitRepositoryInterface;
+use FinSphere\Repositories\Budget\BudgetRepositoryInterface;
+use FinSphere\Repositories\Budget\OperationsRepositoryInterface;
+use FinSphere\Repositories\Currency\CurrencyRepositoryInterface;
+use FinSphere\Support\Facades\Amount;
+use FinSphere\Support\Facades\Preferences;
+use FinSphere\Support\Facades\Steam;
+use FinSphere\Support\Http\Controllers\DateCalculation;
 use Illuminate\Contracts\View\Factory;
 use Illuminate\Http\JsonResponse;
 use Illuminate\Http\RedirectResponse;
@@ -133,7 +133,7 @@ final class BudgetLimitController extends Controller
     /**
      * TODO why redirect AND json response?
      *
-     * @throws FireflyException
+     * @throws FinSphereException
      */
     public function store(Request $request): JsonResponse|RedirectResponse
     {
@@ -142,7 +142,7 @@ final class BudgetLimitController extends Controller
         $currency = $this->currencyRepos->find((int) $request->input('transaction_currency_id'));
         $budget   = $this->repository->find((int) $request->input('budget_id'));
         if (!$currency instanceof TransactionCurrency || !$budget instanceof Budget) {
-            throw new FireflyException('No valid currency or budget.');
+            throw new FinSphereException('No valid currency or budget.');
         }
         $start    = Carbon::createFromFormat('Y-m-d', $request->input('start'));
         $end      = Carbon::createFromFormat('Y-m-d', $request->input('end'));

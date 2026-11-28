@@ -21,7 +21,7 @@
  */
 declare(strict_types=1);
 
-namespace FireflyIII\Jobs;
+namespace FinSphere\Jobs;
 
 use Carbon\Carbon;
 use Exception;

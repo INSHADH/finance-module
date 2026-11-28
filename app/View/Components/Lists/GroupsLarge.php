@@ -22,10 +22,10 @@
 
 declare(strict_types=1);
 
-namespace FireflyIII\View\Components\Lists;
+namespace FinSphere\View\Components\Lists;
 
 use Closure;
-use FireflyIII\Models\Account;
+use FinSphere\Models\Account;
 use Illuminate\Contracts\View\View;
 use Illuminate\Pagination\LengthAwarePaginator;
 use Illuminate\Support\Collection;

@@ -21,14 +21,14 @@
  */
 declare(strict_types=1);
 
-namespace FireflyIII\Providers;
+namespace FinSphere\Providers;
 
-use FireflyIII\Repositories\Category\CategoryRepository;
-use FireflyIII\Repositories\Category\CategoryRepositoryInterface;
-use FireflyIII\Repositories\Category\NoCategoryRepository;
-use FireflyIII\Repositories\Category\NoCategoryRepositoryInterface;
-use FireflyIII\Repositories\Category\OperationsRepository;
-use FireflyIII\Repositories\Category\OperationsRepositoryInterface;
+use FinSphere\Repositories\Category\CategoryRepository;
+use FinSphere\Repositories\Category\CategoryRepositoryInterface;
+use FinSphere\Repositories\Category\NoCategoryRepository;
+use FinSphere\Repositories\Category\NoCategoryRepositoryInterface;
+use FinSphere\Repositories\Category\OperationsRepository;
+use FinSphere\Repositories\Category\OperationsRepositoryInterface;
 use Illuminate\Foundation\Application;
 use Illuminate\Support\ServiceProvider;
 use Override;

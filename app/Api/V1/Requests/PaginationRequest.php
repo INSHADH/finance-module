@@ -21,12 +21,12 @@
 
 declare(strict_types=1);
 
-namespace FireflyIII\Api\V1\Requests;
+namespace FinSphere\Api\V1\Requests;
 
-use FireflyIII\Rules\IsValidFilterInstruction;
-use FireflyIII\Rules\IsValidSortInstruction;
-use FireflyIII\Support\Facades\Preferences;
-use FireflyIII\User;
+use FinSphere\Rules\IsValidFilterInstruction;
+use FinSphere\Rules\IsValidSortInstruction;
+use FinSphere\Support\Facades\Preferences;
+use FinSphere\User;
 use Illuminate\Contracts\Validation\Validator;
 use Override;
 use RuntimeException;

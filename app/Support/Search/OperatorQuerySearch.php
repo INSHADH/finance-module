@@ -22,32 +22,32 @@
 
 declare(strict_types=1);
 
-namespace FireflyIII\Support\Search;
+namespace FinSphere\Support\Search;
 
 use Carbon\Carbon;
-use FireflyIII\Enums\AccountTypeEnum;
-use FireflyIII\Enums\SearchDirection;
-use FireflyIII\Enums\StringPosition;
-use FireflyIII\Exceptions\FireflyException;
-use FireflyIII\Helpers\Collector\GroupCollectorInterface;
-use FireflyIII\Models\Account;
-use FireflyIII\Models\AccountMeta;
-use FireflyIII\Models\TransactionCurrency;
-use FireflyIII\Repositories\Account\AccountRepositoryInterface;
-use FireflyIII\Repositories\Bill\BillRepositoryInterface;
-use FireflyIII\Repositories\Budget\BudgetRepositoryInterface;
-use FireflyIII\Repositories\Category\CategoryRepositoryInterface;
-use FireflyIII\Repositories\Currency\CurrencyRepositoryInterface;
-use FireflyIII\Repositories\Tag\TagRepositoryInterface;
-use FireflyIII\Support\Facades\Preferences;
-use FireflyIII\Support\Facades\Steam;
-use FireflyIII\Support\ParseDateString;
-use FireflyIII\Support\Search\QueryParser\FieldNode;
-use FireflyIII\Support\Search\QueryParser\Node;
-use FireflyIII\Support\Search\QueryParser\NodeGroup;
-use FireflyIII\Support\Search\QueryParser\QueryParserInterface;
-use FireflyIII\Support\Search\QueryParser\StringNode;
-use FireflyIII\User;
+use FinSphere\Enums\AccountTypeEnum;
+use FinSphere\Enums\SearchDirection;
+use FinSphere\Enums\StringPosition;
+use FinSphere\Exceptions\FinSphereException;
+use FinSphere\Helpers\Collector\GroupCollectorInterface;
+use FinSphere\Models\Account;
+use FinSphere\Models\AccountMeta;
+use FinSphere\Models\TransactionCurrency;
+use FinSphere\Repositories\Account\AccountRepositoryInterface;
+use FinSphere\Repositories\Bill\BillRepositoryInterface;
+use FinSphere\Repositories\Budget\BudgetRepositoryInterface;
+use FinSphere\Repositories\Category\CategoryRepositoryInterface;
+use FinSphere\Repositories\Currency\CurrencyRepositoryInterface;
+use FinSphere\Repositories\Tag\TagRepositoryInterface;
+use FinSphere\Support\Facades\Preferences;
+use FinSphere\Support\Facades\Steam;
+use FinSphere\Support\ParseDateString;
+use FinSphere\Support\Search\QueryParser\FieldNode;
+use FinSphere\Support\Search\QueryParser\Node;
+use FinSphere\Support\Search\QueryParser\NodeGroup;
+use FinSphere\Support\Search\QueryParser\QueryParserInterface;
+use FinSphere\Support\Search\QueryParser\StringNode;
+use FinSphere\User;
 use Illuminate\Pagination\LengthAwarePaginator;
 use Illuminate\Support\Collection;
 use Illuminate\Support\Facades\Log;
@@ -102,7 +102,7 @@ class OperatorQuerySearch implements SearchInterface
     }
 
     /**
-     * @throws FireflyException
+     * @throws FinSphereException
      */
     public static function getRootOperator(string $operator): string
     {
@@ -115,7 +115,7 @@ class OperatorQuerySearch implements SearchInterface
 
         $config   = config(sprintf('search.operators.%s', $operator));
         if (null === $config) {
-            throw new FireflyException(sprintf('No configuration for search operator "%s"', $operator));
+            throw new FinSphereException(sprintf('No configuration for search operator "%s"', $operator));
         }
         if (true === $config['alias']) {
             $return = $config['alias_for'];
@@ -162,15 +162,15 @@ class OperatorQuerySearch implements SearchInterface
     }
 
     /**
-     * @throws FireflyException
+     * @throws FinSphereException
      */
     public function hasModifiers(): bool
     {
-        throw new FireflyException('Not implemented');
+        throw new FinSphereException('Not implemented');
     }
 
     /**
-     * @throws FireflyException
+     * @throws FinSphereException
      */
     public function parseQuery(string $query): void
     {
@@ -186,7 +186,7 @@ class OperatorQuerySearch implements SearchInterface
             Log::error($e->getMessage());
             Log::error(sprintf('Could not parse search: "%s".', $query));
 
-            throw new FireflyException(sprintf('Invalid search value "%s". See the logs.', e($query)), 0, $e);
+            throw new FinSphereException(sprintf('Invalid search value "%s". See the logs.', e($query)), 0, $e);
         }
 
         // Log::debug(sprintf('Found %d node(s) at top-level', count($parsedQuery->getNodes())));
@@ -276,7 +276,7 @@ class OperatorQuerySearch implements SearchInterface
     }
 
     /**
-     * @throws FireflyException
+     * @throws FinSphereException
      */
     private function handleFieldNode(FieldNode $node, bool $flipProhibitedFlag): void
     {
@@ -319,7 +319,7 @@ class OperatorQuerySearch implements SearchInterface
     }
 
     /**
-     * @throws FireflyException
+     * @throws FinSphereException
      *
      * @SuppressWarnings("PHPMD.CyclomaticComplexity")
      */
@@ -346,7 +346,7 @@ class OperatorQuerySearch implements SearchInterface
             default:
                 Log::error(sprintf('Cannot handle node %s', $node::class));
 
-                throw new FireflyException(sprintf('Finance Module search can\'t handle "%s"-nodes', $node::class));
+                throw new FinSphereException(sprintf('Finance Module search can\'t handle "%s"-nodes', $node::class));
         }
     }
 
@@ -375,7 +375,7 @@ class OperatorQuerySearch implements SearchInterface
 
         try {
             $parsedDate = $parser->parseDate($value);
-        } catch (FireflyException) {
+        } catch (FinSphereException) {
             Log::debug(sprintf('Could not parse date "%s", will return empty array.', $value));
             $this->invalidOperators[] = ['type' => $type, 'value' => $value];
             $this->collector->findNothing();
@@ -424,7 +424,7 @@ class OperatorQuerySearch implements SearchInterface
             foreach ($this->includeAllTags as $set) {
                 Log::debug('Loop set of includeAllTags');
                 if (!is_array($set)) {
-                    throw new FireflyException('[a] Item is expected to be an array.');
+                    throw new FinSphereException('[a] Item is expected to be an array.');
                 }
                 $collection = new Collection();
                 foreach ($set as $tagId) {
@@ -442,7 +442,7 @@ class OperatorQuerySearch implements SearchInterface
             Log::debug(sprintf('include ANY tag(s) with %d sets', count($this->includeAnyTags)));
             foreach ($this->includeAnyTags as $set) {
                 if (!is_array($set)) {
-                    throw new FireflyException('[b] Item is expected to be an array.');
+                    throw new FinSphereException('[b] Item is expected to be an array.');
                 }
                 Log::debug(sprintf('Set count is %d', count($set)));
                 $collection = new Collection();
@@ -662,7 +662,7 @@ class OperatorQuerySearch implements SearchInterface
     }
 
     /**
-     * @throws FireflyException
+     * @throws FinSphereException
      *
      * @SuppressWarnings("PHPMD.BooleanArgumentFlag")
      */
@@ -677,7 +677,7 @@ class OperatorQuerySearch implements SearchInterface
 
             switch ($key) {
                 default:
-                    throw new FireflyException(sprintf('Cannot handle key "%s" in setDateAfterParams()', $key));
+                    throw new FinSphereException(sprintf('Cannot handle key "%s" in setDateAfterParams()', $key));
 
                 case 'exact':
                     if ($value instanceof Carbon) {
@@ -718,7 +718,7 @@ class OperatorQuerySearch implements SearchInterface
     }
 
     /**
-     * @throws FireflyException
+     * @throws FinSphereException
      *
      * @SuppressWarnings("PHPMD.BooleanArgumentFlag")
      */
@@ -733,7 +733,7 @@ class OperatorQuerySearch implements SearchInterface
 
             switch ($key) {
                 default:
-                    throw new FireflyException(sprintf('Cannot handle key "%s" in setDateBeforeParams()', $key));
+                    throw new FinSphereException(sprintf('Cannot handle key "%s" in setDateBeforeParams()', $key));
 
                 case 'exact':
                     if ($value instanceof Carbon) {
@@ -774,7 +774,7 @@ class OperatorQuerySearch implements SearchInterface
     }
 
     /**
-     * @throws FireflyException
+     * @throws FinSphereException
      *
      * @SuppressWarnings("PHPMD.BooleanArgumentFlag")
      */
@@ -789,7 +789,7 @@ class OperatorQuerySearch implements SearchInterface
 
             switch ($key) {
                 default:
-                    throw new FireflyException(sprintf('Cannot handle key "%s" in setExactParameters()', $key));
+                    throw new FinSphereException(sprintf('Cannot handle key "%s" in setExactParameters()', $key));
 
                 case 'exact':
                     if ($value instanceof Carbon) {
@@ -866,7 +866,7 @@ class OperatorQuerySearch implements SearchInterface
     }
 
     /**
-     * @throws FireflyException
+     * @throws FinSphereException
      *
      * @SuppressWarnings("PHPMD.BooleanArgumentFlag")
      */
@@ -883,7 +883,7 @@ class OperatorQuerySearch implements SearchInterface
 
             switch ($key) {
                 default:
-                    throw new FireflyException(sprintf('Cannot handle key "%s" in setExactMetaDateParams()', $key));
+                    throw new FinSphereException(sprintf('Cannot handle key "%s" in setExactMetaDateParams()', $key));
 
                 case 'exact':
                     if ($value instanceof Carbon) {
@@ -961,7 +961,7 @@ class OperatorQuerySearch implements SearchInterface
     }
 
     /**
-     * @throws FireflyException
+     * @throws FinSphereException
      *
      * @SuppressWarnings("PHPMD.BooleanArgumentFlag")
      */
@@ -976,7 +976,7 @@ class OperatorQuerySearch implements SearchInterface
 
             switch ($key) {
                 default:
-                    throw new FireflyException(sprintf('Cannot handle key "%s" in setExactObjectDateParams()', $key));
+                    throw new FinSphereException(sprintf('Cannot handle key "%s" in setExactObjectDateParams()', $key));
 
                 case 'exact':
                     if ($value instanceof Carbon) {
@@ -1054,7 +1054,7 @@ class OperatorQuerySearch implements SearchInterface
     }
 
     /**
-     * @throws FireflyException
+     * @throws FinSphereException
      *
      * @SuppressWarnings("PHPMD.BooleanArgumentFlag")
      */
@@ -1069,7 +1069,7 @@ class OperatorQuerySearch implements SearchInterface
 
             switch ($key) {
                 default:
-                    throw new FireflyException(sprintf('Cannot handle key "%s" in setMetaDateAfterParams()', $key));
+                    throw new FinSphereException(sprintf('Cannot handle key "%s" in setMetaDateAfterParams()', $key));
 
                 case 'exact':
                     if ($value instanceof Carbon) {
@@ -1110,7 +1110,7 @@ class OperatorQuerySearch implements SearchInterface
     }
 
     /**
-     * @throws FireflyException
+     * @throws FinSphereException
      *
      * @SuppressWarnings("PHPMD.BooleanArgumentFlag")
      */
@@ -1125,7 +1125,7 @@ class OperatorQuerySearch implements SearchInterface
 
             switch ($key) {
                 default:
-                    throw new FireflyException(sprintf('Cannot handle key "%s" in setMetaDateBeforeParams()', $key));
+                    throw new FinSphereException(sprintf('Cannot handle key "%s" in setMetaDateBeforeParams()', $key));
 
                 case 'exact':
                     if ($value instanceof Carbon) {
@@ -1166,7 +1166,7 @@ class OperatorQuerySearch implements SearchInterface
     }
 
     /**
-     * @throws FireflyException
+     * @throws FinSphereException
      *
      * @SuppressWarnings("PHPMD.BooleanArgumentFlag")
      */
@@ -1181,7 +1181,7 @@ class OperatorQuerySearch implements SearchInterface
 
             switch ($key) {
                 default:
-                    throw new FireflyException(sprintf('Cannot handle key "%s" in setObjectDateAfterParams()', $key));
+                    throw new FinSphereException(sprintf('Cannot handle key "%s" in setObjectDateAfterParams()', $key));
 
                 case 'exact':
                     if ($value instanceof Carbon) {
@@ -1222,7 +1222,7 @@ class OperatorQuerySearch implements SearchInterface
     }
 
     /**
-     * @throws FireflyException
+     * @throws FinSphereException
      *
      * @SuppressWarnings("PHPMD.BooleanArgumentFlag")
      */
@@ -1237,7 +1237,7 @@ class OperatorQuerySearch implements SearchInterface
 
             switch ($key) {
                 default:
-                    throw new FireflyException(sprintf('Cannot handle key "%s" in setObjectDateBeforeParams()', $key));
+                    throw new FinSphereException(sprintf('Cannot handle key "%s" in setObjectDateBeforeParams()', $key));
 
                 case 'exact':
                     if ($value instanceof Carbon) {
@@ -1278,7 +1278,7 @@ class OperatorQuerySearch implements SearchInterface
     }
 
     /**
-     * @throws FireflyException
+     * @throws FinSphereException
      *
      * @SuppressWarnings("PHPMD.ExcessiveMethodLength")
      * @SuppressWarnings("PHPMD.CyclomaticComplexity")
@@ -1299,7 +1299,7 @@ class OperatorQuerySearch implements SearchInterface
             default:
                 Log::error(sprintf('No such operator: %s', $operator));
 
-                throw new FireflyException(sprintf('Unsupported search operator: "%s"', $operator));
+                throw new FinSphereException(sprintf('Unsupported search operator: "%s"', $operator));
 
                 // some search operators are ignored, basically:
             case 'user_action':

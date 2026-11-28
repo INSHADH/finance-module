@@ -22,17 +22,17 @@
 
 declare(strict_types=1);
 
-namespace FireflyIII\Generator\Report\Audit;
+namespace FinSphere\Generator\Report\Audit;
 
 use Carbon\Carbon;
-use FireflyIII\Exceptions\FireflyException;
-use FireflyIII\Generator\Report\ReportGeneratorInterface;
-use FireflyIII\Helpers\Collector\GroupCollectorInterface;
-use FireflyIII\Models\Account;
-use FireflyIII\Repositories\Account\AccountRepositoryInterface;
-use FireflyIII\Repositories\Journal\JournalRepositoryInterface;
-use FireflyIII\Support\Facades\Amount;
-use FireflyIII\Support\Facades\Steam;
+use FinSphere\Exceptions\FinSphereException;
+use FinSphere\Generator\Report\ReportGeneratorInterface;
+use FinSphere\Helpers\Collector\GroupCollectorInterface;
+use FinSphere\Models\Account;
+use FinSphere\Repositories\Account\AccountRepositoryInterface;
+use FinSphere\Repositories\Journal\JournalRepositoryInterface;
+use FinSphere\Support\Facades\Amount;
+use FinSphere\Support\Facades\Steam;
 use Illuminate\Support\Collection;
 use Illuminate\Support\Facades\Log;
 use Throwable;
@@ -49,7 +49,7 @@ class MonthReportGenerator implements ReportGeneratorInterface
     /**
      * Generates the report.
      *
-     * @throws FireflyException
+     * @throws FinSphereException
      */
     public function generate(): string
     {
@@ -118,7 +118,7 @@ class MonthReportGenerator implements ReportGeneratorInterface
             Log::error($e->getTraceAsString());
             $result = sprintf('Could not render report view: %s', $e->getMessage());
 
-            throw new FireflyException($result, 0, $e);
+            throw new FinSphereException($result, 0, $e);
         }
 
         return $result;
@@ -127,7 +127,7 @@ class MonthReportGenerator implements ReportGeneratorInterface
     /**
      * Get the audit report.
      *
-     * @throws FireflyException
+     * @throws FinSphereException
      */
     public function getAuditReport(Account $account, Carbon $date): array
     {

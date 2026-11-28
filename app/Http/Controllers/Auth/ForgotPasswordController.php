@@ -21,13 +21,13 @@
  */
 declare(strict_types=1);
 
-namespace FireflyIII\Http\Controllers\Auth;
+namespace FinSphere\Http\Controllers\Auth;
 
-use FireflyIII\Exceptions\FireflyException;
-use FireflyIII\Http\Controllers\Controller;
-use FireflyIII\Repositories\User\UserRepositoryInterface;
-use FireflyIII\Support\Facades\AppConfiguration;
-use FireflyIII\User;
+use FinSphere\Exceptions\FinSphereException;
+use FinSphere\Http\Controllers\Controller;
+use FinSphere\Repositories\User\UserRepositoryInterface;
+use FinSphere\Support\Facades\AppConfiguration;
+use FinSphere\User;
 use Illuminate\Contracts\View\Factory;
 use Illuminate\Foundation\Auth\SendsPasswordResetEmails;
 use Illuminate\Http\RedirectResponse;
@@ -56,7 +56,7 @@ final class ForgotPasswordController extends Controller
         $this->middleware('guest');
 
         if ('web' !== config('firefly.authentication_guard')) {
-            throw new FireflyException('Using external identity provider. Cannot continue.');
+            throw new FinSphereException('Using external identity provider. Cannot continue.');
         }
     }
 
@@ -65,7 +65,7 @@ final class ForgotPasswordController extends Controller
      *
      * @return Factory|RedirectResponse|View
      *
-     * @throws FireflyException
+     * @throws FinSphereException
      */
     public function sendResetLinkEmail(Request $request, UserRepositoryInterface $repository)
     {
@@ -109,7 +109,7 @@ final class ForgotPasswordController extends Controller
      *
      * @return Factory|View
      *
-     * @throws FireflyException
+     * @throws FinSphereException
      * @throws ContainerExceptionInterface
      * @throws NotFoundExceptionInterface
      */
@@ -134,7 +134,7 @@ final class ForgotPasswordController extends Controller
     }
 
     /**
-     * @throws FireflyException
+     * @throws FinSphereException
      */
     private function validateHost(): void
     {
@@ -143,18 +143,18 @@ final class ForgotPasswordController extends Controller
         } catch (UrlException $e) {
             Log::error('There is no APP_URL set');
 
-            throw new FireflyException('Please set a valid and correct Finance Module URL in the APP_URL environment variable.', 0, $e);
+            throw new FinSphereException('Please set a valid and correct Finance Module URL in the APP_URL environment variable.', 0, $e);
         }
         if (!is_string($configuredHost)) {
             Log::error('There is no valid APP_URL set');
 
-            throw new FireflyException('Please set a valid and correct Finance Module URL in the APP_URL environment variable.');
+            throw new FinSphereException('Please set a valid and correct Finance Module URL in the APP_URL environment variable.');
         }
         $host = request()->host();
         if ($configuredHost !== $host) {
             Log::error(sprintf('Host header is "%s", APP_URL is "%s".', $host, $configuredHost));
 
-            throw new FireflyException(
+            throw new FinSphereException(
                 'The Host-header does not match the host in the APP_URL environment variable. Please make sure these match. See also: https://github.com/INSHADH/finance-module/tree/main/docs'
             );
         }

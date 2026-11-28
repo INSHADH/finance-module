@@ -21,11 +21,11 @@
  */
 declare(strict_types=1);
 
-namespace FireflyIII\Http\Controllers\Json;
+namespace FinSphere\Http\Controllers\Json;
 
-use FireflyIII\Http\Controllers\Controller;
-use FireflyIII\Support\Facades\Preferences;
-use FireflyIII\Support\Http\Controllers\GetConfigurationData;
+use FinSphere\Http\Controllers\Controller;
+use FinSphere\Support\Facades\Preferences;
+use FinSphere\Support\Http\Controllers\GetConfigurationData;
 use Illuminate\Http\JsonResponse;
 use Illuminate\Support\Facades\Log;
 

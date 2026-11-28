@@ -22,10 +22,10 @@
 
 declare(strict_types=1);
 
-namespace FireflyIII\Support\Form;
+namespace FinSphere\Support\Form;
 
 use Carbon\Carbon;
-use FireflyIII\Repositories\Account\AccountRepositoryInterface;
+use FinSphere\Repositories\Account\AccountRepositoryInterface;
 use Illuminate\Support\Facades\Log;
 use Illuminate\Support\MessageBag;
 use Throwable;

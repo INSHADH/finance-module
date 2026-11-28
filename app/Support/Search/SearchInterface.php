@@ -21,10 +21,10 @@
  */
 declare(strict_types=1);
 
-namespace FireflyIII\Support\Search;
+namespace FinSphere\Support\Search;
 
 use Carbon\Carbon;
-use FireflyIII\User;
+use FinSphere\User;
 use Illuminate\Pagination\LengthAwarePaginator;
 use Illuminate\Support\Collection;
 

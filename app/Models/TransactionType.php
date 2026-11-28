@@ -21,10 +21,10 @@
  */
 declare(strict_types=1);
 
-namespace FireflyIII\Models;
+namespace FinSphere\Models;
 
-use FireflyIII\Enums\TransactionTypeEnum;
-use FireflyIII\Support\Models\ReturnsIntegerIdTrait;
+use FinSphere\Enums\TransactionTypeEnum;
+use FinSphere\Support\Models\ReturnsIntegerIdTrait;
 use Illuminate\Auth\AuthenticationException;
 use Illuminate\Database\Eloquent\Model;
 use Illuminate\Database\Eloquent\Relations\HasMany;

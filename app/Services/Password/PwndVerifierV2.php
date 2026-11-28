@@ -21,7 +21,7 @@
  */
 declare(strict_types=1);
 
-namespace FireflyIII\Services\Password;
+namespace FinSphere\Services\Password;
 
 use GuzzleHttp\Client;
 use GuzzleHttp\Exception\GuzzleException;

@@ -22,11 +22,11 @@
 
 declare(strict_types=1);
 
-namespace FireflyIII\Support\Http\Controllers;
+namespace FinSphere\Support\Http\Controllers;
 
-use FireflyIII\Exceptions\FireflyException;
-use FireflyIII\Repositories\RuleGroup\RuleGroupRepositoryInterface;
-use FireflyIII\Support\Search\OperatorQuerySearch;
+use FinSphere\Exceptions\FinSphereException;
+use FinSphere\Repositories\RuleGroup\RuleGroupRepositoryInterface;
+use FinSphere\Support\Search\OperatorQuerySearch;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Log;
 use Throwable;
@@ -37,7 +37,7 @@ use Throwable;
 trait RuleManagement
 {
     /**
-     * @throws FireflyException
+     * @throws FinSphereException
      */
     protected function getPreviousActions(Request $request): array
     {
@@ -57,7 +57,7 @@ trait RuleManagement
                     Log::error(sprintf('Throwable was thrown in getPreviousActions(): %s', $e->getMessage()));
                     Log::error($e->getTraceAsString());
 
-                    throw new FireflyException(sprintf('Could not render: %s', $e->getMessage()), 0, $e);
+                    throw new FinSphereException(sprintf('Could not render: %s', $e->getMessage()), 0, $e);
                 }
                 ++$index;
             }
@@ -67,7 +67,7 @@ trait RuleManagement
     }
 
     /**
-     * @throws FireflyException
+     * @throws FinSphereException
      */
     protected function getPreviousTriggers(Request $request): array
     {
@@ -99,7 +99,7 @@ trait RuleManagement
                     Log::debug(sprintf('Throwable was thrown in getPreviousTriggers(): %s', $e->getMessage()));
                     Log::error($e->getTraceAsString());
 
-                    throw new FireflyException(sprintf('Could not render: %s', $e->getMessage()), 0, $e);
+                    throw new FinSphereException(sprintf('Could not render: %s', $e->getMessage()), 0, $e);
                 }
                 ++$index;
             }
@@ -109,7 +109,7 @@ trait RuleManagement
     }
 
     /**
-     * @throws FireflyException
+     * @throws FinSphereException
      */
     protected function parseFromOperators(array $submittedOperators): array
     {
@@ -142,7 +142,7 @@ trait RuleManagement
                 Log::debug(sprintf('Throwable was thrown in getPreviousTriggers(): %s', $e->getMessage()));
                 Log::error($e->getTraceAsString());
 
-                throw new FireflyException(sprintf('Could not render: %s', $e->getMessage()), 0, $e);
+                throw new FinSphereException(sprintf('Could not render: %s', $e->getMessage()), 0, $e);
             }
             ++$index;
         }

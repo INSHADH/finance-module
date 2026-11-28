@@ -22,12 +22,12 @@
 
 declare(strict_types=1);
 
-namespace FireflyIII\Repositories\TransactionType;
+namespace FinSphere\Repositories\TransactionType;
 
-use FireflyIII\Enums\UserRoleEnum;
-use FireflyIII\Models\TransactionType;
-use FireflyIII\Models\UserGroup;
-use FireflyIII\User;
+use FinSphere\Enums\UserRoleEnum;
+use FinSphere\Models\TransactionType;
+use FinSphere\Models\UserGroup;
+use FinSphere\User;
 use Illuminate\Contracts\Auth\Authenticatable;
 use Illuminate\Support\Collection;
 

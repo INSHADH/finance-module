@@ -22,10 +22,10 @@
 
 declare(strict_types=1);
 
-namespace FireflyIII\Api\V1\Controllers\System;
+namespace FinSphere\Api\V1\Controllers\System;
 
-use FireflyIII\Api\V1\Controllers\Controller;
-use FireflyIII\Transformers\UserTransformer;
+use FinSphere\Api\V1\Controllers\Controller;
+use FinSphere\Transformers\UserTransformer;
 use Illuminate\Http\JsonResponse;
 use Illuminate\Support\Facades\DB;
 use League\Fractal\Resource\Item;

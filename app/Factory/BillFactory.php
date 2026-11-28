@@ -22,15 +22,15 @@
 
 declare(strict_types=1);
 
-namespace FireflyIII\Factory;
+namespace FinSphere\Factory;
 
-use FireflyIII\Exceptions\FireflyException;
-use FireflyIII\Models\Bill;
-use FireflyIII\Models\ObjectGroup;
-use FireflyIII\Repositories\ObjectGroup\CreatesObjectGroups;
-use FireflyIII\Services\Internal\Support\BillServiceTrait;
-use FireflyIII\Support\Facades\Amount;
-use FireflyIII\User;
+use FinSphere\Exceptions\FinSphereException;
+use FinSphere\Models\Bill;
+use FinSphere\Models\ObjectGroup;
+use FinSphere\Repositories\ObjectGroup\CreatesObjectGroups;
+use FinSphere\Services\Internal\Support\BillServiceTrait;
+use FinSphere\Support\Facades\Amount;
+use FinSphere\User;
 use Illuminate\Database\QueryException;
 use Illuminate\Support\Facades\Log;
 
@@ -45,7 +45,7 @@ class BillFactory
     private User $user;
 
     /**
-     * @throws FireflyException
+     * @throws FinSphereException
      */
     public function create(array $data): ?Bill
     {
@@ -87,7 +87,7 @@ class BillFactory
             Log::error($e->getMessage());
             Log::error($e->getTraceAsString());
 
-            throw new FireflyException('400000: Could not store bill.', 0, $e);
+            throw new FinSphereException('400000: Could not store bill.', 0, $e);
         }
 
         if (array_key_exists('notes', $data)) {

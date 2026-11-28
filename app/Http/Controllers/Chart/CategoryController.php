@@ -21,23 +21,23 @@
  */
 declare(strict_types=1);
 
-namespace FireflyIII\Http\Controllers\Chart;
+namespace FinSphere\Http\Controllers\Chart;
 
 use Carbon\Carbon;
-use FireflyIII\Generator\Chart\Basic\GeneratorInterface;
-use FireflyIII\Http\Controllers\Controller;
-use FireflyIII\Models\Category;
-use FireflyIII\Repositories\Category\CategoryRepositoryInterface;
-use FireflyIII\Repositories\Category\NoCategoryRepositoryInterface;
-use FireflyIII\Repositories\Category\OperationsRepositoryInterface;
-use FireflyIII\Support\CacheProperties;
-use FireflyIII\Support\Chart\Category\FrontpageChartGenerator;
-use FireflyIII\Support\Chart\Category\WholePeriodChartGenerator;
-use FireflyIII\Support\Facades\Navigation;
-use FireflyIII\Support\Http\Controllers\AugumentData;
-use FireflyIII\Support\Http\Controllers\ChartGeneration;
-use FireflyIII\Support\Http\Controllers\DateCalculation;
-use FireflyIII\Support\Http\Controllers\ResolvesJournalAmountAndCurrency;
+use FinSphere\Generator\Chart\Basic\GeneratorInterface;
+use FinSphere\Http\Controllers\Controller;
+use FinSphere\Models\Category;
+use FinSphere\Repositories\Category\CategoryRepositoryInterface;
+use FinSphere\Repositories\Category\NoCategoryRepositoryInterface;
+use FinSphere\Repositories\Category\OperationsRepositoryInterface;
+use FinSphere\Support\CacheProperties;
+use FinSphere\Support\Chart\Category\FrontpageChartGenerator;
+use FinSphere\Support\Chart\Category\WholePeriodChartGenerator;
+use FinSphere\Support\Facades\Navigation;
+use FinSphere\Support\Http\Controllers\AugumentData;
+use FinSphere\Support\Http\Controllers\ChartGeneration;
+use FinSphere\Support\Http\Controllers\DateCalculation;
+use FinSphere\Support\Http\Controllers\ResolvesJournalAmountAndCurrency;
 use Illuminate\Http\JsonResponse;
 use Illuminate\Support\Collection;
 use Psr\Container\ContainerExceptionInterface;

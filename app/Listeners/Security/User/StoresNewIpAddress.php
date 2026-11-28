@@ -22,12 +22,12 @@
 
 declare(strict_types=1);
 
-namespace FireflyIII\Listeners\Security\User;
+namespace FinSphere\Listeners\Security\User;
 
 use Carbon\Carbon;
-use FireflyIII\Events\Security\User\UserLoggedInFromNewIpAddress;
-use FireflyIII\Events\Security\User\UserSuccessfullyLoggedIn;
-use FireflyIII\Support\Facades\Preferences;
+use FinSphere\Events\Security\User\UserLoggedInFromNewIpAddress;
+use FinSphere\Events\Security\User\UserSuccessfullyLoggedIn;
+use FinSphere\Support\Facades\Preferences;
 use Illuminate\Contracts\Queue\ShouldQueue;
 use Illuminate\Support\Facades\Log;
 

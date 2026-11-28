@@ -22,10 +22,10 @@
 
 declare(strict_types=1);
 
-namespace FireflyIII\Support\Request;
+namespace FinSphere\Support\Request;
 
-use FireflyIII\Enums\WebhookTrigger;
-use FireflyIII\Models\Webhook;
+use FinSphere\Enums\WebhookTrigger;
+use FinSphere\Models\Webhook;
 use Illuminate\Contracts\Validation\Validator;
 use Illuminate\Support\Facades\Log;
 

@@ -22,10 +22,10 @@
 
 declare(strict_types=1);
 
-namespace FireflyIII\Transformers;
+namespace FinSphere\Transformers;
 
-use FireflyIII\Models\Attachment;
-use FireflyIII\Repositories\Attachment\AttachmentRepositoryInterface;
+use FinSphere\Models\Attachment;
+use FinSphere\Repositories\Attachment\AttachmentRepositoryInterface;
 
 /**
  * Class AttachmentTransformer
@@ -54,7 +54,7 @@ class AttachmentTransformer extends AbstractTransformer
             'created_at'      => $attachment->created_at->toAtomString(),
             'updated_at'      => $attachment->updated_at->toAtomString(),
             'attachable_id'   => (string) $attachment->attachable_id,
-            'attachable_type' => str_replace('FireflyIII\Models\\', '', $attachment->attachable_type),
+            'attachable_type' => str_replace('FinSphere\Models\\', '', $attachment->attachable_type),
             'hash'            => $attachment->md5,
             'filename'        => $attachment->filename,
             'download_url'    => route('api.v1.attachments.download', [$attachment->id]),

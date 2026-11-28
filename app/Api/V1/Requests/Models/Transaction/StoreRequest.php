@@ -22,22 +22,22 @@
 
 declare(strict_types=1);
 
-namespace FireflyIII\Api\V1\Requests\Models\Transaction;
+namespace FinSphere\Api\V1\Requests\Models\Transaction;
 
-use FireflyIII\Models\Location;
-use FireflyIII\Rules\BelongsUser;
-use FireflyIII\Rules\IsBoolean;
-use FireflyIII\Rules\IsDateOrTime;
-use FireflyIII\Rules\IsValidPositiveAmount;
-use FireflyIII\Rules\IsValidZeroOrMoreAmount;
-use FireflyIII\Support\Facades\AppConfiguration;
-use FireflyIII\Support\NullArrayObject;
-use FireflyIII\Support\Request\AppendsLocationData;
-use FireflyIII\Support\Request\ChecksLogin;
-use FireflyIII\Support\Request\ConvertsDataTypes;
-use FireflyIII\Validation\CurrencyValidation;
-use FireflyIII\Validation\GroupValidation;
-use FireflyIII\Validation\TransactionValidation;
+use FinSphere\Models\Location;
+use FinSphere\Rules\BelongsUser;
+use FinSphere\Rules\IsBoolean;
+use FinSphere\Rules\IsDateOrTime;
+use FinSphere\Rules\IsValidPositiveAmount;
+use FinSphere\Rules\IsValidZeroOrMoreAmount;
+use FinSphere\Support\Facades\AppConfiguration;
+use FinSphere\Support\NullArrayObject;
+use FinSphere\Support\Request\AppendsLocationData;
+use FinSphere\Support\Request\ChecksLogin;
+use FinSphere\Support\Request\ConvertsDataTypes;
+use FinSphere\Validation\CurrencyValidation;
+use FinSphere\Validation\GroupValidation;
+use FinSphere\Validation\TransactionValidation;
 use Illuminate\Contracts\Validation\Validator;
 use Illuminate\Foundation\Http\FormRequest;
 use Illuminate\Support\Facades\Log;

@@ -22,10 +22,10 @@
 
 declare(strict_types=1);
 
-namespace FireflyIII\Support\JsonApi\Enrichments;
+namespace FinSphere\Support\JsonApi\Enrichments;
 
-use FireflyIII\Models\UserGroup;
-use FireflyIII\User;
+use FinSphere\Models\UserGroup;
+use FinSphere\User;
 use Illuminate\Database\Eloquent\Model;
 use Illuminate\Support\Collection;
 

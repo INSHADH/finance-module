@@ -22,10 +22,10 @@
 
 declare(strict_types=1);
 
-namespace FireflyIII\Repositories\TransactionType;
+namespace FinSphere\Repositories\TransactionType;
 
-use FireflyIII\Enums\TransactionTypeEnum;
-use FireflyIII\Models\TransactionType;
+use FinSphere\Enums\TransactionTypeEnum;
+use FinSphere\Models\TransactionType;
 use Illuminate\Support\Collection;
 use Illuminate\Support\Facades\Log;
 

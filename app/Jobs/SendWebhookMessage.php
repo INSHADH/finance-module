@@ -22,10 +22,10 @@
 
 declare(strict_types=1);
 
-namespace FireflyIII\Jobs;
+namespace FinSphere\Jobs;
 
-use FireflyIII\Models\WebhookMessage;
-use FireflyIII\Services\Webhook\WebhookSenderInterface;
+use FinSphere\Models\WebhookMessage;
+use FinSphere\Services\Webhook\WebhookSenderInterface;
 use Illuminate\Bus\Queueable;
 use Illuminate\Contracts\Queue\ShouldQueue;
 use Illuminate\Foundation\Bus\Dispatchable;

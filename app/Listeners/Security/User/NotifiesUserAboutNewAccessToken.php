@@ -22,11 +22,11 @@
 
 declare(strict_types=1);
 
-namespace FireflyIII\Listeners\Security\User;
+namespace FinSphere\Listeners\Security\User;
 
-use FireflyIII\Notifications\NotificationSender;
-use FireflyIII\Notifications\User\NewAccessToken;
-use FireflyIII\Repositories\User\UserRepositoryInterface;
+use FinSphere\Notifications\NotificationSender;
+use FinSphere\Notifications\User\NewAccessToken;
+use FinSphere\Repositories\User\UserRepositoryInterface;
 use Laravel\Passport\Events\AccessTokenCreated;
 
 class NotifiesUserAboutNewAccessToken

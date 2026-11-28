@@ -22,14 +22,14 @@
 
 declare(strict_types=1);
 
-namespace FireflyIII\Listeners\Model\Bill;
+namespace FinSphere\Listeners\Model\Bill;
 
-use FireflyIII\Events\Model\Bill\UpdatedExistingBill;
-use FireflyIII\Models\Bill;
-use FireflyIII\Models\Rule;
-use FireflyIII\Models\RuleAction;
-use FireflyIII\Models\RuleTrigger;
-use FireflyIII\Repositories\Rule\RuleRepositoryInterface;
+use FinSphere\Events\Model\Bill\UpdatedExistingBill;
+use FinSphere\Models\Bill;
+use FinSphere\Models\Rule;
+use FinSphere\Models\RuleAction;
+use FinSphere\Models\RuleTrigger;
+use FinSphere\Repositories\Rule\RuleRepositoryInterface;
 use Illuminate\Contracts\Queue\ShouldQueue;
 use Illuminate\Support\Facades\Log;
 

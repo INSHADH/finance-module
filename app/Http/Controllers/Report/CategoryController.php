@@ -21,19 +21,19 @@
  */
 declare(strict_types=1);
 
-namespace FireflyIII\Http\Controllers\Report;
+namespace FinSphere\Http\Controllers\Report;
 
 use Carbon\Carbon;
-use FireflyIII\Exceptions\FireflyException;
-use FireflyIII\Http\Controllers\Controller;
-use FireflyIII\Models\Account;
-use FireflyIII\Models\Category;
-use FireflyIII\Repositories\Category\NoCategoryRepositoryInterface;
-use FireflyIII\Repositories\Category\OperationsRepositoryInterface;
-use FireflyIII\Support\CacheProperties;
-use FireflyIII\Support\Facades\Navigation;
-use FireflyIII\Support\Http\Controllers\BasicDataSupport;
-use FireflyIII\Support\Report\Category\CategoryReportGenerator;
+use FinSphere\Exceptions\FinSphereException;
+use FinSphere\Http\Controllers\Controller;
+use FinSphere\Models\Account;
+use FinSphere\Models\Category;
+use FinSphere\Repositories\Category\NoCategoryRepositoryInterface;
+use FinSphere\Repositories\Category\OperationsRepositoryInterface;
+use FinSphere\Support\CacheProperties;
+use FinSphere\Support\Facades\Navigation;
+use FinSphere\Support\Http\Controllers\BasicDataSupport;
+use FinSphere\Support\Report\Category\CategoryReportGenerator;
 use Illuminate\Contracts\View\Factory;
 use Illuminate\Support\Collection;
 use Illuminate\Support\Facades\Log;
@@ -246,7 +246,7 @@ final class CategoryController extends Controller
     /**
      * @return string
      *
-     * @throws FireflyException
+     * @throws FinSphereException
      */
     public function avgExpenses(Collection $accounts, Collection $categories, Carbon $start, Carbon $end)
     {
@@ -288,7 +288,7 @@ final class CategoryController extends Controller
             Log::error(sprintf('Could not render reports.partials.budget-period: %s', $e->getMessage()));
             $result = sprintf('Could not render view: %s', $e->getMessage());
 
-            throw new FireflyException($result, 0, $e);
+            throw new FinSphereException($result, 0, $e);
         }
 
         return $result;
@@ -297,7 +297,7 @@ final class CategoryController extends Controller
     /**
      * @return string
      *
-     * @throws FireflyException
+     * @throws FinSphereException
      */
     public function avgIncome(Collection $accounts, Collection $categories, Carbon $start, Carbon $end)
     {
@@ -339,7 +339,7 @@ final class CategoryController extends Controller
             Log::error(sprintf('Could not render reports.partials.budget-period: %s', $e->getMessage()));
             $result = sprintf('Could not render view: %s', $e->getMessage());
 
-            throw new FireflyException($result, 0, $e);
+            throw new FinSphereException($result, 0, $e);
         }
 
         return $result;
@@ -455,7 +455,7 @@ final class CategoryController extends Controller
      *
      * @return mixed|string
      *
-     * @throws FireflyException
+     * @throws FinSphereException
      */
     public function expenses(Collection $accounts, Carbon $start, Carbon $end)
     {
@@ -518,7 +518,7 @@ final class CategoryController extends Controller
             Log::error(sprintf('Could not render category::expenses: %s', $e->getMessage()));
             $result = sprintf('An error prevented Finance Module from rendering: %s. Apologies.', $e->getMessage());
 
-            throw new FireflyException($result, 0, $e);
+            throw new FinSphereException($result, 0, $e);
         }
 
         $cache->store($result);
@@ -529,7 +529,7 @@ final class CategoryController extends Controller
     /**
      * Show overview of income in category.
      *
-     * @throws FireflyException
+     * @throws FinSphereException
      */
     public function income(Collection $accounts, Carbon $start, Carbon $end): string
     {
@@ -590,7 +590,7 @@ final class CategoryController extends Controller
             Log::error(sprintf('Could not render category::expenses: %s', $e->getMessage()));
             $result = sprintf('An error prevented Finance Module from rendering: %s. Apologies.', $e->getMessage());
 
-            throw new FireflyException($result, 0, $e);
+            throw new FinSphereException($result, 0, $e);
         }
 
         $cache->store($result);
@@ -601,7 +601,7 @@ final class CategoryController extends Controller
     /**
      * Show overview of category transactions on the default report.
      *
-     * @throws FireflyException
+     * @throws FinSphereException
      */
     public function operations(Collection $accounts, Carbon $start, Carbon $end): string
     {
@@ -631,7 +631,7 @@ final class CategoryController extends Controller
             Log::error(sprintf('Could not render category::expenses: %s', $e->getMessage()));
             $result = sprintf('An error prevented Finance Module from rendering: %s. Apologies.', $e->getMessage());
 
-            throw new FireflyException($result, 0, $e);
+            throw new FinSphereException($result, 0, $e);
         }
 
         return $result;
@@ -640,7 +640,7 @@ final class CategoryController extends Controller
     /**
      * @return string
      *
-     * @throws FireflyException
+     * @throws FinSphereException
      */
     public function topExpenses(Collection $accounts, Collection $categories, Carbon $start, Carbon $end)
     {
@@ -681,7 +681,7 @@ final class CategoryController extends Controller
             Log::debug(sprintf('Could not render reports.partials.budget-period: %s', $e->getMessage()));
             $result = sprintf('Could not render view: %s', $e->getMessage());
 
-            throw new FireflyException($e->getMessage(), 0, $e);
+            throw new FinSphereException($e->getMessage(), 0, $e);
         }
 
         return $result;
@@ -690,7 +690,7 @@ final class CategoryController extends Controller
     /**
      * @return string
      *
-     * @throws FireflyException
+     * @throws FinSphereException
      */
     public function topIncome(Collection $accounts, Collection $categories, Carbon $start, Carbon $end)
     {
@@ -730,7 +730,7 @@ final class CategoryController extends Controller
             Log::debug(sprintf('Could not render reports.partials.budget-period: %s', $e->getMessage()));
             $result = sprintf('Could not render view: %s', $e->getMessage());
 
-            throw new FireflyException($e->getMessage(), 0, $e);
+            throw new FinSphereException($e->getMessage(), 0, $e);
         }
 
         return $result;

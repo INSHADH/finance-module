@@ -22,13 +22,13 @@
 
 declare(strict_types=1);
 
-namespace FireflyIII\Support\Http\Controllers;
+namespace FinSphere\Support\Http\Controllers;
 
 use Carbon\Carbon;
-use FireflyIII\Http\Requests\NewUserFormRequest;
-use FireflyIII\Models\TransactionCurrency;
-use FireflyIII\Repositories\Account\AccountRepositoryInterface;
-use FireflyIII\User;
+use FinSphere\Http\Requests\NewUserFormRequest;
+use FinSphere\Models\TransactionCurrency;
+use FinSphere\Repositories\Account\AccountRepositoryInterface;
+use FinSphere\User;
 use Illuminate\Support\Facades\Log;
 use Laravel\Passport\Passport;
 use phpseclib4\Crypt\RSA;

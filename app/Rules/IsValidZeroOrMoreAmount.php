@@ -22,10 +22,10 @@
 
 declare(strict_types=1);
 
-namespace FireflyIII\Rules;
+namespace FinSphere\Rules;
 
 use Closure;
-use FireflyIII\Support\Validation\ValidatesAmountsTrait;
+use FinSphere\Support\Validation\ValidatesAmountsTrait;
 use Illuminate\Contracts\Validation\ValidationRule;
 use Illuminate\Support\Facades\Log;
 

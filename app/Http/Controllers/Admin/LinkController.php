@@ -21,14 +21,14 @@
  */
 declare(strict_types=1);
 
-namespace FireflyIII\Http\Controllers\Admin;
+namespace FinSphere\Http\Controllers\Admin;
 
-use FireflyIII\Http\Controllers\Controller;
-use FireflyIII\Http\Middleware\IsDemoUser;
-use FireflyIII\Http\Requests\LinkTypeFormRequest;
-use FireflyIII\Models\LinkType;
-use FireflyIII\Repositories\LinkType\LinkTypeRepositoryInterface;
-use FireflyIII\Support\Facades\Preferences;
+use FinSphere\Http\Controllers\Controller;
+use FinSphere\Http\Middleware\IsDemoUser;
+use FinSphere\Http\Requests\LinkTypeFormRequest;
+use FinSphere\Models\LinkType;
+use FinSphere\Repositories\LinkType\LinkTypeRepositoryInterface;
+use FinSphere\Support\Facades\Preferences;
 use Illuminate\Contracts\View\Factory;
 use Illuminate\Http\RedirectResponse;
 use Illuminate\Http\Request;

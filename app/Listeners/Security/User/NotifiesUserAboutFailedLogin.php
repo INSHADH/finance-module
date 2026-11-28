@@ -22,11 +22,11 @@
 
 declare(strict_types=1);
 
-namespace FireflyIII\Listeners\Security\User;
+namespace FinSphere\Listeners\Security\User;
 
-use FireflyIII\Events\Security\User\UserFailedLoginAttempt;
-use FireflyIII\Notifications\NotificationSender;
-use FireflyIII\Notifications\Security\UserFailedLoginAttempt as NotificationFailedLoginAttempt;
+use FinSphere\Events\Security\User\UserFailedLoginAttempt;
+use FinSphere\Notifications\NotificationSender;
+use FinSphere\Notifications\Security\UserFailedLoginAttempt as NotificationFailedLoginAttempt;
 use Illuminate\Contracts\Queue\ShouldQueue;
 
 class NotifiesUserAboutFailedLogin implements ShouldQueue

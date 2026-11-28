@@ -22,15 +22,15 @@
 
 declare(strict_types=1);
 
-namespace FireflyIII\Jobs;
+namespace FinSphere\Jobs;
 
 use Carbon\Carbon;
-use FireflyIII\Events\Model\Subscription\SubscriptionNeedsExtensionOrRenewal;
-use FireflyIII\Events\Model\Subscription\SubscriptionsAreOverdueForPayment;
-use FireflyIII\Models\Bill;
-use FireflyIII\Support\Facades\Navigation;
-use FireflyIII\Support\JsonApi\Enrichments\SubscriptionEnrichment;
-use FireflyIII\User;
+use FinSphere\Events\Model\Subscription\SubscriptionNeedsExtensionOrRenewal;
+use FinSphere\Events\Model\Subscription\SubscriptionsAreOverdueForPayment;
+use FinSphere\Models\Bill;
+use FinSphere\Support\Facades\Navigation;
+use FinSphere\Support\JsonApi\Enrichments\SubscriptionEnrichment;
+use FinSphere\User;
 use Illuminate\Bus\Queueable;
 use Illuminate\Contracts\Queue\ShouldQueue;
 use Illuminate\Foundation\Bus\Dispatchable;

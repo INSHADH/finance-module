@@ -22,19 +22,19 @@
 
 declare(strict_types=1);
 
-namespace FireflyIII\Http\Controllers\Recurring;
+namespace FinSphere\Http\Controllers\Recurring;
 
-use FireflyIII\Enums\RecurrenceRepetitionWeekend;
-use FireflyIII\Exceptions\FireflyException;
-use FireflyIII\Helpers\Attachments\AttachmentHelperInterface;
-use FireflyIII\Http\Controllers\Controller;
-use FireflyIII\Http\Requests\RecurrenceFormRequest;
-use FireflyIII\Models\Transaction;
-use FireflyIII\Models\TransactionJournal;
-use FireflyIII\Repositories\Bill\BillRepositoryInterface;
-use FireflyIII\Repositories\Budget\BudgetRepositoryInterface;
-use FireflyIII\Repositories\Recurring\RecurringRepositoryInterface;
-use FireflyIII\Support\Facades\Preferences;
+use FinSphere\Enums\RecurrenceRepetitionWeekend;
+use FinSphere\Exceptions\FinSphereException;
+use FinSphere\Helpers\Attachments\AttachmentHelperInterface;
+use FinSphere\Http\Controllers\Controller;
+use FinSphere\Http\Requests\RecurrenceFormRequest;
+use FinSphere\Models\Transaction;
+use FinSphere\Models\TransactionJournal;
+use FinSphere\Repositories\Bill\BillRepositoryInterface;
+use FinSphere\Repositories\Budget\BudgetRepositoryInterface;
+use FinSphere\Repositories\Recurring\RecurringRepositoryInterface;
+use FinSphere\Support\Facades\Preferences;
 use Illuminate\Contracts\View\Factory;
 use Illuminate\Http\RedirectResponse;
 use Illuminate\Http\Request;
@@ -219,7 +219,7 @@ final class CreateController extends Controller
      *
      * @return RedirectResponse
      *
-     * @throws FireflyException
+     * @throws FinSphereException
      */
     public function store(RecurrenceFormRequest $request)
     {
@@ -227,7 +227,7 @@ final class CreateController extends Controller
 
         try {
             $recurrence = $this->repository->store($data);
-        } catch (FireflyException $e) {
+        } catch (FinSphereException $e) {
             session()->flash('error', $e->getMessage());
 
             return redirect(route('recurring.create'))->withInput();

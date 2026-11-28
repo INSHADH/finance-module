@@ -21,10 +21,10 @@
  */
 declare(strict_types=1);
 
-namespace FireflyIII\Generator\Chart\Basic;
+namespace FinSphere\Generator\Chart\Basic;
 
-use FireflyIII\Support\ChartColour;
-use FireflyIII\Support\Facades\Steam;
+use FinSphere\Support\ChartColour;
+use FinSphere\Support\Facades\Steam;
 use Illuminate\Support\Facades\Log;
 
 /**

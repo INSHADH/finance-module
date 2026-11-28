@@ -21,15 +21,15 @@
  */
 declare(strict_types=1);
 
-namespace FireflyIII\TransactionRules\Actions;
+namespace FinSphere\TransactionRules\Actions;
 
-use FireflyIII\Enums\TransactionTypeEnum;
-use FireflyIII\Events\Model\Rule\RuleActionFailedOnArray;
-use FireflyIII\Events\Model\TransactionGroup\TransactionGroupRequestsAuditLogEntry;
-use FireflyIII\Models\RuleAction;
-use FireflyIII\Models\TransactionJournal;
-use FireflyIII\Repositories\Bill\BillRepositoryInterface;
-use FireflyIII\User;
+use FinSphere\Enums\TransactionTypeEnum;
+use FinSphere\Events\Model\Rule\RuleActionFailedOnArray;
+use FinSphere\Events\Model\TransactionGroup\TransactionGroupRequestsAuditLogEntry;
+use FinSphere\Models\RuleAction;
+use FinSphere\Models\TransactionJournal;
+use FinSphere\Repositories\Bill\BillRepositoryInterface;
+use FinSphere\User;
 use Illuminate\Support\Facades\DB;
 use Illuminate\Support\Facades\Log;
 

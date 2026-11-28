@@ -22,7 +22,7 @@
 
 declare(strict_types=1);
 
-namespace FireflyIII\Support\Singleton;
+namespace FinSphere\Support\Singleton;
 
 class PreferencesSingleton
 {

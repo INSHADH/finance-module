@@ -1,6 +1,6 @@
 <?php
 
-namespace FireflyIII\Console\Commands\Upgrade;
+namespace FinSphere\Console\Commands\Upgrade;
 
 use Illuminate\Console\Command;
 
@@ -41,7 +41,7 @@ class UpgradeSkeleton extends Command
      */
     private function isExecuted(): bool
     {
-        $configVar = \FireflyIII\Support\Facades\FireflyConfig::get(self::CONFIG_NAME, false);
+        $configVar = \FinSphere\Support\Facades\FinSphereConfig::get(self::CONFIG_NAME, false);
         if (null !== $configVar) {
             return (bool)$configVar->data;
         }
@@ -55,6 +55,6 @@ class UpgradeSkeleton extends Command
      */
     private function markAsExecuted(): void
     {
-        \FireflyIII\Support\Facades\FireflyConfig::set(self::CONFIG_NAME, true);
+        \FinSphere\Support\Facades\FinSphereConfig::set(self::CONFIG_NAME, true);
     }
 }

@@ -22,18 +22,18 @@
 
 declare(strict_types=1);
 
-namespace FireflyIII\Api\V1\Controllers\Models\TransactionCurrency;
+namespace FinSphere\Api\V1\Controllers\Models\TransactionCurrency;
 
-use FireflyIII\Api\V1\Controllers\Controller;
-use FireflyIII\Api\V1\Requests\Models\TransactionCurrency\UpdateRequest;
-use FireflyIII\Exceptions\FireflyException;
-use FireflyIII\Models\TransactionCurrency;
-use FireflyIII\Repositories\Currency\CurrencyRepositoryInterface;
-use FireflyIII\Support\Facades\Preferences;
-use FireflyIII\Support\Http\Api\AccountFilter;
-use FireflyIII\Support\Http\Api\TransactionFilter;
-use FireflyIII\Transformers\CurrencyTransformer;
-use FireflyIII\User;
+use FinSphere\Api\V1\Controllers\Controller;
+use FinSphere\Api\V1\Requests\Models\TransactionCurrency\UpdateRequest;
+use FinSphere\Exceptions\FinSphereException;
+use FinSphere\Models\TransactionCurrency;
+use FinSphere\Repositories\Currency\CurrencyRepositoryInterface;
+use FinSphere\Support\Facades\Preferences;
+use FinSphere\Support\Http\Api\AccountFilter;
+use FinSphere\Support\Http\Api\TransactionFilter;
+use FinSphere\Transformers\CurrencyTransformer;
+use FinSphere\User;
 use Illuminate\Http\JsonResponse;
 use League\Fractal\Resource\Item;
 
@@ -65,7 +65,7 @@ final class UpdateController extends Controller
      *
      * Disable a currency.
      *
-     * @throws FireflyException
+     * @throws FinSphereException
      */
     public function disable(TransactionCurrency $currency): JsonResponse
     {
@@ -141,7 +141,7 @@ final class UpdateController extends Controller
      *
      * Update a currency.
      *
-     * @throws FireflyException
+     * @throws FinSphereException
      */
     public function update(UpdateRequest $request, TransactionCurrency $currency): JsonResponse
     {

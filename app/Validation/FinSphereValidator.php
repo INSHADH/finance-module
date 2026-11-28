@@ -1,7 +1,7 @@
 <?php
 
 /**
- * FireflyValidator.php
+ * FinSphereValidator.php
  * Copyright (c) 2019 james@firefly-iii.org
  *
  * This file is part of Firefly III (https://github.com/firefly-iii).
@@ -21,26 +21,26 @@
  */
 declare(strict_types=1);
 
-namespace FireflyIII\Validation;
+namespace FinSphere\Validation;
 
 use ErrorException;
-use FireflyIII\Enums\AccountTypeEnum;
-use FireflyIII\Exceptions\FireflyException;
-use FireflyIII\Models\Account;
-use FireflyIII\Models\AccountMeta;
-use FireflyIII\Models\AccountType;
-use FireflyIII\Models\PiggyBank;
-use FireflyIII\Models\TransactionType;
-use FireflyIII\Models\Webhook;
-use FireflyIII\Repositories\Account\AccountRepositoryInterface;
-use FireflyIII\Repositories\Bill\BillRepositoryInterface;
-use FireflyIII\Repositories\Budget\BudgetRepositoryInterface;
-use FireflyIII\Repositories\PiggyBank\PiggyBankRepositoryInterface;
-use FireflyIII\Services\Password\Verifier;
-use FireflyIII\Support\Facades\AppConfiguration;
-use FireflyIII\Support\Facades\Preferences;
-use FireflyIII\Support\ParseDateString;
-use FireflyIII\User;
+use FinSphere\Enums\AccountTypeEnum;
+use FinSphere\Exceptions\FinSphereException;
+use FinSphere\Models\Account;
+use FinSphere\Models\AccountMeta;
+use FinSphere\Models\AccountType;
+use FinSphere\Models\PiggyBank;
+use FinSphere\Models\TransactionType;
+use FinSphere\Models\Webhook;
+use FinSphere\Repositories\Account\AccountRepositoryInterface;
+use FinSphere\Repositories\Bill\BillRepositoryInterface;
+use FinSphere\Repositories\Budget\BudgetRepositoryInterface;
+use FinSphere\Repositories\PiggyBank\PiggyBankRepositoryInterface;
+use FinSphere\Services\Password\Verifier;
+use FinSphere\Support\Facades\AppConfiguration;
+use FinSphere\Support\Facades\Preferences;
+use FinSphere\Support\ParseDateString;
+use FinSphere\User;
 use Illuminate\Support\Facades\DB;
 use Illuminate\Support\Facades\Log;
 use Illuminate\Validation\Validator;
@@ -58,10 +58,10 @@ use function Safe\json_encode;
 use function Safe\preg_match;
 
 /**
- * Class FireflyValidator.
+ * Class FinSphereValidator.
  * TODO all of these validations must become separate classes.
  */
-class FireflyValidator extends Validator
+class FinSphereValidator extends Validator
 {
     /**
      * @param mixed $attribute
@@ -489,7 +489,7 @@ class FireflyValidator extends Validator
 
             try {
                 $parser->parseDate($value);
-            } catch (FireflyException $e) {
+            } catch (FinSphereException $e) {
                 Log::error($e->getMessage());
 
                 return false;

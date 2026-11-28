@@ -21,11 +21,11 @@
  */
 declare(strict_types=1);
 
-namespace FireflyIII\Factory;
+namespace FinSphere\Factory;
 
-use FireflyIII\Models\PiggyBank;
-use FireflyIII\Models\TransactionJournal;
-use FireflyIII\Repositories\PiggyBank\PiggyBankRepositoryInterface;
+use FinSphere\Models\PiggyBank;
+use FinSphere\Models\TransactionJournal;
+use FinSphere\Repositories\PiggyBank\PiggyBankRepositoryInterface;
 use Illuminate\Support\Facades\Log;
 
 /**

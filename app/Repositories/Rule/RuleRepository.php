@@ -21,18 +21,18 @@
  */
 declare(strict_types=1);
 
-namespace FireflyIII\Repositories\Rule;
+namespace FinSphere\Repositories\Rule;
 
 use Exception;
-use FireflyIII\Exceptions\FireflyException;
-use FireflyIII\Models\Rule;
-use FireflyIII\Models\RuleAction;
-use FireflyIII\Models\RuleGroup;
-use FireflyIII\Models\RuleTrigger;
-use FireflyIII\Repositories\RuleGroup\RuleGroupRepositoryInterface;
-use FireflyIII\Support\Repositories\UserGroup\UserGroupInterface;
-use FireflyIII\Support\Repositories\UserGroup\UserGroupTrait;
-use FireflyIII\Support\Search\OperatorQuerySearch;
+use FinSphere\Exceptions\FinSphereException;
+use FinSphere\Models\Rule;
+use FinSphere\Models\RuleAction;
+use FinSphere\Models\RuleGroup;
+use FinSphere\Models\RuleTrigger;
+use FinSphere\Repositories\RuleGroup\RuleGroupRepositoryInterface;
+use FinSphere\Support\Repositories\UserGroup\UserGroupInterface;
+use FinSphere\Support\Repositories\UserGroup\UserGroupTrait;
+use FinSphere\Support\Search\OperatorQuerySearch;
 use Illuminate\Support\Collection;
 use Illuminate\Support\Facades\Log;
 
@@ -118,13 +118,13 @@ class RuleRepository implements RuleRepositoryInterface, UserGroupInterface
     }
 
     /**
-     * @throws FireflyException
+     * @throws FinSphereException
      */
     public function getPrimaryTrigger(Rule $rule): string
     {
         $count = $rule->ruleTriggers()->count();
         if (0 === $count) {
-            throw new FireflyException('Rules should have more than zero triggers, rule #'.$rule->id.' has none!');
+            throw new FinSphereException('Rules should have more than zero triggers, rule #'.$rule->id.' has none!');
         }
 
         return $rule->ruleTriggers()->where('trigger_type', 'user_action')->first()->trigger_value;
@@ -292,7 +292,7 @@ class RuleRepository implements RuleRepositoryInterface, UserGroupInterface
     }
 
     /**
-     * @throws FireflyException
+     * @throws FinSphereException
      */
     public function store(array $data): Rule
     {
@@ -304,7 +304,7 @@ class RuleRepository implements RuleRepositoryInterface, UserGroupInterface
             $ruleGroup = $this->user->ruleGroups()->where('title', $data['rule_group_title'])->first();
         }
         if (null === $ruleGroup) {
-            throw new FireflyException('No such rule group.');
+            throw new FinSphereException('No such rule group.');
         }
 
         /** @var RuleGroup $ruleGroup */

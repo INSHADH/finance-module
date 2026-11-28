@@ -22,13 +22,13 @@
 
 declare(strict_types=1);
 
-namespace FireflyIII\Listeners\Model\Subscription;
+namespace FinSphere\Listeners\Model\Subscription;
 
-use FireflyIII\Events\Model\Subscription\SubscriptionsAreOverdueForPayment;
-use FireflyIII\Models\Bill;
-use FireflyIII\Notifications\NotificationSender;
-use FireflyIII\Notifications\User\SubscriptionsOverdueReminder;
-use FireflyIII\Support\Facades\Preferences;
+use FinSphere\Events\Model\Subscription\SubscriptionsAreOverdueForPayment;
+use FinSphere\Models\Bill;
+use FinSphere\Notifications\NotificationSender;
+use FinSphere\Notifications\User\SubscriptionsOverdueReminder;
+use FinSphere\Support\Facades\Preferences;
 use Illuminate\Contracts\Queue\ShouldQueue;
 use Illuminate\Support\Facades\Log;
 

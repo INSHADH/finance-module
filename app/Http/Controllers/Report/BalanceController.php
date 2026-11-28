@@ -21,16 +21,16 @@
  */
 declare(strict_types=1);
 
-namespace FireflyIII\Http\Controllers\Report;
+namespace FinSphere\Http\Controllers\Report;
 
 use Carbon\Carbon;
-use FireflyIII\Enums\TransactionTypeEnum;
-use FireflyIII\Exceptions\FireflyException;
-use FireflyIII\Helpers\Collector\GroupCollectorInterface;
-use FireflyIII\Http\Controllers\Controller;
-use FireflyIII\Models\Account;
-use FireflyIII\Models\Budget;
-use FireflyIII\Repositories\Budget\BudgetRepositoryInterface;
+use FinSphere\Enums\TransactionTypeEnum;
+use FinSphere\Exceptions\FinSphereException;
+use FinSphere\Helpers\Collector\GroupCollectorInterface;
+use FinSphere\Http\Controllers\Controller;
+use FinSphere\Models\Account;
+use FinSphere\Models\Budget;
+use FinSphere\Repositories\Budget\BudgetRepositoryInterface;
 use Illuminate\Support\Collection;
 use Illuminate\Support\Facades\Log;
 use Throwable;
@@ -62,7 +62,7 @@ final class BalanceController extends Controller
      *
      * @return string
      *
-     * @throws FireflyException
+     * @throws FinSphereException
      */
     public function general(Collection $accounts, Carbon $start, Carbon $end)
     {
@@ -144,7 +144,7 @@ final class BalanceController extends Controller
             Log::error($e->getTraceAsString());
             $result = sprintf('Could not render view: %s', $e->getMessage());
 
-            throw new FireflyException($result, 0, $e);
+            throw new FinSphereException($result, 0, $e);
         }
 
         return $result;

@@ -22,17 +22,17 @@
 
 declare(strict_types=1);
 
-namespace FireflyIII\Api\V1\Controllers\Models\BudgetLimit;
+namespace FinSphere\Api\V1\Controllers\Models\BudgetLimit;
 
-use FireflyIII\Api\V1\Controllers\Controller;
-use FireflyIII\Api\V1\Requests\Models\BudgetLimit\UpdateRequest;
-use FireflyIII\Exceptions\FireflyException;
-use FireflyIII\Models\Budget;
-use FireflyIII\Models\BudgetLimit;
-use FireflyIII\Repositories\Budget\BudgetLimitRepositoryInterface;
-use FireflyIII\Support\JsonApi\Enrichments\BudgetLimitEnrichment;
-use FireflyIII\Transformers\BudgetLimitTransformer;
-use FireflyIII\User;
+use FinSphere\Api\V1\Controllers\Controller;
+use FinSphere\Api\V1\Requests\Models\BudgetLimit\UpdateRequest;
+use FinSphere\Exceptions\FinSphereException;
+use FinSphere\Models\Budget;
+use FinSphere\Models\BudgetLimit;
+use FinSphere\Repositories\Budget\BudgetLimitRepositoryInterface;
+use FinSphere\Support\JsonApi\Enrichments\BudgetLimitEnrichment;
+use FinSphere\Transformers\BudgetLimitTransformer;
+use FinSphere\User;
 use Illuminate\Http\JsonResponse;
 use League\Fractal\Resource\Item;
 
@@ -63,12 +63,12 @@ final class UpdateController extends Controller
     /**
      * Update the specified resource in storage.
      *
-     * @throws FireflyException
+     * @throws FinSphereException
      */
     public function update(UpdateRequest $request, Budget $budget, BudgetLimit $budgetLimit): JsonResponse
     {
         if ($budget->id !== $budgetLimit->budget_id) {
-            throw new FireflyException('20028: The budget limit does not belong to the budget.');
+            throw new FinSphereException('20028: The budget limit does not belong to the budget.');
         }
         $data              = $request->getAll();
         $data['fire_webhooks'] ??= true;

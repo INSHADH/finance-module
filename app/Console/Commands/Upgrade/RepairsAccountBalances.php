@@ -22,11 +22,11 @@
 
 declare(strict_types=1);
 
-namespace FireflyIII\Console\Commands\Upgrade;
+namespace FinSphere\Console\Commands\Upgrade;
 
-use FireflyIII\Console\Commands\ShowsFriendlyMessages;
-use FireflyIII\Support\Facades\AppConfiguration;
-use FireflyIII\Support\Models\AccountBalanceCalculator;
+use FinSphere\Console\Commands\ShowsFriendlyMessages;
+use FinSphere\Support\Facades\AppConfiguration;
+use FinSphere\Support\Models\AccountBalanceCalculator;
 use Illuminate\Console\Command;
 
 class RepairsAccountBalances extends Command

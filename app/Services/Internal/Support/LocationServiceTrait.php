@@ -22,9 +22,9 @@
 
 declare(strict_types=1);
 
-namespace FireflyIII\Services\Internal\Support;
+namespace FinSphere\Services\Internal\Support;
 
-use FireflyIII\Models\Location;
+use FinSphere\Models\Location;
 use Illuminate\Database\Eloquent\Model;
 
 /**

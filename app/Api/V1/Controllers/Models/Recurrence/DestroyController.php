@@ -22,12 +22,12 @@
 
 declare(strict_types=1);
 
-namespace FireflyIII\Api\V1\Controllers\Models\Recurrence;
+namespace FinSphere\Api\V1\Controllers\Models\Recurrence;
 
-use FireflyIII\Api\V1\Controllers\Controller;
-use FireflyIII\Models\Recurrence;
-use FireflyIII\Repositories\Recurring\RecurringRepositoryInterface;
-use FireflyIII\Support\Facades\Preferences;
+use FinSphere\Api\V1\Controllers\Controller;
+use FinSphere\Models\Recurrence;
+use FinSphere\Repositories\Recurring\RecurringRepositoryInterface;
+use FinSphere\Support\Facades\Preferences;
 use Illuminate\Http\JsonResponse;
 
 /**

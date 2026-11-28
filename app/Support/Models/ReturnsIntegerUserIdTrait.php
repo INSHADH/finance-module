@@ -22,7 +22,7 @@
 
 declare(strict_types=1);
 
-namespace FireflyIII\Support\Models;
+namespace FinSphere\Support\Models;
 
 use Illuminate\Database\Eloquent\Casts\Attribute;
 

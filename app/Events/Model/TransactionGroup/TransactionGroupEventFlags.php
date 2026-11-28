@@ -22,7 +22,7 @@
 
 declare(strict_types=1);
 
-namespace FireflyIII\Events\Model\TransactionGroup;
+namespace FinSphere\Events\Model\TransactionGroup;
 
 class TransactionGroupEventFlags
 {

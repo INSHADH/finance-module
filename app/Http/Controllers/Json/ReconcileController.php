@@ -22,18 +22,18 @@
 
 declare(strict_types=1);
 
-namespace FireflyIII\Http\Controllers\Json;
+namespace FinSphere\Http\Controllers\Json;
 
 use Carbon\Carbon;
-use FireflyIII\Enums\TransactionTypeEnum;
-use FireflyIII\Exceptions\FireflyException;
-use FireflyIII\Helpers\Collector\GroupCollectorInterface;
-use FireflyIII\Http\Controllers\Controller;
-use FireflyIII\Models\Account;
-use FireflyIII\Models\TransactionCurrency;
-use FireflyIII\Repositories\Account\AccountRepositoryInterface;
-use FireflyIII\Rules\System\IsValidOriginUrl;
-use FireflyIII\Support\Facades\Steam;
+use FinSphere\Enums\TransactionTypeEnum;
+use FinSphere\Exceptions\FinSphereException;
+use FinSphere\Helpers\Collector\GroupCollectorInterface;
+use FinSphere\Http\Controllers\Controller;
+use FinSphere\Models\Account;
+use FinSphere\Models\TransactionCurrency;
+use FinSphere\Repositories\Account\AccountRepositoryInterface;
+use FinSphere\Rules\System\IsValidOriginUrl;
+use FinSphere\Support\Facades\Steam;
 use Illuminate\Http\JsonResponse;
 use Illuminate\Http\Request;
 use Illuminate\Support\Collection;
@@ -68,7 +68,7 @@ final class ReconcileController extends Controller
     /**
      * Overview of reconciliation.
      *
-     * @throws FireflyException
+     * @throws FinSphereException
      */
     public function overview(Request $request, ?Account $account = null, ?Carbon $start = null, ?Carbon $end = null): JsonResponse
     {
@@ -79,7 +79,7 @@ final class ReconcileController extends Controller
         $clearedAmount   = '0';
 
         if (!$start instanceof Carbon && !$end instanceof Carbon) {
-            throw new FireflyException('Invalid dates submitted.');
+            throw new FinSphereException('Invalid dates submitted.');
         }
         if (!is_numeric($startBalance)) {
             $startBalance = '0';
@@ -156,7 +156,7 @@ final class ReconcileController extends Controller
             Log::error($e->getTraceAsString());
             $view = sprintf('Could not render accounts.reconcile.overview: %s', $e->getMessage());
 
-            throw new FireflyException($view, 0, $e);
+            throw new FinSphereException($view, 0, $e);
         }
 
         $return          = ['post_url' => $route, 'html' => $view];
@@ -169,12 +169,12 @@ final class ReconcileController extends Controller
      *
      * @return JsonResponse
      *
-     * @throws FireflyException
+     * @throws FinSphereException
      */
     public function transactions(Request $request, Account $account, ?Carbon $start = null, ?Carbon $end = null)
     {
         if (!$start instanceof Carbon || !$end instanceof Carbon) {
-            throw new FireflyException('Invalid dates submitted.');
+            throw new FinSphereException('Invalid dates submitted.');
         }
         if ($end->lt($start)) {
             [$end, $start] = [$start, $end];
@@ -188,7 +188,7 @@ final class ReconcileController extends Controller
         $from           = $request->input('_from');
         $validator      = validator(['_from' => $from], ['nullable', 'max:255', new IsValidOriginUrl()]);
         if ($validator->fails()) {
-            throw new FireflyException(trans('validation.bad_url_parts'));
+            throw new FinSphereException(trans('validation.bad_url_parts'));
         }
         ViewFacade::share('FF3_FROM', $from);
 
@@ -251,7 +251,7 @@ final class ReconcileController extends Controller
             Log::error($e->getTraceAsString());
             $html = sprintf('Could not render accounts.reconcile.transactions: %s', $e->getMessage());
 
-            throw new FireflyException($html, 0, $e);
+            throw new FinSphereException($html, 0, $e);
         }
 
         return response()->json(['html' => $html, 'startBalance' => $startBalance, 'endBalance' => $endBalance]);

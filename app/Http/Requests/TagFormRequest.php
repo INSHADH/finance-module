@@ -21,13 +21,13 @@
  */
 declare(strict_types=1);
 
-namespace FireflyIII\Http\Requests;
+namespace FinSphere\Http\Requests;
 
-use FireflyIII\Models\Location;
-use FireflyIII\Models\Tag;
-use FireflyIII\Support\Request\AppendsLocationData;
-use FireflyIII\Support\Request\ChecksLogin;
-use FireflyIII\Support\Request\ConvertsDataTypes;
+use FinSphere\Models\Location;
+use FinSphere\Models\Tag;
+use FinSphere\Support\Request\AppendsLocationData;
+use FinSphere\Support\Request\ChecksLogin;
+use FinSphere\Support\Request\ConvertsDataTypes;
 use Illuminate\Contracts\Validation\Validator;
 use Illuminate\Foundation\Http\FormRequest;
 use Illuminate\Support\Facades\Log;

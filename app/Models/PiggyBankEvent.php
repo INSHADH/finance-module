@@ -21,12 +21,12 @@
  */
 declare(strict_types=1);
 
-namespace FireflyIII\Models;
+namespace FinSphere\Models;
 
 use Carbon\Carbon;
-use FireflyIII\Casts\SeparateTimezoneCaster;
-use FireflyIII\Handlers\Observer\PiggyBankEventObserver;
-use FireflyIII\Support\Models\ReturnsIntegerIdTrait;
+use FinSphere\Casts\SeparateTimezoneCaster;
+use FinSphere\Handlers\Observer\PiggyBankEventObserver;
+use FinSphere\Support\Models\ReturnsIntegerIdTrait;
 use Illuminate\Database\Eloquent\Attributes\ObservedBy;
 use Illuminate\Database\Eloquent\Casts\Attribute;
 use Illuminate\Database\Eloquent\Model;

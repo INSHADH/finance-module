@@ -22,16 +22,16 @@
 
 declare(strict_types=1);
 
-namespace FireflyIII\Repositories\Budget;
+namespace FinSphere\Repositories\Budget;
 
 use Carbon\Carbon;
 use Deprecated;
-use FireflyIII\Models\AvailableBudget;
-use FireflyIII\Models\BudgetLimit;
-use FireflyIII\Models\TransactionCurrency;
-use FireflyIII\Support\Facades\Amount;
-use FireflyIII\Support\Repositories\UserGroup\UserGroupInterface;
-use FireflyIII\Support\Repositories\UserGroup\UserGroupTrait;
+use FinSphere\Models\AvailableBudget;
+use FinSphere\Models\BudgetLimit;
+use FinSphere\Models\TransactionCurrency;
+use FinSphere\Support\Facades\Amount;
+use FinSphere\Support\Repositories\UserGroup\UserGroupInterface;
+use FinSphere\Support\Repositories\UserGroup\UserGroupTrait;
 use Illuminate\Database\Eloquent\Builder;
 use Illuminate\Support\Collection;
 use Illuminate\Support\Facades\Log;

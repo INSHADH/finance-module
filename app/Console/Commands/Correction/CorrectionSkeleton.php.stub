@@ -1,6 +1,6 @@
 <?php
 
-namespace FireflyIII\Console\Commands\Correction;
+namespace FinSphere\Console\Commands\Correction;
 
 use Illuminate\Console\Command;
 

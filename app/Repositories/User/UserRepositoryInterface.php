@@ -21,13 +21,13 @@
  */
 declare(strict_types=1);
 
-namespace FireflyIII\Repositories\User;
+namespace FinSphere\Repositories\User;
 
-use FireflyIII\Enums\UserRoleEnum;
-use FireflyIII\Models\InvitedUser;
-use FireflyIII\Models\Role;
-use FireflyIII\Models\UserGroup;
-use FireflyIII\User;
+use FinSphere\Enums\UserRoleEnum;
+use FinSphere\Models\InvitedUser;
+use FinSphere\Models\Role;
+use FinSphere\Models\UserGroup;
+use FinSphere\User;
 use Illuminate\Contracts\Auth\Authenticatable;
 use Illuminate\Support\Collection;
 use SensitiveParameter;

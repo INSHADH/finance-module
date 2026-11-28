@@ -22,12 +22,12 @@
 
 declare(strict_types=1);
 
-namespace FireflyIII\Api\V1\Requests\Data\Bulk;
+namespace FinSphere\Api\V1\Requests\Data\Bulk;
 
-use FireflyIII\Repositories\Account\AccountRepositoryInterface;
-use FireflyIII\Support\Request\ChecksLogin;
-use FireflyIII\Support\Request\ConvertsDataTypes;
-use FireflyIII\Validation\FireflyValidator;
+use FinSphere\Repositories\Account\AccountRepositoryInterface;
+use FinSphere\Support\Request\ChecksLogin;
+use FinSphere\Support\Request\ConvertsDataTypes;
+use FinSphere\Validation\FinSphereValidator;
 use Illuminate\Foundation\Http\FormRequest;
 use Illuminate\Support\Facades\Log;
 
@@ -58,9 +58,9 @@ class MoveTransactionsRequest extends FormRequest
      * Configure the validator instance with special rules for after the basic validation rules.
      * TODO this is duplicate.
      */
-    public function withValidator(FireflyValidator $validator): void
+    public function withValidator(FinSphereValidator $validator): void
     {
-        $validator->after(function (FireflyValidator $validator): void {
+        $validator->after(function (FinSphereValidator $validator): void {
             // validate start before end only if both are there.
             $data = $validator->getData();
             if (array_key_exists('original_account', $data) && array_key_exists('destination_account', $data)) {
@@ -72,7 +72,7 @@ class MoveTransactionsRequest extends FormRequest
         }
     }
 
-    private function validateMove(FireflyValidator $validator): void
+    private function validateMove(FinSphereValidator $validator): void
     {
         $data                = $validator->getData();
         $repository          = app(AccountRepositoryInterface::class);

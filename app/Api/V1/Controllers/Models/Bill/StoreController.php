@@ -22,16 +22,16 @@
 
 declare(strict_types=1);
 
-namespace FireflyIII\Api\V1\Controllers\Models\Bill;
+namespace FinSphere\Api\V1\Controllers\Models\Bill;
 
-use FireflyIII\Api\V1\Controllers\Controller;
-use FireflyIII\Api\V1\Requests\Models\Bill\StoreRequest;
-use FireflyIII\Exceptions\FireflyException;
-use FireflyIII\Repositories\Bill\BillRepositoryInterface;
-use FireflyIII\Support\Http\Api\TransactionFilter;
-use FireflyIII\Support\JsonApi\Enrichments\SubscriptionEnrichment;
-use FireflyIII\Transformers\BillTransformer;
-use FireflyIII\User;
+use FinSphere\Api\V1\Controllers\Controller;
+use FinSphere\Api\V1\Requests\Models\Bill\StoreRequest;
+use FinSphere\Exceptions\FinSphereException;
+use FinSphere\Repositories\Bill\BillRepositoryInterface;
+use FinSphere\Support\Http\Api\TransactionFilter;
+use FinSphere\Support\JsonApi\Enrichments\SubscriptionEnrichment;
+use FinSphere\Transformers\BillTransformer;
+use FinSphere\User;
 use Illuminate\Http\JsonResponse;
 use League\Fractal\Resource\Item;
 
@@ -62,7 +62,7 @@ final class StoreController extends Controller
      *
      * Store a bill.
      *
-     * @throws FireflyException
+     * @throws FinSphereException
      */
     public function store(StoreRequest $request): JsonResponse
     {

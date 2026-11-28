@@ -22,13 +22,13 @@
 
 declare(strict_types=1);
 
-namespace FireflyIII\Console\Commands\Explain;
+namespace FinSphere\Console\Commands\Explain;
 
 use Carbon\Carbon;
 use Carbon\Exceptions\InvalidFormatException;
-use FireflyIII\Console\Commands\VerifiesAccessToken;
-use FireflyIII\Support\Facades\Navigation;
-use FireflyIII\Support\Facades\Preferences;
+use FinSphere\Console\Commands\VerifiesAccessToken;
+use FinSphere\Support\Facades\Navigation;
+use FinSphere\Support\Facades\Preferences;
 use Illuminate\Console\Command;
 
 class ExplainAvailableBudget extends Command

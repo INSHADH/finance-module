@@ -21,11 +21,11 @@
  */
 declare(strict_types=1);
 
-namespace FireflyIII\Mail;
+namespace FinSphere\Mail;
 
-use FireflyIII\Exceptions\FireflyException;
-use FireflyIII\Models\TransactionGroup;
-use FireflyIII\Transformers\TransactionGroupTransformer;
+use FinSphere\Exceptions\FinSphereException;
+use FinSphere\Models\TransactionGroup;
+use FinSphere\Transformers\TransactionGroupTransformer;
 use Illuminate\Bus\Queueable;
 use Illuminate\Mail\Mailable;
 use Illuminate\Queue\SerializesModels;
@@ -55,7 +55,7 @@ class ReportNewJournalsMail extends Mailable
      *
      * @return $this
      *
-     * @throws FireflyException
+     * @throws FinSphereException
      */
     public function build(): self
     {
@@ -65,7 +65,7 @@ class ReportNewJournalsMail extends Mailable
     }
 
     /**
-     * @throws FireflyException
+     * @throws FinSphereException
      */
     private function transform(): void
     {

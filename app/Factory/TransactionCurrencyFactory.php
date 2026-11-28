@@ -22,11 +22,11 @@
 
 declare(strict_types=1);
 
-namespace FireflyIII\Factory;
+namespace FinSphere\Factory;
 
-use FireflyIII\Exceptions\FireflyException;
-use FireflyIII\Models\TransactionCurrency;
-use FireflyIII\Support\Facades\Amount;
+use FinSphere\Exceptions\FinSphereException;
+use FinSphere\Models\TransactionCurrency;
+use FinSphere\Support\Facades\Amount;
 use Illuminate\Database\QueryException;
 use Illuminate\Support\Facades\Log;
 
@@ -36,7 +36,7 @@ use Illuminate\Support\Facades\Log;
 class TransactionCurrencyFactory
 {
     /**
-     * @throws FireflyException
+     * @throws FinSphereException
      */
     public function create(array $data): TransactionCurrency
     {
@@ -67,7 +67,7 @@ class TransactionCurrencyFactory
             Log::error(sprintf('Could not create new currency: %s', $e->getMessage()));
             Log::error($e->getTraceAsString());
 
-            throw new FireflyException('400004: Could not store new currency.', 0, $e);
+            throw new FinSphereException('400004: Could not store new currency.', 0, $e);
         }
 
         return $result;
@@ -89,7 +89,7 @@ class TransactionCurrencyFactory
         if ($currencyId > 0) {
             try {
                 $currency = Amount::getTransactionCurrencyById($currencyId);
-            } catch (FireflyException) {
+            } catch (FinSphereException) {
                 Log::warning(sprintf('Currency ID is #%d but found nothing!', $currencyId));
             }
         }
@@ -97,7 +97,7 @@ class TransactionCurrencyFactory
         if ('' !== $currencyCode && null === $currency) {
             try {
                 $currency = Amount::getTransactionCurrencyByCode($currencyCode);
-            } catch (FireflyException) {
+            } catch (FinSphereException) {
                 Log::warning(sprintf('Currency code is "%s" but found nothing!', $currencyCode));
             }
         }

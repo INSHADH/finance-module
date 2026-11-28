@@ -22,10 +22,10 @@
 
 declare(strict_types=1);
 
-namespace FireflyIII\Support\Form;
+namespace FinSphere\Support\Form;
 
-use FireflyIII\Models\RuleGroup;
-use FireflyIII\Repositories\RuleGroup\RuleGroupRepositoryInterface;
+use FinSphere\Models\RuleGroup;
+use FinSphere\Repositories\RuleGroup\RuleGroupRepositoryInterface;
 
 /**
  * Class RuleForm

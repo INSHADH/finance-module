@@ -22,7 +22,7 @@
 
 declare(strict_types=1);
 
-namespace FireflyIII\Support\Search\QueryParser;
+namespace FinSphere\Support\Search\QueryParser;
 
 /**
  * Represents a group of nodes.

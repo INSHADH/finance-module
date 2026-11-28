@@ -22,12 +22,12 @@
 
 declare(strict_types=1);
 
-namespace FireflyIII\Support\Report\Summarizer;
+namespace FinSphere\Support\Report\Summarizer;
 
-use FireflyIII\Models\TransactionCurrency;
-use FireflyIII\Support\Facades\Amount;
-use FireflyIII\Support\Facades\Steam;
-use FireflyIII\User;
+use FinSphere\Models\TransactionCurrency;
+use FinSphere\Support\Facades\Amount;
+use FinSphere\Support\Facades\Steam;
+use FinSphere\User;
 use Illuminate\Support\Facades\Log;
 
 class TransactionSummarizer
@@ -143,7 +143,7 @@ class TransactionSummarizer
                 }
             }
 
-            // $array[$currencyId]['sum'] = bcadd($array[$currencyId]['sum'], \FireflyIII\Support\Facades\Steam::{$method}($amount));
+            // $array[$currencyId]['sum'] = bcadd($array[$currencyId]['sum'], \FinSphere\Support\Facades\Steam::{$method}($amount));
             // Log::debug(sprintf('Journal #%d adds amount %s %s', $journal['transaction_journal_id'], $currencyCode, $amount));
         }
         //        Log::debug('End of sumExpenses.', $array);

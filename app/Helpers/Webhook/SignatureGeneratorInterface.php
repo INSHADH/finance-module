@@ -22,9 +22,9 @@
 
 declare(strict_types=1);
 
-namespace FireflyIII\Helpers\Webhook;
+namespace FinSphere\Helpers\Webhook;
 
-use FireflyIII\Models\WebhookMessage;
+use FinSphere\Models\WebhookMessage;
 
 /**
  * Interface SignatureGeneratorInterface

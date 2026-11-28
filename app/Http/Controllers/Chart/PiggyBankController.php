@@ -21,20 +21,20 @@
  */
 declare(strict_types=1);
 
-namespace FireflyIII\Http\Controllers\Chart;
+namespace FinSphere\Http\Controllers\Chart;
 
 use Carbon\Carbon;
-use FireflyIII\Generator\Chart\Basic\GeneratorInterface;
-use FireflyIII\Http\Controllers\Controller;
-use FireflyIII\Models\PiggyBank;
-use FireflyIII\Models\PiggyBankEvent;
-use FireflyIII\Repositories\PiggyBank\PiggyBankRepositoryInterface;
-use FireflyIII\Support\CacheProperties;
-use FireflyIII\Support\Facades\Navigation;
-use FireflyIII\Support\Facades\Steam;
-use FireflyIII\Support\Http\Controllers\DateCalculation;
-use FireflyIII\Support\JsonApi\Enrichments\PiggyBankEnrichment;
-use FireflyIII\User;
+use FinSphere\Generator\Chart\Basic\GeneratorInterface;
+use FinSphere\Http\Controllers\Controller;
+use FinSphere\Models\PiggyBank;
+use FinSphere\Models\PiggyBankEvent;
+use FinSphere\Repositories\PiggyBank\PiggyBankRepositoryInterface;
+use FinSphere\Support\CacheProperties;
+use FinSphere\Support\Facades\Navigation;
+use FinSphere\Support\Facades\Steam;
+use FinSphere\Support\Http\Controllers\DateCalculation;
+use FinSphere\Support\JsonApi\Enrichments\PiggyBankEnrichment;
+use FinSphere\User;
 use Illuminate\Http\JsonResponse;
 
 /**

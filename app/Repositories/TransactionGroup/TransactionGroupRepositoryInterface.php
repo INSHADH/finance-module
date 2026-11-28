@@ -22,16 +22,16 @@
 
 declare(strict_types=1);
 
-namespace FireflyIII\Repositories\TransactionGroup;
+namespace FinSphere\Repositories\TransactionGroup;
 
-use FireflyIII\Enums\UserRoleEnum;
-use FireflyIII\Exceptions\DuplicateTransactionException;
-use FireflyIII\Exceptions\FireflyException;
-use FireflyIII\Models\Location;
-use FireflyIII\Models\TransactionGroup;
-use FireflyIII\Models\UserGroup;
-use FireflyIII\Support\NullArrayObject;
-use FireflyIII\User;
+use FinSphere\Enums\UserRoleEnum;
+use FinSphere\Exceptions\DuplicateTransactionException;
+use FinSphere\Exceptions\FinSphereException;
+use FinSphere\Models\Location;
+use FinSphere\Models\TransactionGroup;
+use FinSphere\Models\UserGroup;
+use FinSphere\Support\NullArrayObject;
+use FinSphere\User;
 use Illuminate\Contracts\Auth\Authenticatable;
 use Illuminate\Support\Collection;
 
@@ -115,7 +115,7 @@ interface TransactionGroupRepositoryInterface
      * Create a new transaction group.
      *
      * @throws DuplicateTransactionException
-     * @throws FireflyException
+     * @throws FinSphereException
      */
     public function store(array $data): TransactionGroup;
 

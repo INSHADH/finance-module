@@ -22,9 +22,9 @@
 
 declare(strict_types=1);
 
-namespace FireflyIII\Notifications\Notifiables;
+namespace FinSphere\Notifications\Notifiables;
 
-use FireflyIII\Support\Facades\AppConfiguration;
+use FinSphere\Support\Facades\AppConfiguration;
 use Illuminate\Notifications\Notification;
 use Illuminate\Support\Facades\Log;
 use Illuminate\Support\Str;

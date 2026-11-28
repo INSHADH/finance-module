@@ -22,10 +22,10 @@
 
 declare(strict_types=1);
 
-namespace FireflyIII\Transformers;
+namespace FinSphere\Transformers;
 
-use FireflyIII\Repositories\User\UserRepositoryInterface;
-use FireflyIII\User;
+use FinSphere\Repositories\User\UserRepositoryInterface;
+use FinSphere\User;
 
 /**
  * Class UserTransformer

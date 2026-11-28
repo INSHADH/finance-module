@@ -22,21 +22,21 @@
 
 declare(strict_types=1);
 
-namespace FireflyIII\Transformers;
+namespace FinSphere\Transformers;
 
-use FireflyIII\Enums\TransactionTypeEnum;
-use FireflyIII\Exceptions\FireflyException;
-use FireflyIII\Models\Bill;
-use FireflyIII\Models\Budget;
-use FireflyIII\Models\Category;
-use FireflyIII\Models\Location;
-use FireflyIII\Models\Transaction;
-use FireflyIII\Models\TransactionCurrency;
-use FireflyIII\Models\TransactionGroup;
-use FireflyIII\Models\TransactionJournal;
-use FireflyIII\Repositories\TransactionGroup\TransactionGroupRepositoryInterface;
-use FireflyIII\Support\Facades\Steam;
-use FireflyIII\Support\NullArrayObject;
+use FinSphere\Enums\TransactionTypeEnum;
+use FinSphere\Exceptions\FinSphereException;
+use FinSphere\Models\Bill;
+use FinSphere\Models\Budget;
+use FinSphere\Models\Category;
+use FinSphere\Models\Location;
+use FinSphere\Models\Transaction;
+use FinSphere\Models\TransactionCurrency;
+use FinSphere\Models\TransactionGroup;
+use FinSphere\Models\TransactionJournal;
+use FinSphere\Repositories\TransactionGroup\TransactionGroupRepositoryInterface;
+use FinSphere\Support\Facades\Steam;
+use FinSphere\Support\NullArrayObject;
 use Illuminate\Support\Collection;
 use Illuminate\Support\Facades\Log;
 
@@ -96,7 +96,7 @@ class TransactionGroupTransformer extends AbstractTransformer
     }
 
     /**
-     * @throws FireflyException
+     * @throws FinSphereException
      */
     public function transformObject(TransactionGroup $group): array
     {
@@ -110,11 +110,11 @@ class TransactionGroupTransformer extends AbstractTransformer
                 'transactions' => $this->transformJournals($group->transactionJournals),
                 'links'        => [['rel' => 'self', 'uri' => '/transactions/'.$group->id]],
             ];
-        } catch (FireflyException $e) {
+        } catch (FinSphereException $e) {
             Log::error($e->getMessage());
             Log::error($e->getTraceAsString());
 
-            throw new FireflyException(sprintf('Transaction group #%d is broken. Please check out your log files.', $group->id), 0, $e);
+            throw new FinSphereException(sprintf('Transaction group #%d is broken. Please check out your log files.', $group->id), 0, $e);
         }
 
         // do something else.
@@ -178,14 +178,14 @@ class TransactionGroupTransformer extends AbstractTransformer
     }
 
     /**
-     * @throws FireflyException
+     * @throws FinSphereException
      */
     private function getDestinationTransaction(TransactionJournal $journal): Transaction
     {
         /** @var null|Transaction $result */
         $result = $journal->transactions->first(static fn (Transaction $transaction): bool => (float) $transaction->amount > 0);
         if (null === $result) {
-            throw new FireflyException(sprintf('Journal #%d unexpectedly has no destination transaction.', $journal->id));
+            throw new FinSphereException(sprintf('Journal #%d unexpectedly has no destination transaction.', $journal->id));
         }
 
         return $result;
@@ -221,14 +221,14 @@ class TransactionGroupTransformer extends AbstractTransformer
     }
 
     /**
-     * @throws FireflyException
+     * @throws FinSphereException
      */
     private function getSourceTransaction(TransactionJournal $journal): Transaction
     {
         /** @var null|Transaction $result */
         $result = $journal->transactions->first(static fn (Transaction $transaction): bool => (float) $transaction->amount < 0);
         if (null === $result) {
-            throw new FireflyException(sprintf('Journal #%d unexpectedly has no source transaction.', $journal->id));
+            throw new FinSphereException(sprintf('Journal #%d unexpectedly has no source transaction.', $journal->id));
         }
 
         return $result;
@@ -254,7 +254,7 @@ class TransactionGroupTransformer extends AbstractTransformer
     }
 
     /**
-     * @throws FireflyException
+     * @throws FinSphereException
      *
      * @SuppressWarnings("PHPMD.ExcessiveMethodLength")
      */
@@ -363,7 +363,7 @@ class TransactionGroupTransformer extends AbstractTransformer
     }
 
     /**
-     * @throws FireflyException
+     * @throws FinSphereException
      */
     private function transformJournals(Collection $transactionJournals): array
     {

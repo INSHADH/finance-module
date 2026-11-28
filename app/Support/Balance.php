@@ -22,11 +22,11 @@
 
 declare(strict_types=1);
 
-namespace FireflyIII\Support;
+namespace FinSphere\Support;
 
 use Carbon\Carbon;
-use FireflyIII\Models\Transaction;
-use FireflyIII\Support\Facades\Amount;
+use FinSphere\Models\Transaction;
+use FinSphere\Support\Facades\Amount;
 use Illuminate\Support\Collection;
 use Illuminate\Support\Facades\Log;
 

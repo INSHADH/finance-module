@@ -21,10 +21,10 @@
  */
 declare(strict_types=1);
 
-namespace FireflyIII\Providers;
+namespace FinSphere\Providers;
 
-use FireflyIII\Repositories\Recurring\RecurringRepository;
-use FireflyIII\Repositories\Recurring\RecurringRepositoryInterface;
+use FinSphere\Repositories\Recurring\RecurringRepository;
+use FinSphere\Repositories\Recurring\RecurringRepositoryInterface;
 use Illuminate\Foundation\Application;
 use Illuminate\Support\ServiceProvider;
 use Override;

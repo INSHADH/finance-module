@@ -22,17 +22,17 @@
 
 declare(strict_types=1);
 
-namespace FireflyIII\Http\Controllers\Bill;
+namespace FinSphere\Http\Controllers\Bill;
 
-use FireflyIII\Http\Controllers\Controller;
-use FireflyIII\Models\Bill;
-use FireflyIII\Repositories\Bill\BillRepositoryInterface;
-use FireflyIII\Repositories\ObjectGroup\OrganisesObjectGroups;
-use FireflyIII\Support\Facades\Navigation;
-use FireflyIII\Support\Facades\Preferences;
-use FireflyIII\Support\JsonApi\Enrichments\SubscriptionEnrichment;
-use FireflyIII\Transformers\BillTransformer;
-use FireflyIII\User;
+use FinSphere\Http\Controllers\Controller;
+use FinSphere\Models\Bill;
+use FinSphere\Repositories\Bill\BillRepositoryInterface;
+use FinSphere\Repositories\ObjectGroup\OrganisesObjectGroups;
+use FinSphere\Support\Facades\Navigation;
+use FinSphere\Support\Facades\Preferences;
+use FinSphere\Support\JsonApi\Enrichments\SubscriptionEnrichment;
+use FinSphere\Transformers\BillTransformer;
+use FinSphere\User;
 use Illuminate\Contracts\View\Factory;
 use Illuminate\Contracts\View\View;
 use Illuminate\Foundation\Application;

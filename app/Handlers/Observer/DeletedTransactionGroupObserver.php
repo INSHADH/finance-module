@@ -21,9 +21,9 @@
  */
 declare(strict_types=1);
 
-namespace FireflyIII\Handlers\Observer;
+namespace FinSphere\Handlers\Observer;
 
-use FireflyIII\Models\TransactionGroup;
+use FinSphere\Models\TransactionGroup;
 use Illuminate\Support\Facades\Log;
 
 /**

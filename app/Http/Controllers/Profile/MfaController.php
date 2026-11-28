@@ -22,19 +22,19 @@
 
 declare(strict_types=1);
 
-namespace FireflyIII\Http\Controllers\Profile;
+namespace FinSphere\Http\Controllers\Profile;
 
 use Carbon\Carbon;
-use FireflyIII\Events\Security\User\UserHasDisabledMFA;
-use FireflyIII\Events\Security\User\UserHasEnabledMFA;
-use FireflyIII\Events\Security\User\UserHasGeneratedNewBackupCodes;
-use FireflyIII\Http\Controllers\Controller;
-use FireflyIII\Http\Middleware\IsDemoUser;
-use FireflyIII\Http\Requests\ExistingTokenFormRequest;
-use FireflyIII\Http\Requests\TokenFormRequest;
-use FireflyIII\Repositories\User\UserRepositoryInterface;
-use FireflyIII\Support\Facades\Preferences;
-use FireflyIII\User;
+use FinSphere\Events\Security\User\UserHasDisabledMFA;
+use FinSphere\Events\Security\User\UserHasEnabledMFA;
+use FinSphere\Events\Security\User\UserHasGeneratedNewBackupCodes;
+use FinSphere\Http\Controllers\Controller;
+use FinSphere\Http\Middleware\IsDemoUser;
+use FinSphere\Http\Requests\ExistingTokenFormRequest;
+use FinSphere\Http\Requests\TokenFormRequest;
+use FinSphere\Repositories\User\UserRepositoryInterface;
+use FinSphere\Support\Facades\Preferences;
+use FinSphere\User;
 use Illuminate\Contracts\View\Factory;
 use Illuminate\Http\RedirectResponse;
 use Illuminate\Http\Request;

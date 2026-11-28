@@ -21,14 +21,14 @@
  */
 declare(strict_types=1);
 
-namespace FireflyIII\Providers;
+namespace FinSphere\Providers;
 
-use FireflyIII\Repositories\Account\AccountRepository;
-use FireflyIII\Repositories\Account\AccountRepositoryInterface;
-use FireflyIII\Repositories\Account\AccountTasker;
-use FireflyIII\Repositories\Account\AccountTaskerInterface;
-use FireflyIII\Repositories\Account\OperationsRepository;
-use FireflyIII\Repositories\Account\OperationsRepositoryInterface;
+use FinSphere\Repositories\Account\AccountRepository;
+use FinSphere\Repositories\Account\AccountRepositoryInterface;
+use FinSphere\Repositories\Account\AccountTasker;
+use FinSphere\Repositories\Account\AccountTaskerInterface;
+use FinSphere\Repositories\Account\OperationsRepository;
+use FinSphere\Repositories\Account\OperationsRepositoryInterface;
 use Illuminate\Foundation\Application;
 use Illuminate\Support\ServiceProvider;
 use Override;

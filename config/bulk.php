@@ -22,7 +22,7 @@
 
 declare(strict_types=1);
 
-use FireflyIII\Enums\ClauseType;
+use FinSphere\Enums\ClauseType;
 
 return [
     ClauseType::TRANSACTION->value => [

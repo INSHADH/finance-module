@@ -25,7 +25,7 @@ declare(strict_types=1);
 namespace Tests\unit\Support\Calendar;
 
 use Carbon\Carbon;
-use FireflyIII\Support\Calendar\Periodicity;
+use FinSphere\Support\Calendar\Periodicity;
 use Generator;
 use Tests\unit\Support\Calendar\Periodicity\IntervalProvider;
 

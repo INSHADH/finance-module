@@ -22,15 +22,15 @@
 
 declare(strict_types=1);
 
-namespace FireflyIII\Services\Internal\Destroy;
+namespace FinSphere\Services\Internal\Destroy;
 
-use FireflyIII\Events\Model\Budget\DestroyedBudget;
-use FireflyIII\Events\Model\Budget\DestroyingBudget;
-use FireflyIII\Models\Attachment;
-use FireflyIII\Models\Budget;
-use FireflyIII\Models\BudgetLimit;
-use FireflyIII\Repositories\Attachment\AttachmentRepositoryInterface;
-use FireflyIII\Support\Models\AvailableBudgetCalculator;
+use FinSphere\Events\Model\Budget\DestroyedBudget;
+use FinSphere\Events\Model\Budget\DestroyingBudget;
+use FinSphere\Models\Attachment;
+use FinSphere\Models\Budget;
+use FinSphere\Models\BudgetLimit;
+use FinSphere\Repositories\Attachment\AttachmentRepositoryInterface;
+use FinSphere\Support\Models\AvailableBudgetCalculator;
 use Illuminate\Support\Facades\DB;
 
 /**

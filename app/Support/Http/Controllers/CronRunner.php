@@ -22,17 +22,17 @@
 
 declare(strict_types=1);
 
-namespace FireflyIII\Support\Http\Controllers;
+namespace FinSphere\Support\Http\Controllers;
 
 use Carbon\Carbon;
-use FireflyIII\Exceptions\FireflyException;
-use FireflyIII\Repositories\User\UserRepositoryInterface;
-use FireflyIII\Support\Cronjobs\AutoBudgetCronjob;
-use FireflyIII\Support\Cronjobs\BillWarningCronjob;
-use FireflyIII\Support\Cronjobs\ExchangeRatesCronjob;
-use FireflyIII\Support\Cronjobs\RecurringCronjob;
-use FireflyIII\Support\Cronjobs\WebhookCronjob;
-use FireflyIII\User;
+use FinSphere\Exceptions\FinSphereException;
+use FinSphere\Repositories\User\UserRepositoryInterface;
+use FinSphere\Support\Cronjobs\AutoBudgetCronjob;
+use FinSphere\Support\Cronjobs\BillWarningCronjob;
+use FinSphere\Support\Cronjobs\ExchangeRatesCronjob;
+use FinSphere\Support\Cronjobs\RecurringCronjob;
+use FinSphere\Support\Cronjobs\WebhookCronjob;
+use FinSphere\User;
 use Illuminate\Support\Collection;
 
 /**
@@ -58,7 +58,7 @@ trait CronRunner
 
         try {
             $billWarning->fire();
-        } catch (FireflyException $e) {
+        } catch (FinSphereException $e) {
             return ['job_fired' => false, 'job_succeeded' => false, 'job_errored' => true, 'message' => $e->getMessage()];
         }
 
@@ -88,7 +88,7 @@ trait CronRunner
 
         try {
             $exchangeRates->fire();
-        } catch (FireflyException $e) {
+        } catch (FinSphereException $e) {
             return ['job_fired' => false, 'job_succeeded' => false, 'job_errored' => true, 'message' => $e->getMessage()];
         }
 
@@ -117,7 +117,7 @@ trait CronRunner
 
         try {
             $autoBudget->fire();
-        } catch (FireflyException $e) {
+        } catch (FinSphereException $e) {
             return ['job_fired' => false, 'job_succeeded' => false, 'job_errored' => true, 'message' => $e->getMessage()];
         }
 
@@ -147,7 +147,7 @@ trait CronRunner
 
         try {
             $recurring->fire();
-        } catch (FireflyException $e) {
+        } catch (FinSphereException $e) {
             return ['job_fired' => false, 'job_succeeded' => false, 'job_errored' => true, 'message' => $e->getMessage()];
         }
 
@@ -176,7 +176,7 @@ trait CronRunner
 
         try {
             $webhook->fire();
-        } catch (FireflyException $e) {
+        } catch (FinSphereException $e) {
             return ['job_fired' => false, 'job_succeeded' => false, 'job_errored' => true, 'message' => $e->getMessage()];
         }
 

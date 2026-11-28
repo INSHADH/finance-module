@@ -22,27 +22,27 @@
 
 declare(strict_types=1);
 
-namespace FireflyIII\Console\Commands\Correction;
+namespace FinSphere\Console\Commands\Correction;
 
-use FireflyIII\Console\Commands\ShowsFriendlyMessages;
-use FireflyIII\Models\Account;
-use FireflyIII\Models\Attachment;
-use FireflyIII\Models\AvailableBudget;
-use FireflyIII\Models\Bill;
-use FireflyIII\Models\Budget;
-use FireflyIII\Models\Category;
-use FireflyIII\Models\CurrencyExchangeRate;
-use FireflyIII\Models\ObjectGroup;
-use FireflyIII\Models\Preference;
-use FireflyIII\Models\Recurrence;
-use FireflyIII\Models\Rule;
-use FireflyIII\Models\RuleGroup;
-use FireflyIII\Models\Tag;
-use FireflyIII\Models\TransactionGroup;
-use FireflyIII\Models\TransactionJournal;
-use FireflyIII\Models\UserGroup;
-use FireflyIII\Models\Webhook;
-use FireflyIII\User;
+use FinSphere\Console\Commands\ShowsFriendlyMessages;
+use FinSphere\Models\Account;
+use FinSphere\Models\Attachment;
+use FinSphere\Models\AvailableBudget;
+use FinSphere\Models\Bill;
+use FinSphere\Models\Budget;
+use FinSphere\Models\Category;
+use FinSphere\Models\CurrencyExchangeRate;
+use FinSphere\Models\ObjectGroup;
+use FinSphere\Models\Preference;
+use FinSphere\Models\Recurrence;
+use FinSphere\Models\Rule;
+use FinSphere\Models\RuleGroup;
+use FinSphere\Models\Tag;
+use FinSphere\Models\TransactionGroup;
+use FinSphere\Models\TransactionJournal;
+use FinSphere\Models\UserGroup;
+use FinSphere\Models\Webhook;
+use FinSphere\User;
 use Illuminate\Console\Command;
 use Illuminate\Database\QueryException;
 
@@ -116,7 +116,7 @@ class CorrectsGroupInformation extends Command
                 'User #%d: Moved %d %s objects to the correct group.',
                 $user->id,
                 $result,
-                str_replace('FireflyIII\Models\\', '', $className)
+                str_replace('FinSphere\Models\\', '', $className)
             ));
         }
     }

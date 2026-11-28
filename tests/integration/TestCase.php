@@ -23,10 +23,10 @@ declare(strict_types=1);
 
 namespace Tests\integration;
 
-use FireflyIII\Models\GroupMembership;
-use FireflyIII\Models\UserGroup;
-use FireflyIII\Models\UserRole;
-use FireflyIII\User;
+use FinSphere\Models\GroupMembership;
+use FinSphere\Models\UserGroup;
+use FinSphere\Models\UserRole;
+use FinSphere\User;
 use Illuminate\Foundation\Testing\RefreshDatabase;
 use Illuminate\Foundation\Testing\TestCase as BaseTestCase;
 use Tests\integration\Traits\CollectsValues;

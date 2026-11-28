@@ -21,11 +21,11 @@
  */
 declare(strict_types=1);
 
-namespace FireflyIII\Models;
+namespace FinSphere\Models;
 
-use FireflyIII\Support\Facades\AppConfiguration;
-use FireflyIII\Support\Models\ReturnsIntegerIdTrait;
-use FireflyIII\TransactionRules\Expressions\ActionExpression;
+use FinSphere\Support\Facades\AppConfiguration;
+use FinSphere\Support\Models\ReturnsIntegerIdTrait;
+use FinSphere\TransactionRules\Expressions\ActionExpression;
 use Illuminate\Database\Eloquent\Casts\Attribute;
 use Illuminate\Database\Eloquent\Model;
 use Illuminate\Database\Eloquent\Relations\BelongsTo;

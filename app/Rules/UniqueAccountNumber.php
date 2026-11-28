@@ -22,12 +22,12 @@
 
 declare(strict_types=1);
 
-namespace FireflyIII\Rules;
+namespace FinSphere\Rules;
 
 use Closure;
-use FireflyIII\Enums\AccountTypeEnum;
-use FireflyIII\Models\Account;
-use FireflyIII\Models\AccountMeta;
+use FinSphere\Enums\AccountTypeEnum;
+use FinSphere\Models\Account;
+use FinSphere\Models\AccountMeta;
 use Illuminate\Contracts\Validation\ValidationRule;
 use Illuminate\Support\Facades\Log;
 

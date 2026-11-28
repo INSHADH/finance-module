@@ -22,14 +22,14 @@
 
 declare(strict_types=1);
 
-namespace FireflyIII\Http\Controllers\TransactionCurrency;
+namespace FinSphere\Http\Controllers\TransactionCurrency;
 
-use FireflyIII\Exceptions\FireflyException;
-use FireflyIII\Http\Controllers\Controller;
-use FireflyIII\Models\TransactionCurrency;
-use FireflyIII\Repositories\Currency\CurrencyRepositoryInterface;
-use FireflyIII\Repositories\User\UserRepositoryInterface;
-use FireflyIII\User;
+use FinSphere\Exceptions\FinSphereException;
+use FinSphere\Http\Controllers\Controller;
+use FinSphere\Models\TransactionCurrency;
+use FinSphere\Repositories\Currency\CurrencyRepositoryInterface;
+use FinSphere\Repositories\User\UserRepositoryInterface;
+use FinSphere\User;
 use Illuminate\Contracts\View\Factory;
 use Illuminate\Http\RedirectResponse;
 use Illuminate\Http\Request;
@@ -67,7 +67,7 @@ final class DeleteController extends Controller
      *
      * @return Factory|RedirectResponse|View
      *
-     * @throws FireflyException
+     * @throws FinSphereException
      */
     public function delete(Request $request, TransactionCurrency $currency): Factory|\Illuminate\Contracts\View\View|Redirector|RedirectResponse
     {
@@ -100,7 +100,7 @@ final class DeleteController extends Controller
     /**
      * Destroys a currency.
      *
-     * @throws FireflyException
+     * @throws FinSphereException
      */
     public function destroy(Request $request, TransactionCurrency $currency): RedirectResponse
     {

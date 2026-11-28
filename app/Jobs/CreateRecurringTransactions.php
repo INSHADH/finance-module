@@ -22,21 +22,21 @@
 
 declare(strict_types=1);
 
-namespace FireflyIII\Jobs;
+namespace FinSphere\Jobs;
 
 use Carbon\Carbon;
-use FireflyIII\Events\Model\TransactionGroup\TransactionGroupsRequestedReporting;
-use FireflyIII\Exceptions\DuplicateTransactionException;
-use FireflyIII\Exceptions\FireflyException;
-use FireflyIII\Models\Recurrence;
-use FireflyIII\Models\RecurrenceRepetition;
-use FireflyIII\Models\RecurrenceTransaction;
-use FireflyIII\Models\TransactionGroup;
-use FireflyIII\Repositories\Journal\JournalRepositoryInterface;
-use FireflyIII\Repositories\Recurring\RecurringRepositoryInterface;
-use FireflyIII\Repositories\TransactionGroup\TransactionGroupRepositoryInterface;
-use FireflyIII\Support\Facades\Preferences;
-use FireflyIII\User;
+use FinSphere\Events\Model\TransactionGroup\TransactionGroupsRequestedReporting;
+use FinSphere\Exceptions\DuplicateTransactionException;
+use FinSphere\Exceptions\FinSphereException;
+use FinSphere\Models\Recurrence;
+use FinSphere\Models\RecurrenceRepetition;
+use FinSphere\Models\RecurrenceTransaction;
+use FinSphere\Models\TransactionGroup;
+use FinSphere\Repositories\Journal\JournalRepositoryInterface;
+use FinSphere\Repositories\Recurring\RecurringRepositoryInterface;
+use FinSphere\Repositories\TransactionGroup\TransactionGroupRepositoryInterface;
+use FinSphere\Support\Facades\Preferences;
+use FinSphere\User;
 use Illuminate\Bus\Queueable;
 use Illuminate\Contracts\Queue\ShouldQueue;
 use Illuminate\Foundation\Bus\Dispatchable;
@@ -264,7 +264,7 @@ class CreateRecurringTransactions implements ShouldQueue
 
     /**
      * @throws DuplicateTransactionException
-     * @throws FireflyException
+     * @throws FinSphereException
      */
     private function handleOccurrence(Recurrence $recurrence, RecurrenceRepetition $repetition, Carbon $date): ?TransactionGroup
     {
@@ -333,7 +333,7 @@ class CreateRecurringTransactions implements ShouldQueue
      * Check if the occurrences should be executed.
      *
      * @throws DuplicateTransactionException
-     * @throws FireflyException
+     * @throws FinSphereException
      */
     private function handleOccurrences(Recurrence $recurrence, RecurrenceRepetition $repetition, array $occurrences): Collection
     {
@@ -355,7 +355,7 @@ class CreateRecurringTransactions implements ShouldQueue
      * all created transaction journals.
      *
      * @throws DuplicateTransactionException
-     * @throws FireflyException
+     * @throws FinSphereException
      */
     private function handleRepetitions(Recurrence $recurrence): Collection
     {

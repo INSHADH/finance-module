@@ -22,13 +22,13 @@
 
 declare(strict_types=1);
 
-namespace FireflyIII\Factory;
+namespace FinSphere\Factory;
 
-use FireflyIII\Exceptions\DuplicateTransactionException;
-use FireflyIII\Exceptions\FireflyException;
-use FireflyIII\Models\TransactionGroup;
-use FireflyIII\Models\UserGroup;
-use FireflyIII\User;
+use FinSphere\Exceptions\DuplicateTransactionException;
+use FinSphere\Exceptions\FinSphereException;
+use FinSphere\Models\TransactionGroup;
+use FinSphere\Models\UserGroup;
+use FinSphere\User;
 use Illuminate\Support\Facades\Log;
 
 /**
@@ -52,7 +52,7 @@ class TransactionGroupFactory
      * Store a new transaction journal.
      *
      * @throws DuplicateTransactionException
-     * @throws FireflyException
+     * @throws FinSphereException
      */
     public function create(array $data): TransactionGroup
     {
@@ -75,7 +75,7 @@ class TransactionGroupFactory
             $title = substr((string) $title, 0, 1000);
         }
         if (0 === $collection->count()) {
-            throw new FireflyException('Created zero transaction journals.');
+            throw new FinSphereException('Created zero transaction journals.');
         }
 
         $group        = new TransactionGroup();

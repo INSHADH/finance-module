@@ -22,10 +22,10 @@
 
 declare(strict_types=1);
 
-namespace FireflyIII\Validation\Account;
+namespace FinSphere\Validation\Account;
 
-use FireflyIII\Enums\AccountTypeEnum;
-use FireflyIII\Models\Account;
+use FinSphere\Enums\AccountTypeEnum;
+use FinSphere\Models\Account;
 use Illuminate\Support\Facades\Log;
 
 /**

@@ -21,10 +21,10 @@
  */
 declare(strict_types=1);
 
-namespace FireflyIII\Factory;
+namespace FinSphere\Factory;
 
-use FireflyIII\Models\Budget;
-use FireflyIII\User;
+use FinSphere\Models\Budget;
+use FinSphere\User;
 
 /**
  * Class BudgetFactory.

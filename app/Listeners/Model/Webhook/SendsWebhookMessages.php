@@ -22,12 +22,12 @@
 
 declare(strict_types=1);
 
-namespace FireflyIII\Listeners\Model\Webhook;
+namespace FinSphere\Listeners\Model\Webhook;
 
-use FireflyIII\Events\Model\Webhook\WebhookMessagesRequestSending;
-use FireflyIII\Jobs\SendWebhookMessage;
-use FireflyIII\Models\WebhookMessage;
-use FireflyIII\Support\Facades\AppConfiguration;
+use FinSphere\Events\Model\Webhook\WebhookMessagesRequestSending;
+use FinSphere\Jobs\SendWebhookMessage;
+use FinSphere\Models\WebhookMessage;
+use FinSphere\Support\Facades\AppConfiguration;
 use Illuminate\Contracts\Queue\ShouldQueue;
 use Illuminate\Support\Facades\Log;
 

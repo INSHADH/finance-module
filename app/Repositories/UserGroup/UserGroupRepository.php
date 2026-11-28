@@ -22,18 +22,18 @@
 
 declare(strict_types=1);
 
-namespace FireflyIII\Repositories\UserGroup;
+namespace FinSphere\Repositories\UserGroup;
 
-use FireflyIII\Enums\UserRoleEnum;
-use FireflyIII\Exceptions\FireflyException;
-use FireflyIII\Factory\UserGroupFactory;
-use FireflyIII\Models\GroupMembership;
-use FireflyIII\Models\UserGroup;
-use FireflyIII\Models\UserRole;
-use FireflyIII\Repositories\Currency\CurrencyRepositoryInterface;
-use FireflyIII\Support\Repositories\UserGroup\UserGroupInterface;
-use FireflyIII\Support\Repositories\UserGroup\UserGroupTrait;
-use FireflyIII\User;
+use FinSphere\Enums\UserRoleEnum;
+use FinSphere\Exceptions\FinSphereException;
+use FinSphere\Factory\UserGroupFactory;
+use FinSphere\Models\GroupMembership;
+use FinSphere\Models\UserGroup;
+use FinSphere\Models\UserRole;
+use FinSphere\Repositories\Currency\CurrencyRepositoryInterface;
+use FinSphere\Support\Repositories\UserGroup\UserGroupInterface;
+use FinSphere\Support\Repositories\UserGroup\UserGroupTrait;
+use FinSphere\User;
 use Illuminate\Support\Collection;
 use Illuminate\Support\Facades\Log;
 use Override;
@@ -161,7 +161,7 @@ class UserGroupRepository implements UserGroupRepositoryInterface, UserGroupInte
     }
 
     /**
-     * @throws FireflyException
+     * @throws FinSphereException
      */
     public function store(array $data): UserGroup
     {
@@ -201,7 +201,7 @@ class UserGroupRepository implements UserGroupRepositoryInterface, UserGroupInte
     /**
      * @SuppressWarnings("PHPMD.NPathComplexity")
      *
-     * @throws FireflyException
+     * @throws FinSphereException
      */
     public function updateMembership(UserGroup $userGroup, array $data): UserGroup
     {
@@ -236,13 +236,13 @@ class UserGroupRepository implements UserGroupRepositoryInterface, UserGroupInte
             if ($lastUserId === (int) $user->id && 0 === count($data['roles'])) {
                 Log::debug('User is last in this group, refuse to act');
 
-                throw new FireflyException('You cannot remove the last member from this user group. Delete the user group instead.');
+                throw new FinSphereException('You cannot remove the last member from this user group. Delete the user group instead.');
             }
             // if this is also the user we're editing right now, and do not grant them the owner role:
             if ($lastUserId === (int) $user->id && count($data['roles']) > 0 && !in_array(UserRoleEnum::OWNER->value, $data['roles'], true)) {
                 Log::debug('User needs to have owner role in this group, refuse to act');
 
-                throw new FireflyException('The last member in this user group must get or keep the "owner" role.');
+                throw new FinSphereException('The last member in this user group must get or keep the "owner" role.');
             }
         }
         if ($membershipCount > 1) {
@@ -252,7 +252,7 @@ class UserGroupRepository implements UserGroupRepositoryInterface, UserGroupInte
             if (0 === $ownerCount && (0 === count($data['roles']) || !in_array(UserRoleEnum::OWNER->value, $data['roles'], true))) {
                 Log::debug('User needs to keep owner role in this group, refuse to act');
 
-                throw new FireflyException('The last owner in this user group must keep the "owner" role.');
+                throw new FinSphereException('The last owner in this user group must keep the "owner" role.');
             }
         }
         // simplify the list of roles:

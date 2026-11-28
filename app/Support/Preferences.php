@@ -21,13 +21,13 @@
  */
 declare(strict_types=1);
 
-namespace FireflyIII\Support;
+namespace FinSphere\Support;
 
-use FireflyIII\Exceptions\FireflyException;
-use FireflyIII\Models\Preference;
-use FireflyIII\Support\Singleton\PreferencesSingleton;
-use FireflyIII\Support\System\SafeDecrypter;
-use FireflyIII\User;
+use FinSphere\Exceptions\FinSphereException;
+use FinSphere\Models\Preference;
+use FinSphere\Support\Singleton\PreferencesSingleton;
+use FinSphere\Support\System\SafeDecrypter;
+use FinSphere\User;
 use Illuminate\Contracts\Encryption\DecryptException;
 use Illuminate\Contracts\Encryption\EncryptException;
 use Illuminate\Database\Eloquent\Builder;
@@ -104,7 +104,7 @@ class Preferences
             false === $overrule
             && (in_array($name, $systemPreferences, true) || array_any($systemPreferences, fn (string $arrayValue) => str_starts_with($name, $arrayValue)))
         ) {
-            throw new FireflyException(sprintf('Function delete() cannot be used to delete preference "%s"', $name));
+            throw new FinSphereException(sprintf('Function delete() cannot be used to delete preference "%s"', $name));
         }
         $fullName          = sprintf('preference%s%s', auth()->user()->id, $name);
         if (Cache::has($fullName)) {
@@ -122,7 +122,7 @@ class Preferences
             false === $overrule
             && (in_array($name, $systemPreferences, true) || array_any($systemPreferences, fn (string $arrayValue) => str_starts_with($name, $arrayValue)))
         ) {
-            throw new FireflyException(sprintf('Function deleteForUser() cannot be used to delete preference "%s"', $name));
+            throw new FinSphereException(sprintf('Function deleteForUser() cannot be used to delete preference "%s"', $name));
         }
         $fullName          = sprintf('preference%s%s', $user->id, $name);
         if (Cache::has($fullName)) {
@@ -327,7 +327,7 @@ class Preferences
             false === $overrule
             && (in_array($name, $systemPreferences, true) || array_any($systemPreferences, fn (string $arrayValue) => str_starts_with($name, $arrayValue)))
         ) {
-            throw new FireflyException(sprintf('Function set() cannot be used to set preference "%s"', $name));
+            throw new FinSphereException(sprintf('Function set() cannot be used to set preference "%s"', $name));
         }
 
         /** @var null|User $user */
@@ -351,7 +351,7 @@ class Preferences
             false === $overrule
             && (in_array($name, $systemPreferences, true) || array_any($systemPreferences, fn (string $arrayValue) => str_starts_with($name, $arrayValue)))
         ) {
-            throw new FireflyException(sprintf('Function setEncrypted() cannot be used to set preference "%s"', $name));
+            throw new FinSphereException(sprintf('Function setEncrypted() cannot be used to set preference "%s"', $name));
         }
 
         try {
@@ -359,7 +359,7 @@ class Preferences
         } catch (EncryptException $e) {
             Log::error(sprintf('Could not encrypt preference "%s": %s', $name, $e->getMessage()));
 
-            throw new FireflyException(sprintf('Could not encrypt preference "%s". Cowardly refuse to continue.', $name));
+            throw new FinSphereException(sprintf('Could not encrypt preference "%s". Cowardly refuse to continue.', $name));
         }
 
         return $this->set($name, $encrypted, $overrule);
@@ -372,7 +372,7 @@ class Preferences
             false === $overrule
             && (in_array($name, $systemPreferences, true) || array_any($systemPreferences, fn (string $arrayValue) => str_starts_with($name, $arrayValue)))
         ) {
-            throw new FireflyException(sprintf('Function setForUser() cannot be used to set preference "%s"', $name));
+            throw new FinSphereException(sprintf('Function setForUser() cannot be used to set preference "%s"', $name));
         }
         $fullName          = sprintf('preference%s%s', $user->id, $name);
         $userGroupId       = $this->getUserGroupId($user, $name);

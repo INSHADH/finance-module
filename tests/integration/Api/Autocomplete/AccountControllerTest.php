@@ -36,7 +36,7 @@ use Tests\integration\TestCase;
 final class AccountControllerTest extends TestCase
 {
     /**
-     * @covers \FireflyIII\Api\V1\Controllers\Autocomplete\AccountController
+     * @covers \FinSphere\Api\V1\Controllers\Autocomplete\AccountController
      */
     public function testGivenAnUnauthenticatedRequestWhenCallingTheAccountsEndpointThenReturns401HttpCode(): void
     {

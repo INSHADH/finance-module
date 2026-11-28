@@ -22,20 +22,20 @@
 
 declare(strict_types=1);
 
-namespace FireflyIII\Http\Middleware;
+namespace FinSphere\Http\Middleware;
 
 use Closure;
-use FireflyIII\Exceptions\FireflyException;
-use FireflyIII\Models\Account;
-use FireflyIII\Models\Bill;
-use FireflyIII\Models\GroupMembership;
-use FireflyIII\Models\TransactionGroup;
-use FireflyIII\Models\TransactionJournal;
-use FireflyIII\Models\UserGroup;
-use FireflyIII\Models\Webhook;
-use FireflyIII\Support\Facades\Amount;
-use FireflyIII\Support\Facades\Preferences;
-use FireflyIII\User;
+use FinSphere\Exceptions\FinSphereException;
+use FinSphere\Models\Account;
+use FinSphere\Models\Bill;
+use FinSphere\Models\GroupMembership;
+use FinSphere\Models\TransactionGroup;
+use FinSphere\Models\TransactionJournal;
+use FinSphere\Models\UserGroup;
+use FinSphere\Models\Webhook;
+use FinSphere\Support\Facades\Amount;
+use FinSphere\Support\Facades\Preferences;
+use FinSphere\User;
 use Illuminate\Http\Request;
 
 /**
@@ -173,7 +173,7 @@ class InterestingMessage
 
         try {
             $currency = Amount::getTransactionCurrencyByCode($code);
-        } catch (FireflyException) {
+        } catch (FinSphereException) {
             return;
         }
 

@@ -21,27 +21,27 @@
  */
 declare(strict_types=1);
 
-namespace FireflyIII\Repositories\Account;
+namespace FinSphere\Repositories\Account;
 
 use Carbon\Carbon;
-use FireflyIII\Enums\AccountTypeEnum;
-use FireflyIII\Enums\TransactionTypeEnum;
-use FireflyIII\Exceptions\FireflyException;
-use FireflyIII\Factory\AccountFactory;
-use FireflyIII\Models\Account;
-use FireflyIII\Models\AccountMeta;
-use FireflyIII\Models\AccountType;
-use FireflyIII\Models\Attachment;
-use FireflyIII\Models\Location;
-use FireflyIII\Models\TransactionCurrency;
-use FireflyIII\Models\TransactionGroup;
-use FireflyIII\Models\TransactionJournal;
-use FireflyIII\Services\Internal\Destroy\AccountDestroyService;
-use FireflyIII\Services\Internal\Update\AccountUpdateService;
-use FireflyIII\Support\Facades\Amount;
-use FireflyIII\Support\Facades\Steam;
-use FireflyIII\Support\Repositories\UserGroup\UserGroupInterface;
-use FireflyIII\Support\Repositories\UserGroup\UserGroupTrait;
+use FinSphere\Enums\AccountTypeEnum;
+use FinSphere\Enums\TransactionTypeEnum;
+use FinSphere\Exceptions\FinSphereException;
+use FinSphere\Factory\AccountFactory;
+use FinSphere\Models\Account;
+use FinSphere\Models\AccountMeta;
+use FinSphere\Models\AccountType;
+use FinSphere\Models\Attachment;
+use FinSphere\Models\Location;
+use FinSphere\Models\TransactionCurrency;
+use FinSphere\Models\TransactionGroup;
+use FinSphere\Models\TransactionJournal;
+use FinSphere\Services\Internal\Destroy\AccountDestroyService;
+use FinSphere\Services\Internal\Update\AccountUpdateService;
+use FinSphere\Support\Facades\Amount;
+use FinSphere\Support\Facades\Steam;
+use FinSphere\Support\Repositories\UserGroup\UserGroupInterface;
+use FinSphere\Support\Repositories\UserGroup\UserGroupTrait;
 use Illuminate\Database\Eloquent\Builder as EloquentBuilder;
 use Illuminate\Database\Eloquent\Relations\HasMany;
 use Illuminate\Database\Query\JoinClause;
@@ -262,11 +262,11 @@ class AccountRepository implements AccountRepositoryInterface, UserGroupInterfac
         if (0 !== count($filter)) {
             foreach ($filter as $field => $search) {
                 if ('object_group_id' === $field) {
-                    // left join object_groupables ON object_groupables.object_groupable_id = accounts.id AND object_groupables.object_groupable_type = "FireflyIII\\Models\\Account"
+                    // left join object_groupables ON object_groupables.object_groupable_id = accounts.id AND object_groupables.object_groupable_type = "FinSphere\\Models\\Account"
                     // where object_groupables.object_group_id=1
                     $query->leftJoin('object_groupables', function (JoinClause $join): void {
                         $join->on('accounts.id', '=', 'object_groupables.object_groupable_id');
-                        $join->on('object_groupables.object_groupable_type', '=', DB::raw("'FireflyIII\\\\Models\\\\Account'"));
+                        $join->on('object_groupables.object_groupable_type', '=', DB::raw("'FinSphere\\\\Models\\\\Account'"));
                     });
                     $search = (int) $search;
                     if (0 !== $search) {
@@ -399,7 +399,7 @@ class AccountRepository implements AccountRepositoryInterface, UserGroupInterfac
     }
 
     /**
-     * @throws FireflyException
+     * @throws FinSphereException
      */
     public function getCashAccount(): Account
     {
@@ -531,12 +531,12 @@ class AccountRepository implements AccountRepositoryInterface, UserGroupInterfac
     }
 
     /**
-     * @throws FireflyException
+     * @throws FinSphereException
      */
     public function getReconciliation(Account $account): ?Account
     {
         if (AccountTypeEnum::ASSET->value !== $account->accountType->type) {
-            throw new FireflyException(sprintf('%s is not an asset account.', $account->name));
+            throw new FinSphereException(sprintf('%s is not an asset account.', $account->name));
         }
         $currency = $this->getAccountCurrency($account) ?? Amount::getPrimaryCurrency();
         $name     = trans('firefly.reconciliation_account_name', ['name' => $account->name, 'currency' => $currency->code]);
@@ -834,7 +834,7 @@ class AccountRepository implements AccountRepositoryInterface, UserGroupInterfac
     }
 
     /**
-     * @throws FireflyException
+     * @throws FinSphereException
      */
     public function store(array $data): Account
     {
@@ -846,7 +846,7 @@ class AccountRepository implements AccountRepositoryInterface, UserGroupInterfac
     }
 
     /**
-     * @throws FireflyException
+     * @throws FinSphereException
      */
     public function update(Account $account, array $data): Account
     {

@@ -22,21 +22,21 @@
 
 declare(strict_types=1);
 
-namespace FireflyIII\Services\Internal\Support;
+namespace FinSphere\Services\Internal\Support;
 
-use FireflyIII\Enums\AccountTypeEnum;
-use FireflyIII\Enums\TransactionTypeEnum;
-use FireflyIII\Exceptions\FireflyException;
-use FireflyIII\Factory\AccountMetaFactory;
-use FireflyIII\Factory\TagFactory;
-use FireflyIII\Models\Account;
-use FireflyIII\Models\Note;
-use FireflyIII\Models\TransactionJournal;
-use FireflyIII\Repositories\Account\AccountRepositoryInterface;
-use FireflyIII\Repositories\Budget\BudgetRepositoryInterface;
-use FireflyIII\Repositories\Category\CategoryRepositoryInterface;
-use FireflyIII\Rules\UniqueIban;
-use FireflyIII\Support\NullArrayObject;
+use FinSphere\Enums\AccountTypeEnum;
+use FinSphere\Enums\TransactionTypeEnum;
+use FinSphere\Exceptions\FinSphereException;
+use FinSphere\Factory\AccountMetaFactory;
+use FinSphere\Factory\TagFactory;
+use FinSphere\Models\Account;
+use FinSphere\Models\Note;
+use FinSphere\Models\TransactionJournal;
+use FinSphere\Repositories\Account\AccountRepositoryInterface;
+use FinSphere\Repositories\Budget\BudgetRepositoryInterface;
+use FinSphere\Repositories\Category\CategoryRepositoryInterface;
+use FinSphere\Rules\UniqueIban;
+use FinSphere\Support\NullArrayObject;
 use Illuminate\Database\UniqueConstraintViolationException;
 use Illuminate\Support\Facades\Log;
 use Safe\Exceptions\JsonException;
@@ -54,7 +54,7 @@ trait JournalServiceTrait
     private TagFactory $tagFactory;
 
     /**
-     * @throws FireflyException
+     * @throws FinSphereException
      */
     protected function getAccount(string $transactionType, string $direction, array $data, ?Account $opposite = null): ?Account
     {
@@ -114,16 +114,16 @@ trait JournalServiceTrait
     }
 
     /**
-     * @throws FireflyException
+     * @throws FinSphereException
      */
     protected function getAmount(string $amount): string
     {
         if ('' === $amount) {
-            throw new FireflyException(sprintf('The amount cannot be an empty string: "%s"', $amount));
+            throw new FinSphereException(sprintf('The amount cannot be an empty string: "%s"', $amount));
         }
         Log::debug(sprintf('Now in getAmount("%s")', $amount));
         if (0 === bccomp('0', $amount)) {
-            throw new FireflyException(sprintf('The amount seems to be zero: "%s"', $amount));
+            throw new FinSphereException(sprintf('The amount seems to be zero: "%s"', $amount));
         }
 
         return $amount;
@@ -238,7 +238,7 @@ trait JournalServiceTrait
     }
 
     /**
-     * @throws FireflyException
+     * @throws FinSphereException
      * @throws JsonException
      */
     private function createAccount(?Account $account, array $data, string $preferredType): ?Account
@@ -251,7 +251,7 @@ trait JournalServiceTrait
         if (!$account instanceof Account) {
             // final attempt, create it.
             if (AccountTypeEnum::ASSET->value === $preferredType) {
-                throw new FireflyException(sprintf('TransactionFactory: Cannot create asset account with these values: %s', json_encode($data)));
+                throw new FinSphereException(sprintf('TransactionFactory: Cannot create asset account with these values: %s', json_encode($data)));
             }
             // fix name of account if only IBAN is given:
             if ('' === (string) $data['name'] && '' !== (string) $data['iban']) {

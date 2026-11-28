@@ -22,14 +22,14 @@
 
 declare(strict_types=1);
 
-namespace FireflyIII\Support\Request;
+namespace FinSphere\Support\Request;
 
 use Carbon\Carbon;
 use Carbon\Exceptions\InvalidDateException;
 use Carbon\Exceptions\InvalidFormatException;
-use FireflyIII\Models\UserGroup;
-use FireflyIII\Repositories\Account\AccountRepositoryInterface;
-use FireflyIII\Support\Facades\Steam;
+use FinSphere\Models\UserGroup;
+use FinSphere\Repositories\Account\AccountRepositoryInterface;
+use FinSphere\Support\Facades\Steam;
 use Illuminate\Http\Request;
 use Illuminate\Support\Collection;
 use Illuminate\Support\Facades\Log;
@@ -158,7 +158,7 @@ trait ConvertsDataTypes
         if (0 === count($parameter)) {
             return [];
         }
-        $shortClass      = str_replace('FireflyIII\Models\\', '', $class);
+        $shortClass      = str_replace('FinSphere\Models\\', '', $class);
         $validParameters = config(sprintf('firefly.allowed_filter_parameters.%s', $shortClass));
         $return          = [];
         foreach ($parameter as $key => $search) {

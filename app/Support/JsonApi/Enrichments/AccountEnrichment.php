@@ -22,24 +22,24 @@
 
 declare(strict_types=1);
 
-namespace FireflyIII\Support\JsonApi\Enrichments;
+namespace FinSphere\Support\JsonApi\Enrichments;
 
 use Carbon\Carbon;
-use FireflyIII\Enums\TransactionTypeEnum;
-use FireflyIII\Exceptions\FireflyException;
-use FireflyIII\Helpers\Collector\GroupCollectorInterface;
-use FireflyIII\Models\Account;
-use FireflyIII\Models\AccountMeta;
-use FireflyIII\Models\AccountType;
-use FireflyIII\Models\Location;
-use FireflyIII\Models\Note;
-use FireflyIII\Models\ObjectGroup;
-use FireflyIII\Models\TransactionCurrency;
-use FireflyIII\Models\UserGroup;
-use FireflyIII\Support\Facades\Amount;
-use FireflyIII\Support\Facades\Steam;
-use FireflyIII\Support\Http\Api\ExchangeRateConverter;
-use FireflyIII\User;
+use FinSphere\Enums\TransactionTypeEnum;
+use FinSphere\Exceptions\FinSphereException;
+use FinSphere\Helpers\Collector\GroupCollectorInterface;
+use FinSphere\Models\Account;
+use FinSphere\Models\AccountMeta;
+use FinSphere\Models\AccountType;
+use FinSphere\Models\Location;
+use FinSphere\Models\Note;
+use FinSphere\Models\ObjectGroup;
+use FinSphere\Models\TransactionCurrency;
+use FinSphere\Models\UserGroup;
+use FinSphere\Support\Facades\Amount;
+use FinSphere\Support\Facades\Steam;
+use FinSphere\Support\Http\Api\ExchangeRateConverter;
+use FinSphere\User;
 use Illuminate\Database\Eloquent\Model;
 use Illuminate\Support\Collection;
 use Illuminate\Support\Facades\DB;
@@ -369,7 +369,7 @@ class AccountEnrichment implements EnrichmentInterface
         $this->currencies[0] = $this->primaryCurrency;
         foreach ($this->currencies as $id => $currency) {
             if (true === $currency) {
-                throw new FireflyException(sprintf('Currency #%d not found.', $id));
+                throw new FinSphereException(sprintf('Currency #%d not found.', $id));
             }
         }
     }
@@ -471,7 +471,7 @@ class AccountEnrichment implements EnrichmentInterface
 
             switch ($field) {
                 default:
-                    throw new FireflyException(sprintf('Account enrichment cannot sort on field "%s"', $field));
+                    throw new FinSphereException(sprintf('Account enrichment cannot sort on field "%s"', $field));
 
                 case 'account_number':
                 case 'liability_direction':

@@ -25,7 +25,7 @@ declare(strict_types=1);
 namespace Tests\integration\Support\Models;
 
 use Carbon\Carbon;
-use FireflyIII\Support\Models\BillDateCalculator;
+use FinSphere\Support\Models\BillDateCalculator;
 use Override;
 use PHPUnit\Framework\Attributes\DataProvider;
 use Tests\integration\TestCase;

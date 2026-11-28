@@ -22,14 +22,14 @@
 
 declare(strict_types=1);
 
-namespace FireflyIII\Http\Controllers\Category;
+namespace FinSphere\Http\Controllers\Category;
 
-use FireflyIII\Exceptions\FireflyException;
-use FireflyIII\Helpers\Attachments\AttachmentHelperInterface;
-use FireflyIII\Http\Controllers\Controller;
-use FireflyIII\Http\Requests\CategoryFormRequest;
-use FireflyIII\Repositories\Category\CategoryRepositoryInterface;
-use FireflyIII\Support\Facades\Preferences;
+use FinSphere\Exceptions\FinSphereException;
+use FinSphere\Helpers\Attachments\AttachmentHelperInterface;
+use FinSphere\Http\Controllers\Controller;
+use FinSphere\Http\Requests\CategoryFormRequest;
+use FinSphere\Repositories\Category\CategoryRepositoryInterface;
+use FinSphere\Support\Facades\Preferences;
 use Illuminate\Contracts\View\Factory;
 use Illuminate\Http\RedirectResponse;
 use Illuminate\Http\Request;
@@ -82,7 +82,7 @@ final class CreateController extends Controller
      *
      * @return RedirectResponse
      *
-     * @throws FireflyException
+     * @throws FinSphereException
      */
     public function store(CategoryFormRequest $request)
     {

@@ -22,15 +22,15 @@
 
 declare(strict_types=1);
 
-namespace FireflyIII\Exceptions;
+namespace FinSphere\Exceptions;
 
-use FireflyIII\Enums\TransactionTypeEnum;
-use FireflyIII\Models\Account;
-use FireflyIII\Models\Attachment;
-use FireflyIII\Models\Bill;
-use FireflyIII\Models\TransactionGroup;
-use FireflyIII\Models\TransactionJournal;
-use FireflyIII\User;
+use FinSphere\Enums\TransactionTypeEnum;
+use FinSphere\Models\Account;
+use FinSphere\Models\Attachment;
+use FinSphere\Models\Bill;
+use FinSphere\Models\TransactionGroup;
+use FinSphere\Models\TransactionJournal;
+use FinSphere\User;
 use Illuminate\Foundation\Exceptions\Handler as ExceptionHandler;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Log;

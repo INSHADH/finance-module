@@ -24,9 +24,9 @@ declare(strict_types=1);
 
 namespace Tests\unit\Support\Calendar;
 
-use FireflyIII\Exceptions\IntervalException;
-use FireflyIII\Support\Calendar\Calculator;
-use FireflyIII\Support\Calendar\Periodicity;
+use FinSphere\Exceptions\IntervalException;
+use FinSphere\Support\Calendar\Calculator;
+use FinSphere\Support\Calendar\Periodicity;
 use PHPUnit\Framework\Attributes\DataProvider;
 use Tests\integration\TestCase;
 use Tests\unit\Support\Calendar\Periodicity\BimonthlyTest;

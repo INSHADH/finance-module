@@ -22,13 +22,13 @@
 
 declare(strict_types=1);
 
-namespace FireflyIII\Factory;
+namespace FinSphere\Factory;
 
-use FireflyIII\Enums\UserRoleEnum;
-use FireflyIII\Exceptions\FireflyException;
-use FireflyIII\Models\GroupMembership;
-use FireflyIII\Models\UserGroup;
-use FireflyIII\Models\UserRole;
+use FinSphere\Enums\UserRoleEnum;
+use FinSphere\Exceptions\FinSphereException;
+use FinSphere\Models\GroupMembership;
+use FinSphere\Models\UserGroup;
+use FinSphere\Models\UserRole;
 
 /**
  * Class UserGroupFactory
@@ -36,7 +36,7 @@ use FireflyIII\Models\UserRole;
 class UserGroupFactory
 {
     /**
-     * @throws FireflyException
+     * @throws FinSphereException
      */
     public function create(array $data): UserGroup
     {
@@ -47,7 +47,7 @@ class UserGroupFactory
         // grab the OWNER role:
         $role                           = UserRole::whereTitle(UserRoleEnum::OWNER->value)->first();
         if (null === $role) {
-            throw new FireflyException('Role "owner" does not exist.');
+            throw new FinSphereException('Role "owner" does not exist.');
         }
         // make user member:
         $groupMembership                = new GroupMembership();

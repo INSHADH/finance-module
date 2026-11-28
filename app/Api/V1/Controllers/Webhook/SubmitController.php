@@ -22,13 +22,13 @@
 
 declare(strict_types=1);
 
-namespace FireflyIII\Api\V1\Controllers\Webhook;
+namespace FinSphere\Api\V1\Controllers\Webhook;
 
-use FireflyIII\Api\V1\Controllers\Controller;
-use FireflyIII\Jobs\SendWebhookMessage;
-use FireflyIII\Models\Webhook;
-use FireflyIII\Repositories\Webhook\WebhookRepositoryInterface;
-use FireflyIII\Support\Facades\AppConfiguration;
+use FinSphere\Api\V1\Controllers\Controller;
+use FinSphere\Jobs\SendWebhookMessage;
+use FinSphere\Models\Webhook;
+use FinSphere\Repositories\Webhook\WebhookRepositoryInterface;
+use FinSphere\Support\Facades\AppConfiguration;
 use Illuminate\Http\JsonResponse;
 use Illuminate\Support\Facades\Log;
 use Symfony\Component\HttpKernel\Exception\NotFoundHttpException;

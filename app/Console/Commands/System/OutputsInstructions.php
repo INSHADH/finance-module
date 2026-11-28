@@ -1,7 +1,7 @@
 <?php
 
 /*
- * UpgradeFireflyInstructions.php
+ * UpgradeFinSphereInstructions.php
  * Copyright (c) 2023 james@firefly-iii.org
  *
  * This file is part of Firefly III (https://github.com/firefly-iii).
@@ -22,11 +22,11 @@
 
 declare(strict_types=1);
 
-namespace FireflyIII\Console\Commands\System;
+namespace FinSphere\Console\Commands\System;
 
 use Carbon\Carbon;
-use FireflyIII\Support\System\GeneratesInstallationId;
-use FireflyIII\Support\System\IsOldVersion;
+use FinSphere\Support\System\GeneratesInstallationId;
+use FinSphere\Support\System\IsOldVersion;
 use Illuminate\Console\Command;
 use Random\RandomException;
 

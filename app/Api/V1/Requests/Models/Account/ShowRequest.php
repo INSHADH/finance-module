@@ -22,14 +22,14 @@
 
 declare(strict_types=1);
 
-namespace FireflyIII\Api\V1\Requests\Models\Account;
+namespace FinSphere\Api\V1\Requests\Models\Account;
 
-use FireflyIII\Api\V1\Requests\AggregateFormRequest;
-use FireflyIII\Api\V1\Requests\DateRangeRequest;
-use FireflyIII\Api\V1\Requests\DateRequest;
-use FireflyIII\Api\V1\Requests\Generic\ActiveObjectRequest;
-use FireflyIII\Api\V1\Requests\PaginationRequest;
-use FireflyIII\Models\Account;
+use FinSphere\Api\V1\Requests\AggregateFormRequest;
+use FinSphere\Api\V1\Requests\DateRangeRequest;
+use FinSphere\Api\V1\Requests\DateRequest;
+use FinSphere\Api\V1\Requests\Generic\ActiveObjectRequest;
+use FinSphere\Api\V1\Requests\PaginationRequest;
+use FinSphere\Models\Account;
 
 class ShowRequest extends AggregateFormRequest
 {

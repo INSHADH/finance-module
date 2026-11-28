@@ -21,20 +21,20 @@
  */
 declare(strict_types=1);
 
-namespace FireflyIII\Repositories\Tag;
+namespace FinSphere\Repositories\Tag;
 
 use Carbon\Carbon;
 use Exception;
-use FireflyIII\Enums\TransactionTypeEnum;
-use FireflyIII\Factory\TagFactory;
-use FireflyIII\Helpers\Collector\GroupCollectorInterface;
-use FireflyIII\Models\Attachment;
-use FireflyIII\Models\Location;
-use FireflyIII\Models\Note;
-use FireflyIII\Models\Tag;
-use FireflyIII\Support\Facades\Steam;
-use FireflyIII\Support\Repositories\UserGroup\UserGroupInterface;
-use FireflyIII\Support\Repositories\UserGroup\UserGroupTrait;
+use FinSphere\Enums\TransactionTypeEnum;
+use FinSphere\Factory\TagFactory;
+use FinSphere\Helpers\Collector\GroupCollectorInterface;
+use FinSphere\Models\Attachment;
+use FinSphere\Models\Location;
+use FinSphere\Models\Note;
+use FinSphere\Models\Tag;
+use FinSphere\Support\Facades\Steam;
+use FinSphere\Support\Repositories\UserGroup\UserGroupInterface;
+use FinSphere\Support\Repositories\UserGroup\UserGroupTrait;
 use Illuminate\Support\Collection;
 use Illuminate\Support\Facades\DB;
 use Illuminate\Support\Facades\Log;

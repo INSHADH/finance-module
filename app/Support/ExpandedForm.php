@@ -21,10 +21,10 @@
  */
 declare(strict_types=1);
 
-namespace FireflyIII\Support;
+namespace FinSphere\Support;
 
-use FireflyIII\Exceptions\FireflyException;
-use FireflyIII\Support\Form\FormSupport;
+use FinSphere\Exceptions\FinSphereException;
+use FinSphere\Support\Form\FormSupport;
 use Illuminate\Database\Eloquent\Model;
 use Illuminate\Support\Collection;
 use Illuminate\Support\Facades\Log;
@@ -40,7 +40,7 @@ class ExpandedForm
     /**
      * @param mixed $value
      *
-     * @throws FireflyException
+     * @throws FinSphereException
      */
     public function amountNoCurrency(string $name, $value = null, ?array $options = null): string
     {
@@ -68,7 +68,7 @@ class ExpandedForm
             Log::error(sprintf('Could not render amountNoCurrency(): %s', $e->getMessage()));
             $html = sprintf('Could not render amountNoCurrency: %s', $e->getMessage());
 
-            throw new FireflyException($html, 0, $e);
+            throw new FinSphereException($html, 0, $e);
         }
 
         return $html;
@@ -77,7 +77,7 @@ class ExpandedForm
     /**
      * @param mixed $checked
      *
-     * @throws FireflyException
+     * @throws FinSphereException
      */
     public function checkbox(string $name, ?int $value = null, $checked = null, ?array $options = null): string
     {
@@ -111,7 +111,7 @@ class ExpandedForm
             Log::debug(sprintf('Could not render checkbox(): %s', $e->getMessage()));
             $html = 'Could not render checkbox.';
 
-            throw new FireflyException($html, 0, $e);
+            throw new FinSphereException($html, 0, $e);
         }
 
         return $html;
@@ -120,7 +120,7 @@ class ExpandedForm
     /**
      * @param mixed $value
      *
-     * @throws FireflyException
+     * @throws FinSphereException
      */
     public function date(string $name, $value = null, ?array $options = null): string
     {
@@ -136,14 +136,14 @@ class ExpandedForm
             Log::debug(sprintf('Could not render date(): %s', $e->getMessage()));
             $html = sprintf('Could not render date: %s', $e->getMessage());
 
-            throw new FireflyException($html, 0, $e);
+            throw new FinSphereException($html, 0, $e);
         }
 
         return $html;
     }
 
     /**
-     * @throws FireflyException
+     * @throws FinSphereException
      */
     public function file(string $name, ?array $options = null): string
     {
@@ -158,14 +158,14 @@ class ExpandedForm
             Log::debug(sprintf('Could not render file(): %s', $e->getMessage()));
             $html = sprintf('Could not render file-element: %s', $e->getMessage());
 
-            throw new FireflyException($html, 0, $e);
+            throw new FinSphereException($html, 0, $e);
         }
 
         return $html;
     }
 
     /**
-     * @throws FireflyException
+     * @throws FinSphereException
      */
     public function hidden(string $name, mixed $value): string
     {
@@ -175,7 +175,7 @@ class ExpandedForm
             Log::debug(sprintf('Could not render hidden(): %s', $e->getMessage()));
             $html = sprintf('Could not render hidden: %s', $e->getMessage());
 
-            throw new FireflyException($html, 0, $e);
+            throw new FinSphereException($html, 0, $e);
         }
 
         return $html;
@@ -184,7 +184,7 @@ class ExpandedForm
     /**
      * @param mixed $value
      *
-     * @throws FireflyException
+     * @throws FinSphereException
      */
     public function integer(string $name, $value = null, ?array $options = null): string
     {
@@ -207,7 +207,7 @@ class ExpandedForm
             Log::debug(sprintf('Could not render integer(): %s', $e->getMessage()));
             $html = 'Could not render integer.';
 
-            throw new FireflyException($html, 0, $e);
+            throw new FinSphereException($html, 0, $e);
         }
 
         return $html;
@@ -216,7 +216,7 @@ class ExpandedForm
     /**
      * @param mixed $value
      *
-     * @throws FireflyException
+     * @throws FinSphereException
      */
     public function location(string $name, $value = null, ?array $options = null): string
     {
@@ -238,7 +238,7 @@ class ExpandedForm
             Log::debug(sprintf('Could not render location(): %s', $e->getMessage()));
             $html = 'Could not render location.';
 
-            throw new FireflyException($html, 0, $e);
+            throw new FinSphereException($html, 0, $e);
         }
 
         return $html;
@@ -270,7 +270,7 @@ class ExpandedForm
     /**
      * @param null|mixed $value
      *
-     * @throws FireflyException
+     * @throws FinSphereException
      */
     public function objectGroup($value = null, ?array $options = null): string
     {
@@ -297,14 +297,14 @@ class ExpandedForm
             Log::debug(sprintf('Could not render objectGroup(): %s', $e->getMessage()));
             $html = 'Could not render objectGroup.';
 
-            throw new FireflyException($html, 0, $e);
+            throw new FinSphereException($html, 0, $e);
         }
 
         return $html;
     }
 
     /**
-     * @throws FireflyException
+     * @throws FinSphereException
      */
     public function optionsList(string $type, string $name): string
     {
@@ -314,14 +314,14 @@ class ExpandedForm
             Log::debug(sprintf('Could not render select(): %s', $e->getMessage()));
             $html = 'Could not render optionsList.';
 
-            throw new FireflyException($html, 0, $e);
+            throw new FinSphereException($html, 0, $e);
         }
 
         return $html;
     }
 
     /**
-     * @throws FireflyException
+     * @throws FinSphereException
      */
     public function password(string $name, ?array $options = null): string
     {
@@ -335,14 +335,14 @@ class ExpandedForm
             Log::debug(sprintf('Could not render password(): %s', $e->getMessage()));
             $html = sprintf('Could not render password: %s', $e->getMessage());
 
-            throw new FireflyException($html, 0, $e);
+            throw new FinSphereException($html, 0, $e);
         }
 
         return $html;
     }
 
     /**
-     * @throws FireflyException
+     * @throws FinSphereException
      */
     public function passwordWithValue(string $name, string $value, ?array $options = null): string
     {
@@ -362,7 +362,7 @@ class ExpandedForm
             Log::debug(sprintf('Could not render passwordWithValue(): %s', $e->getMessage()));
             $html = 'Could not render passwordWithValue.';
 
-            throw new FireflyException($html, 0, $e);
+            throw new FinSphereException($html, 0, $e);
         }
 
         return $html;
@@ -373,7 +373,7 @@ class ExpandedForm
      *
      * @param mixed $value
      *
-     * @throws FireflyException
+     * @throws FinSphereException
      */
     public function percentage(string $name, $value = null, ?array $options = null): string
     {
@@ -396,7 +396,7 @@ class ExpandedForm
             Log::debug(sprintf('Could not render percentage(): %s', $e->getMessage()));
             $html = sprintf('Could not render percentage: %s', $e->getMessage());
 
-            throw new FireflyException($html, 0, $e);
+            throw new FinSphereException($html, 0, $e);
         }
 
         return $html;
@@ -405,7 +405,7 @@ class ExpandedForm
     /**
      * @param mixed $value
      *
-     * @throws FireflyException
+     * @throws FinSphereException
      */
     public function staticText(string $name, $value, ?array $options = null): string
     {
@@ -419,7 +419,7 @@ class ExpandedForm
             Log::debug(sprintf('Could not render staticText(): %s', $e->getMessage()));
             $html = 'Could not render staticText.';
 
-            throw new FireflyException($html, 0, $e);
+            throw new FinSphereException($html, 0, $e);
         }
 
         return $html;
@@ -428,7 +428,7 @@ class ExpandedForm
     /**
      * @param mixed $value
      *
-     * @throws FireflyException
+     * @throws FinSphereException
      */
     public function text(string $name, $value = null, ?array $options = null): string
     {
@@ -443,7 +443,7 @@ class ExpandedForm
             Log::debug(sprintf('Could not render text(): %s', $e->getMessage()));
             $html = 'Could not render text.';
 
-            throw new FireflyException($html, 0, $e);
+            throw new FinSphereException($html, 0, $e);
         }
 
         return $html;
@@ -452,7 +452,7 @@ class ExpandedForm
     /**
      * @param mixed $value
      *
-     * @throws FireflyException
+     * @throws FinSphereException
      */
     public function textarea(string $name, $value = null, ?array $options = null): string
     {
@@ -478,7 +478,7 @@ class ExpandedForm
             Log::debug(sprintf('Could not render textarea(): %s', $e->getMessage()));
             $html = 'Could not render textarea.';
 
-            throw new FireflyException($html, 0, $e);
+            throw new FinSphereException($html, 0, $e);
         }
 
         return $html;

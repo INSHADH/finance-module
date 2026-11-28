@@ -22,12 +22,12 @@
 
 declare(strict_types=1);
 
-namespace FireflyIII\Console\Commands\Upgrade;
+namespace FinSphere\Console\Commands\Upgrade;
 
-use FireflyIII\Console\Commands\ShowsFriendlyMessages;
-use FireflyIII\Exceptions\FireflyException;
-use FireflyIII\Models\AccountMeta;
-use FireflyIII\Support\Facades\AppConfiguration;
+use FinSphere\Console\Commands\ShowsFriendlyMessages;
+use FinSphere\Exceptions\FinSphereException;
+use FinSphere\Models\AccountMeta;
+use FinSphere\Support\Facades\AppConfiguration;
 use Illuminate\Console\Command;
 
 class UpgradesAccountMetaData extends Command
@@ -43,7 +43,7 @@ class UpgradesAccountMetaData extends Command
     /**
      * Execute the console command.
      *
-     * @throws FireflyException
+     * @throws FinSphereException
      */
     public function handle(): int
     {

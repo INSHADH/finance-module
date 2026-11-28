@@ -22,10 +22,10 @@
 
 declare(strict_types=1);
 
-namespace FireflyIII\Notifications\Admin;
+namespace FinSphere\Notifications\Admin;
 
-use FireflyIII\Notifications\Notifiables\OwnerNotifiable;
-use FireflyIII\Notifications\ReturnsAvailableChannels;
+use FinSphere\Notifications\Notifiables\OwnerNotifiable;
+use FinSphere\Notifications\ReturnsAvailableChannels;
 use Illuminate\Bus\Queueable;
 use Illuminate\Notifications\Messages\MailMessage;
 use Illuminate\Notifications\Messages\SlackMessage;

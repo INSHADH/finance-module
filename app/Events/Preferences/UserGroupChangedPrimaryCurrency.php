@@ -22,10 +22,10 @@
 
 declare(strict_types=1);
 
-namespace FireflyIII\Events\Preferences;
+namespace FinSphere\Events\Preferences;
 
-use FireflyIII\Events\Event;
-use FireflyIII\Models\UserGroup;
+use FinSphere\Events\Event;
+use FinSphere\Models\UserGroup;
 use Illuminate\Queue\SerializesModels;
 use Illuminate\Support\Facades\Log;
 

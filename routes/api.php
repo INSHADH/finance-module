@@ -22,8 +22,8 @@
 
 declare(strict_types=1);
 
-use FireflyIII\Api\V1\Controllers\System\CronController;
-use FireflyIII\Api\V1\Controllers\System\ReleaseNotesController;
+use FinSphere\Api\V1\Controllers\System\CronController;
+use FinSphere\Api\V1\Controllers\System\ReleaseNotesController;
 use Illuminate\Support\Facades\Route;
 
 use function Safe\define;
@@ -44,7 +44,7 @@ if (!defined('DATEFORMAT')) {
 // API route for cron
 Route::group(
     [
-        'namespace'  => 'FireflyIII\Api\V1\Controllers\System',
+        'namespace'  => 'FinSphere\Api\V1\Controllers\System',
         'prefix'     => 'v1',
         'as'         => 'api.v1.cron.',
     ],
@@ -56,7 +56,7 @@ Route::group(
 // Autocomplete controllers
 Route::group(
     [
-        'namespace' => 'FireflyIII\Api\V1\Controllers\Autocomplete',
+        'namespace' => 'FinSphere\Api\V1\Controllers\Autocomplete',
         'prefix'    => 'v1/autocomplete',
         'as'        => 'api.v1.autocomplete.',
     ],
@@ -83,7 +83,7 @@ Route::group(
 // exchange rates
 Route::group(
     [
-        'namespace' => 'FireflyIII\Api\V1\Controllers\Models\CurrencyExchangeRate',
+        'namespace' => 'FinSphere\Api\V1\Controllers\Models\CurrencyExchangeRate',
         'prefix'    => 'v1/exchange-rates',
         'as'        => 'api.v1.exchange-rates.',
     ],
@@ -115,7 +115,7 @@ Route::group(
 // RELEASE NOTES ROUTES
 Route::group(
     [
-        'namespace' => 'FireflyIII\Api\V1\Controllers\System',
+        'namespace' => 'FinSphere\Api\V1\Controllers\System',
         'prefix'    => 'v1/release-notes',
         'as'        => 'api.v1.release-notes.',
     ],
@@ -127,7 +127,7 @@ Route::group(
 // CHART ROUTES
 Route::group(
     [
-        'namespace' => 'FireflyIII\Api\V1\Controllers\Chart',
+        'namespace' => 'FinSphere\Api\V1\Controllers\Chart',
         'prefix'    => 'v1/chart/balance',
         'as'        => 'api.v1.chart.balance.',
     ],
@@ -139,7 +139,7 @@ Route::group(
 // Chart accounts
 Route::group(
     [
-        'namespace' => 'FireflyIII\Api\V1\Controllers\Chart',
+        'namespace' => 'FinSphere\Api\V1\Controllers\Chart',
         'prefix'    => 'v1/chart/account',
         'as'        => 'api.v1.chart.account.',
     ],
@@ -150,7 +150,7 @@ Route::group(
 
 Route::group(
     [
-        'namespace' => 'FireflyIII\Api\V1\Controllers\Chart',
+        'namespace' => 'FinSphere\Api\V1\Controllers\Chart',
         'prefix'    => 'v1/chart/budget',
         'as'        => 'api.v1.chart.budget.',
     ],
@@ -162,7 +162,7 @@ Route::group(
 
 Route::group(
     [
-        'namespace' => 'FireflyIII\Api\V1\Controllers\Chart',
+        'namespace' => 'FinSphere\Api\V1\Controllers\Chart',
         'prefix'    => 'v1/chart/category',
         'as'        => 'api.v1.chart.category.',
     ],
@@ -176,7 +176,7 @@ Route::group(
 // Export data API routes
 Route::group(
     [
-        'namespace' => 'FireflyIII\Api\V1\Controllers\Data\Export',
+        'namespace' => 'FinSphere\Api\V1\Controllers\Data\Export',
         'prefix'    => 'v1/data/export',
         'as'        => 'api.v1.data.export.',
     ],
@@ -197,7 +197,7 @@ Route::group(
 // Destroy data API route
 Route::group(
     [
-        'namespace' => 'FireflyIII\Api\V1\Controllers\Data',
+        'namespace' => 'FinSphere\Api\V1\Controllers\Data',
         'prefix'    => 'v1/data/destroy',
         'as'        => 'api.v1.data.',
     ],
@@ -208,7 +208,7 @@ Route::group(
 
 Route::group(
     [
-        'namespace' => 'FireflyIII\Api\V1\Controllers\Data',
+        'namespace' => 'FinSphere\Api\V1\Controllers\Data',
         'prefix'    => 'v1/data/purge',
         'as'        => 'api.v1.data.',
     ],
@@ -220,7 +220,7 @@ Route::group(
 // Bulk update API routes
 Route::group(
     [
-        'namespace' => 'FireflyIII\Api\V1\Controllers\Data\Bulk',
+        'namespace' => 'FinSphere\Api\V1\Controllers\Data\Bulk',
         'prefix'    => 'v1/data/bulk',
         'as'        => 'api.v1.data.bulk.',
     ],
@@ -234,7 +234,7 @@ Route::group(
 // Insight in expenses:
 Route::group(
     [
-        'namespace' => 'FireflyIII\Api\V1\Controllers\Insight\Expense',
+        'namespace' => 'FinSphere\Api\V1\Controllers\Insight\Expense',
         'prefix'    => 'v1/insight/expense',
         'as'        => 'api.v1.insight.expense.',
     ],
@@ -263,7 +263,7 @@ Route::group(
 // insight in income
 Route::group(
     [
-        'namespace' => 'FireflyIII\Api\V1\Controllers\Insight\Income',
+        'namespace' => 'FinSphere\Api\V1\Controllers\Insight\Income',
         'prefix'    => 'v1/insight/income',
         'as'        => 'api.v1.insight.income.',
     ],
@@ -289,7 +289,7 @@ Route::group(
 // TODO validate API documentation.
 Route::group(
     [
-        'namespace' => 'FireflyIII\Api\V1\Controllers\Insight\Transfer',
+        'namespace' => 'FinSphere\Api\V1\Controllers\Insight\Transfer',
         'prefix'    => 'v1/insight/transfer',
         'as'        => 'api.v1.insight.transfer.',
     ],
@@ -308,7 +308,7 @@ Route::group(
 // BASIC
 Route::group(
     [
-        'namespace' => 'FireflyIII\Api\V1\Controllers\Summary',
+        'namespace' => 'FinSphere\Api\V1\Controllers\Summary',
         'prefix'    => 'v1/summary',
         'as'        => 'api.v1.summary.',
     ],
@@ -321,7 +321,7 @@ Route::group(
 // Accounts API routes:
 Route::group(
     [
-        'namespace' => 'FireflyIII\Api\V1\Controllers\Models\Account',
+        'namespace' => 'FinSphere\Api\V1\Controllers\Models\Account',
         'prefix'    => 'v1/accounts',
         'as'        => 'api.v1.accounts.',
     ],
@@ -341,7 +341,7 @@ Route::group(
 // Attachment API routes:
 Route::group(
     [
-        'namespace' => 'FireflyIII\Api\V1\Controllers\Models\Attachment',
+        'namespace' => 'FinSphere\Api\V1\Controllers\Models\Attachment',
         'prefix'    => 'v1/attachments',
         'as'        => 'api.v1.attachments.',
     ],
@@ -359,7 +359,7 @@ Route::group(
 // User group API routes.
 Route::group(
     [
-        'namespace'  => 'FireflyIII\Api\V1\Controllers\Models\UserGroup',
+        'namespace'  => 'FinSphere\Api\V1\Controllers\Models\UserGroup',
         'prefix'     => 'v1/user-groups',
         'as'         => 'api.v1.user-groups.',
     ],
@@ -378,7 +378,7 @@ Route::group(
 // Bills API routes:
 Route::group(
     [
-        'namespace' => 'FireflyIII\Api\V1\Controllers\Models\Bill',
+        'namespace' => 'FinSphere\Api\V1\Controllers\Models\Bill',
         'prefix'    => 'v1/bills',
         'as'        => 'api.v1.bills.',
     ],
@@ -397,7 +397,7 @@ Route::group(
 
 Route::group(
     [
-        'namespace' => 'FireflyIII\Api\V1\Controllers\Models\Bill',
+        'namespace' => 'FinSphere\Api\V1\Controllers\Models\Bill',
         'prefix'    => 'v1/subscriptions',
         'as'        => 'api.v1.subscriptions.',
     ],
@@ -417,7 +417,7 @@ Route::group(
 // Available Budget API routes:
 Route::group(
     [
-        'namespace' => 'FireflyIII\Api\V1\Controllers\Models\AvailableBudget',
+        'namespace' => 'FinSphere\Api\V1\Controllers\Models\AvailableBudget',
         'prefix'    => 'v1/available-budgets',
         'as'        => 'api.v1.available-budgets.',
     ],
@@ -433,7 +433,7 @@ Route::group(
 // Budget and Budget Limit API routes:
 Route::group(
     [
-        'namespace' => 'FireflyIII\Api\V1\Controllers\Models',
+        'namespace' => 'FinSphere\Api\V1\Controllers\Models',
         'prefix'    => 'v1/budgets',
         'as'        => 'api.v1.budgets.',
     ],
@@ -461,7 +461,7 @@ Route::group(
 // separate route for budget limits without referring to the budget.
 Route::group(
     [
-        'namespace' => 'FireflyIII\Api\V1\Controllers\Models\BudgetLimit',
+        'namespace' => 'FinSphere\Api\V1\Controllers\Models\BudgetLimit',
         'prefix'    => 'v1/budget-limits',
         'as'        => 'api.v1.budget-limits.',
     ],
@@ -473,7 +473,7 @@ Route::group(
 // Category API routes:
 Route::group(
     [
-        'namespace' => 'FireflyIII\Api\V1\Controllers\Models\Category',
+        'namespace' => 'FinSphere\Api\V1\Controllers\Models\Category',
         'prefix'    => 'v1/categories',
         'as'        => 'api.v1.categories.',
     ],
@@ -492,7 +492,7 @@ Route::group(
 // Object Group API routes:
 Route::group(
     [
-        'namespace' => 'FireflyIII\Api\V1\Controllers\Models\ObjectGroup',
+        'namespace' => 'FinSphere\Api\V1\Controllers\Models\ObjectGroup',
         'prefix'    => 'v1/object-groups',
         'as'        => 'api.v1.object-groups.',
     ],
@@ -510,7 +510,7 @@ Route::group(
 // Piggy Bank API routes:
 Route::group(
     [
-        'namespace' => 'FireflyIII\Api\V1\Controllers\Models\PiggyBank',
+        'namespace' => 'FinSphere\Api\V1\Controllers\Models\PiggyBank',
         'prefix'    => 'v1/piggy-banks',
         'as'        => 'api.v1.piggy-banks.',
     ],
@@ -530,7 +530,7 @@ Route::group(
 // Recurrence API routes:
 Route::group(
     [
-        'namespace' => 'FireflyIII\Api\V1\Controllers\Models\Recurrence',
+        'namespace' => 'FinSphere\Api\V1\Controllers\Models\Recurrence',
         'prefix'    => 'v1/recurrences',
         'as'        => 'api.v1.recurrences.',
     ],
@@ -552,7 +552,7 @@ Route::group(
 // Rules API routes:
 Route::group(
     [
-        'namespace' => 'FireflyIII\Api\V1\Controllers\Models\Rule',
+        'namespace' => 'FinSphere\Api\V1\Controllers\Models\Rule',
         'prefix'    => 'v1/rules',
         'as'        => 'api.v1.rules.',
     ],
@@ -574,7 +574,7 @@ Route::group(
 // Rules API routes:
 Route::group(
     [
-        'namespace' => 'FireflyIII\Api\V1\Controllers\Models\RuleGroup',
+        'namespace' => 'FinSphere\Api\V1\Controllers\Models\RuleGroup',
         'prefix'    => 'v1/rule-groups',
         'as'        => 'api.v1.rule-groups.',
     ],
@@ -594,7 +594,7 @@ Route::group(
 // Tag API routes:
 Route::group(
     [
-        'namespace' => 'FireflyIII\Api\V1\Controllers\Models\Tag',
+        'namespace' => 'FinSphere\Api\V1\Controllers\Models\Tag',
         'prefix'    => 'v1/tags',
         'as'        => 'api.v1.tags.',
     ],
@@ -612,7 +612,7 @@ Route::group(
 // Transaction API routes:
 Route::group(
     [
-        'namespace' => 'FireflyIII\Api\V1\Controllers\Models\Transaction',
+        'namespace' => 'FinSphere\Api\V1\Controllers\Models\Transaction',
         'prefix'    => 'v1/transactions',
         'as'        => 'api.v1.transactions.',
     ],
@@ -630,7 +630,7 @@ Route::group(
 
 Route::group(
     [
-        'namespace' => 'FireflyIII\Api\V1\Controllers\Models\Transaction',
+        'namespace' => 'FinSphere\Api\V1\Controllers\Models\Transaction',
         'prefix'    => 'v1/transaction-journals',
         'as'        => 'api.v1.transaction-journals.',
     ],
@@ -645,7 +645,7 @@ Route::group(
 // Transaction currency API routes:
 Route::group(
     [
-        'namespace' => 'FireflyIII\Api\V1\Controllers\Models\TransactionCurrency',
+        'namespace' => 'FinSphere\Api\V1\Controllers\Models\TransactionCurrency',
         'prefix'    => 'v1/currencies',
         'as'        => 'api.v1.currencies.',
     ],
@@ -674,7 +674,7 @@ Route::group(
 // Transaction currency API routes that require admin rights:
 Route::group(
     [
-        'namespace'  => 'FireflyIII\Api\V1\Controllers\Models\TransactionCurrency',
+        'namespace'  => 'FinSphere\Api\V1\Controllers\Models\TransactionCurrency',
         'prefix'     => 'v1/currencies',
         'as'         => 'api.v1.currencies.',
         'middleware' => ['api-admin'],
@@ -689,7 +689,7 @@ Route::group(
 // Transaction Links API routes:
 Route::group(
     [
-        'namespace' => 'FireflyIII\Api\V1\Controllers\Models\TransactionLink',
+        'namespace' => 'FinSphere\Api\V1\Controllers\Models\TransactionLink',
         'prefix'    => 'v1/transaction-links',
         'as'        => 'api.v1.transaction-links.',
     ],
@@ -705,7 +705,7 @@ Route::group(
 // Transaction Link Type API routes:
 Route::group(
     [
-        'namespace' => 'FireflyIII\Api\V1\Controllers\Models\TransactionLinkType',
+        'namespace' => 'FinSphere\Api\V1\Controllers\Models\TransactionLinkType',
         'prefix'    => 'v1/link-types',
         'as'        => 'api.v1.link-types.',
     ],
@@ -719,7 +719,7 @@ Route::group(
 // Transaction Link Type API routes that need admin rights.
 Route::group(
     [
-        'namespace'  => 'FireflyIII\Api\V1\Controllers\Models\TransactionLinkType',
+        'namespace'  => 'FinSphere\Api\V1\Controllers\Models\TransactionLinkType',
         'prefix'     => 'v1/link-types',
         'as'         => 'api.v1.link-types.',
         'middleware' => ['api-admin'],
@@ -734,7 +734,7 @@ Route::group(
 // SEARCH ENDPOINTS
 Route::group(
     [
-        'namespace' => 'FireflyIII\Api\V1\Controllers\Search',
+        'namespace' => 'FinSphere\Api\V1\Controllers\Search',
         'prefix'    => 'v1/search',
         'as'        => 'api.v1.search.',
     ],
@@ -749,7 +749,7 @@ Route::group(
 // About Finance Module API routes:
 Route::group(
     [
-        'namespace' => 'FireflyIII\Api\V1\Controllers\System',
+        'namespace' => 'FinSphere\Api\V1\Controllers\System',
         'prefix'    => 'v1/about',
         'as'        => 'api.v1.about.',
     ],
@@ -761,7 +761,7 @@ Route::group(
 // Configuration API routes
 Route::group(
     [
-        'namespace'  => 'FireflyIII\Api\V1\Controllers\System',
+        'namespace'  => 'FinSphere\Api\V1\Controllers\System',
         'prefix'     => 'v1/configuration',
         'as'         => 'api.v1.configuration.',
     ],
@@ -774,7 +774,7 @@ Route::group(
 // Configuration API routes that need admin rights
 Route::group(
     [
-        'namespace'  => 'FireflyIII\Api\V1\Controllers\System',
+        'namespace'  => 'FinSphere\Api\V1\Controllers\System',
         'prefix'     => 'v1/configuration',
         'as'         => 'api.v1.configuration.',
         'middleware' => ['api-admin'],
@@ -787,7 +787,7 @@ Route::group(
 // Users API routes:
 Route::group(
     [
-        'namespace'  => 'FireflyIII\Api\V1\Controllers\System',
+        'namespace'  => 'FinSphere\Api\V1\Controllers\System',
         'prefix'     => 'v1/users',
         'as'         => 'api.v1.users.',
         'middleware' => ['api-admin'],
@@ -804,7 +804,7 @@ Route::group(
 // Batch API routes:
 Route::group(
     [
-        'namespace'  => 'FireflyIII\Api\V1\Controllers\System',
+        'namespace'  => 'FinSphere\Api\V1\Controllers\System',
         'prefix'     => 'v1/batch',
         'as'         => 'api.v1.batch.',
     ],
@@ -818,7 +818,7 @@ Route::group(
 // Preference API routes:
 Route::group(
     [
-        'namespace' => 'FireflyIII\Api\V1\Controllers\User',
+        'namespace' => 'FinSphere\Api\V1\Controllers\User',
         'prefix'    => 'v1/preferences',
         'as'        => 'api.v1.preferences.',
     ],
@@ -833,7 +833,7 @@ Route::group(
 // Preference API routes:
 Route::group(
     [
-        'namespace' => 'FireflyIII\Api\V1\Controllers\User',
+        'namespace' => 'FinSphere\Api\V1\Controllers\User',
         'prefix'    => 'v1/preferences-list',
         'as'        => 'api.v1.preferences-list.',
     ],
@@ -849,7 +849,7 @@ Route::group(
 // Webhook API routes:
 Route::group(
     [
-        'namespace' => 'FireflyIII\Api\V1\Controllers\Webhook',
+        'namespace' => 'FinSphere\Api\V1\Controllers\Webhook',
         'prefix'    => 'v1/webhooks',
         'as'        => 'api.v1.webhooks.',
     ],

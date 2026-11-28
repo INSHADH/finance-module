@@ -22,10 +22,10 @@
 
 declare(strict_types=1);
 
-namespace FireflyIII\Transformers;
+namespace FinSphere\Transformers;
 
-use FireflyIII\Models\ObjectGroup;
-use FireflyIII\Repositories\ObjectGroup\ObjectGroupRepositoryInterface;
+use FinSphere\Models\ObjectGroup;
+use FinSphere\Repositories\ObjectGroup\ObjectGroupRepositoryInterface;
 
 /**
  * Class AccountTransformer

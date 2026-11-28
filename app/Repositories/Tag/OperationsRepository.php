@@ -22,15 +22,15 @@
 
 declare(strict_types=1);
 
-namespace FireflyIII\Repositories\Tag;
+namespace FinSphere\Repositories\Tag;
 
 use Carbon\Carbon;
-use FireflyIII\Enums\TransactionTypeEnum;
-use FireflyIII\Exceptions\FireflyException;
-use FireflyIII\Helpers\Collector\GroupCollectorInterface;
-use FireflyIII\Support\Facades\Steam;
-use FireflyIII\Support\Repositories\UserGroup\UserGroupInterface;
-use FireflyIII\Support\Repositories\UserGroup\UserGroupTrait;
+use FinSphere\Enums\TransactionTypeEnum;
+use FinSphere\Exceptions\FinSphereException;
+use FinSphere\Helpers\Collector\GroupCollectorInterface;
+use FinSphere\Support\Facades\Steam;
+use FinSphere\Support\Repositories\UserGroup\UserGroupInterface;
+use FinSphere\Support\Repositories\UserGroup\UserGroupTrait;
 use Illuminate\Support\Collection;
 
 /**
@@ -214,21 +214,21 @@ class OperationsRepository implements OperationsRepositoryInterface, UserGroupIn
     /**
      * Sum of withdrawal journals in period for a set of tags, grouped per currency. Amounts are always negative.
      *
-     * @throws FireflyException
+     * @throws FinSphereException
      */
     public function sumExpenses(Carbon $start, Carbon $end, ?Collection $accounts = null, ?Collection $tags = null): array
     {
-        throw new FireflyException(sprintf('%s is not yet implemented.', __METHOD__));
+        throw new FinSphereException(sprintf('%s is not yet implemented.', __METHOD__));
     }
 
     /**
      * Sum of income journals in period for a set of tags, grouped per currency. Amounts are always positive.
      *
-     * @throws FireflyException
+     * @throws FinSphereException
      */
     public function sumIncome(Carbon $start, Carbon $end, ?Collection $accounts = null, ?Collection $tags = null): array
     {
-        throw new FireflyException(sprintf('%s is not yet implemented.', __METHOD__));
+        throw new FinSphereException(sprintf('%s is not yet implemented.', __METHOD__));
     }
 
     private function getTags(): Collection

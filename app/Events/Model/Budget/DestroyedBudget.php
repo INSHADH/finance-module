@@ -22,9 +22,9 @@
 
 declare(strict_types=1);
 
-namespace FireflyIII\Events\Model\Budget;
+namespace FinSphere\Events\Model\Budget;
 
-use FireflyIII\Events\Event;
+use FinSphere\Events\Event;
 use Illuminate\Queue\SerializesModels;
 use Illuminate\Support\Facades\Log;
 

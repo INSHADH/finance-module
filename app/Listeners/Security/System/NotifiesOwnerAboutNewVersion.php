@@ -22,13 +22,13 @@
 
 declare(strict_types=1);
 
-namespace FireflyIII\Listeners\Security\System;
+namespace FinSphere\Listeners\Security\System;
 
-use FireflyIII\Events\Security\System\SystemFoundNewVersionOnline;
-use FireflyIII\Notifications\Admin\VersionCheckResult;
-use FireflyIII\Notifications\Notifiables\OwnerNotifiable;
-use FireflyIII\Notifications\NotificationSender;
-use FireflyIII\Support\Facades\AppConfiguration;
+use FinSphere\Events\Security\System\SystemFoundNewVersionOnline;
+use FinSphere\Notifications\Admin\VersionCheckResult;
+use FinSphere\Notifications\Notifiables\OwnerNotifiable;
+use FinSphere\Notifications\NotificationSender;
+use FinSphere\Support\Facades\AppConfiguration;
 use Illuminate\Contracts\Queue\ShouldQueue;
 
 class NotifiesOwnerAboutNewVersion implements ShouldQueue

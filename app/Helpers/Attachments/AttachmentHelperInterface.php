@@ -21,9 +21,9 @@
  */
 declare(strict_types=1);
 
-namespace FireflyIII\Helpers\Attachments;
+namespace FinSphere\Helpers\Attachments;
 
-use FireflyIII\Models\Attachment;
+use FinSphere\Models\Attachment;
 use Illuminate\Support\Collection;
 use Illuminate\Support\MessageBag;
 

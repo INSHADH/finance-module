@@ -22,13 +22,13 @@
 
 declare(strict_types=1);
 
-namespace FireflyIII\Http\Controllers\Transaction;
+namespace FinSphere\Http\Controllers\Transaction;
 
-use FireflyIII\Http\Controllers\Controller;
-use FireflyIII\Models\TransactionGroup;
-use FireflyIII\Repositories\TransactionGroup\TransactionGroupRepositoryInterface;
-use FireflyIII\Support\Facades\Preferences;
-use FireflyIII\Support\Facades\Steam;
+use FinSphere\Http\Controllers\Controller;
+use FinSphere\Models\TransactionGroup;
+use FinSphere\Repositories\TransactionGroup\TransactionGroupRepositoryInterface;
+use FinSphere\Support\Facades\Preferences;
+use FinSphere\Support\Facades\Steam;
 use Illuminate\Contracts\View\Factory;
 use Illuminate\Contracts\View\View;
 use Illuminate\Http\RedirectResponse;

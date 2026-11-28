@@ -2,7 +2,7 @@
 
 
 
-@if(\FireflyIII\Enums\TransactionTypeEnum::DEPOSIT->value === $transaction['transaction_type_type'])
+@if(\FinSphere\Enums\TransactionTypeEnum::DEPOSIT->value === $transaction['transaction_type_type'])
     {!! format_amount_by_symbol(bcmul($transaction['amount'],'-1'), $transaction['currency_symbol'], $transaction['currency_decimal_places']) !!}
     @if(null !== $transaction['foreign_amount'])
         ({!! format_amount_by_symbol(bcmul($transaction['foreign_amount'], '-1'), $transaction['foreign_currency_symbol'], $transaction['foreign_currency_decimal_places']) !!})
@@ -12,7 +12,7 @@
     @endif
 @endif
 
-@if(\FireflyIII\Enums\TransactionTypeEnum::WITHDRAWAL->value === $transaction['transaction_type_type'])
+@if(\FinSphere\Enums\TransactionTypeEnum::WITHDRAWAL->value === $transaction['transaction_type_type'])
     {!! format_amount_by_symbol($transaction['amount'], $transaction['currency_symbol'], $transaction['currency_decimal_places']) !!}
     @if(null !== $transaction['foreign_amount'])
         ({!! format_amount_by_symbol($transaction['foreign_amount'], $transaction['foreign_currency_symbol'], $transaction['foreign_currency_decimal_places']) !!})
@@ -22,7 +22,7 @@
     @endif
 @endif
 
-@if(\FireflyIII\Enums\TransactionTypeEnum::TRANSFER->value === $transaction['transaction_type_type'])
+@if(\FinSphere\Enums\TransactionTypeEnum::TRANSFER->value === $transaction['transaction_type_type'])
     <span class="text-info money-transfer">
     {{-- transfer away --}}
     @if(isset($account) && $transaction['source_account_id'] === $account->id)
@@ -49,9 +49,9 @@
 @endif
 
 
-@if(\FireflyIII\Enums\TransactionTypeEnum::OPENING_BALANCE->value === $transaction['transaction_type_type'])
+@if(\FinSphere\Enums\TransactionTypeEnum::OPENING_BALANCE->value === $transaction['transaction_type_type'])
     {{-- Opening balance is deposited on this account (render as positive amount) --}}
-    @if(\FireflyIII\Enums\AccountTypeEnum::INITIAL_BALANCE->value === $transaction['source_account_type'])
+    @if(\FinSphere\Enums\AccountTypeEnum::INITIAL_BALANCE->value === $transaction['source_account_type'])
         {!! format_amount_by_symbol(bcmul($transaction['amount'],'-1'), $transaction['currency_symbol'], $transaction['currency_decimal_places'], true) !!}
         @if(null !== $transaction['foreign_amount'])
             ({!! format_amount_by_symbol(bcmul($transaction['foreign_amount'],'-1'), $transaction['foreign_currency_symbol'], $transaction['foreign_currency_decimal_places'], true) !!})
@@ -62,7 +62,7 @@
     @endif
 
     {{-- Opening balance is removed from this account (render as negative amount) --}}
-    @if(\FireflyIII\Enums\AccountTypeEnum::INITIAL_BALANCE->value === $transaction['destination_account_type'])
+    @if(\FinSphere\Enums\AccountTypeEnum::INITIAL_BALANCE->value === $transaction['destination_account_type'])
         {!! format_amount_by_symbol($transaction['amount'], $transaction['currency_symbol'], $transaction['currency_decimal_places'], true) !!}
         @if(null !== $transaction['foreign_amount'])
             ({!! format_amount_by_symbol($transaction['foreign_amount'], $transaction['foreign_currency_symbol'], $transaction['foreign_currency_decimal_places'], true) !!})
@@ -73,9 +73,9 @@
     @endif
 @endif
 
-@if(\FireflyIII\Enums\TransactionTypeEnum::RECONCILIATION->value === $transaction['transaction_type_type'])
+@if(\FinSphere\Enums\TransactionTypeEnum::RECONCILIATION->value === $transaction['transaction_type_type'])
     {{-- Reconciliation correction is deposited on this account (render as positive amount) --}}
-    @if(\FireflyIII\Enums\AccountTypeEnum::RECONCILIATION->value === $transaction['source_account_type'])
+    @if(\FinSphere\Enums\AccountTypeEnum::RECONCILIATION->value === $transaction['source_account_type'])
         {!! format_amount_by_symbol(bcmul($transaction['amount'],'-1'), $transaction['currency_symbol'], $transaction['currency_decimal_places'], true) !!}
         @if(null !== $transaction['foreign_amount'])
             ({!! format_amount_by_symbol(bcmul($transaction['foreign_amount'],'-1'), $transaction['foreign_currency_symbol'], $transaction['foreign_currency_decimal_places'], true) !!})
@@ -86,7 +86,7 @@
     @endif
 
     {{-- Reconciliation correction is removed from this account (render as negative amount) --}}
-    @if(\FireflyIII\Enums\AccountTypeEnum::RECONCILIATION->value === $transaction['destination_account_type'])
+    @if(\FinSphere\Enums\AccountTypeEnum::RECONCILIATION->value === $transaction['destination_account_type'])
         {!! format_amount_by_symbol($transaction['amount'], $transaction['currency_symbol'], $transaction['currency_decimal_places'], true) !!}
         @if(null !== $transaction['foreign_amount'])
             ({!! format_amount_by_symbol($transaction['foreign_amount'], $transaction['foreign_currency_symbol'], $transaction['foreign_currency_decimal_places'], true) !!})

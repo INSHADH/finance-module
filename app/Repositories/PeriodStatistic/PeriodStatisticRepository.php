@@ -22,15 +22,15 @@
 
 declare(strict_types=1);
 
-namespace FireflyIII\Repositories\PeriodStatistic;
+namespace FinSphere\Repositories\PeriodStatistic;
 
 use Carbon\Carbon;
-use FireflyIII\Models\Account;
-use FireflyIII\Models\Category;
-use FireflyIII\Models\PeriodStatistic;
-use FireflyIII\Models\Tag;
-use FireflyIII\Support\Repositories\UserGroup\UserGroupInterface;
-use FireflyIII\Support\Repositories\UserGroup\UserGroupTrait;
+use FinSphere\Models\Account;
+use FinSphere\Models\Category;
+use FinSphere\Models\PeriodStatistic;
+use FinSphere\Models\Tag;
+use FinSphere\Support\Repositories\UserGroup\UserGroupInterface;
+use FinSphere\Support\Repositories\UserGroup\UserGroupTrait;
 use Illuminate\Database\Eloquent\Builder;
 use Illuminate\Database\Eloquent\Model;
 use Illuminate\Support\Collection;

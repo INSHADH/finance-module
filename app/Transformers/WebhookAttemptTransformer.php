@@ -22,9 +22,9 @@
 
 declare(strict_types=1);
 
-namespace FireflyIII\Transformers;
+namespace FinSphere\Transformers;
 
-use FireflyIII\Models\WebhookAttempt;
+use FinSphere\Models\WebhookAttempt;
 
 /**
  * Class WebhookAttemptTransformer

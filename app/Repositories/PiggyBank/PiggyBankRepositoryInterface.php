@@ -21,17 +21,17 @@
  */
 declare(strict_types=1);
 
-namespace FireflyIII\Repositories\PiggyBank;
+namespace FinSphere\Repositories\PiggyBank;
 
 use Carbon\Carbon;
-use FireflyIII\Enums\UserRoleEnum;
-use FireflyIII\Exceptions\FireflyException;
-use FireflyIII\Models\Account;
-use FireflyIII\Models\PiggyBank;
-use FireflyIII\Models\PiggyBankRepetition;
-use FireflyIII\Models\TransactionJournal;
-use FireflyIII\Models\UserGroup;
-use FireflyIII\User;
+use FinSphere\Enums\UserRoleEnum;
+use FinSphere\Exceptions\FinSphereException;
+use FinSphere\Models\Account;
+use FinSphere\Models\PiggyBank;
+use FinSphere\Models\PiggyBankRepetition;
+use FinSphere\Models\TransactionJournal;
+use FinSphere\Models\UserGroup;
+use FinSphere\User;
 use Illuminate\Contracts\Auth\Authenticatable;
 use Illuminate\Support\Collection;
 
@@ -145,7 +145,7 @@ interface PiggyBankRepositoryInterface
     /**
      * Store new piggy bank.
      *
-     * @throws FireflyException
+     * @throws FinSphereException
      */
     public function store(array $data): PiggyBank;
 

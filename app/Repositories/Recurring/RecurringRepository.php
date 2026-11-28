@@ -22,31 +22,31 @@
 
 declare(strict_types=1);
 
-namespace FireflyIII\Repositories\Recurring;
+namespace FinSphere\Repositories\Recurring;
 
 use Carbon\Carbon;
-use FireflyIII\Exceptions\FireflyException;
-use FireflyIII\Factory\RecurrenceFactory;
-use FireflyIII\Helpers\Collector\GroupCollectorInterface;
-use FireflyIII\Models\Note;
-use FireflyIII\Models\Preference;
-use FireflyIII\Models\Recurrence;
-use FireflyIII\Models\RecurrenceMeta;
-use FireflyIII\Models\RecurrenceRepetition;
-use FireflyIII\Models\RecurrenceTransaction;
-use FireflyIII\Models\RecurrenceTransactionMeta;
-use FireflyIII\Models\TransactionGroup;
-use FireflyIII\Models\TransactionJournal;
-use FireflyIII\Models\TransactionJournalMeta;
-use FireflyIII\Services\Internal\Destroy\RecurrenceDestroyService;
-use FireflyIII\Services\Internal\Update\RecurrenceUpdateService;
-use FireflyIII\Support\Facades\Preferences;
-use FireflyIII\Support\Repositories\Recurring\CalculateRangeOccurrences;
-use FireflyIII\Support\Repositories\Recurring\CalculateXOccurrences;
-use FireflyIII\Support\Repositories\Recurring\CalculateXOccurrencesSince;
-use FireflyIII\Support\Repositories\Recurring\FiltersWeekends;
-use FireflyIII\Support\Repositories\UserGroup\UserGroupInterface;
-use FireflyIII\Support\Repositories\UserGroup\UserGroupTrait;
+use FinSphere\Exceptions\FinSphereException;
+use FinSphere\Factory\RecurrenceFactory;
+use FinSphere\Helpers\Collector\GroupCollectorInterface;
+use FinSphere\Models\Note;
+use FinSphere\Models\Preference;
+use FinSphere\Models\Recurrence;
+use FinSphere\Models\RecurrenceMeta;
+use FinSphere\Models\RecurrenceRepetition;
+use FinSphere\Models\RecurrenceTransaction;
+use FinSphere\Models\RecurrenceTransactionMeta;
+use FinSphere\Models\TransactionGroup;
+use FinSphere\Models\TransactionJournal;
+use FinSphere\Models\TransactionJournalMeta;
+use FinSphere\Services\Internal\Destroy\RecurrenceDestroyService;
+use FinSphere\Services\Internal\Update\RecurrenceUpdateService;
+use FinSphere\Support\Facades\Preferences;
+use FinSphere\Support\Repositories\Recurring\CalculateRangeOccurrences;
+use FinSphere\Support\Repositories\Recurring\CalculateXOccurrences;
+use FinSphere\Support\Repositories\Recurring\CalculateXOccurrencesSince;
+use FinSphere\Support\Repositories\Recurring\FiltersWeekends;
+use FinSphere\Support\Repositories\UserGroup\UserGroupInterface;
+use FinSphere\Support\Repositories\UserGroup\UserGroupTrait;
 use Illuminate\Database\Eloquent\Builder;
 use Illuminate\Pagination\LengthAwarePaginator;
 use Illuminate\Support\Collection;
@@ -545,7 +545,7 @@ class RecurringRepository implements RecurringRepositoryInterface, UserGroupInte
     }
 
     /**
-     * @throws FireflyException
+     * @throws FinSphereException
      */
     public function store(array $data): Recurrence
     {
@@ -580,7 +580,7 @@ class RecurringRepository implements RecurringRepositoryInterface, UserGroupInte
     /**
      * Update a recurring transaction.
      *
-     * @throws FireflyException
+     * @throws FinSphereException
      */
     public function update(Recurrence $recurrence, array $data): Recurrence
     {

@@ -21,7 +21,7 @@
  */
 declare(strict_types=1);
 
-namespace FireflyIII\Helpers\Fiscal;
+namespace FinSphere\Helpers\Fiscal;
 
 use Carbon\Carbon;
 

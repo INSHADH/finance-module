@@ -22,9 +22,9 @@
 
 declare(strict_types=1);
 
-namespace FireflyIII\Notifications\Test;
+namespace FinSphere\Notifications\Test;
 
-use FireflyIII\User;
+use FinSphere\User;
 use Illuminate\Bus\Queueable;
 use Illuminate\Notifications\Notification;
 

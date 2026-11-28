@@ -21,22 +21,22 @@
  */
 declare(strict_types=1);
 
-namespace FireflyIII\Http\Controllers\Chart;
+namespace FinSphere\Http\Controllers\Chart;
 
 use Carbon\Carbon;
-use FireflyIII\Enums\TransactionTypeEnum;
-use FireflyIII\Generator\Chart\Basic\GeneratorInterface;
-use FireflyIII\Helpers\Collector\GroupCollectorInterface;
-use FireflyIII\Helpers\Report\NetWorthInterface;
-use FireflyIII\Http\Controllers\Controller;
-use FireflyIII\Models\Account;
-use FireflyIII\Repositories\Account\AccountRepositoryInterface;
-use FireflyIII\Support\CacheProperties;
-use FireflyIII\Support\Facades\Navigation;
-use FireflyIII\Support\Facades\Steam;
-use FireflyIII\Support\Http\Controllers\BasicDataSupport;
-use FireflyIII\Support\Http\Controllers\ChartGeneration;
-use FireflyIII\Support\Http\Controllers\ResolvesJournalAmountAndCurrency;
+use FinSphere\Enums\TransactionTypeEnum;
+use FinSphere\Generator\Chart\Basic\GeneratorInterface;
+use FinSphere\Helpers\Collector\GroupCollectorInterface;
+use FinSphere\Helpers\Report\NetWorthInterface;
+use FinSphere\Http\Controllers\Controller;
+use FinSphere\Models\Account;
+use FinSphere\Repositories\Account\AccountRepositoryInterface;
+use FinSphere\Support\CacheProperties;
+use FinSphere\Support\Facades\Navigation;
+use FinSphere\Support\Facades\Steam;
+use FinSphere\Support\Http\Controllers\BasicDataSupport;
+use FinSphere\Support\Http\Controllers\ChartGeneration;
+use FinSphere\Support\Http\Controllers\ResolvesJournalAmountAndCurrency;
 use Illuminate\Http\JsonResponse;
 use Illuminate\Support\Collection;
 use Illuminate\Support\Facades\Log;

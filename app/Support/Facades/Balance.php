@@ -22,7 +22,7 @@
 
 declare(strict_types=1);
 
-namespace FireflyIII\Support\Facades;
+namespace FinSphere\Support\Facades;
 
 use Illuminate\Support\Facades\Facade;
 

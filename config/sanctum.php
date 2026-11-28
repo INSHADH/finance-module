@@ -22,8 +22,8 @@
 
 declare(strict_types=1);
 
-use FireflyIII\Http\Middleware\EncryptCookies;
-use FireflyIII\Http\Middleware\VerifyCsrfToken;
+use FinSphere\Http\Middleware\EncryptCookies;
+use FinSphere\Http\Middleware\VerifyCsrfToken;
 
 return [
     /*

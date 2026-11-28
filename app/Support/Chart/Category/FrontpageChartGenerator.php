@@ -22,16 +22,16 @@
 
 declare(strict_types=1);
 
-namespace FireflyIII\Support\Chart\Category;
+namespace FinSphere\Support\Chart\Category;
 
 use Carbon\Carbon;
-use FireflyIII\Enums\AccountTypeEnum;
-use FireflyIII\Models\TransactionCurrency;
-use FireflyIII\Repositories\Account\AccountRepositoryInterface;
-use FireflyIII\Repositories\Category\CategoryRepositoryInterface;
-use FireflyIII\Repositories\Category\NoCategoryRepositoryInterface;
-use FireflyIII\Repositories\Category\OperationsRepositoryInterface;
-use FireflyIII\Support\Http\Controllers\AugumentData;
+use FinSphere\Enums\AccountTypeEnum;
+use FinSphere\Models\TransactionCurrency;
+use FinSphere\Repositories\Account\AccountRepositoryInterface;
+use FinSphere\Repositories\Category\CategoryRepositoryInterface;
+use FinSphere\Repositories\Category\NoCategoryRepositoryInterface;
+use FinSphere\Repositories\Category\OperationsRepositoryInterface;
+use FinSphere\Support\Http\Controllers\AugumentData;
 use Illuminate\Support\Collection;
 use Illuminate\Support\Facades\Log;
 

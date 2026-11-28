@@ -21,10 +21,10 @@
  */
 declare(strict_types=1);
 
-namespace FireflyIII\Providers;
+namespace FinSphere\Providers;
 
-use FireflyIII\Support\Authentication\RemoteUserGuard;
-use FireflyIII\Support\Authentication\RemoteUserProvider;
+use FinSphere\Support\Authentication\RemoteUserGuard;
+use FinSphere\Support\Authentication\RemoteUserProvider;
 use Illuminate\Contracts\Foundation\Application;
 use Illuminate\Support\Facades\Auth;
 use Illuminate\Support\Facades\Response;

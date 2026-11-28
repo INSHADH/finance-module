@@ -22,10 +22,10 @@
 
 declare(strict_types=1);
 
-namespace FireflyIII\Helpers\Collector\Extensions;
+namespace FinSphere\Helpers\Collector\Extensions;
 
-use FireflyIII\Helpers\Collector\GroupCollectorInterface;
-use FireflyIII\Support\Facades\Steam;
+use FinSphere\Helpers\Collector\GroupCollectorInterface;
+use FinSphere\Support\Facades\Steam;
 use Illuminate\Database\Eloquent\Builder as EloquentBuilder;
 
 /**

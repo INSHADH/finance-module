@@ -22,7 +22,7 @@
 
 declare(strict_types=1);
 
-namespace FireflyIII\Repositories\ObjectGroup;
+namespace FinSphere\Repositories\ObjectGroup;
 
 /**
  * Trait OrganisesRoleGroups

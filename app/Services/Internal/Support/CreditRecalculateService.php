@@ -22,17 +22,17 @@
 
 declare(strict_types=1);
 
-namespace FireflyIII\Services\Internal\Support;
+namespace FinSphere\Services\Internal\Support;
 
-use FireflyIII\Enums\TransactionTypeEnum;
-use FireflyIII\Factory\AccountMetaFactory;
-use FireflyIII\Models\Account;
-use FireflyIII\Models\Transaction;
-use FireflyIII\Models\TransactionCurrency;
-use FireflyIII\Models\TransactionGroup;
-use FireflyIII\Models\TransactionJournal;
-use FireflyIII\Repositories\Account\AccountRepositoryInterface;
-use FireflyIII\Support\Facades\Steam;
+use FinSphere\Enums\TransactionTypeEnum;
+use FinSphere\Factory\AccountMetaFactory;
+use FinSphere\Models\Account;
+use FinSphere\Models\Transaction;
+use FinSphere\Models\TransactionCurrency;
+use FinSphere\Models\TransactionGroup;
+use FinSphere\Models\TransactionJournal;
+use FinSphere\Repositories\Account\AccountRepositoryInterface;
+use FinSphere\Support\Facades\Steam;
 use Illuminate\Support\Collection;
 use Illuminate\Support\Facades\Log;
 
@@ -122,11 +122,11 @@ class CreditRecalculateService
     private function getAmountToUse(Transaction $transaction, TransactionCurrency $accountCurrency, ?TransactionCurrency $foreignCurrency): string
     {
         $usedAmount = $transaction->amount;
-        //        Log::debug(sprintf('Amount of transaction is %s', \FireflyIII\Support\Facades\Steam::bcround($usedAmount, 2)));
+        //        Log::debug(sprintf('Amount of transaction is %s', \FinSphere\Support\Facades\Steam::bcround($usedAmount, 2)));
         if ($foreignCurrency instanceof TransactionCurrency && $foreignCurrency->id === $accountCurrency->id) {
             $usedAmount = $transaction->foreign_amount;
 
-            //            Log::debug(sprintf('Overruled by foreign amount. Amount of transaction is now %s', \FireflyIII\Support\Facades\Steam::bcround($usedAmount, 2)));
+            //            Log::debug(sprintf('Overruled by foreign amount. Amount of transaction is now %s', \FinSphere\Support\Facades\Steam::bcround($usedAmount, 2)));
         }
 
         return $usedAmount;
@@ -268,7 +268,7 @@ class CreditRecalculateService
         $foreignCurrency = $transaction->foreignCurrency;
         $accountCurrency = $this->repository->getAccountCurrency($account);
         $type            = $journal->transactionType->type;
-        //        Log::debug(sprintf('Left of debt is: %s', \FireflyIII\Support\Facades\Steam::bcround($leftOfDebt, 2)));
+        //        Log::debug(sprintf('Left of debt is: %s', \FinSphere\Support\Facades\Steam::bcround($leftOfDebt, 2)));
 
         if ('' === $direction) {
             //            Log::warning('Direction is empty, so do nothing.');
@@ -293,7 +293,7 @@ class CreditRecalculateService
 
             return bcadd($leftOfDebt, (string) $usedAmount);
 
-            //            Log::debug(sprintf('Case 1 (withdrawal into credit liability): %s + %s = %s', \FireflyIII\Support\Facades\Steam::bcround($leftOfDebt, 2), \FireflyIII\Support\Facades\Steam::bcround($usedAmount, 2), \FireflyIII\Support\Facades\Steam::bcround($result, 2)));
+            //            Log::debug(sprintf('Case 1 (withdrawal into credit liability): %s + %s = %s', \FinSphere\Support\Facades\Steam::bcround($leftOfDebt, 2), \FinSphere\Support\Facades\Steam::bcround($usedAmount, 2), \FinSphere\Support\Facades\Steam::bcround($result, 2)));
         }
 
         if ($isSameAccount && $isCredit && $this->isWithdrawalOut($usedAmount, $type)) { // case 2
@@ -301,7 +301,7 @@ class CreditRecalculateService
 
             return bcsub($leftOfDebt, (string) $usedAmount);
 
-            //            Log::debug(sprintf('Case 2 (withdrawal away from liability): %s - %s = %s', \FireflyIII\Support\Facades\Steam::bcround($leftOfDebt, 2), \FireflyIII\Support\Facades\Steam::bcround($usedAmount, 2), \FireflyIII\Support\Facades\Steam::bcround($result, 2)));
+            //            Log::debug(sprintf('Case 2 (withdrawal away from liability): %s - %s = %s', \FinSphere\Support\Facades\Steam::bcround($leftOfDebt, 2), \FinSphere\Support\Facades\Steam::bcround($usedAmount, 2), \FinSphere\Support\Facades\Steam::bcround($result, 2)));
         }
 
         if ($isSameAccount && $isCredit && $this->isDepositOut($usedAmount, $type)) { // case 3
@@ -309,7 +309,7 @@ class CreditRecalculateService
 
             return bcsub($leftOfDebt, (string) $usedAmount);
 
-            //            Log::debug(sprintf('Case 3 (deposit away from liability): %s - %s = %s', \FireflyIII\Support\Facades\Steam::bcround($leftOfDebt, 2), \FireflyIII\Support\Facades\Steam::bcround($usedAmount, 2), \FireflyIII\Support\Facades\Steam::bcround($result, 2)));
+            //            Log::debug(sprintf('Case 3 (deposit away from liability): %s - %s = %s', \FinSphere\Support\Facades\Steam::bcround($leftOfDebt, 2), \FinSphere\Support\Facades\Steam::bcround($usedAmount, 2), \FinSphere\Support\Facades\Steam::bcround($result, 2)));
         }
 
         if ($isSameAccount && $isCredit && $this->isDepositIn($usedAmount, $type)) { // case 4
@@ -317,35 +317,35 @@ class CreditRecalculateService
 
             return bcadd($leftOfDebt, (string) $usedAmount);
 
-            //            Log::debug(sprintf('Case 4 (deposit into credit liability): %s + %s = %s', \FireflyIII\Support\Facades\Steam::bcround($leftOfDebt, 2), \FireflyIII\Support\Facades\Steam::bcround($usedAmount, 2), \FireflyIII\Support\Facades\Steam::bcround($result, 2)));
+            //            Log::debug(sprintf('Case 4 (deposit into credit liability): %s + %s = %s', \FinSphere\Support\Facades\Steam::bcround($leftOfDebt, 2), \FinSphere\Support\Facades\Steam::bcround($usedAmount, 2), \FinSphere\Support\Facades\Steam::bcround($result, 2)));
         }
         if ($isSameAccount && $isCredit && $this->isTransferIn($usedAmount, $type)) { // case 5
             $usedAmount = Steam::positive($usedAmount);
 
             return bcadd($leftOfDebt, (string) $usedAmount);
 
-            //            Log::debug(sprintf('Case 5 (transfer into credit liability): %s + %s = %s', \FireflyIII\Support\Facades\Steam::bcround($leftOfDebt, 2), \FireflyIII\Support\Facades\Steam::bcround($usedAmount, 2), \FireflyIII\Support\Facades\Steam::bcround($result, 2)));
+            //            Log::debug(sprintf('Case 5 (transfer into credit liability): %s + %s = %s', \FinSphere\Support\Facades\Steam::bcround($leftOfDebt, 2), \FinSphere\Support\Facades\Steam::bcround($usedAmount, 2), \FinSphere\Support\Facades\Steam::bcround($result, 2)));
         }
         if ($isSameAccount && $isDebit && $this->isWithdrawalIn($usedAmount, $type)) { // case 6
             $usedAmount = Steam::positive($usedAmount);
 
             return bcsub($leftOfDebt, (string) $usedAmount);
 
-            //            Log::debug(sprintf('Case 6 (withdrawal into debit liability): %s - %s = %s', \FireflyIII\Support\Facades\Steam::bcround($leftOfDebt, 2), \FireflyIII\Support\Facades\Steam::bcround($usedAmount, 2), \FireflyIII\Support\Facades\Steam::bcround($result, 2)));
+            //            Log::debug(sprintf('Case 6 (withdrawal into debit liability): %s - %s = %s', \FinSphere\Support\Facades\Steam::bcround($leftOfDebt, 2), \FinSphere\Support\Facades\Steam::bcround($usedAmount, 2), \FinSphere\Support\Facades\Steam::bcround($result, 2)));
         }
         if ($isSameAccount && $isDebit && $this->isDepositOut($usedAmount, $type)) { // case 7
             $usedAmount = Steam::positive($usedAmount);
 
             return bcadd($leftOfDebt, (string) $usedAmount);
 
-            //            Log::debug(sprintf('Case 7 (deposit away from liability): %s + %s = %s', \FireflyIII\Support\Facades\Steam::bcround($leftOfDebt, 2), \FireflyIII\Support\Facades\Steam::bcround($usedAmount, 2), \FireflyIII\Support\Facades\Steam::bcround($result, 2)));
+            //            Log::debug(sprintf('Case 7 (deposit away from liability): %s + %s = %s', \FinSphere\Support\Facades\Steam::bcround($leftOfDebt, 2), \FinSphere\Support\Facades\Steam::bcround($usedAmount, 2), \FinSphere\Support\Facades\Steam::bcround($result, 2)));
         }
         if ($isSameAccount && $isDebit && $this->isWithdrawalOut($usedAmount, $type)) { // case 8
             $usedAmount = Steam::positive($usedAmount);
 
             return bcadd($leftOfDebt, (string) $usedAmount);
 
-            //            Log::debug(sprintf('Case 8 (withdrawal away from liability): %s + %s = %s', \FireflyIII\Support\Facades\Steam::bcround($leftOfDebt, 2), \FireflyIII\Support\Facades\Steam::bcround($usedAmount, 2), \FireflyIII\Support\Facades\Steam::bcround($result, 2)));
+            //            Log::debug(sprintf('Case 8 (withdrawal away from liability): %s + %s = %s', \FinSphere\Support\Facades\Steam::bcround($leftOfDebt, 2), \FinSphere\Support\Facades\Steam::bcround($usedAmount, 2), \FinSphere\Support\Facades\Steam::bcround($result, 2)));
         }
 
         if ($isSameAccount && $isDebit && $this->isTransferIn($usedAmount, $type)) { // case 9
@@ -354,7 +354,7 @@ class CreditRecalculateService
             return bcsub($leftOfDebt, (string) $usedAmount);
 
             // 2024-10-05, #9225 this used to say you would owe more, but a transfer INTO a debit from wherever means you owe LESS.
-            //            Log::debug(sprintf('Case 9 (transfer into debit liability, means you owe LESS): %s - %s = %s', \FireflyIII\Support\Facades\Steam::bcround($leftOfDebt, 2), \FireflyIII\Support\Facades\Steam::bcround($usedAmount, 2), \FireflyIII\Support\Facades\Steam::bcround($result, 2)));
+            //            Log::debug(sprintf('Case 9 (transfer into debit liability, means you owe LESS): %s - %s = %s', \FinSphere\Support\Facades\Steam::bcround($leftOfDebt, 2), \FinSphere\Support\Facades\Steam::bcround($usedAmount, 2), \FinSphere\Support\Facades\Steam::bcround($result, 2)));
         }
         if ($isSameAccount && $isDebit && $this->isTransferOut($usedAmount, $type)) { // case 10
             $usedAmount = Steam::positive($usedAmount);
@@ -362,7 +362,7 @@ class CreditRecalculateService
             return bcadd($leftOfDebt, (string) $usedAmount);
 
             // 2024-10-05, #9225 this used to say you would owe less, but a transfer OUT OF a debit from wherever means you owe MORE.
-            //            Log::debug(sprintf('Case 10 (transfer out of debit liability, means you owe MORE): %s + %s = %s', \FireflyIII\Support\Facades\Steam::bcround($leftOfDebt, 2), \FireflyIII\Support\Facades\Steam::bcround($usedAmount, 2), \FireflyIII\Support\Facades\Steam::bcround($result, 2)));
+            //            Log::debug(sprintf('Case 10 (transfer out of debit liability, means you owe MORE): %s + %s = %s', \FinSphere\Support\Facades\Steam::bcround($leftOfDebt, 2), \FinSphere\Support\Facades\Steam::bcround($usedAmount, 2), \FinSphere\Support\Facades\Steam::bcround($result, 2)));
         }
 
         // in any other case, remove amount from left of debt.
@@ -371,7 +371,7 @@ class CreditRecalculateService
 
             return bcadd($leftOfDebt, (string) $usedAmount);
 
-            //            Log::debug(sprintf('Case X (all other cases): %s + %s = %s', \FireflyIII\Support\Facades\Steam::bcround($leftOfDebt, 2), \FireflyIII\Support\Facades\Steam::bcround($usedAmount, 2), \FireflyIII\Support\Facades\Steam::bcround($result, 2)));
+            //            Log::debug(sprintf('Case X (all other cases): %s + %s = %s', \FinSphere\Support\Facades\Steam::bcround($leftOfDebt, 2), \FinSphere\Support\Facades\Steam::bcround($usedAmount, 2), \FinSphere\Support\Facades\Steam::bcround($result, 2)));
         }
 
         Log::warning(sprintf('[-1] Catch-all, should not happen. Left of debt = %s', Steam::bcround($leftOfDebt, 2)));
@@ -401,7 +401,7 @@ class CreditRecalculateService
         }
         $startOfDebt    = $this->repository->getOpeningBalanceAmount($account, false) ?? '0';
         $leftOfDebt     = Steam::positive($startOfDebt);
-        //        Log::debug(sprintf('Start of debt is "%s", so initial left of debt is "%s"', \FireflyIII\Support\Facades\Steam::bcround($startOfDebt, 2), \FireflyIII\Support\Facades\Steam::bcround($leftOfDebt, 2)));
+        //        Log::debug(sprintf('Start of debt is "%s", so initial left of debt is "%s"', \FinSphere\Support\Facades\Steam::bcround($startOfDebt, 2), \FinSphere\Support\Facades\Steam::bcround($leftOfDebt, 2)));
 
         /** @var AccountMetaFactory $factory */
         $factory        = app(AccountMetaFactory::class);

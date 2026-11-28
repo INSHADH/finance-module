@@ -23,11 +23,11 @@
 
 declare(strict_types=1);
 
-namespace FireflyIII\Rules;
+namespace FinSphere\Rules;
 
 use Closure;
-use FireflyIII\Support\Facades\AppConfiguration;
-use FireflyIII\TransactionRules\Expressions\ActionExpression;
+use FinSphere\Support\Facades\AppConfiguration;
+use FinSphere\TransactionRules\Expressions\ActionExpression;
 use Illuminate\Contracts\Validation\ValidationRule;
 use Illuminate\Translation\PotentiallyTranslatedString;
 

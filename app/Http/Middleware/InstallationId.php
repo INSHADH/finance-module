@@ -22,10 +22,10 @@
 
 declare(strict_types=1);
 
-namespace FireflyIII\Http\Middleware;
+namespace FinSphere\Http\Middleware;
 
 use Closure;
-use FireflyIII\Support\System\GeneratesInstallationId;
+use FinSphere\Support\System\GeneratesInstallationId;
 use Illuminate\Http\Request;
 
 /**

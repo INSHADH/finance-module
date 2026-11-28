@@ -22,30 +22,30 @@
 
 declare(strict_types=1);
 
-namespace FireflyIII\Support\JsonApi\Enrichments;
+namespace FinSphere\Support\JsonApi\Enrichments;
 
 use Carbon\Carbon;
-use FireflyIII\Enums\RecurrenceRepetitionWeekend;
-use FireflyIII\Exceptions\FireflyException;
-use FireflyIII\Factory\CategoryFactory;
-use FireflyIII\Models\Account;
-use FireflyIII\Models\Bill;
-use FireflyIII\Models\Budget;
-use FireflyIII\Models\Category;
-use FireflyIII\Models\Note;
-use FireflyIII\Models\PiggyBank;
-use FireflyIII\Models\Preference;
-use FireflyIII\Models\Recurrence;
-use FireflyIII\Models\RecurrenceRepetition;
-use FireflyIII\Models\RecurrenceTransaction;
-use FireflyIII\Models\RecurrenceTransactionMeta;
-use FireflyIII\Models\TransactionCurrency;
-use FireflyIII\Models\UserGroup;
-use FireflyIII\Repositories\Recurring\RecurringRepositoryInterface;
-use FireflyIII\Support\Facades\Amount;
-use FireflyIII\Support\Facades\Preferences;
-use FireflyIII\Support\Http\Api\ExchangeRateConverter;
-use FireflyIII\User;
+use FinSphere\Enums\RecurrenceRepetitionWeekend;
+use FinSphere\Exceptions\FinSphereException;
+use FinSphere\Factory\CategoryFactory;
+use FinSphere\Models\Account;
+use FinSphere\Models\Bill;
+use FinSphere\Models\Budget;
+use FinSphere\Models\Category;
+use FinSphere\Models\Note;
+use FinSphere\Models\PiggyBank;
+use FinSphere\Models\Preference;
+use FinSphere\Models\Recurrence;
+use FinSphere\Models\RecurrenceRepetition;
+use FinSphere\Models\RecurrenceTransaction;
+use FinSphere\Models\RecurrenceTransactionMeta;
+use FinSphere\Models\TransactionCurrency;
+use FinSphere\Models\UserGroup;
+use FinSphere\Repositories\Recurring\RecurringRepositoryInterface;
+use FinSphere\Support\Facades\Amount;
+use FinSphere\Support\Facades\Preferences;
+use FinSphere\Support\Http\Api\ExchangeRateConverter;
+use FinSphere\User;
 use Illuminate\Database\Eloquent\Model;
 use Illuminate\Support\Arr;
 use Illuminate\Support\Collection;
@@ -426,7 +426,7 @@ class RecurringEnrichment implements EnrichmentInterface
 
             switch ($name) {
                 default:
-                    throw new FireflyException(sprintf('Recurrence transformer cant handle field "%s"', $name));
+                    throw new FinSphereException(sprintf('Recurrence transformer cant handle field "%s"', $name));
 
                 case 'bill_id':
                     if ((int) $entry->value > 0) {

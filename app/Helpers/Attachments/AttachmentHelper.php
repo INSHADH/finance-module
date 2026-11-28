@@ -21,12 +21,12 @@
  */
 declare(strict_types=1);
 
-namespace FireflyIII\Helpers\Attachments;
+namespace FinSphere\Helpers\Attachments;
 
-use FireflyIII\Exceptions\FireflyException;
-use FireflyIII\Models\Attachment;
-use FireflyIII\Models\PiggyBank;
-use FireflyIII\Support\System\SafeDecrypter;
+use FinSphere\Exceptions\FinSphereException;
+use FinSphere\Models\Attachment;
+use FinSphere\Models\PiggyBank;
+use FinSphere\Support\System\SafeDecrypter;
 use Illuminate\Contracts\Encryption\DecryptException;
 use Illuminate\Contracts\Filesystem\Filesystem;
 use Illuminate\Database\Eloquent\Model;
@@ -197,7 +197,7 @@ class AttachmentHelper implements AttachmentHelperInterface
     /**
      * Save attachments that get uploaded with models, through the app.
      *
-     * @throws FireflyException
+     * @throws FinSphereException
      */
     public function saveAttachmentsForModel(object $model, ?array $files): bool
     {

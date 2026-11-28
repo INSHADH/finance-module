@@ -22,9 +22,9 @@
 
 declare(strict_types=1);
 
-namespace FireflyIII\Repositories\AuditLogEntry;
+namespace FinSphere\Repositories\AuditLogEntry;
 
-use FireflyIII\Models\AuditLogEntry;
+use FinSphere\Models\AuditLogEntry;
 use Illuminate\Database\Eloquent\Model;
 use Illuminate\Support\Collection;
 

@@ -22,11 +22,11 @@
 
 declare(strict_types=1);
 
-namespace FireflyIII\Support\Authentication;
+namespace FinSphere\Support\Authentication;
 
-use FireflyIII\Exceptions\FireflyException;
-use FireflyIII\Support\Facades\Preferences;
-use FireflyIII\User;
+use FinSphere\Exceptions\FinSphereException;
+use FinSphere\Support\Facades\Preferences;
+use FinSphere\User;
 use Illuminate\Contracts\Auth\Authenticatable;
 use Illuminate\Contracts\Auth\Guard;
 use Illuminate\Contracts\Auth\UserProvider;
@@ -80,7 +80,7 @@ class RemoteUserGuard implements Guard
         if (null === $userID || '' === $userID) {
             Log::error(sprintf('No user in header "%s".', $header));
 
-            // throw new FireflyException('The guard header was unexpectedly empty. See the logs.');
+            // throw new FinSphereException('The guard header was unexpectedly empty. See the logs.');
             return;
         }
 
@@ -127,7 +127,7 @@ class RemoteUserGuard implements Guard
     {
         // Log::debug(sprintf('Now at %s', __METHOD__));
 
-        throw new FireflyException('Did not implement RemoteUserGuard::hasUser()');
+        throw new FinSphereException('Did not implement RemoteUserGuard::hasUser()');
     }
 
     /**
@@ -177,7 +177,7 @@ class RemoteUserGuard implements Guard
     }
 
     /**
-     * @throws FireflyException
+     * @throws FinSphereException
      *
      * @SuppressWarnings("PHPMD.UnusedFormalParameter")
      */
@@ -185,7 +185,7 @@ class RemoteUserGuard implements Guard
     {
         // Log::debug(sprintf('Now at %s', __METHOD__));
 
-        throw new FireflyException('Did not implement RemoteUserGuard::validate()');
+        throw new FinSphereException('Did not implement RemoteUserGuard::validate()');
     }
 
     public function viaRemember(): bool

@@ -21,18 +21,18 @@
  */
 declare(strict_types=1);
 
-namespace FireflyIII\Providers;
+namespace FinSphere\Providers;
 
-use FireflyIII\Helpers\Collector\GroupCollector;
-use FireflyIII\Helpers\Collector\GroupCollectorInterface;
-use FireflyIII\Repositories\Journal\JournalAPIRepository;
-use FireflyIII\Repositories\Journal\JournalAPIRepositoryInterface;
-use FireflyIII\Repositories\Journal\JournalCLIRepository;
-use FireflyIII\Repositories\Journal\JournalCLIRepositoryInterface;
-use FireflyIII\Repositories\Journal\JournalRepository;
-use FireflyIII\Repositories\Journal\JournalRepositoryInterface;
-use FireflyIII\Repositories\TransactionGroup\TransactionGroupRepository;
-use FireflyIII\Repositories\TransactionGroup\TransactionGroupRepositoryInterface;
+use FinSphere\Helpers\Collector\GroupCollector;
+use FinSphere\Helpers\Collector\GroupCollectorInterface;
+use FinSphere\Repositories\Journal\JournalAPIRepository;
+use FinSphere\Repositories\Journal\JournalAPIRepositoryInterface;
+use FinSphere\Repositories\Journal\JournalCLIRepository;
+use FinSphere\Repositories\Journal\JournalCLIRepositoryInterface;
+use FinSphere\Repositories\Journal\JournalRepository;
+use FinSphere\Repositories\Journal\JournalRepositoryInterface;
+use FinSphere\Repositories\TransactionGroup\TransactionGroupRepository;
+use FinSphere\Repositories\TransactionGroup\TransactionGroupRepositoryInterface;
 use Illuminate\Foundation\Application;
 use Illuminate\Support\ServiceProvider;
 use Override;

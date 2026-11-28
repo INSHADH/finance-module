@@ -22,11 +22,11 @@
 
 declare(strict_types=1);
 
-namespace FireflyIII\Console\Commands\Correction;
+namespace FinSphere\Console\Commands\Correction;
 
-use FireflyIII\Console\Commands\ShowsFriendlyMessages;
-use FireflyIII\Exceptions\FireflyException;
-use FireflyIII\Support\Authentication\HandlesUserRegistrationTrait;
+use FinSphere\Console\Commands\ShowsFriendlyMessages;
+use FinSphere\Exceptions\FinSphereException;
+use FinSphere\Support\Authentication\HandlesUserRegistrationTrait;
 use Illuminate\Console\Command;
 
 class CreatesGroupMemberships extends Command
@@ -42,7 +42,7 @@ class CreatesGroupMemberships extends Command
     /**
      * Execute the console command.
      *
-     * @throws FireflyException
+     * @throws FinSphereException
      */
     public function handle(): int
     {

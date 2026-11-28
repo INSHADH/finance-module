@@ -22,15 +22,15 @@
 
 declare(strict_types=1);
 
-namespace FireflyIII\Listeners\Model\TransactionGroup;
+namespace FinSphere\Listeners\Model\TransactionGroup;
 
-use FireflyIII\Events\Model\TransactionGroup\TransactionGroupsRequestedReporting;
-use FireflyIII\Models\TransactionGroup;
-use FireflyIII\Notifications\NotificationSender;
-use FireflyIII\Notifications\User\TransactionCreation;
-use FireflyIII\Repositories\User\UserRepositoryInterface;
-use FireflyIII\Support\Facades\Preferences;
-use FireflyIII\Transformers\TransactionGroupTransformer;
+use FinSphere\Events\Model\TransactionGroup\TransactionGroupsRequestedReporting;
+use FinSphere\Models\TransactionGroup;
+use FinSphere\Notifications\NotificationSender;
+use FinSphere\Notifications\User\TransactionCreation;
+use FinSphere\Repositories\User\UserRepositoryInterface;
+use FinSphere\Support\Facades\Preferences;
+use FinSphere\Transformers\TransactionGroupTransformer;
 use Illuminate\Contracts\Queue\ShouldQueue;
 use Illuminate\Support\Facades\Log;
 

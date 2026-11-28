@@ -22,17 +22,17 @@
 
 declare(strict_types=1);
 
-namespace FireflyIII\Http\Controllers\Budget;
+namespace FinSphere\Http\Controllers\Budget;
 
-use FireflyIII\Enums\AutoBudgetType;
-use FireflyIII\Helpers\Attachments\AttachmentHelperInterface;
-use FireflyIII\Http\Controllers\Controller;
-use FireflyIII\Http\Requests\BudgetFormUpdateRequest;
-use FireflyIII\Models\AutoBudget;
-use FireflyIII\Models\Budget;
-use FireflyIII\Repositories\Budget\BudgetRepositoryInterface;
-use FireflyIII\Support\Facades\Preferences;
-use FireflyIII\Support\Facades\Steam;
+use FinSphere\Enums\AutoBudgetType;
+use FinSphere\Helpers\Attachments\AttachmentHelperInterface;
+use FinSphere\Http\Controllers\Controller;
+use FinSphere\Http\Requests\BudgetFormUpdateRequest;
+use FinSphere\Models\AutoBudget;
+use FinSphere\Models\Budget;
+use FinSphere\Repositories\Budget\BudgetRepositoryInterface;
+use FinSphere\Support\Facades\Preferences;
+use FinSphere\Support\Facades\Steam;
 use Illuminate\Contracts\View\Factory;
 use Illuminate\Http\RedirectResponse;
 use Illuminate\Http\Request;

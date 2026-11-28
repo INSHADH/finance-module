@@ -22,16 +22,16 @@
 
 declare(strict_types=1);
 
-namespace FireflyIII\Services\Internal\Update;
+namespace FinSphere\Services\Internal\Update;
 
-use FireflyIII\Events\Model\Bill\UpdatedExistingBill;
-use FireflyIII\Factory\TransactionCurrencyFactory;
-use FireflyIII\Models\Bill;
-use FireflyIII\Models\ObjectGroup;
-use FireflyIII\Repositories\ObjectGroup\CreatesObjectGroups;
-use FireflyIII\Services\Internal\Support\BillServiceTrait;
-use FireflyIII\Support\Facades\Amount;
-use FireflyIII\User;
+use FinSphere\Events\Model\Bill\UpdatedExistingBill;
+use FinSphere\Factory\TransactionCurrencyFactory;
+use FinSphere\Models\Bill;
+use FinSphere\Models\ObjectGroup;
+use FinSphere\Repositories\ObjectGroup\CreatesObjectGroups;
+use FinSphere\Services\Internal\Support\BillServiceTrait;
+use FinSphere\Support\Facades\Amount;
+use FinSphere\User;
 
 /**
  * Class BillUpdateService

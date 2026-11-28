@@ -22,10 +22,10 @@
 
 declare(strict_types=1);
 
-namespace FireflyIII\Models;
+namespace FinSphere\Models;
 
-use FireflyIII\Support\Models\ReturnsIntegerIdTrait;
-use FireflyIII\User;
+use FinSphere\Support\Models\ReturnsIntegerIdTrait;
+use FinSphere\User;
 use Illuminate\Auth\AuthenticationException;
 use Illuminate\Database\Eloquent\Casts\Attribute;
 use Illuminate\Database\Eloquent\Model;

@@ -21,29 +21,29 @@
  */
 declare(strict_types=1);
 
-namespace FireflyIII\Repositories\Bill;
+namespace FinSphere\Repositories\Bill;
 
 use Carbon\Carbon;
-use FireflyIII\Enums\TransactionTypeEnum;
-use FireflyIII\Exceptions\FireflyException;
-use FireflyIII\Factory\BillFactory;
-use FireflyIII\Models\Attachment;
-use FireflyIII\Models\Bill;
-use FireflyIII\Models\Note;
-use FireflyIII\Models\ObjectGroup;
-use FireflyIII\Models\Rule;
-use FireflyIII\Models\Transaction;
-use FireflyIII\Models\TransactionJournal;
-use FireflyIII\Models\TransactionType;
-use FireflyIII\Repositories\Journal\JournalRepositoryInterface;
-use FireflyIII\Repositories\ObjectGroup\CreatesObjectGroups;
-use FireflyIII\Services\Internal\Destroy\BillDestroyService;
-use FireflyIII\Services\Internal\Update\BillUpdateService;
-use FireflyIII\Support\CacheProperties;
-use FireflyIII\Support\Facades\Amount;
-use FireflyIII\Support\Facades\Navigation;
-use FireflyIII\Support\Repositories\UserGroup\UserGroupInterface;
-use FireflyIII\Support\Repositories\UserGroup\UserGroupTrait;
+use FinSphere\Enums\TransactionTypeEnum;
+use FinSphere\Exceptions\FinSphereException;
+use FinSphere\Factory\BillFactory;
+use FinSphere\Models\Attachment;
+use FinSphere\Models\Bill;
+use FinSphere\Models\Note;
+use FinSphere\Models\ObjectGroup;
+use FinSphere\Models\Rule;
+use FinSphere\Models\Transaction;
+use FinSphere\Models\TransactionJournal;
+use FinSphere\Models\TransactionType;
+use FinSphere\Repositories\Journal\JournalRepositoryInterface;
+use FinSphere\Repositories\ObjectGroup\CreatesObjectGroups;
+use FinSphere\Services\Internal\Destroy\BillDestroyService;
+use FinSphere\Services\Internal\Update\BillUpdateService;
+use FinSphere\Support\CacheProperties;
+use FinSphere\Support\Facades\Amount;
+use FinSphere\Support\Facades\Navigation;
+use FinSphere\Support\Repositories\UserGroup\UserGroupInterface;
+use FinSphere\Support\Repositories\UserGroup\UserGroupTrait;
 use Illuminate\Database\Query\JoinClause;
 use Illuminate\Pagination\LengthAwarePaginator;
 use Illuminate\Support\Collection;
@@ -589,7 +589,7 @@ class BillRepository implements BillRepositoryInterface, UserGroupInterface
     }
 
     /**
-     * @throws FireflyException
+     * @throws FinSphereException
      */
     public function store(array $data): Bill
     {
@@ -702,7 +702,7 @@ class BillRepository implements BillRepositoryInterface, UserGroupInterface
     }
 
     /**
-     * @throws FireflyException
+     * @throws FinSphereException
      */
     public function update(Bill $bill, array $data): Bill
     {

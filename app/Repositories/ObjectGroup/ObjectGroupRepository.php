@@ -22,12 +22,12 @@
 
 declare(strict_types=1);
 
-namespace FireflyIII\Repositories\ObjectGroup;
+namespace FinSphere\Repositories\ObjectGroup;
 
-use FireflyIII\Models\ObjectGroup;
-use FireflyIII\Models\PiggyBank;
-use FireflyIII\Support\Repositories\UserGroup\UserGroupInterface;
-use FireflyIII\Support\Repositories\UserGroup\UserGroupTrait;
+use FinSphere\Models\ObjectGroup;
+use FinSphere\Models\PiggyBank;
+use FinSphere\Support\Repositories\UserGroup\UserGroupInterface;
+use FinSphere\Support\Repositories\UserGroup\UserGroupTrait;
 use Illuminate\Support\Collection;
 use Illuminate\Support\Facades\DB;
 use Illuminate\Support\Facades\Log;

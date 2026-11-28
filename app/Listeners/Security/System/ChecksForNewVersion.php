@@ -22,15 +22,15 @@
 
 declare(strict_types=1);
 
-namespace FireflyIII\Listeners\Security\System;
+namespace FinSphere\Listeners\Security\System;
 
 use Carbon\Carbon;
-use FireflyIII\Events\Security\System\SystemRequestedVersionCheck;
-use FireflyIII\Exceptions\FireflyException;
-use FireflyIII\Helpers\Update\UpdateTrait;
-use FireflyIII\Models\Configuration;
-use FireflyIII\Repositories\User\UserRepositoryInterface;
-use FireflyIII\Support\Facades\AppConfiguration;
+use FinSphere\Events\Security\System\SystemRequestedVersionCheck;
+use FinSphere\Exceptions\FinSphereException;
+use FinSphere\Helpers\Update\UpdateTrait;
+use FinSphere\Models\Configuration;
+use FinSphere\Repositories\User\UserRepositoryInterface;
+use FinSphere\Support\Facades\AppConfiguration;
 use Illuminate\Contracts\Queue\ShouldQueue;
 use Illuminate\Support\Facades\Log;
 use Psr\Container\ContainerExceptionInterface;
@@ -101,7 +101,7 @@ class ChecksForNewVersion implements ShouldQueue
     }
 
     /**
-     * @throws FireflyException
+     * @throws FinSphereException
      * @throws ContainerExceptionInterface
      * @throws NotFoundExceptionInterface
      */

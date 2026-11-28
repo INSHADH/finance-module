@@ -22,7 +22,7 @@
 
 declare(strict_types=1);
 
-namespace FireflyIII\Validation;
+namespace FinSphere\Validation;
 
 use Illuminate\Contracts\Validation\Validator;
 use Illuminate\Support\Facades\Log;

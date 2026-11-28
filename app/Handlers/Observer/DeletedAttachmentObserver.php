@@ -21,9 +21,9 @@
  */
 declare(strict_types=1);
 
-namespace FireflyIII\Handlers\Observer;
+namespace FinSphere\Handlers\Observer;
 
-use FireflyIII\Models\Attachment;
+use FinSphere\Models\Attachment;
 use Illuminate\Support\Facades\Log;
 
 /**

@@ -22,11 +22,11 @@
 
 declare(strict_types=1);
 
-namespace FireflyIII\Support\Repositories\Recurring;
+namespace FinSphere\Support\Repositories\Recurring;
 
 use Carbon\Carbon;
-use FireflyIII\Enums\RecurrenceRepetitionWeekend;
-use FireflyIII\Models\RecurrenceRepetition;
+use FinSphere\Enums\RecurrenceRepetitionWeekend;
+use FinSphere\Models\RecurrenceRepetition;
 use Illuminate\Support\Collection;
 use Illuminate\Support\Facades\Log;
 

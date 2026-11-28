@@ -22,19 +22,19 @@
 
 declare(strict_types=1);
 
-namespace FireflyIII\Console\Commands\Export;
+namespace FinSphere\Console\Commands\Export;
 
 use Carbon\Carbon;
 use Exception;
-use FireflyIII\Console\Commands\ShowsFriendlyMessages;
-use FireflyIII\Console\Commands\VerifiesAccessToken;
-use FireflyIII\Enums\AccountTypeEnum;
-use FireflyIII\Exceptions\FireflyException;
-use FireflyIII\Models\Account;
-use FireflyIII\Models\TransactionJournal;
-use FireflyIII\Repositories\Account\AccountRepositoryInterface;
-use FireflyIII\Repositories\Journal\JournalRepositoryInterface;
-use FireflyIII\Support\Export\ExportDataGenerator;
+use FinSphere\Console\Commands\ShowsFriendlyMessages;
+use FinSphere\Console\Commands\VerifiesAccessToken;
+use FinSphere\Enums\AccountTypeEnum;
+use FinSphere\Exceptions\FinSphereException;
+use FinSphere\Models\Account;
+use FinSphere\Models\TransactionJournal;
+use FinSphere\Repositories\Account\AccountRepositoryInterface;
+use FinSphere\Repositories\Journal\JournalRepositoryInterface;
+use FinSphere\Support\Export\ExportDataGenerator;
 use Illuminate\Console\Command;
 use Illuminate\Support\Collection;
 use Illuminate\Support\Facades\Log;
@@ -73,7 +73,7 @@ class ExportsData extends Command
     /**
      * Execute the console command.
      *
-     * @throws FireflyException
+     * @throws FinSphereException
      */
     public function handle(): int
     {
@@ -92,7 +92,7 @@ class ExportsData extends Command
         // get the options.
         try {
             $options = $this->parseOptions();
-        } catch (FireflyException $e) {
+        } catch (FinSphereException $e) {
             $this->friendlyError(sprintf('Could not work with your options: %s', $e));
 
             return 1;
@@ -123,7 +123,7 @@ class ExportsData extends Command
         if (0 !== count($data)) {
             try {
                 $this->exportData($options, $data);
-            } catch (FireflyException $e) {
+            } catch (FinSphereException $e) {
                 $this->friendlyError(sprintf('Could not store data: %s', $e->getMessage()));
 
                 $returnCode = 1;
@@ -134,7 +134,7 @@ class ExportsData extends Command
     }
 
     /**
-     * @throws FireflyException
+     * @throws FinSphereException
      * @throws FilesystemException
      */
     private function exportData(array $options, array $data): void
@@ -143,7 +143,7 @@ class ExportsData extends Command
         foreach ($data as $key => $content) {
             $file = sprintf('%s%s_%s.csv', $options['directory'], $date, $key);
             if (false === $options['force'] && file_exists($file)) {
-                throw new FireflyException(sprintf('File "%s" exists already. Use --force to overwrite.', $file));
+                throw new FinSphereException(sprintf('File "%s" exists already. Use --force to overwrite.', $file));
             }
             if (true === $options['force'] && file_exists($file)) {
                 $this->friendlyWarning(sprintf('File "%s" exists already but will be replaced.', $file));
@@ -155,7 +155,7 @@ class ExportsData extends Command
     }
 
     /**
-     * @throws FireflyException
+     * @throws FinSphereException
      */
     private function getAccountsParameter(): Collection
     {
@@ -179,7 +179,7 @@ class ExportsData extends Command
             }
         }
         if (0 === $final->count()) {
-            throw new FireflyException('300007: Ended up with zero valid accounts to export from.');
+            throw new FinSphereException('300007: Ended up with zero valid accounts to export from.');
         }
 
         return $final;
@@ -194,7 +194,7 @@ class ExportsData extends Command
         $error = false;
 
         if (!in_array($field, ['start', 'end'], true)) {
-            throw new FireflyException(sprintf('Invalid field "%s" given, can only be "start" or "end".', $field));
+            throw new FinSphereException(sprintf('Invalid field "%s" given, can only be "start" or "end".', $field));
         }
 
         if (is_string($this->option($field))) {
@@ -208,7 +208,7 @@ class ExportsData extends Command
             if (null === $date) {
                 $this->friendlyError(sprintf('%s date "%s" must be formatted YYYY-MM-DD.', $field, $this->option('start')));
 
-                throw new FireflyException(sprintf('%s date "%s" must be formatted YYYY-MM-DD.', $field, $this->option('start')));
+                throw new FinSphereException(sprintf('%s date "%s" must be formatted YYYY-MM-DD.', $field, $this->option('start')));
             }
         }
         if (null === $this->option($field)) {
@@ -239,7 +239,7 @@ class ExportsData extends Command
     }
 
     /**
-     * @throws FireflyException
+     * @throws FinSphereException
      */
     private function getExportDirectory(): string
     {
@@ -248,14 +248,14 @@ class ExportsData extends Command
             $directory = './';
         }
         if (!is_writable($directory)) {
-            throw new FireflyException(sprintf('Directory "%s" isn\'t writeable.', $directory));
+            throw new FinSphereException(sprintf('Directory "%s" isn\'t writeable.', $directory));
         }
 
         return $directory;
     }
 
     /**
-     * @throws FireflyException
+     * @throws FinSphereException
      * @throws Exception
      */
     private function parseOptions(): array

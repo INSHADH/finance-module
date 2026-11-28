@@ -22,11 +22,11 @@
 
 declare(strict_types=1);
 
-namespace FireflyIII\Console\Commands\Correction;
+namespace FinSphere\Console\Commands\Correction;
 
 use Exception;
-use FireflyIII\Console\Commands\ShowsFriendlyMessages;
-use FireflyIII\Models\TransactionGroup;
+use FinSphere\Console\Commands\ShowsFriendlyMessages;
+use FinSphere\Models\TransactionGroup;
 use Illuminate\Console\Command;
 
 class RemovesEmptyGroups extends Command

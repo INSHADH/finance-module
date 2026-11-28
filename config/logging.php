@@ -22,7 +22,7 @@
 
 declare(strict_types=1);
 
-use FireflyIII\Support\Logging\AuditLogger;
+use FinSphere\Support\Logging\AuditLogger;
 use Monolog\Handler\SyslogUdpHandler;
 
 // standard config for both log things:

@@ -23,8 +23,8 @@ declare(strict_types=1);
 
 namespace Database\Seeders;
 
-use FireflyIII\Enums\AccountTypeEnum;
-use FireflyIII\Models\AccountType;
+use FinSphere\Enums\AccountTypeEnum;
+use FinSphere\Models\AccountType;
 use Illuminate\Database\Seeder;
 use Illuminate\Support\Facades\Log;
 use PDOException;

@@ -21,14 +21,14 @@
  */
 declare(strict_types=1);
 
-namespace FireflyIII\Repositories\LinkType;
+namespace FinSphere\Repositories\LinkType;
 
-use FireflyIII\Enums\UserRoleEnum;
-use FireflyIII\Models\LinkType;
-use FireflyIII\Models\TransactionJournal;
-use FireflyIII\Models\TransactionJournalLink;
-use FireflyIII\Models\UserGroup;
-use FireflyIII\User;
+use FinSphere\Enums\UserRoleEnum;
+use FinSphere\Models\LinkType;
+use FinSphere\Models\TransactionJournal;
+use FinSphere\Models\TransactionJournalLink;
+use FinSphere\Models\UserGroup;
+use FinSphere\User;
 use Illuminate\Contracts\Auth\Authenticatable;
 use Illuminate\Support\Collection;
 

@@ -22,15 +22,15 @@
 
 declare(strict_types=1);
 
-namespace FireflyIII\Support\Http\Controllers;
+namespace FinSphere\Support\Http\Controllers;
 
 use Carbon\Carbon;
-use FireflyIII\Exceptions\ValidationException;
-use FireflyIII\Http\Requests\RuleFormRequest;
-use FireflyIII\Http\Requests\TestRuleFormRequest;
-use FireflyIII\Support\Binder\AccountList;
-use FireflyIII\Support\Facades\Preferences;
-use FireflyIII\User;
+use FinSphere\Exceptions\ValidationException;
+use FinSphere\Http\Requests\RuleFormRequest;
+use FinSphere\Http\Requests\TestRuleFormRequest;
+use FinSphere\Support\Binder\AccountList;
+use FinSphere\Support\Facades\Preferences;
+use FinSphere\User;
 use Illuminate\Contracts\Validation\Validator as ValidatorContract;
 use Illuminate\Routing\Route;
 use Illuminate\Support\Facades\Hash;

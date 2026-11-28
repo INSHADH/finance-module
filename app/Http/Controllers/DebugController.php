@@ -22,26 +22,26 @@
 
 declare(strict_types=1);
 
-namespace FireflyIII\Http\Controllers;
+namespace FinSphere\Http\Controllers;
 
 use Carbon\Carbon;
 use Exception;
-use FireflyIII\Enums\AccountTypeEnum;
-use FireflyIII\Enums\TransactionTypeEnum;
-use FireflyIII\Exceptions\FireflyException;
-use FireflyIII\Http\Middleware\IsDemoUser;
-use FireflyIII\Models\Configuration;
-use FireflyIII\Models\PeriodStatistic;
-use FireflyIII\Models\TransactionType;
-use FireflyIII\Repositories\PiggyBank\PiggyBankRepositoryInterface;
-use FireflyIII\Support\Facades\Amount;
-use FireflyIII\Support\Facades\AppConfiguration;
-use FireflyIII\Support\Facades\Preferences;
-use FireflyIII\Support\Facades\Steam;
-use FireflyIII\Support\Http\Controllers\GetConfigurationData;
-use FireflyIII\Support\Models\AccountBalanceCalculator;
-use FireflyIII\Support\System\IsOldVersion;
-use FireflyIII\User;
+use FinSphere\Enums\AccountTypeEnum;
+use FinSphere\Enums\TransactionTypeEnum;
+use FinSphere\Exceptions\FinSphereException;
+use FinSphere\Http\Middleware\IsDemoUser;
+use FinSphere\Models\Configuration;
+use FinSphere\Models\PeriodStatistic;
+use FinSphere\Models\TransactionType;
+use FinSphere\Repositories\PiggyBank\PiggyBankRepositoryInterface;
+use FinSphere\Support\Facades\Amount;
+use FinSphere\Support\Facades\AppConfiguration;
+use FinSphere\Support\Facades\Preferences;
+use FinSphere\Support\Facades\Steam;
+use FinSphere\Support\Http\Controllers\GetConfigurationData;
+use FinSphere\Support\Models\AccountBalanceCalculator;
+use FinSphere\Support\System\IsOldVersion;
+use FinSphere\User;
 use Illuminate\Contracts\View\Factory;
 use Illuminate\Http\RedirectResponse;
 use Illuminate\Http\Request;
@@ -86,7 +86,7 @@ final class DebugController extends Controller
     /**
      * Show all possible errors.
      *
-     * @throws FireflyException
+     * @throws FinSphereException
      */
     public function displayError(): void
     {
@@ -99,18 +99,18 @@ final class DebugController extends Controller
         Log::alert('This is a test message at the ALERT level.');
         Log::emergency('This is a test message at the EMERGENCY level.');
 
-        throw new FireflyException('A very simple test error.');
+        throw new FinSphereException('A very simple test error.');
     }
 
     /**
      * Clear log and session.
      *
-     * @throws FireflyException
+     * @throws FinSphereException
      */
     public function flush(Request $request): View
     {
         if ($this->hasNoTables() || $this->isOldVersionInstalled()) {
-            throw new FireflyException('This is not the moment.');
+            throw new FinSphereException('This is not the moment.');
         }
         Preferences::mark();
         $request->session()->forget(['start', 'end', '_previous', 'viewRange', 'range', 'is_custom_range', 'temp-mfa-secret', 'temp-mfa-codes']);
@@ -374,7 +374,7 @@ final class DebugController extends Controller
     {
         switch ($name) {
             default:
-                throw new FireflyException(sprintf('Unknown parameter "%s"', $name));
+                throw new FinSphereException(sprintf('Unknown parameter "%s"', $name));
 
             case 'cliToken':
             case 'token':

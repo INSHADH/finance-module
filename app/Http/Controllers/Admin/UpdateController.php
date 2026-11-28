@@ -21,13 +21,13 @@
  */
 declare(strict_types=1);
 
-namespace FireflyIII\Http\Controllers\Admin;
+namespace FinSphere\Http\Controllers\Admin;
 
 use Carbon\Carbon;
-use FireflyIII\Helpers\Update\UpdateTrait;
-use FireflyIII\Http\Controllers\Controller;
-use FireflyIII\Http\Middleware\IsDemoUser;
-use FireflyIII\Support\Facades\AppConfiguration;
+use FinSphere\Helpers\Update\UpdateTrait;
+use FinSphere\Http\Controllers\Controller;
+use FinSphere\Http\Middleware\IsDemoUser;
+use FinSphere\Support\Facades\AppConfiguration;
 use Illuminate\Contracts\View\Factory;
 use Illuminate\Http\RedirectResponse;
 use Illuminate\Http\Request;

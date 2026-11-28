@@ -22,14 +22,14 @@
 
 declare(strict_types=1);
 
-namespace FireflyIII\Support\Cronjobs;
+namespace FinSphere\Support\Cronjobs;
 
 use Carbon\Carbon;
-use FireflyIII\Jobs\CreateAutoBudgetLimits;
-use FireflyIII\Models\Configuration;
-use FireflyIII\Support\Facades\AppConfiguration;
-use FireflyIII\Support\Facades\Preferences;
-use FireflyIII\User;
+use FinSphere\Jobs\CreateAutoBudgetLimits;
+use FinSphere\Models\Configuration;
+use FinSphere\Support\Facades\AppConfiguration;
+use FinSphere\Support\Facades\Preferences;
+use FinSphere\User;
 use Illuminate\Support\Facades\Log;
 
 /**

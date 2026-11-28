@@ -22,27 +22,27 @@
 
 declare(strict_types=1);
 
-namespace FireflyIII\Generator\Webhook;
+namespace FinSphere\Generator\Webhook;
 
-use FireflyIII\Enums\WebhookResponse;
-use FireflyIII\Enums\WebhookTrigger;
-use FireflyIII\Exceptions\FireflyException;
-use FireflyIII\Factory\WebhookMessageFactory;
-use FireflyIII\Models\Budget;
-use FireflyIII\Models\BudgetLimit;
-use FireflyIII\Models\Transaction;
-use FireflyIII\Models\TransactionGroup;
-use FireflyIII\Models\TransactionJournal;
-use FireflyIII\Models\Webhook;
-use FireflyIII\Models\WebhookResponse as WebhookResponseModel;
-use FireflyIII\Support\JsonApi\Enrichments\AccountEnrichment;
-use FireflyIII\Support\JsonApi\Enrichments\BudgetEnrichment;
-use FireflyIII\Support\JsonApi\Enrichments\BudgetLimitEnrichment;
-use FireflyIII\Transformers\AccountTransformer;
-use FireflyIII\Transformers\BudgetLimitTransformer;
-use FireflyIII\Transformers\BudgetTransformer;
-use FireflyIII\Transformers\TransactionGroupTransformer;
-use FireflyIII\User;
+use FinSphere\Enums\WebhookResponse;
+use FinSphere\Enums\WebhookTrigger;
+use FinSphere\Exceptions\FinSphereException;
+use FinSphere\Factory\WebhookMessageFactory;
+use FinSphere\Models\Budget;
+use FinSphere\Models\BudgetLimit;
+use FinSphere\Models\Transaction;
+use FinSphere\Models\TransactionGroup;
+use FinSphere\Models\TransactionJournal;
+use FinSphere\Models\Webhook;
+use FinSphere\Models\WebhookResponse as WebhookResponseModel;
+use FinSphere\Support\JsonApi\Enrichments\AccountEnrichment;
+use FinSphere\Support\JsonApi\Enrichments\BudgetEnrichment;
+use FinSphere\Support\JsonApi\Enrichments\BudgetLimitEnrichment;
+use FinSphere\Transformers\AccountTransformer;
+use FinSphere\Transformers\BudgetLimitTransformer;
+use FinSphere\Transformers\BudgetTransformer;
+use FinSphere\Transformers\TransactionGroupTransformer;
+use FinSphere\User;
 use Illuminate\Database\Eloquent\Model;
 use Illuminate\Support\Collection;
 use Illuminate\Support\Facades\Log;
@@ -124,7 +124,7 @@ class StandardMessageGenerator implements MessageGeneratorInterface
     }
 
     /**
-     * @throws FireflyException
+     * @throws FinSphereException
      */
     private function generateMessage(Webhook $webhook, Model $model): void
     {
@@ -232,7 +232,7 @@ class StandardMessageGenerator implements MessageGeneratorInterface
 
                 try {
                     $basicMessage['content'] = $transformer->transformObject($model);
-                } catch (FireflyException $e) {
+                } catch (FinSphereException $e) {
                     Log::error(sprintf(
                         'The transformer could not include the requested transaction group for webhook #%d: %s',
                         $webhook->id,
@@ -290,7 +290,7 @@ class StandardMessageGenerator implements MessageGeneratorInterface
                     return WebhookResponse::BUDGET->name;
 
                 default:
-                    throw new FireflyException(sprintf('Cannot deal with "relevant" if the given object is a "%s"', $class));
+                    throw new FinSphereException(sprintf('Cannot deal with "relevant" if the given object is a "%s"', $class));
             }
         }
         Log::debug(sprintf('Return response again: %s', $response->title));
@@ -322,7 +322,7 @@ class StandardMessageGenerator implements MessageGeneratorInterface
     }
 
     /**
-     * @throws FireflyException
+     * @throws FinSphereException
      */
     private function run(): void
     {
@@ -336,7 +336,7 @@ class StandardMessageGenerator implements MessageGeneratorInterface
     }
 
     /**
-     * @throws FireflyException
+     * @throws FinSphereException
      */
     private function runWebhook(Webhook $webhook): void
     {

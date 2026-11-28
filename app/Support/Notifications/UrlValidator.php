@@ -22,7 +22,7 @@
 
 declare(strict_types=1);
 
-namespace FireflyIII\Support\Notifications;
+namespace FinSphere\Support\Notifications;
 
 /**
  * Class UrlValidator

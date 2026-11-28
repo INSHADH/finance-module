@@ -24,8 +24,8 @@ declare(strict_types=1);
 
 namespace Tests\integration\Api\Autocomplete;
 
-use FireflyIII\Models\Bill;
-use FireflyIII\User;
+use FinSphere\Models\Bill;
+use FinSphere\User;
 use Illuminate\Foundation\Testing\RefreshDatabase;
 use Tests\integration\TestCase;
 
@@ -39,7 +39,7 @@ use Tests\integration\TestCase;
 final class BillControllerTest extends TestCase
 {
     /**
-     * @covers \FireflyIII\Api\V1\Controllers\Autocomplete\BillController
+     * @covers \FinSphere\Api\V1\Controllers\Autocomplete\BillController
      */
     use RefreshDatabase;
 

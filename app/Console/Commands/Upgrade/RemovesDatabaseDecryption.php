@@ -22,13 +22,13 @@
 
 declare(strict_types=1);
 
-namespace FireflyIII\Console\Commands\Upgrade;
+namespace FinSphere\Console\Commands\Upgrade;
 
-use FireflyIII\Console\Commands\ShowsFriendlyMessages;
-use FireflyIII\Exceptions\FireflyException;
-use FireflyIII\Models\Preference;
-use FireflyIII\Support\Facades\AppConfiguration;
-use FireflyIII\Support\System\SafeDecrypter;
+use FinSphere\Console\Commands\ShowsFriendlyMessages;
+use FinSphere\Exceptions\FinSphereException;
+use FinSphere\Models\Preference;
+use FinSphere\Support\Facades\AppConfiguration;
+use FinSphere\Support\System\SafeDecrypter;
 use Illuminate\Console\Command;
 use Illuminate\Contracts\Encryption\DecryptException;
 use Illuminate\Support\Facades\DB;
@@ -115,7 +115,7 @@ class RemovesDatabaseDecryption extends Command
 
         try {
             $value = $this->tryDecrypt($original);
-        } catch (FireflyException $e) {
+        } catch (FinSphereException $e) {
             $message = sprintf('Could not decrypt field "%s" in row #%d of table "%s": %s', $field, $id, $table, $e->getMessage());
             $this->friendlyError($message);
             Log::error($message);
@@ -155,7 +155,7 @@ class RemovesDatabaseDecryption extends Command
 
         try {
             $configVar = AppConfiguration::get($configName, false);
-        } catch (FireflyException $e) {
+        } catch (FinSphereException $e) {
             Log::error($e->getMessage());
         }
 
@@ -169,7 +169,7 @@ class RemovesDatabaseDecryption extends Command
      *
      * @return string
      *
-     * @throws FireflyException
+     * @throws FinSphereException
      */
     private function tryDecrypt($value)
     {
@@ -177,7 +177,7 @@ class RemovesDatabaseDecryption extends Command
             $value = SafeDecrypter::decryptString($value);
         } catch (DecryptException $e) {
             if ('The MAC is invalid.' === $e->getMessage()) {
-                throw new FireflyException($e->getMessage(), 0, $e);
+                throw new FinSphereException($e->getMessage(), 0, $e);
             }
         }
 

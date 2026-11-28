@@ -22,11 +22,11 @@
 
 declare(strict_types=1);
 
-namespace FireflyIII\Http\Middleware;
+namespace FinSphere\Http\Middleware;
 
 use Closure;
-use FireflyIII\Exceptions\FireflyException;
-use FireflyIII\User;
+use FinSphere\Exceptions\FinSphereException;
+use FinSphere\User;
 use Illuminate\Auth\AuthenticationException;
 use Illuminate\Contracts\Auth\Factory as Auth;
 use Illuminate\Http\Request;
@@ -55,7 +55,7 @@ class Authenticate
      *
      * @return mixed
      *
-     * @throws FireflyException
+     * @throws FinSphereException
      * @throws AuthenticationException
      */
     public function handle($request, Closure $next, ...$guards)
@@ -72,7 +72,7 @@ class Authenticate
      *
      * @return mixed
      *
-     * @throws FireflyException
+     * @throws FinSphereException
      * @throws AuthenticationException
      *
      * @SuppressWarnings("PHPMD.UnusedFormalParameter")
@@ -96,7 +96,7 @@ class Authenticate
             }
         }
 
-        throw new FireflyException('This point is generally unreachable.');
+        throw new FinSphereException('This point is generally unreachable.');
 
         //        exit('five');
         //        foreach ($guards as $guard) {

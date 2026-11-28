@@ -21,19 +21,19 @@
  */
 declare(strict_types=1);
 
-namespace FireflyIII\Http\Controllers;
+namespace FinSphere\Http\Controllers;
 
 use Carbon\Carbon;
-use FireflyIII\Enums\AccountTypeEnum;
-use FireflyIII\Exceptions\FireflyException;
-use FireflyIII\Generator\Report\ReportGeneratorFactory;
-use FireflyIII\Helpers\Report\ReportHelperInterface;
-use FireflyIII\Http\Requests\ReportFormRequest;
-use FireflyIII\Models\Account;
-use FireflyIII\Repositories\Account\AccountRepositoryInterface;
-use FireflyIII\Repositories\Budget\BudgetRepositoryInterface;
-use FireflyIII\Support\Facades\Preferences;
-use FireflyIII\Support\Http\Controllers\RenderPartialViews;
+use FinSphere\Enums\AccountTypeEnum;
+use FinSphere\Exceptions\FinSphereException;
+use FinSphere\Generator\Report\ReportGeneratorFactory;
+use FinSphere\Helpers\Report\ReportHelperInterface;
+use FinSphere\Http\Requests\ReportFormRequest;
+use FinSphere\Models\Account;
+use FinSphere\Repositories\Account\AccountRepositoryInterface;
+use FinSphere\Repositories\Budget\BudgetRepositoryInterface;
+use FinSphere\Support\Facades\Preferences;
+use FinSphere\Support\Http\Controllers\RenderPartialViews;
 use Illuminate\Contracts\View\Factory;
 use Illuminate\Http\JsonResponse;
 use Illuminate\Http\RedirectResponse;
@@ -76,7 +76,7 @@ final class ReportController extends Controller
      *
      * @return Factory|string|View
      *
-     * @throws FireflyException
+     * @throws FinSphereException
      */
     public function auditReport(Collection $accounts, Carbon $start, Carbon $end)
     {
@@ -103,7 +103,7 @@ final class ReportController extends Controller
      *
      * @return Factory|string|View
      *
-     * @throws FireflyException
+     * @throws FinSphereException
      */
     public function budgetReport(Collection $accounts, Collection $budgets, Carbon $start, Carbon $end)
     {
@@ -131,7 +131,7 @@ final class ReportController extends Controller
      *
      * @return Factory|string|View
      *
-     * @throws FireflyException
+     * @throws FinSphereException
      */
     public function categoryReport(Collection $accounts, Collection $categories, Carbon $start, Carbon $end)
     {
@@ -159,7 +159,7 @@ final class ReportController extends Controller
      *
      * @return Factory|string|View
      *
-     * @throws FireflyException
+     * @throws FinSphereException
      */
     public function defaultReport(Collection $accounts, Carbon $start, Carbon $end)
     {
@@ -185,7 +185,7 @@ final class ReportController extends Controller
     /**
      * Show account report.
      *
-     * @throws FireflyException
+     * @throws FinSphereException
      */
     public function doubleReport(Collection $accounts, Collection $expense, Carbon $start, Carbon $end): string
     {
@@ -268,7 +268,7 @@ final class ReportController extends Controller
      *
      * @return JsonResponse
      *
-     * @throws FireflyException
+     * @throws FinSphereException
      */
     public function options(string $reportType)
     {
@@ -286,7 +286,7 @@ final class ReportController extends Controller
     /**
      * Process the submit of report.
      *
-     * @throws FireflyException
+     * @throws FinSphereException
      */
     public function postIndex(ReportFormRequest $request): RedirectResponse|View
     {
@@ -352,7 +352,7 @@ final class ReportController extends Controller
      *
      * @return Factory|string|View
      *
-     * @throws FireflyException
+     * @throws FinSphereException
      */
     public function tagReport(Collection $accounts, Collection $tags, Carbon $start, Carbon $end)
     {

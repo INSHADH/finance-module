@@ -22,10 +22,10 @@
 
 declare(strict_types=1);
 
-namespace FireflyIII\Api\V1\Requests\Search;
+namespace FinSphere\Api\V1\Requests\Search;
 
-use FireflyIII\Api\V1\Requests\AggregateFormRequest;
-use FireflyIII\Rules\IsBoolean;
+use FinSphere\Api\V1\Requests\AggregateFormRequest;
+use FinSphere\Rules\IsBoolean;
 use Illuminate\Contracts\Validation\Validator;
 use Override;
 

@@ -22,13 +22,13 @@
 
 declare(strict_types=1);
 
-namespace FireflyIII\Api\V1\Controllers\Models\Tag;
+namespace FinSphere\Api\V1\Controllers\Models\Tag;
 
-use FireflyIII\Api\V1\Controllers\Controller;
-use FireflyIII\Api\V1\Requests\Models\Tag\StoreRequest;
-use FireflyIII\Repositories\Tag\TagRepositoryInterface;
-use FireflyIII\Transformers\TagTransformer;
-use FireflyIII\User;
+use FinSphere\Api\V1\Controllers\Controller;
+use FinSphere\Api\V1\Requests\Models\Tag\StoreRequest;
+use FinSphere\Repositories\Tag\TagRepositoryInterface;
+use FinSphere\Transformers\TagTransformer;
+use FinSphere\User;
 use Illuminate\Http\JsonResponse;
 use League\Fractal\Resource\Item;
 

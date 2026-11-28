@@ -124,7 +124,7 @@
             "app/Helpers/Functions/helpers.php"
         ],
         "psr-4": {
-            "FireflyIII\\": "app/",
+            "FinSphere\\": "app/",
             "Domain\\": "domain/",
             "Database\\Factories\\": "database/factories/",
             "Database\\Seeders\\": "database/seeders/"

@@ -22,12 +22,12 @@
 
 declare(strict_types=1);
 
-namespace FireflyIII\Models;
+namespace FinSphere\Models;
 
-use FireflyIII\Handlers\Observer\DeletedCategoryObserver;
-use FireflyIII\Support\Models\ReturnsIntegerIdTrait;
-use FireflyIII\Support\Models\ReturnsIntegerUserIdTrait;
-use FireflyIII\User;
+use FinSphere\Handlers\Observer\DeletedCategoryObserver;
+use FinSphere\Support\Models\ReturnsIntegerIdTrait;
+use FinSphere\Support\Models\ReturnsIntegerUserIdTrait;
+use FinSphere\User;
 use Illuminate\Auth\AuthenticationException;
 use Illuminate\Database\Eloquent\Attributes\ObservedBy;
 use Illuminate\Database\Eloquent\Model;

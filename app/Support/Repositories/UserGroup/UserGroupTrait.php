@@ -22,13 +22,13 @@
 
 declare(strict_types=1);
 
-namespace FireflyIII\Support\Repositories\UserGroup;
+namespace FinSphere\Support\Repositories\UserGroup;
 
-use FireflyIII\Enums\UserRoleEnum;
-use FireflyIII\Exceptions\FireflyException;
-use FireflyIII\Models\GroupMembership;
-use FireflyIII\Models\UserGroup;
-use FireflyIII\User;
+use FinSphere\Enums\UserRoleEnum;
+use FinSphere\Exceptions\FinSphereException;
+use FinSphere\Models\GroupMembership;
+use FinSphere\Models\UserGroup;
+use FinSphere\User;
 use Illuminate\Contracts\Auth\Authenticatable;
 use Illuminate\Support\Facades\Log;
 
@@ -64,14 +64,14 @@ trait UserGroupTrait
     }
 
     /**
-     * @throws FireflyException
+     * @throws FinSphereException
      */
     public function setUser(Authenticatable|User|null $user): void
     {
         if ($user instanceof User) {
             $this->user      = $user;
             if (null === $user->userGroup) {
-                throw new FireflyException(sprintf('User #%d ("%s") has no user group.', $user->id, $user->email));
+                throw new FinSphereException(sprintf('User #%d ("%s") has no user group.', $user->id, $user->email));
             }
             $this->userGroup = $user->userGroup;
 
@@ -79,7 +79,7 @@ trait UserGroupTrait
         }
         $class = $user instanceof Authenticatable ? $user::class : 'NULL';
 
-        throw new FireflyException(sprintf('Object is %s, not User.', $class));
+        throw new FinSphereException(sprintf('Object is %s, not User.', $class));
     }
 
     /**
@@ -94,19 +94,19 @@ trait UserGroupTrait
     }
 
     /**
-     * @throws FireflyException
+     * @throws FinSphereException
      */
     public function setUserGroupById(int $userGroupId): void
     {
         $memberships = GroupMembership::query()->where('user_id', $this->user->id)->where('user_group_id', $userGroupId)->count();
         if (0 === $memberships) {
-            throw new FireflyException(sprintf('User #%d has no access to administration #%d', $this->user->id, $userGroupId));
+            throw new FinSphereException(sprintf('User #%d has no access to administration #%d', $this->user->id, $userGroupId));
         }
 
         /** @var null|UserGroup $userGroup */
         $userGroup   = UserGroup::find($userGroupId);
         if (null === $userGroup) {
-            throw new FireflyException(sprintf('Cannot find administration for user #%d', $this->user->id));
+            throw new FinSphereException(sprintf('Cannot find administration for user #%d', $this->user->id));
         }
         $this->setUserGroup($userGroup);
     }

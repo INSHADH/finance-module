@@ -21,15 +21,15 @@
  */
 declare(strict_types=1);
 
-namespace FireflyIII\Repositories\Currency;
+namespace FinSphere\Repositories\Currency;
 
 use Carbon\Carbon;
-use FireflyIII\Enums\UserRoleEnum;
-use FireflyIII\Exceptions\FireflyException;
-use FireflyIII\Models\CurrencyExchangeRate;
-use FireflyIII\Models\TransactionCurrency;
-use FireflyIII\Models\UserGroup;
-use FireflyIII\User;
+use FinSphere\Enums\UserRoleEnum;
+use FinSphere\Exceptions\FinSphereException;
+use FinSphere\Models\CurrencyExchangeRate;
+use FinSphere\Models\TransactionCurrency;
+use FinSphere\Models\UserGroup;
+use FinSphere\User;
 use Illuminate\Contracts\Auth\Authenticatable;
 use Illuminate\Support\Collection;
 
@@ -46,12 +46,12 @@ use Illuminate\Support\Collection;
 interface CurrencyRepositoryInterface
 {
     /**
-     * @throws FireflyException
+     * @throws FinSphereException
      */
     public function currencyInUse(TransactionCurrency $currency): bool;
 
     /**
-     * @throws FireflyException
+     * @throws FinSphereException
      */
     public function currencyInUseAt(TransactionCurrency $currency): ?string;
 
@@ -113,7 +113,7 @@ interface CurrencyRepositoryInterface
      *
      * Used in download exchange rate cron job. Needs the user object!
      *
-     * @throws FireflyException
+     * @throws FinSphereException
      */
     public function setExchangeRate(TransactionCurrency $fromCurrency, TransactionCurrency $toCurrency, Carbon $date, float $rate): CurrencyExchangeRate;
 

@@ -22,7 +22,7 @@
 
 declare(strict_types=1);
 
-namespace FireflyIII\Events;
+namespace FinSphere\Events;
 
 /**
  * Class Event.

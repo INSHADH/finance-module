@@ -22,13 +22,13 @@
 
 declare(strict_types=1);
 
-namespace FireflyIII\Handlers\Observer;
+namespace FinSphere\Handlers\Observer;
 
-use FireflyIII\Handlers\ExchangeRate\ConversionParameters;
-use FireflyIII\Handlers\ExchangeRate\ConvertsAmountToPrimaryAmount;
-use FireflyIII\Models\Attachment;
-use FireflyIII\Models\PiggyBank;
-use FireflyIII\Repositories\Attachment\AttachmentRepositoryInterface;
+use FinSphere\Handlers\ExchangeRate\ConversionParameters;
+use FinSphere\Handlers\ExchangeRate\ConvertsAmountToPrimaryAmount;
+use FinSphere\Models\Attachment;
+use FinSphere\Models\PiggyBank;
+use FinSphere\Repositories\Attachment\AttachmentRepositoryInterface;
 use Illuminate\Support\Facades\Log;
 
 /**

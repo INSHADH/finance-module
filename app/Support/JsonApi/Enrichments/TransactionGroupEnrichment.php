@@ -22,21 +22,21 @@
 
 declare(strict_types=1);
 
-namespace FireflyIII\Support\JsonApi\Enrichments;
+namespace FinSphere\Support\JsonApi\Enrichments;
 
 use Carbon\Carbon;
-use FireflyIII\Exceptions\FireflyException;
-use FireflyIII\Models\Attachment;
-use FireflyIII\Models\Location;
-use FireflyIII\Models\Note;
-use FireflyIII\Models\Tag;
-use FireflyIII\Models\TransactionCurrency;
-use FireflyIII\Models\TransactionGroup;
-use FireflyIII\Models\TransactionJournal;
-use FireflyIII\Models\TransactionJournalMeta;
-use FireflyIII\Models\UserGroup;
-use FireflyIII\Support\Facades\Amount;
-use FireflyIII\User;
+use FinSphere\Exceptions\FinSphereException;
+use FinSphere\Models\Attachment;
+use FinSphere\Models\Location;
+use FinSphere\Models\Note;
+use FinSphere\Models\Tag;
+use FinSphere\Models\TransactionCurrency;
+use FinSphere\Models\TransactionGroup;
+use FinSphere\Models\TransactionJournal;
+use FinSphere\Models\TransactionJournalMeta;
+use FinSphere\Models\UserGroup;
+use FinSphere\Support\Facades\Amount;
+use FinSphere\User;
 use Illuminate\Database\Eloquent\Model;
 use Illuminate\Support\Collection;
 use Illuminate\Support\Facades\DB;
@@ -91,7 +91,7 @@ class TransactionGroupEnrichment implements EnrichmentInterface
             return $collection->first();
         }
 
-        throw new FireflyException('Cannot enrich single model.');
+        throw new FinSphereException('Cannot enrich single model.');
     }
 
     public function setUser(User $user): void {}

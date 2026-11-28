@@ -21,15 +21,15 @@
  */
 declare(strict_types=1);
 
-namespace FireflyIII\Helpers\Report;
+namespace FinSphere\Helpers\Report;
 
 use Carbon\Carbon;
-use FireflyIII\Helpers\Collector\GroupCollectorInterface;
-use FireflyIII\Helpers\Fiscal\FiscalHelperInterface;
-use FireflyIII\Models\Bill;
-use FireflyIII\Repositories\Bill\BillRepositoryInterface;
-use FireflyIII\Repositories\Budget\BudgetRepositoryInterface;
-use FireflyIII\Support\Facades\Navigation;
+use FinSphere\Helpers\Collector\GroupCollectorInterface;
+use FinSphere\Helpers\Fiscal\FiscalHelperInterface;
+use FinSphere\Models\Bill;
+use FinSphere\Repositories\Bill\BillRepositoryInterface;
+use FinSphere\Repositories\Budget\BudgetRepositoryInterface;
+use FinSphere\Support\Facades\Navigation;
 use Illuminate\Support\Collection;
 
 /**

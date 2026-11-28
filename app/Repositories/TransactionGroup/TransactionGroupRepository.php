@@ -22,36 +22,36 @@
 
 declare(strict_types=1);
 
-namespace FireflyIII\Repositories\TransactionGroup;
+namespace FinSphere\Repositories\TransactionGroup;
 
 use Carbon\Carbon;
 use Exception;
-use FireflyIII\Enums\TransactionTypeEnum;
-use FireflyIII\Events\Model\TransactionGroup\CreatedSingleTransactionGroup;
-use FireflyIII\Events\Model\TransactionGroup\TransactionGroupEventFlags;
-use FireflyIII\Events\Model\TransactionGroup\TransactionGroupEventObjects;
-use FireflyIII\Events\Model\Webhook\WebhookMessagesRequestSending;
-use FireflyIII\Exceptions\DuplicateTransactionException;
-use FireflyIII\Exceptions\FireflyException;
-use FireflyIII\Factory\TransactionGroupFactory;
-use FireflyIII\Models\AccountMeta;
-use FireflyIII\Models\Attachment;
-use FireflyIII\Models\Location;
-use FireflyIII\Models\Note;
-use FireflyIII\Models\PiggyBankEvent;
-use FireflyIII\Models\Transaction;
-use FireflyIII\Models\TransactionGroup;
-use FireflyIII\Models\TransactionJournal;
-use FireflyIII\Models\TransactionJournalLink;
-use FireflyIII\Repositories\Attachment\AttachmentRepositoryInterface;
-use FireflyIII\Services\Internal\Destroy\TransactionGroupDestroyService;
-use FireflyIII\Services\Internal\Update\GroupUpdateService;
-use FireflyIII\Support\Facades\Amount;
-use FireflyIII\Support\Facades\Preferences;
-use FireflyIII\Support\Facades\Steam;
-use FireflyIII\Support\NullArrayObject;
-use FireflyIII\Support\Repositories\UserGroup\UserGroupInterface;
-use FireflyIII\Support\Repositories\UserGroup\UserGroupTrait;
+use FinSphere\Enums\TransactionTypeEnum;
+use FinSphere\Events\Model\TransactionGroup\CreatedSingleTransactionGroup;
+use FinSphere\Events\Model\TransactionGroup\TransactionGroupEventFlags;
+use FinSphere\Events\Model\TransactionGroup\TransactionGroupEventObjects;
+use FinSphere\Events\Model\Webhook\WebhookMessagesRequestSending;
+use FinSphere\Exceptions\DuplicateTransactionException;
+use FinSphere\Exceptions\FinSphereException;
+use FinSphere\Factory\TransactionGroupFactory;
+use FinSphere\Models\AccountMeta;
+use FinSphere\Models\Attachment;
+use FinSphere\Models\Location;
+use FinSphere\Models\Note;
+use FinSphere\Models\PiggyBankEvent;
+use FinSphere\Models\Transaction;
+use FinSphere\Models\TransactionGroup;
+use FinSphere\Models\TransactionJournal;
+use FinSphere\Models\TransactionJournalLink;
+use FinSphere\Repositories\Attachment\AttachmentRepositoryInterface;
+use FinSphere\Services\Internal\Destroy\TransactionGroupDestroyService;
+use FinSphere\Services\Internal\Update\GroupUpdateService;
+use FinSphere\Support\Facades\Amount;
+use FinSphere\Support\Facades\Preferences;
+use FinSphere\Support\Facades\Steam;
+use FinSphere\Support\NullArrayObject;
+use FinSphere\Support\Repositories\UserGroup\UserGroupInterface;
+use FinSphere\Support\Repositories\UserGroup\UserGroupTrait;
 use Illuminate\Database\Eloquent\Builder;
 use Illuminate\Support\Collection;
 use Illuminate\Support\Facades\DB;
@@ -284,7 +284,7 @@ class TransactionGroupRepository implements TransactionGroupRepositoryInterface,
     /**
      * Return all piggy bank events for all journals in the group.
      *
-     * @throws FireflyException
+     * @throws FinSphereException
      */
     public function getPiggyEvents(TransactionGroup $group): array
     {
@@ -344,7 +344,7 @@ class TransactionGroupRepository implements TransactionGroupRepositoryInterface,
 
     /**
      * @throws DuplicateTransactionException
-     * @throws FireflyException
+     * @throws FinSphereException
      */
     public function store(array $data): TransactionGroup
     {
@@ -359,12 +359,12 @@ class TransactionGroupRepository implements TransactionGroupRepositoryInterface,
             Log::warning('Group repository caught group factory with a duplicate exception!');
 
             throw new DuplicateTransactionException($e->getMessage(), 0, $e);
-        } catch (FireflyException $e) {
+        } catch (FinSphereException $e) {
             Log::warning('Group repository caught group factory with an exception!');
             Log::error($e->getMessage());
             Log::error($e->getTraceAsString());
 
-            throw new FireflyException($e->getMessage(), 0, $e);
+            throw new FinSphereException($e->getMessage(), 0, $e);
         }
 
         Preferences::mark();
@@ -381,7 +381,7 @@ class TransactionGroupRepository implements TransactionGroupRepositoryInterface,
 
     /**
      * @throws DuplicateTransactionException
-     * @throws FireflyException
+     * @throws FinSphereException
      */
     public function update(TransactionGroup $transactionGroup, array $data): TransactionGroup
     {

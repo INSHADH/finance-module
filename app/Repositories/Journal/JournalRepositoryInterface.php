@@ -21,17 +21,17 @@
  */
 declare(strict_types=1);
 
-namespace FireflyIII\Repositories\Journal;
+namespace FinSphere\Repositories\Journal;
 
 use Carbon\Carbon;
-use FireflyIII\Enums\UserRoleEnum;
-use FireflyIII\Exceptions\FireflyException;
-use FireflyIII\Models\Account;
-use FireflyIII\Models\TransactionGroup;
-use FireflyIII\Models\TransactionJournal;
-use FireflyIII\Models\TransactionJournalLink;
-use FireflyIII\Models\UserGroup;
-use FireflyIII\User;
+use FinSphere\Enums\UserRoleEnum;
+use FinSphere\Exceptions\FinSphereException;
+use FinSphere\Models\Account;
+use FinSphere\Models\TransactionGroup;
+use FinSphere\Models\TransactionJournal;
+use FinSphere\Models\TransactionJournalLink;
+use FinSphere\Models\UserGroup;
+use FinSphere\User;
 use Illuminate\Contracts\Auth\Authenticatable;
 use Illuminate\Support\Collection;
 
@@ -80,7 +80,7 @@ interface JournalRepositoryInterface
     /**
      * Returns the destination account of the journal.
      *
-     * @throws FireflyException
+     * @throws FinSphereException
      */
     public function getDestinationAccount(TransactionJournal $journal): Account;
 
@@ -101,7 +101,7 @@ interface JournalRepositoryInterface
     /**
      * Returns the source account of the journal.
      *
-     * @throws FireflyException
+     * @throws FinSphereException
      */
     public function getSourceAccount(TransactionJournal $journal): Account;
 

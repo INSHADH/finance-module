@@ -21,10 +21,10 @@
  */
 declare(strict_types=1);
 
-namespace FireflyIII\Helpers\Fiscal;
+namespace FinSphere\Helpers\Fiscal;
 
 use Carbon\Carbon;
-use FireflyIII\Support\Facades\Preferences;
+use FinSphere\Support\Facades\Preferences;
 use Psr\Container\ContainerExceptionInterface;
 use Psr\Container\NotFoundExceptionInterface;
 

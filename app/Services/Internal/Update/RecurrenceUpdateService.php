@@ -22,18 +22,18 @@
 
 declare(strict_types=1);
 
-namespace FireflyIII\Services\Internal\Update;
+namespace FinSphere\Services\Internal\Update;
 
-use FireflyIII\Exceptions\FireflyException;
-use FireflyIII\Factory\TransactionCurrencyFactory;
-use FireflyIII\Models\Note;
-use FireflyIII\Models\Recurrence;
-use FireflyIII\Models\RecurrenceRepetition;
-use FireflyIII\Models\RecurrenceTransaction;
-use FireflyIII\Models\TransactionType;
-use FireflyIII\Services\Internal\Support\RecurringTransactionTrait;
-use FireflyIII\Services\Internal\Support\TransactionTypeTrait;
-use FireflyIII\User;
+use FinSphere\Exceptions\FinSphereException;
+use FinSphere\Factory\TransactionCurrencyFactory;
+use FinSphere\Models\Note;
+use FinSphere\Models\Recurrence;
+use FinSphere\Models\RecurrenceRepetition;
+use FinSphere\Models\RecurrenceTransaction;
+use FinSphere\Models\TransactionType;
+use FinSphere\Services\Internal\Support\RecurringTransactionTrait;
+use FinSphere\Services\Internal\Support\TransactionTypeTrait;
+use FinSphere\User;
 use Illuminate\Support\Facades\Log;
 
 /**
@@ -51,7 +51,7 @@ class RecurrenceUpdateService
      *
      * TODO if the user updates the type, the accounts must be validated again.
      *
-     * @throws FireflyException
+     * @throws FinSphereException
      */
     public function update(Recurrence $recurrence, array $data): Recurrence
     {
@@ -264,7 +264,7 @@ class RecurrenceUpdateService
     }
 
     /**
-     * @throws FireflyException
+     * @throws FinSphereException
      */
     private function updateRepetitions(Recurrence $recurrence, array $repetitions): void
     {
@@ -287,7 +287,7 @@ class RecurrenceUpdateService
         foreach ($repetitions as $current) {
             $match  = $this->matchRepetition($recurrence, $current);
             if (!$match instanceof RecurrenceRepetition) {
-                throw new FireflyException('Cannot match recurring repetition to existing repetition. Not sure what to do. Break.');
+                throw new FinSphereException('Cannot match recurring repetition to existing repetition. Not sure what to do. Break.');
             }
             $fields = ['type' => 'repetition_type', 'moment' => 'repetition_moment', 'skip' => 'repetition_skip', 'weekend' => 'weekend'];
             foreach ($fields as $field => $column) {
@@ -303,7 +303,7 @@ class RecurrenceUpdateService
     /**
      * TODO this method is very complex.
      *
-     * @throws FireflyException
+     * @throws FinSphereException
      */
     private function updateTransactions(Recurrence $recurrence, array $transactions): void
     {

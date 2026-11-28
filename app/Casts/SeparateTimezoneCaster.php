@@ -22,7 +22,7 @@
 
 declare(strict_types=1);
 
-namespace FireflyIII\Casts;
+namespace FinSphere\Casts;
 
 use Carbon\Carbon;
 use Illuminate\Contracts\Database\Eloquent\CastsAttributes;
@@ -51,7 +51,7 @@ class SeparateTimezoneCaster implements CastsAttributes
 
         return Carbon::parse($value, $timeZone)->setTimezone(config('app.timezone'));
 
-        // Log::debug(sprintf('SeparateTimezoneCaster: %s.%s = %s', str_replace('FireflyIII\\Models\\','',get_class($model)), $key, $result->toAtomString()));
+        // Log::debug(sprintf('SeparateTimezoneCaster: %s.%s = %s', str_replace('FinSphere\\Models\\','',get_class($model)), $key, $result->toAtomString()));
     }
 
     /**

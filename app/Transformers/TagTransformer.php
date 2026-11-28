@@ -22,10 +22,10 @@
 
 declare(strict_types=1);
 
-namespace FireflyIII\Transformers;
+namespace FinSphere\Transformers;
 
-use FireflyIII\Models\Location;
-use FireflyIII\Models\Tag;
+use FinSphere\Models\Location;
+use FinSphere\Models\Tag;
 
 /**
  * Class TagTransformer

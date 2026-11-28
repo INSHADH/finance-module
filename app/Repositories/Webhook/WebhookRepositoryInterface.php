@@ -22,14 +22,14 @@
 
 declare(strict_types=1);
 
-namespace FireflyIII\Repositories\Webhook;
+namespace FinSphere\Repositories\Webhook;
 
-use FireflyIII\Enums\UserRoleEnum;
-use FireflyIII\Models\UserGroup;
-use FireflyIII\Models\Webhook;
-use FireflyIII\Models\WebhookAttempt;
-use FireflyIII\Models\WebhookMessage;
-use FireflyIII\User;
+use FinSphere\Enums\UserRoleEnum;
+use FinSphere\Models\UserGroup;
+use FinSphere\Models\Webhook;
+use FinSphere\Models\WebhookAttempt;
+use FinSphere\Models\WebhookMessage;
+use FinSphere\User;
 use Illuminate\Contracts\Auth\Authenticatable;
 use Illuminate\Support\Collection;
 

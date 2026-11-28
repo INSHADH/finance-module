@@ -22,23 +22,23 @@
 
 declare(strict_types=1);
 
-namespace FireflyIII\Repositories\Budget;
+namespace FinSphere\Repositories\Budget;
 
 use Carbon\Carbon;
-use FireflyIII\Events\Model\BudgetLimit\CreatedBudgetLimit;
-use FireflyIII\Events\Model\BudgetLimit\DestroyedBudgetLimit;
-use FireflyIII\Events\Model\BudgetLimit\UpdatedBudgetLimit;
-use FireflyIII\Events\Model\Webhook\WebhookMessagesRequestSending;
-use FireflyIII\Exceptions\FireflyException;
-use FireflyIII\Factory\TransactionCurrencyFactory;
-use FireflyIII\Models\Budget;
-use FireflyIII\Models\BudgetLimit;
-use FireflyIII\Models\Note;
-use FireflyIII\Models\TransactionCurrency;
-use FireflyIII\Support\Facades\Amount;
-use FireflyIII\Support\Repositories\UserGroup\UserGroupInterface;
-use FireflyIII\Support\Repositories\UserGroup\UserGroupTrait;
-use FireflyIII\Support\Singleton\PreferencesSingleton;
+use FinSphere\Events\Model\BudgetLimit\CreatedBudgetLimit;
+use FinSphere\Events\Model\BudgetLimit\DestroyedBudgetLimit;
+use FinSphere\Events\Model\BudgetLimit\UpdatedBudgetLimit;
+use FinSphere\Events\Model\Webhook\WebhookMessagesRequestSending;
+use FinSphere\Exceptions\FinSphereException;
+use FinSphere\Factory\TransactionCurrencyFactory;
+use FinSphere\Models\Budget;
+use FinSphere\Models\BudgetLimit;
+use FinSphere\Models\Note;
+use FinSphere\Models\TransactionCurrency;
+use FinSphere\Support\Facades\Amount;
+use FinSphere\Support\Repositories\UserGroup\UserGroupInterface;
+use FinSphere\Support\Repositories\UserGroup\UserGroupTrait;
+use FinSphere\Support\Singleton\PreferencesSingleton;
 use Illuminate\Database\Eloquent\Builder;
 use Illuminate\Support\Collection;
 use Illuminate\Support\Facades\Log;
@@ -321,7 +321,7 @@ class BudgetLimitRepository implements BudgetLimitRepositoryInterface, UserGroup
     }
 
     /**
-     * @throws FireflyException
+     * @throws FinSphereException
      */
     public function store(array $data): BudgetLimit
     {
@@ -339,7 +339,7 @@ class BudgetLimitRepository implements BudgetLimitRepositoryInterface, UserGroup
         /** @var null|Budget $budget */
         $budget                         = $this->user->budgets()->find((int) $data['budget_id']);
         if (null === $budget) {
-            throw new FireflyException('200004: Budget does not exist.');
+            throw new FinSphereException('200004: Budget does not exist.');
         }
 
         // find limit with same date range and currency.
@@ -351,7 +351,7 @@ class BudgetLimitRepository implements BudgetLimitRepositoryInterface, UserGroup
             ->first(['budget_limits.*'])
         ;
         if (null !== $limit) {
-            throw new FireflyException('200027: Budget limit already exists.');
+            throw new FinSphereException('200027: Budget limit already exists.');
         }
         Log::debug('No existing budget limit, create a new one');
 
@@ -386,7 +386,7 @@ class BudgetLimitRepository implements BudgetLimitRepositoryInterface, UserGroup
     }
 
     /**
-     * @throws FireflyException
+     * @throws FinSphereException
      */
     public function update(BudgetLimit $budgetLimit, array $data): BudgetLimit
     {

@@ -21,14 +21,14 @@
  */
 declare(strict_types=1);
 
-namespace FireflyIII\TransactionRules\Actions;
+namespace FinSphere\TransactionRules\Actions;
 
-use FireflyIII\Events\Model\TransactionGroup\TransactionGroupRequestsAuditLogEntry;
-use FireflyIII\Models\RuleAction;
-use FireflyIII\Models\TransactionGroup;
-use FireflyIII\Models\TransactionJournal;
-use FireflyIII\Services\Internal\Destroy\JournalDestroyService;
-use FireflyIII\Services\Internal\Destroy\TransactionGroupDestroyService;
+use FinSphere\Events\Model\TransactionGroup\TransactionGroupRequestsAuditLogEntry;
+use FinSphere\Models\RuleAction;
+use FinSphere\Models\TransactionGroup;
+use FinSphere\Models\TransactionJournal;
+use FinSphere\Services\Internal\Destroy\JournalDestroyService;
+use FinSphere\Services\Internal\Destroy\TransactionGroupDestroyService;
 use Illuminate\Support\Facades\Log;
 
 /**

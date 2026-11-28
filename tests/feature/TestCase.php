@@ -24,7 +24,7 @@ declare(strict_types=1);
 
 namespace Tests\feature;
 
-use FireflyIII\User;
+use FinSphere\User;
 use Illuminate\Foundation\Testing\TestCase as BaseTestCase;
 
 abstract class TestCase extends BaseTestCase

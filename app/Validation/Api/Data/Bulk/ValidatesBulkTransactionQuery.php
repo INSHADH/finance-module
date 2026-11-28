@@ -22,9 +22,9 @@
 
 declare(strict_types=1);
 
-namespace FireflyIII\Validation\Api\Data\Bulk;
+namespace FinSphere\Validation\Api\Data\Bulk;
 
-use FireflyIII\Repositories\Account\AccountRepositoryInterface;
+use FinSphere\Repositories\Account\AccountRepositoryInterface;
 use Illuminate\Contracts\Validation\Validator;
 
 use function Safe\json_decode;

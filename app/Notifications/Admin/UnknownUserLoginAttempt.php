@@ -22,12 +22,12 @@
 
 declare(strict_types=1);
 
-namespace FireflyIII\Notifications\Admin;
+namespace FinSphere\Notifications\Admin;
 
-use FireflyIII\Notifications\Notifiables\OwnerNotifiable;
-use FireflyIII\Notifications\ReturnsAvailableChannels;
-use FireflyIII\Support\Facades\AppConfiguration;
-use FireflyIII\Support\Facades\Steam;
+use FinSphere\Notifications\Notifiables\OwnerNotifiable;
+use FinSphere\Notifications\ReturnsAvailableChannels;
+use FinSphere\Support\Facades\AppConfiguration;
+use FinSphere\Support\Facades\Steam;
 use Illuminate\Bus\Queueable;
 use Illuminate\Notifications\Messages\MailMessage;
 use Illuminate\Notifications\Messages\SlackMessage;

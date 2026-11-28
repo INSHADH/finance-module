@@ -22,18 +22,18 @@
 
 declare(strict_types=1);
 
-namespace FireflyIII\Api\V1\Requests\Models\Recurrence;
+namespace FinSphere\Api\V1\Requests\Models\Recurrence;
 
-use FireflyIII\Models\Recurrence;
-use FireflyIII\Rules\BelongsUser;
-use FireflyIII\Rules\IsBoolean;
-use FireflyIII\Rules\IsValidPositiveAmount;
-use FireflyIII\Support\Request\ChecksLogin;
-use FireflyIII\Support\Request\ConvertsDataTypes;
-use FireflyIII\Support\Request\GetRecurrenceData;
-use FireflyIII\Validation\CurrencyValidation;
-use FireflyIII\Validation\RecurrenceValidation;
-use FireflyIII\Validation\TransactionValidation;
+use FinSphere\Models\Recurrence;
+use FinSphere\Rules\BelongsUser;
+use FinSphere\Rules\IsBoolean;
+use FinSphere\Rules\IsValidPositiveAmount;
+use FinSphere\Support\Request\ChecksLogin;
+use FinSphere\Support\Request\ConvertsDataTypes;
+use FinSphere\Support\Request\GetRecurrenceData;
+use FinSphere\Validation\CurrencyValidation;
+use FinSphere\Validation\RecurrenceValidation;
+use FinSphere\Validation\TransactionValidation;
 use Illuminate\Contracts\Validation\Validator;
 use Illuminate\Foundation\Http\FormRequest;
 use Illuminate\Support\Facades\Log;

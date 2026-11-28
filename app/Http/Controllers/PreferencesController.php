@@ -21,23 +21,23 @@
  */
 declare(strict_types=1);
 
-namespace FireflyIII\Http\Controllers;
+namespace FinSphere\Http\Controllers;
 
 use Carbon\Carbon;
-use FireflyIII\Enums\AccountTypeEnum;
-use FireflyIII\Events\Preferences\UserGroupChangedPrimaryCurrency;
-use FireflyIII\Events\Test\UserTestsNotificationChannel;
-use FireflyIII\Exceptions\FireflyException;
-use FireflyIII\Http\Requests\PreferencesRequest;
-use FireflyIII\Models\Account;
-use FireflyIII\Models\Preference;
-use FireflyIII\Repositories\Account\AccountRepositoryInterface;
-use FireflyIII\Support\Facades\AppConfiguration;
-use FireflyIII\Support\Facades\Navigation;
-use FireflyIII\Support\Facades\Preferences;
-use FireflyIII\Support\Facades\Steam;
-use FireflyIII\Support\Singleton\PreferencesSingleton;
-use FireflyIII\User;
+use FinSphere\Enums\AccountTypeEnum;
+use FinSphere\Events\Preferences\UserGroupChangedPrimaryCurrency;
+use FinSphere\Events\Test\UserTestsNotificationChannel;
+use FinSphere\Exceptions\FinSphereException;
+use FinSphere\Http\Requests\PreferencesRequest;
+use FinSphere\Models\Account;
+use FinSphere\Models\Preference;
+use FinSphere\Repositories\Account\AccountRepositoryInterface;
+use FinSphere\Support\Facades\AppConfiguration;
+use FinSphere\Support\Facades\Navigation;
+use FinSphere\Support\Facades\Preferences;
+use FinSphere\Support\Facades\Steam;
+use FinSphere\Support\Singleton\PreferencesSingleton;
+use FinSphere\User;
 use Illuminate\Contracts\View\Factory;
 use Illuminate\Http\RedirectResponse;
 use Illuminate\Http\Request;
@@ -74,7 +74,7 @@ final class PreferencesController extends Controller
      *
      * @return Factory|View
      *
-     * @throws FireflyException
+     * @throws FinSphereException
      * @throws FilesystemException
      */
     public function index(AccountRepositoryInterface $repository): Factory|\Illuminate\Contracts\View\View
@@ -231,7 +231,7 @@ final class PreferencesController extends Controller
     /**
      * Store new preferences.
      *
-     * @throws FireflyException
+     * @throws FinSphereException
      *
      * @SuppressWarnings("PHPMD.ExcessiveMethodLength")
      * @SuppressWarnings("PHPMD.NPathComplexity")

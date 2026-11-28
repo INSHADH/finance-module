@@ -22,17 +22,17 @@
 
 declare(strict_types=1);
 
-namespace FireflyIII\Repositories\Webhook;
+namespace FinSphere\Repositories\Webhook;
 
-use FireflyIII\Exceptions\FireflyException;
-use FireflyIII\Models\Webhook;
-use FireflyIII\Models\WebhookAttempt;
-use FireflyIII\Models\WebhookDelivery;
-use FireflyIII\Models\WebhookMessage;
-use FireflyIII\Models\WebhookResponse;
-use FireflyIII\Models\WebhookTrigger;
-use FireflyIII\Support\Repositories\UserGroup\UserGroupInterface;
-use FireflyIII\Support\Repositories\UserGroup\UserGroupTrait;
+use FinSphere\Exceptions\FinSphereException;
+use FinSphere\Models\Webhook;
+use FinSphere\Models\WebhookAttempt;
+use FinSphere\Models\WebhookDelivery;
+use FinSphere\Models\WebhookMessage;
+use FinSphere\Models\WebhookResponse;
+use FinSphere\Models\WebhookTrigger;
+use FinSphere\Support\Repositories\UserGroup\UserGroupInterface;
+use FinSphere\Support\Repositories\UserGroup\UserGroupTrait;
 use Illuminate\Support\Collection;
 use Illuminate\Support\Str;
 
@@ -122,7 +122,7 @@ class WebhookRepository implements WebhookRepositoryInterface, UserGroupInterfac
             // get the relevant ID:
             $object = WebhookTrigger::query()->where('title', $trigger)->first();
             if (null === $object) {
-                throw new FireflyException(sprintf('Could not find webhook trigger with title "%s".', $trigger));
+                throw new FinSphereException(sprintf('Could not find webhook trigger with title "%s".', $trigger));
             }
             $triggers->push($object);
         }
@@ -132,7 +132,7 @@ class WebhookRepository implements WebhookRepositoryInterface, UserGroupInterfac
             // get the relevant ID:
             $object = WebhookResponse::query()->where('title', $response)->first();
             if (null === $object) {
-                throw new FireflyException(sprintf('Could not find webhook response with title "%s".', $response));
+                throw new FinSphereException(sprintf('Could not find webhook response with title "%s".', $response));
             }
             $responses->push($object);
         }
@@ -142,7 +142,7 @@ class WebhookRepository implements WebhookRepositoryInterface, UserGroupInterfac
             // get the relevant ID:
             $object = WebhookDelivery::query()->where('title', $delivery)->first();
             if (null === $object) {
-                throw new FireflyException(sprintf('Could not find webhook delivery with title "%s".', $delivery));
+                throw new FinSphereException(sprintf('Could not find webhook delivery with title "%s".', $delivery));
             }
             $deliveries->push($object);
         }
@@ -172,7 +172,7 @@ class WebhookRepository implements WebhookRepositoryInterface, UserGroupInterfac
             // get the relevant ID:
             $object = WebhookTrigger::query()->where('title', $trigger)->first();
             if (null === $object) {
-                throw new FireflyException(sprintf('Could not find webhook trigger with title "%s".', $trigger));
+                throw new FinSphereException(sprintf('Could not find webhook trigger with title "%s".', $trigger));
             }
             $triggers->push($object);
         }
@@ -182,7 +182,7 @@ class WebhookRepository implements WebhookRepositoryInterface, UserGroupInterfac
             // get the relevant ID:
             $object = WebhookResponse::query()->where('title', $response)->first();
             if (null === $object) {
-                throw new FireflyException(sprintf('Could not find webhook response with title "%s".', $response));
+                throw new FinSphereException(sprintf('Could not find webhook response with title "%s".', $response));
             }
             $responses->push($object);
         }
@@ -192,7 +192,7 @@ class WebhookRepository implements WebhookRepositoryInterface, UserGroupInterfac
             // get the relevant ID:
             $object = WebhookDelivery::query()->where('title', $delivery)->first();
             if (null === $object) {
-                throw new FireflyException(sprintf('Could not find webhook delivery with title "%s".', $delivery));
+                throw new FinSphereException(sprintf('Could not find webhook delivery with title "%s".', $delivery));
             }
             $deliveries->push($object);
         }

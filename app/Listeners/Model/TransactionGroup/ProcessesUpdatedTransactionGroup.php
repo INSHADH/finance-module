@@ -22,15 +22,15 @@
 
 declare(strict_types=1);
 
-namespace FireflyIII\Listeners\Model\TransactionGroup;
+namespace FinSphere\Listeners\Model\TransactionGroup;
 
-use FireflyIII\Enums\TransactionTypeEnum;
-use FireflyIII\Enums\WebhookTrigger;
-use FireflyIII\Events\Model\TransactionGroup\UpdatedSingleTransactionGroup;
-use FireflyIII\Models\Account;
-use FireflyIII\Models\Transaction;
-use FireflyIII\Models\TransactionGroup;
-use FireflyIII\Models\TransactionJournal;
+use FinSphere\Enums\TransactionTypeEnum;
+use FinSphere\Enums\WebhookTrigger;
+use FinSphere\Events\Model\TransactionGroup\UpdatedSingleTransactionGroup;
+use FinSphere\Models\Account;
+use FinSphere\Models\Transaction;
+use FinSphere\Models\TransactionGroup;
+use FinSphere\Models\TransactionJournal;
 use Illuminate\Support\Facades\Log;
 
 class ProcessesUpdatedTransactionGroup

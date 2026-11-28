@@ -21,10 +21,10 @@
  */
 declare(strict_types=1);
 
-namespace FireflyIII\Generator\Report;
+namespace FinSphere\Generator\Report;
 
 use Carbon\Carbon;
-use FireflyIII\Exceptions\FireflyException;
+use FinSphere\Exceptions\FinSphereException;
 
 /**
  * Class ReportGeneratorFactory.
@@ -34,7 +34,7 @@ class ReportGeneratorFactory
     /**
      * Static report generator class.
      *
-     * @throws FireflyException
+     * @throws FinSphereException
      */
     public static function reportGenerator(string $type, Carbon $start, Carbon $end): ReportGeneratorInterface
     {
@@ -49,7 +49,7 @@ class ReportGeneratorFactory
             $period = 'MultiYear';
         }
 
-        $class  = sprintf('FireflyIII\Generator\Report\%s\%sReportGenerator', $type, $period);
+        $class  = sprintf('FinSphere\Generator\Report\%s\%sReportGenerator', $type, $period);
         if (class_exists($class)) {
             /** @var ReportGeneratorInterface $obj */
             $obj = app($class);
@@ -59,6 +59,6 @@ class ReportGeneratorFactory
             return $obj;
         }
 
-        throw new FireflyException(sprintf('Cannot generate report. There is no "%s"-report for period "%s".', $type, $period));
+        throw new FinSphereException(sprintf('Cannot generate report. There is no "%s"-report for period "%s".', $type, $period));
     }
 }

@@ -22,17 +22,17 @@
 
 declare(strict_types=1);
 
-namespace FireflyIII\Listeners\Model\CurrencyExchangeRate;
+namespace FinSphere\Listeners\Model\CurrencyExchangeRate;
 
 use Carbon\Carbon;
-use FireflyIII\Events\Model\CurrencyExchangeRate\CreatedCurrencyExchangeRate;
-use FireflyIII\Events\Model\CurrencyExchangeRate\DestroyedCurrencyExchangeRate;
-use FireflyIII\Events\Model\CurrencyExchangeRate\UpdatedCurrencyExchangeRate;
-use FireflyIII\Models\TransactionCurrency;
-use FireflyIII\Models\UserGroup;
-use FireflyIII\Services\Internal\Recalculate\PrimaryAmountRecalculationService;
-use FireflyIII\Support\Facades\Amount;
-use FireflyIII\Support\Facades\Preferences;
+use FinSphere\Events\Model\CurrencyExchangeRate\CreatedCurrencyExchangeRate;
+use FinSphere\Events\Model\CurrencyExchangeRate\DestroyedCurrencyExchangeRate;
+use FinSphere\Events\Model\CurrencyExchangeRate\UpdatedCurrencyExchangeRate;
+use FinSphere\Models\TransactionCurrency;
+use FinSphere\Models\UserGroup;
+use FinSphere\Services\Internal\Recalculate\PrimaryAmountRecalculationService;
+use FinSphere\Support\Facades\Amount;
+use FinSphere\Support\Facades\Preferences;
 use Illuminate\Support\Facades\Cache;
 use Illuminate\Support\Facades\Log;
 

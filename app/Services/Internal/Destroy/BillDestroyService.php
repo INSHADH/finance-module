@@ -22,11 +22,11 @@
 
 declare(strict_types=1);
 
-namespace FireflyIII\Services\Internal\Destroy;
+namespace FinSphere\Services\Internal\Destroy;
 
-use FireflyIII\Models\Attachment;
-use FireflyIII\Models\Bill;
-use FireflyIII\Repositories\Attachment\AttachmentRepositoryInterface;
+use FinSphere\Models\Attachment;
+use FinSphere\Models\Bill;
+use FinSphere\Repositories\Attachment\AttachmentRepositoryInterface;
 
 /**
  * Class BillDestroyService

@@ -22,9 +22,9 @@
 
 declare(strict_types=1);
 
-namespace FireflyIII\Events\Model\Rule;
+namespace FinSphere\Events\Model\Rule;
 
-use FireflyIII\Models\RuleAction;
+use FinSphere\Models\RuleAction;
 use Illuminate\Queue\SerializesModels;
 use Illuminate\Support\Facades\Log;
 

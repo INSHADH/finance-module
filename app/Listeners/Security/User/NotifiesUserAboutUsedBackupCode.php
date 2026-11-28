@@ -22,11 +22,11 @@
 
 declare(strict_types=1);
 
-namespace FireflyIII\Listeners\Security\User;
+namespace FinSphere\Listeners\Security\User;
 
-use FireflyIII\Events\Security\User\UserHasUsedBackupCode;
-use FireflyIII\Notifications\NotificationSender;
-use FireflyIII\Notifications\Security\MFAUsedBackupCodeNotification;
+use FinSphere\Events\Security\User\UserHasUsedBackupCode;
+use FinSphere\Notifications\NotificationSender;
+use FinSphere\Notifications\Security\MFAUsedBackupCodeNotification;
 use Illuminate\Contracts\Queue\ShouldQueue;
 use Illuminate\Support\Facades\Log;
 

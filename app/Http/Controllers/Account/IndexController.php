@@ -21,9 +21,9 @@
  */
 declare(strict_types=1);
 
-namespace FireflyIII\Http\Controllers\Account;
+namespace FinSphere\Http\Controllers\Account;
 
-use FireflyIII\Http\Controllers\Controller;
+use FinSphere\Http\Controllers\Controller;
 use Illuminate\Contracts\View\Factory;
 use Illuminate\View\View;
 use Psr\Container\ContainerExceptionInterface;

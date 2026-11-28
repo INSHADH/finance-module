@@ -24,8 +24,8 @@ declare(strict_types=1);
 
 namespace Tests\integration\Api\Autocomplete;
 
-use FireflyIII\Models\ObjectGroup;
-use FireflyIII\User;
+use FinSphere\Models\ObjectGroup;
+use FinSphere\User;
 use Illuminate\Foundation\Testing\RefreshDatabase;
 use Tests\integration\TestCase;
 
@@ -39,7 +39,7 @@ use Tests\integration\TestCase;
 final class ObjectGroupControllerTest extends TestCase
 {
     /**
-     * @covers \FireflyIII\Api\V1\Controllers\Autocomplete\ObjectGroupController
+     * @covers \FinSphere\Api\V1\Controllers\Autocomplete\ObjectGroupController
      */
     use RefreshDatabase;
 

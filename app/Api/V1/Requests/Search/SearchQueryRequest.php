@@ -22,9 +22,9 @@
 
 declare(strict_types=1);
 
-namespace FireflyIII\Api\V1\Requests\Search;
+namespace FinSphere\Api\V1\Requests\Search;
 
-use FireflyIII\Api\V1\Requests\ApiRequest;
+use FinSphere\Api\V1\Requests\ApiRequest;
 use Illuminate\Contracts\Validation\Validator;
 
 class SearchQueryRequest extends ApiRequest

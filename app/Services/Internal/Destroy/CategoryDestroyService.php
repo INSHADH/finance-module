@@ -22,9 +22,9 @@
 
 declare(strict_types=1);
 
-namespace FireflyIII\Services\Internal\Destroy;
+namespace FinSphere\Services\Internal\Destroy;
 
-use FireflyIII\Models\Category;
+use FinSphere\Models\Category;
 use Illuminate\Support\Facades\DB;
 
 /**

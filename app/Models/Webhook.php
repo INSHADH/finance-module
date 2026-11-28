@@ -22,15 +22,15 @@
 
 declare(strict_types=1);
 
-namespace FireflyIII\Models;
+namespace FinSphere\Models;
 
-use FireflyIII\Enums\WebhookDelivery as WebhookDeliveryEnum;
-use FireflyIII\Enums\WebhookResponse as WebhookResponseEnum;
-use FireflyIII\Enums\WebhookTrigger as WebhookTriggerEnum;
-use FireflyIII\Handlers\Observer\DeletedWebhookObserver;
-use FireflyIII\Support\Models\ReturnsIntegerIdTrait;
-use FireflyIII\Support\Models\ReturnsIntegerUserIdTrait;
-use FireflyIII\User;
+use FinSphere\Enums\WebhookDelivery as WebhookDeliveryEnum;
+use FinSphere\Enums\WebhookResponse as WebhookResponseEnum;
+use FinSphere\Enums\WebhookTrigger as WebhookTriggerEnum;
+use FinSphere\Handlers\Observer\DeletedWebhookObserver;
+use FinSphere\Support\Models\ReturnsIntegerIdTrait;
+use FinSphere\Support\Models\ReturnsIntegerUserIdTrait;
+use FinSphere\User;
 use Illuminate\Auth\AuthenticationException;
 use Illuminate\Database\Eloquent\Attributes\ObservedBy;
 use Illuminate\Database\Eloquent\Model;

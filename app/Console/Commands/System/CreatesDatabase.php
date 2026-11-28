@@ -22,10 +22,10 @@
 
 declare(strict_types=1);
 
-namespace FireflyIII\Console\Commands\System;
+namespace FinSphere\Console\Commands\System;
 
-use FireflyIII\Console\Commands\ShowsFriendlyMessages;
-use FireflyIII\Console\Commands\Tools\VerifiesDatabaseConnectionTrait;
+use FinSphere\Console\Commands\ShowsFriendlyMessages;
+use FinSphere\Console\Commands\Tools\VerifiesDatabaseConnectionTrait;
 use Illuminate\Console\Command;
 use PDO;
 use PDOException;

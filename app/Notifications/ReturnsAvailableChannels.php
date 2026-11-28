@@ -22,12 +22,12 @@
 
 declare(strict_types=1);
 
-namespace FireflyIII\Notifications;
+namespace FinSphere\Notifications;
 
-use FireflyIII\Support\Facades\AppConfiguration;
-use FireflyIII\Support\Facades\Preferences;
-use FireflyIII\Support\Notifications\UrlValidator;
-use FireflyIII\User;
+use FinSphere\Support\Facades\AppConfiguration;
+use FinSphere\Support\Facades\Preferences;
+use FinSphere\Support\Notifications\UrlValidator;
+use FinSphere\User;
 use Illuminate\Support\Facades\Log;
 use NotificationChannels\Pushover\PushoverChannel;
 
@@ -61,11 +61,11 @@ class ReturnsAvailableChannels
 
         //        if (true === config('notifications.channels.ntfy.enabled', false)) {
         //            // validate presence of of Ntfy settings.
-        //            if ('' !== (string) \FireflyIII\Support\Facades\FireflyConfig::getEncrypted('ntfy_topic', '')->data) {
+        //            if ('' !== (string) \FinSphere\Support\Facades\FinSphereConfig::getEncrypted('ntfy_topic', '')->data) {
         //                Log::debug('Enabled ntfy.');
         //                $channels[] = NtfyChannel::class;
         //            }
-        //            if ('' === (string) \FireflyIII\Support\Facades\FireflyConfig::getEncrypted('ntfy_topic', '')->data) {
+        //            if ('' === (string) \FinSphere\Support\Facades\FinSphereConfig::getEncrypted('ntfy_topic', '')->data) {
         //                Log::warning('No topic name for Ntfy, channel is disabled.');
         //            }
         //        }
@@ -102,12 +102,12 @@ class ReturnsAvailableChannels
 
         //        // validate presence of of Ntfy settings.
         //        if (true === config('notifications.channels.nfy.enabled', false)) {
-        //            $ntfyTopic = (string) \FireflyIII\Support\Facades\Preferences::getEncryptedForUser($user, 'ntfy_topic', '')->data;
+        //            $ntfyTopic = (string) \FinSphere\Support\Facades\Preferences::getEncryptedForUser($user, 'ntfy_topic', '')->data;
         //            if ('' !== $ntfyTopic) {
         //                Log::debug(sprintf('Enabled ntfy, "%s"', $ntfyTopic));
         //                $channels[] = NtfyChannel::class;
         //            }
-        //            if ('' === (string) \FireflyIII\Support\Facades\Preferences::getEncryptedForUser($user, 'ntfy_topic', '')->data) {
+        //            if ('' === (string) \FinSphere\Support\Facades\Preferences::getEncryptedForUser($user, 'ntfy_topic', '')->data) {
         //                Log::warning('No topic name for Ntfy, channel is disabled.');
         //            }
         //        }

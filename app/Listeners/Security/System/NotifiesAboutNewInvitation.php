@@ -22,17 +22,17 @@
 
 declare(strict_types=1);
 
-namespace FireflyIII\Listeners\Security\System;
+namespace FinSphere\Listeners\Security\System;
 
 use Exception;
-use FireflyIII\Events\Security\System\NewInvitationCreated;
-use FireflyIII\Exceptions\FireflyException;
-use FireflyIII\Mail\InvitationMail;
-use FireflyIII\Models\InvitedUser;
-use FireflyIII\Notifications\Admin\UserInvitation;
-use FireflyIII\Notifications\Notifiables\OwnerNotifiable;
-use FireflyIII\Notifications\NotificationSender;
-use FireflyIII\Support\Facades\AppConfiguration;
+use FinSphere\Events\Security\System\NewInvitationCreated;
+use FinSphere\Exceptions\FinSphereException;
+use FinSphere\Mail\InvitationMail;
+use FinSphere\Models\InvitedUser;
+use FinSphere\Notifications\Admin\UserInvitation;
+use FinSphere\Notifications\Notifiables\OwnerNotifiable;
+use FinSphere\Notifications\NotificationSender;
+use FinSphere\Support\Facades\AppConfiguration;
 use Illuminate\Contracts\Queue\ShouldQueue;
 use Illuminate\Support\Facades\Log;
 use Illuminate\Support\Facades\Mail;
@@ -67,7 +67,7 @@ class NotifiesAboutNewInvitation implements ShouldQueue
             Log::error($e->getMessage());
             Log::error($e->getTraceAsString());
 
-            throw new FireflyException($e->getMessage(), 0, $e);
+            throw new FinSphereException($e->getMessage(), 0, $e);
         }
     }
 }

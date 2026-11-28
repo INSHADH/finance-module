@@ -21,13 +21,13 @@
  */
 declare(strict_types=1);
 
-namespace FireflyIII\Models;
+namespace FinSphere\Models;
 
-use FireflyIII\Enums\AccountTypeEnum;
-use FireflyIII\Handlers\Observer\DeletedAccountObserver;
-use FireflyIII\Support\Models\ReturnsIntegerIdTrait;
-use FireflyIII\Support\Models\ReturnsIntegerUserIdTrait;
-use FireflyIII\User;
+use FinSphere\Enums\AccountTypeEnum;
+use FinSphere\Handlers\Observer\DeletedAccountObserver;
+use FinSphere\Support\Models\ReturnsIntegerIdTrait;
+use FinSphere\Support\Models\ReturnsIntegerUserIdTrait;
+use FinSphere\User;
 use Illuminate\Auth\AuthenticationException;
 use Illuminate\Database\Eloquent\Attributes\ObservedBy;
 use Illuminate\Database\Eloquent\Attributes\Scope;

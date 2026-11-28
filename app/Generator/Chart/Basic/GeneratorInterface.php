@@ -21,7 +21,7 @@
  */
 declare(strict_types=1);
 
-namespace FireflyIII\Generator\Chart\Basic;
+namespace FinSphere\Generator\Chart\Basic;
 
 /**
  * Interface GeneratorInterface.

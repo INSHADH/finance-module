@@ -22,13 +22,13 @@
 
 declare(strict_types=1);
 
-namespace FireflyIII\Http\Controllers\Admin;
+namespace FinSphere\Http\Controllers\Admin;
 
-use FireflyIII\Events\Test\OwnerTestsNotificationChannel;
-use FireflyIII\Http\Controllers\Controller;
-use FireflyIII\Http\Requests\NotificationRequest;
-use FireflyIII\Notifications\Notifiables\OwnerNotifiable;
-use FireflyIII\Support\Facades\AppConfiguration;
+use FinSphere\Events\Test\OwnerTestsNotificationChannel;
+use FinSphere\Http\Controllers\Controller;
+use FinSphere\Http\Requests\NotificationRequest;
+use FinSphere\Notifications\Notifiables\OwnerNotifiable;
+use FinSphere\Support\Facades\AppConfiguration;
 use Illuminate\Http\RedirectResponse;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Log;

@@ -22,10 +22,10 @@
 
 declare(strict_types=1);
 
-namespace FireflyIII\Events\Model\Subscription;
+namespace FinSphere\Events\Model\Subscription;
 
-use FireflyIII\Events\Event;
-use FireflyIII\User;
+use FinSphere\Events\Event;
+use FinSphere\User;
 use Illuminate\Queue\SerializesModels;
 
 class SubscriptionsAreOverdueForPayment extends Event

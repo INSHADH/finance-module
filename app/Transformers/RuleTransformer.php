@@ -22,13 +22,13 @@
 
 declare(strict_types=1);
 
-namespace FireflyIII\Transformers;
+namespace FinSphere\Transformers;
 
-use FireflyIII\Exceptions\FireflyException;
-use FireflyIII\Models\Rule;
-use FireflyIII\Models\RuleAction;
-use FireflyIII\Models\RuleTrigger;
-use FireflyIII\Repositories\Rule\RuleRepositoryInterface;
+use FinSphere\Exceptions\FinSphereException;
+use FinSphere\Models\Rule;
+use FinSphere\Models\RuleAction;
+use FinSphere\Models\RuleTrigger;
+use FinSphere\Repositories\Rule\RuleRepositoryInterface;
 
 /**
  * Class RuleTransformer
@@ -48,7 +48,7 @@ class RuleTransformer extends AbstractTransformer
     /**
      * Transform the rule.
      *
-     * @throws FireflyException
+     * @throws FinSphereException
      */
     public function transform(Rule $rule): array
     {
@@ -96,7 +96,7 @@ class RuleTransformer extends AbstractTransformer
     }
 
     /**
-     * @throws FireflyException
+     * @throws FinSphereException
      */
     private function getRuleTrigger(Rule $rule): string
     {
@@ -110,7 +110,7 @@ class RuleTransformer extends AbstractTransformer
             }
         }
         if (null === $moment) {
-            throw new FireflyException(sprintf('Rule #%d has no valid trigger moment. Edit it in the Finance Module user interface to correct this.', $rule->id));
+            throw new FinSphereException(sprintf('Rule #%d has no valid trigger moment. Edit it in the Finance Module user interface to correct this.', $rule->id));
         }
 
         return $moment;

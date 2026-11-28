@@ -22,25 +22,25 @@
 
 declare(strict_types=1);
 
-namespace FireflyIII\Helpers\Collector;
+namespace FinSphere\Helpers\Collector;
 
 use Carbon\Carbon;
 use Carbon\Exceptions\InvalidFormatException;
 use Closure;
 use Exception;
-use FireflyIII\Enums\TransactionTypeEnum;
-use FireflyIII\Exceptions\FireflyException;
-use FireflyIII\Helpers\Collector\Extensions\AccountCollection;
-use FireflyIII\Helpers\Collector\Extensions\AmountCollection;
-use FireflyIII\Helpers\Collector\Extensions\AttachmentCollection;
-use FireflyIII\Helpers\Collector\Extensions\CollectorProperties;
-use FireflyIII\Helpers\Collector\Extensions\MetaCollection;
-use FireflyIII\Helpers\Collector\Extensions\TimeCollection;
-use FireflyIII\Models\TransactionCurrency;
-use FireflyIII\Models\TransactionGroup;
-use FireflyIII\Models\TransactionJournal;
-use FireflyIII\Models\UserGroup;
-use FireflyIII\User;
+use FinSphere\Enums\TransactionTypeEnum;
+use FinSphere\Exceptions\FinSphereException;
+use FinSphere\Helpers\Collector\Extensions\AccountCollection;
+use FinSphere\Helpers\Collector\Extensions\AmountCollection;
+use FinSphere\Helpers\Collector\Extensions\AttachmentCollection;
+use FinSphere\Helpers\Collector\Extensions\CollectorProperties;
+use FinSphere\Helpers\Collector\Extensions\MetaCollection;
+use FinSphere\Helpers\Collector\Extensions\TimeCollection;
+use FinSphere\Models\TransactionCurrency;
+use FinSphere\Models\TransactionGroup;
+use FinSphere\Models\TransactionJournal;
+use FinSphere\Models\UserGroup;
+use FinSphere\User;
 use Illuminate\Database\Eloquent\Builder as EloquentBuilder;
 use Illuminate\Database\Query\JoinClause;
 use Illuminate\Pagination\LengthAwarePaginator;
@@ -797,7 +797,7 @@ class GroupCollector implements GroupCollectorInterface
     }
 
     /**
-     * @throws FireflyException
+     * @throws FinSphereException
      */
     private function parseArray(Collection $collection): Collection
     {
@@ -851,7 +851,7 @@ class GroupCollector implements GroupCollectorInterface
     }
 
     /**
-     * @throws FireflyException
+     * @throws FinSphereException
      * @throws JsonException
      */
     private function parseAugmentedJournal(TransactionJournal $augumentedJournal): array
@@ -878,7 +878,7 @@ class GroupCollector implements GroupCollectorInterface
         } catch (Exception $e) { // intentional generic exception
             Log::error($e->getMessage());
 
-            throw new FireflyException($e->getMessage(), 0, $e);
+            throw new FinSphereException($e->getMessage(), 0, $e);
         }
 
         // try to process meta date value (if present)
@@ -963,7 +963,7 @@ class GroupCollector implements GroupCollectorInterface
                 // Log::debug(sprintf('Now in parseTransactions for transaction #%d', $transaction['transaction_journal_id']));
                 $currencyId                                         = (int) $transaction['currency_id'];
                 if (null === $transaction['amount']) {
-                    throw new FireflyException(sprintf('Amount is NULL for a transaction in group #%d, please investigate.', $groudId));
+                    throw new FinSphereException(sprintf('Amount is NULL for a transaction in group #%d, please investigate.', $groudId));
                 }
                 $pcAmount                                           = (string) ('' === $transaction['pc_amount'] ? '0' : $transaction['pc_amount']);
                 $pcForeignAmount                                    = (string) ('' === $transaction['pc_foreign_amount'] ? '0' : $transaction['pc_foreign_amount']);

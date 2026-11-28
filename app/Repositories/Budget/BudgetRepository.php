@@ -21,35 +21,35 @@
  */
 declare(strict_types=1);
 
-namespace FireflyIII\Repositories\Budget;
+namespace FinSphere\Repositories\Budget;
 
 use Carbon\Carbon;
-use FireflyIII\Enums\AutoBudgetType;
-use FireflyIII\Enums\TransactionTypeEnum;
-use FireflyIII\Events\Model\Budget\CreatedBudget;
-use FireflyIII\Events\Model\Budget\UpdatedBudget;
-use FireflyIII\Events\Model\Webhook\WebhookMessagesRequestSending;
-use FireflyIII\Exceptions\FireflyException;
-use FireflyIII\Helpers\Collector\GroupCollectorInterface;
-use FireflyIII\Models\Account;
-use FireflyIII\Models\Attachment;
-use FireflyIII\Models\AutoBudget;
-use FireflyIII\Models\Budget;
-use FireflyIII\Models\BudgetLimit;
-use FireflyIII\Models\Note;
-use FireflyIII\Models\RecurrenceTransactionMeta;
-use FireflyIII\Models\RuleAction;
-use FireflyIII\Models\RuleTrigger;
-use FireflyIII\Repositories\Account\AccountRepositoryInterface;
-use FireflyIII\Repositories\Currency\CurrencyRepositoryInterface;
-use FireflyIII\Services\Internal\Destroy\BudgetDestroyService;
-use FireflyIII\Support\Facades\Amount;
-use FireflyIII\Support\Facades\Navigation;
-use FireflyIII\Support\Facades\Steam;
-use FireflyIII\Support\Http\Api\ExchangeRateConverter;
-use FireflyIII\Support\Repositories\UserGroup\UserGroupInterface;
-use FireflyIII\Support\Repositories\UserGroup\UserGroupTrait;
-use FireflyIII\Support\Singleton\PreferencesSingleton;
+use FinSphere\Enums\AutoBudgetType;
+use FinSphere\Enums\TransactionTypeEnum;
+use FinSphere\Events\Model\Budget\CreatedBudget;
+use FinSphere\Events\Model\Budget\UpdatedBudget;
+use FinSphere\Events\Model\Webhook\WebhookMessagesRequestSending;
+use FinSphere\Exceptions\FinSphereException;
+use FinSphere\Helpers\Collector\GroupCollectorInterface;
+use FinSphere\Models\Account;
+use FinSphere\Models\Attachment;
+use FinSphere\Models\AutoBudget;
+use FinSphere\Models\Budget;
+use FinSphere\Models\BudgetLimit;
+use FinSphere\Models\Note;
+use FinSphere\Models\RecurrenceTransactionMeta;
+use FinSphere\Models\RuleAction;
+use FinSphere\Models\RuleTrigger;
+use FinSphere\Repositories\Account\AccountRepositoryInterface;
+use FinSphere\Repositories\Currency\CurrencyRepositoryInterface;
+use FinSphere\Services\Internal\Destroy\BudgetDestroyService;
+use FinSphere\Support\Facades\Amount;
+use FinSphere\Support\Facades\Navigation;
+use FinSphere\Support\Facades\Steam;
+use FinSphere\Support\Http\Api\ExchangeRateConverter;
+use FinSphere\Support\Repositories\UserGroup\UserGroupInterface;
+use FinSphere\Support\Repositories\UserGroup\UserGroupTrait;
+use FinSphere\Support\Singleton\PreferencesSingleton;
 use Illuminate\Database\QueryException;
 use Illuminate\Support\Collection;
 use Illuminate\Support\Facades\DB;
@@ -542,7 +542,7 @@ class BudgetRepository implements BudgetRepositoryInterface, UserGroupInterface
     }
 
     /**
-     * @throws FireflyException
+     * @throws FinSphereException
      *
      * @SuppressWarnings("PHPMD.NPathComplexity")
      */
@@ -566,7 +566,7 @@ class BudgetRepository implements BudgetRepositoryInterface, UserGroupInterface
             Log::error($e->getMessage());
             Log::error($e->getTraceAsString());
 
-            throw new FireflyException('400002: Could not store budget.', 0, $e);
+            throw new FinSphereException('400002: Could not store budget.', 0, $e);
         }
 
         // set notes
@@ -640,7 +640,7 @@ class BudgetRepository implements BudgetRepositoryInterface, UserGroupInterface
     }
 
     /**
-     * @throws FireflyException
+     * @throws FinSphereException
      */
     public function update(Budget $budget, array $data): Budget
     {

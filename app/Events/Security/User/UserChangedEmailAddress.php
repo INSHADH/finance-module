@@ -22,10 +22,10 @@
 
 declare(strict_types=1);
 
-namespace FireflyIII\Events\Security\User;
+namespace FinSphere\Events\Security\User;
 
-use FireflyIII\Events\Event;
-use FireflyIII\User;
+use FinSphere\Events\Event;
+use FinSphere\User;
 use Illuminate\Queue\SerializesModels;
 
 class UserChangedEmailAddress extends Event

@@ -22,12 +22,12 @@
 
 declare(strict_types=1);
 
-namespace FireflyIII\Support\Form;
+namespace FinSphere\Support\Form;
 
-use FireflyIII\Enums\AccountTypeEnum;
-use FireflyIII\Exceptions\FireflyException;
-use FireflyIII\Models\Account;
-use FireflyIII\Repositories\Account\AccountRepositoryInterface;
+use FinSphere\Enums\AccountTypeEnum;
+use FinSphere\Exceptions\FinSphereException;
+use FinSphere\Models\Account;
+use FinSphere\Repositories\Account\AccountRepositoryInterface;
 use Illuminate\Support\Facades\Log;
 use Throwable;
 
@@ -89,7 +89,7 @@ class AccountForm
     /**
      * Check list of asset accounts.
      *
-     * @throws FireflyException
+     * @throws FinSphereException
      */
     public function assetAccountCheckList(string $name, ?array $options = null): string
     {
@@ -124,7 +124,7 @@ class AccountForm
             Log::debug(sprintf('Could not render assetAccountCheckList(): %s', $e->getMessage()));
             $html = sprintf('Could not render assetAccountCheckList: %s', $e->getMessage());
 
-            throw new FireflyException($html, 0, $e);
+            throw new FinSphereException($html, 0, $e);
         }
 
         return $html;

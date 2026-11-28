@@ -22,13 +22,13 @@
 
 declare(strict_types=1);
 
-namespace FireflyIII\Http\Controllers\Report;
+namespace FinSphere\Http\Controllers\Report;
 
 use Carbon\Carbon;
-use FireflyIII\Exceptions\FireflyException;
-use FireflyIII\Helpers\Report\ReportHelperInterface;
-use FireflyIII\Http\Controllers\Controller;
-use FireflyIII\Support\CacheProperties;
+use FinSphere\Exceptions\FinSphereException;
+use FinSphere\Helpers\Report\ReportHelperInterface;
+use FinSphere\Http\Controllers\Controller;
+use FinSphere\Support\CacheProperties;
 use Illuminate\Support\Collection;
 use Illuminate\Support\Facades\Log;
 use Throwable;
@@ -41,7 +41,7 @@ final class BillController extends Controller
     /**
      * @return mixed|string
      *
-     * @throws FireflyException
+     * @throws FinSphereException
      */
     public function overview(Collection $accounts, Carbon $start, Carbon $end)
     { // chart properties for cache:
@@ -65,7 +65,7 @@ final class BillController extends Controller
             Log::error($e->getTraceAsString());
             $result = sprintf('Could not render view: %s', $e->getMessage());
 
-            throw new FireflyException($result, 0, $e);
+            throw new FinSphereException($result, 0, $e);
         }
 
         $cache->store($result);

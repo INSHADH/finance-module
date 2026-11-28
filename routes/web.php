@@ -48,23 +48,23 @@ Route::group(
         'as'         => 'passport.',
         'prefix'     => 'oauth',
         'middleware' => ['user-full-auth'],
-        // 'namespace' => 'FireflyIII\Http\Controllers\OAuth',
+        // 'namespace' => 'FinSphere\Http\Controllers\OAuth',
     ],
     function (): void {
         // routes with no extra middleware
         //         Route::post('/token', ['uses' => '\Laravel\Passport\Http\Controllers\AccessTokenController@issueToken', 'as' => 'token', 'middleware' => 'throttle']);
 
         // personal access tokens:
-        Route::post('/personal-access-tokens', ['uses' => 'FireflyIII\Http\Controllers\Profile\OAuthController@storePersonalAccessToken', 'as' => 'personal.tokens.store']);
-        Route::get('/personal-access-tokens', ['uses' => 'FireflyIII\Http\Controllers\Profile\OAuthController@listPersonalAccessTokens', 'as' => 'personal.tokens.index']);
-        Route::delete('/personal-access-tokens/{token_id}', ['uses' => 'FireflyIII\Http\Controllers\Profile\OAuthController@destroyPersonalAccessToken', 'as' => 'personal.tokens.destroy']);
+        Route::post('/personal-access-tokens', ['uses' => 'FinSphere\Http\Controllers\Profile\OAuthController@storePersonalAccessToken', 'as' => 'personal.tokens.store']);
+        Route::get('/personal-access-tokens', ['uses' => 'FinSphere\Http\Controllers\Profile\OAuthController@listPersonalAccessTokens', 'as' => 'personal.tokens.index']);
+        Route::delete('/personal-access-tokens/{token_id}', ['uses' => 'FinSphere\Http\Controllers\Profile\OAuthController@destroyPersonalAccessToken', 'as' => 'personal.tokens.destroy']);
 
         // clients:
-        Route::get('/clients', ['uses' => 'FireflyIII\Http\Controllers\Profile\OAuthController@listClients', 'as' => 'clients.index']);
-        Route::post('/clients', ['uses' => 'FireflyIII\Http\Controllers\Profile\OAuthController@storeClient', 'as' => 'clients.store']);
-        Route::post('/clients/regenerate/{client_id}', ['uses' => 'FireflyIII\Http\Controllers\Profile\OAuthController@regenerateClientSecret', 'as' => 'clients.regen']);
-        Route::put('/clients/{client_id}', ['uses' => 'FireflyIII\Http\Controllers\Profile\OAuthController@updateClient', 'as' => 'clients.update']);
-        Route::delete('/clients/{client_id}', ['uses' => 'FireflyIII\Http\Controllers\Profile\OAuthController@destroyClient', 'as' => 'clients.destroy']);
+        Route::get('/clients', ['uses' => 'FinSphere\Http\Controllers\Profile\OAuthController@listClients', 'as' => 'clients.index']);
+        Route::post('/clients', ['uses' => 'FinSphere\Http\Controllers\Profile\OAuthController@storeClient', 'as' => 'clients.store']);
+        Route::post('/clients/regenerate/{client_id}', ['uses' => 'FinSphere\Http\Controllers\Profile\OAuthController@regenerateClientSecret', 'as' => 'clients.regen']);
+        Route::put('/clients/{client_id}', ['uses' => 'FinSphere\Http\Controllers\Profile\OAuthController@updateClient', 'as' => 'clients.update']);
+        Route::delete('/clients/{client_id}', ['uses' => 'FinSphere\Http\Controllers\Profile\OAuthController@destroyClient', 'as' => 'clients.destroy']);
     }
 );
 
@@ -89,7 +89,7 @@ Route::group(
 
 Route::group(
     [
-        'namespace' => 'FireflyIII\Http\Controllers\System',
+        'namespace' => 'FinSphere\Http\Controllers\System',
         'as'        => 'installer.',
         'prefix'    => 'install',
     ],
@@ -100,14 +100,14 @@ Route::group(
 );
 
 // Route::group(
-//    ['middleware' => 'binders-only', 'namespace' => 'FireflyIII\Http\Controllers\System', 'as' => 'cron.', 'prefix' => 'cron'],
+//    ['middleware' => 'binders-only', 'namespace' => 'FinSphere\Http\Controllers\System', 'as' => 'cron.', 'prefix' => 'cron'],
 //    static function (): void {
 //        Route::get('run/{cliToken}', ['uses' => 'CronController@cron', 'as' => 'cron']);
 //    }
 // );
 
 Route::group(
-    ['namespace' => 'FireflyIII\Http\Controllers\System'],
+    ['namespace' => 'FinSphere\Http\Controllers\System'],
     static function (): void {
         Route::get('health', ['uses' => 'HealthcheckController@check', 'as' => 'healthcheck'])->withoutMiddleware(['web']);
     }
@@ -115,7 +115,7 @@ Route::group(
 
 // These routes only work when the user is NOT logged in.
 Route::group(
-    ['middleware' => ['user-not-logged-in'], 'namespace' => 'FireflyIII\Http\Controllers'],
+    ['middleware' => ['user-not-logged-in'], 'namespace' => 'FinSphere\Http\Controllers'],
     static function (): void {
         // Authentication Routes...
         Route::get('login', ['uses' => 'Auth\LoginController@showLoginForm', 'as' => 'login']);
@@ -140,7 +140,7 @@ Route::group(
 
 // For some other routes, it is only relevant that the user is authenticated.
 Route::group(
-    ['middleware' => 'user-simple-auth', 'namespace' => 'FireflyIII\Http\Controllers'],
+    ['middleware' => 'user-simple-auth', 'namespace' => 'FinSphere\Http\Controllers'],
     static function (): void {
         Route::get('error', ['uses' => 'DebugController@displayError', 'as' => 'error']);
         Route::post('logout', ['uses' => 'Auth\LoginController@logout', 'as' => 'logout']);
@@ -152,7 +152,7 @@ Route::group(
 
 // For the two factor routes, the user must be logged in, but NOT 2FA. Account confirmation does not matter here.
 Route::group(
-    ['middleware' => 'user-simple-auth', 'prefix' => 'two-factor', 'as' => 'two-factor.', 'namespace' => 'FireflyIII\Http\Controllers\Auth'],
+    ['middleware' => 'user-simple-auth', 'prefix' => 'two-factor', 'as' => 'two-factor.', 'namespace' => 'FinSphere\Http\Controllers\Auth'],
     static function (): void {
         Route::post('submit', ['uses' => 'TwoFactorController@submitMFA', 'as' => 'submit']);
         Route::get('lost', ['uses' => 'TwoFactorController@lostTwoFactor', 'as' => 'lost']); // can be removed when v2 is live.
@@ -163,7 +163,7 @@ Route::group(
 
 // For some other routes, it is only relevant that the user is authenticated.
 Route::group(
-    ['middleware' => 'user-full-auth', 'namespace' => 'FireflyIII\Http\Controllers'],
+    ['middleware' => 'user-full-auth', 'namespace' => 'FinSphere\Http\Controllers'],
     static function (): void {
         Route::get('debug', 'DebugController@index')->name('debug');
         Route::get('debug/api-test', 'DebugController@apiTest')->name('api-test');
@@ -173,7 +173,7 @@ Route::group(
 
 // Home Controller.
 Route::group(
-    ['middleware' => ['user-full-auth'], 'namespace' => 'FireflyIII\Http\Controllers'],
+    ['middleware' => ['user-full-auth'], 'namespace' => 'FinSphere\Http\Controllers'],
     static function (): void {
         Route::get('/', ['uses' => 'HomeController@index', 'as' => 'index']);
         Route::get('/flash', ['uses' => 'DebugController@testFlash', 'as' => 'test-flash']);
@@ -189,7 +189,7 @@ Route::group(
  * DROP ME WHEN v2 hits
  */
 Route::group(
-    ['middleware' => 'user-full-auth', 'namespace' => 'FireflyIII\Http\Controllers', 'prefix' => 'inactive-accounts', 'as' => 'accounts.'],
+    ['middleware' => 'user-full-auth', 'namespace' => 'FinSphere\Http\Controllers', 'prefix' => 'inactive-accounts', 'as' => 'accounts.'],
     static function (): void {
         Route::get('{objectType}', ['uses' => 'Account\IndexController@inactive', 'as' => 'inactive.index'])->where(
             'objectType',
@@ -198,7 +198,7 @@ Route::group(
     }
 );
 Route::group(
-    ['middleware' => 'user-full-auth', 'namespace' => 'FireflyIII\Http\Controllers', 'prefix' => 'accounts', 'as' => 'accounts.'],
+    ['middleware' => 'user-full-auth', 'namespace' => 'FinSphere\Http\Controllers', 'prefix' => 'accounts', 'as' => 'accounts.'],
     static function (): void {
         // show:
         Route::get('{objectType}', ['uses' => 'Account\IndexController@index', 'as' => 'index'])->where('objectType', 'revenue|asset|expense|liabilities');
@@ -252,7 +252,7 @@ Route::group(
 
 // Attachment Controller.
 Route::group(
-    ['middleware' => 'user-full-auth', 'namespace' => 'FireflyIII\Http\Controllers', 'prefix' => 'attachments', 'as' => 'attachments.'],
+    ['middleware' => 'user-full-auth', 'namespace' => 'FinSphere\Http\Controllers', 'prefix' => 'attachments', 'as' => 'attachments.'],
     static function (): void {
         Route::get('', ['uses' => 'AttachmentController@index', 'as' => 'index']);
         Route::get('edit/{attachment}', ['uses' => 'AttachmentController@edit', 'as' => 'edit']);
@@ -267,7 +267,7 @@ Route::group(
 
 // Bills Controller.
 Route::group(
-    ['middleware' => 'user-full-auth', 'namespace' => 'FireflyIII\Http\Controllers', 'prefix' => 'bills', 'as' => 'bills.'],
+    ['middleware' => 'user-full-auth', 'namespace' => 'FinSphere\Http\Controllers', 'prefix' => 'bills', 'as' => 'bills.'],
     static function (): void {
         Route::get('', ['uses' => 'Bill\IndexController@index', 'as' => 'index']);
         Route::post('rescan/{bill}', ['uses' => 'Bill\ShowController@rescan', 'as' => 'rescan']);
@@ -285,7 +285,7 @@ Route::group(
 );
 
 Route::group(
-    ['middleware' => 'user-full-auth', 'namespace' => 'FireflyIII\Http\Controllers', 'prefix' => 'subscriptions', 'as' => 'subscriptions.'],
+    ['middleware' => 'user-full-auth', 'namespace' => 'FinSphere\Http\Controllers', 'prefix' => 'subscriptions', 'as' => 'subscriptions.'],
     static function (): void {
         Route::get('', ['uses' => 'Bill\IndexController@index', 'as' => 'index']);
         Route::post('rescan/{bill}', ['uses' => 'Bill\ShowController@rescan', 'as' => 'rescan']);
@@ -304,7 +304,7 @@ Route::group(
 
 // Budget Controller.
 Route::group(
-    ['middleware' => 'user-full-auth', 'namespace' => 'FireflyIII\Http\Controllers', 'prefix' => 'budgets', 'as' => 'budgets.'],
+    ['middleware' => 'user-full-auth', 'namespace' => 'FinSphere\Http\Controllers', 'prefix' => 'budgets', 'as' => 'budgets.'],
     static function (): void {
         // delete
         Route::get('delete/{budget}', ['uses' => 'Budget\DeleteController@delete', 'as' => 'delete']);
@@ -334,7 +334,7 @@ Route::group(
 
 // Budget Limit Controller.
 Route::group(
-    ['middleware' => 'user-full-auth', 'namespace' => 'FireflyIII\Http\Controllers', 'prefix' => 'budget-limits', 'as' => 'budget-limits.'],
+    ['middleware' => 'user-full-auth', 'namespace' => 'FinSphere\Http\Controllers', 'prefix' => 'budget-limits', 'as' => 'budget-limits.'],
     static function (): void {
         Route::get('create/{budget}/{start_date}/{end_date}', ['uses' => 'Budget\BudgetLimitController@create', 'as' => 'create'])->where(['start_date' => DATEFORMAT])->where(['end_date' => DATEFORMAT]);
         Route::get('edit/{budgetLimit}', ['uses' => 'Budget\BudgetLimitController@edit', 'as' => 'edit']);
@@ -350,7 +350,7 @@ Route::group(
 
 // Category Controller.
 Route::group(
-    ['middleware' => 'user-full-auth', 'namespace' => 'FireflyIII\Http\Controllers', 'prefix' => 'categories', 'as' => 'categories.'],
+    ['middleware' => 'user-full-auth', 'namespace' => 'FinSphere\Http\Controllers', 'prefix' => 'categories', 'as' => 'categories.'],
     static function (): void {
         // index:
         Route::get('', ['uses' => 'Category\IndexController@index', 'as' => 'index']);
@@ -385,7 +385,7 @@ Route::group(
 
 // Currency Controller.
 Route::group(
-    ['middleware' => 'user-full-auth', 'namespace' => 'FireflyIII\Http\Controllers\TransactionCurrency', 'prefix' => 'currencies', 'as' => 'currencies.'],
+    ['middleware' => 'user-full-auth', 'namespace' => 'FinSphere\Http\Controllers\TransactionCurrency', 'prefix' => 'currencies', 'as' => 'currencies.'],
     static function (): void {
         Route::get('', ['uses' => 'IndexController@index', 'as' => 'index']);
         Route::get('create', ['uses' => 'CreateController@create', 'as' => 'create']);
@@ -401,7 +401,7 @@ Route::group(
 
 // exchange rates controller
 Route::group(
-    ['middleware' => 'user-full-auth', 'namespace' => 'FireflyIII\Http\Controllers\ExchangeRates', 'prefix' => 'exchange-rates', 'as' => 'exchange-rates.'],
+    ['middleware' => 'user-full-auth', 'namespace' => 'FinSphere\Http\Controllers\ExchangeRates', 'prefix' => 'exchange-rates', 'as' => 'exchange-rates.'],
     static function (): void {
         Route::get('', ['uses' => 'IndexController@index', 'as' => 'index']);
         Route::get('{fromCurrencyCode}/{toCurrencyCode}', ['uses' => 'IndexController@rates', 'as' => 'rates']);
@@ -416,7 +416,7 @@ Route::group(
 
 // Chart\Account Controller (default report).
 Route::group(
-    ['middleware' => 'user-full-auth', 'namespace' => 'FireflyIII\Http\Controllers\Chart', 'prefix' => 'chart/account', 'as' => 'chart.account.'],
+    ['middleware' => 'user-full-auth', 'namespace' => 'FinSphere\Http\Controllers\Chart', 'prefix' => 'chart/account', 'as' => 'chart.account.'],
     static function (): void {
         Route::get('frontpage', ['uses' => 'AccountController@frontpage', 'as' => 'frontpage']);
         Route::get('expense', ['uses' => 'AccountController@expenseAccounts', 'as' => 'expense']);
@@ -451,7 +451,7 @@ Route::group(
 
 // Chart\Bill Controller.
 Route::group(
-    ['middleware' => 'user-full-auth', 'namespace' => 'FireflyIII\Http\Controllers\Chart', 'prefix' => 'chart/bill', 'as' => 'chart.bill.'],
+    ['middleware' => 'user-full-auth', 'namespace' => 'FinSphere\Http\Controllers\Chart', 'prefix' => 'chart/bill', 'as' => 'chart.bill.'],
     static function (): void {
         Route::get('frontpage', ['uses' => 'BillController@frontpage', 'as' => 'frontpage']);
         Route::get('single/{bill}', ['uses' => 'BillController@single', 'as' => 'single']);
@@ -460,7 +460,7 @@ Route::group(
 
 // Chart\Budget Controller.
 Route::group(
-    ['middleware' => 'user-full-auth', 'namespace' => 'FireflyIII\Http\Controllers\Chart', 'prefix' => 'chart/budget', 'as' => 'chart.budget.'],
+    ['middleware' => 'user-full-auth', 'namespace' => 'FinSphere\Http\Controllers\Chart', 'prefix' => 'chart/budget', 'as' => 'chart.budget.'],
     static function (): void {
         Route::get('frontpage', ['uses' => 'BudgetController@frontpage', 'as' => 'frontpage']);
         Route::get('period/0/{currency}/{accountList}/{start_date}/{end_date}', ['uses' => 'BudgetController@periodNoBudget', 'as' => 'period.no-budget'])
@@ -511,7 +511,7 @@ Route::group(
 
 // Chart\Category Controller.
 Route::group(
-    ['middleware' => 'user-full-auth', 'namespace' => 'FireflyIII\Http\Controllers\Chart', 'prefix' => 'chart/category', 'as' => 'chart.category.'],
+    ['middleware' => 'user-full-auth', 'namespace' => 'FinSphere\Http\Controllers\Chart', 'prefix' => 'chart/category', 'as' => 'chart.category.'],
     static function (): void {
         Route::get('frontpage', ['uses' => 'CategoryController@frontPage', 'as' => 'frontpage']);
         Route::get('period/{category}', ['uses' => 'CategoryController@currentPeriod', 'as' => 'current']);
@@ -581,7 +581,7 @@ Route::group(
 
 // Chart\Tag Controller.
 Route::group(
-    ['middleware' => 'user-full-auth', 'namespace' => 'FireflyIII\Http\Controllers\Chart', 'prefix' => 'chart/tag', 'as' => 'chart.tag.'],
+    ['middleware' => 'user-full-auth', 'namespace' => 'FinSphere\Http\Controllers\Chart', 'prefix' => 'chart/tag', 'as' => 'chart.tag.'],
     static function (): void {
         Route::get('tag/expense/{accountList}/{tagList}/{start_date}/{end_date}', ['uses' => 'TagReportController@tagExpense', 'as' => 'tag-expense'])
             ->where(['start_date' => DATEFORMAT])
@@ -645,7 +645,7 @@ Route::group(
 
 // Chart\Double Controller (for expense/revenue report).
 Route::group(
-    ['middleware' => 'user-full-auth', 'namespace' => 'FireflyIII\Http\Controllers\Chart', 'prefix' => 'chart/double', 'as' => 'chart.double.'],
+    ['middleware' => 'user-full-auth', 'namespace' => 'FinSphere\Http\Controllers\Chart', 'prefix' => 'chart/double', 'as' => 'chart.double.'],
     static function (): void {
         Route::get('main/{accountList}/{account}/{start_date}/{end_date}', ['uses' => 'DoubleReportController@mainChart', 'as' => 'main'])->where(
             ['start_date' => DATEFORMAT]
@@ -689,7 +689,7 @@ Route::group(
 
 // Chart\PiggyBank Controller.
 Route::group(
-    ['middleware' => 'user-full-auth', 'namespace' => 'FireflyIII\Http\Controllers\Chart', 'prefix' => 'chart/piggy-bank', 'as' => 'chart.piggy-bank.'],
+    ['middleware' => 'user-full-auth', 'namespace' => 'FinSphere\Http\Controllers\Chart', 'prefix' => 'chart/piggy-bank', 'as' => 'chart.piggy-bank.'],
     static function (): void {
         Route::get('{piggyBank}', ['uses' => 'PiggyBankController@history', 'as' => 'history']);
     }
@@ -697,7 +697,7 @@ Route::group(
 
 // Chart\Report Controller.
 Route::group(
-    ['middleware' => 'user-full-auth', 'namespace' => 'FireflyIII\Http\Controllers\Chart', 'prefix' => 'chart/report', 'as' => 'chart.report.'],
+    ['middleware' => 'user-full-auth', 'namespace' => 'FinSphere\Http\Controllers\Chart', 'prefix' => 'chart/report', 'as' => 'chart.report.'],
     static function (): void {
         Route::get('operations/{accountList}/{start_date}/{end_date}', ['uses' => 'ReportController@operations', 'as' => 'operations'])->where(
             ['start_date' => DATEFORMAT]
@@ -714,7 +714,7 @@ Route::group(
 
 // Chart\Transactions Controller.
 Route::group(
-    ['middleware' => 'user-full-auth', 'namespace' => 'FireflyIII\Http\Controllers\Chart', 'prefix' => 'chart/transactions', 'as' => 'chart.transactions.'],
+    ['middleware' => 'user-full-auth', 'namespace' => 'FinSphere\Http\Controllers\Chart', 'prefix' => 'chart/transactions', 'as' => 'chart.transactions.'],
     static function (): void {
         Route::get('categories/{objectType}/{start_date}/{end_date}', ['uses' => 'TransactionController@categories', 'as' => 'categories'])->where(
             ['start_date' => DATEFORMAT]
@@ -740,7 +740,7 @@ Route::group(
 
 // Export controller.
 Route::group(
-    ['middleware' => 'user-full-auth', 'namespace' => 'FireflyIII\Http\Controllers', 'prefix' => 'export', 'as' => 'export.'],
+    ['middleware' => 'user-full-auth', 'namespace' => 'FinSphere\Http\Controllers', 'prefix' => 'export', 'as' => 'export.'],
     static function (): void {
         // index
         Route::get('', ['uses' => 'Export\IndexController@index', 'as' => 'index']);
@@ -749,7 +749,7 @@ Route::group(
 );
 // Object group controller.
 Route::group(
-    ['middleware' => 'user-full-auth', 'namespace' => 'FireflyIII\Http\Controllers', 'prefix' => 'groups', 'as' => 'object-groups.'],
+    ['middleware' => 'user-full-auth', 'namespace' => 'FinSphere\Http\Controllers', 'prefix' => 'groups', 'as' => 'object-groups.'],
     static function (): void {
         // index
         Route::get('', ['uses' => 'ObjectGroup\IndexController@index', 'as' => 'index']);
@@ -767,7 +767,7 @@ Route::group(
 
 // JScript Controller.
 Route::group(
-    ['middleware' => 'user-full-auth', 'namespace' => 'FireflyIII\Http\Controllers', 'prefix' => 'v1/jscript', 'as' => 'javascript.'],
+    ['middleware' => 'user-full-auth', 'namespace' => 'FinSphere\Http\Controllers', 'prefix' => 'v1/jscript', 'as' => 'javascript.'],
     static function (): void {
         Route::get('variables', ['uses' => 'JavascriptController@variables', 'as' => 'variables']);
         Route::get('accounts', ['uses' => 'JavascriptController@accounts', 'as' => 'accounts']);
@@ -777,7 +777,7 @@ Route::group(
 
 // JScript Controller.
 Route::group(
-    ['middleware' => 'user-full-auth', 'namespace' => 'FireflyIII\Http\Controllers', 'prefix' => 'v2/jscript', 'as' => 'javascript.v2.'],
+    ['middleware' => 'user-full-auth', 'namespace' => 'FinSphere\Http\Controllers', 'prefix' => 'v2/jscript', 'as' => 'javascript.v2.'],
     static function (): void {
         Route::get('variables', ['uses' => 'JavascriptController@variablesV2', 'as' => 'variables']);
     }
@@ -785,7 +785,7 @@ Route::group(
 
 // JSON Controller(s).
 Route::group(
-    ['middleware' => 'user-full-auth', 'namespace' => 'FireflyIII\Http\Controllers', 'prefix' => 'json', 'as' => 'json.'],
+    ['middleware' => 'user-full-auth', 'namespace' => 'FinSphere\Http\Controllers', 'prefix' => 'json', 'as' => 'json.'],
     static function (): void {
         // budgets:
         Route::get(
@@ -812,7 +812,7 @@ Route::group(
 
 // NewUser Controller.
 Route::group(
-    ['middleware' => 'user-full-auth', 'namespace' => 'FireflyIII\Http\Controllers', 'prefix' => 'new-user', 'as' => 'new-user.'],
+    ['middleware' => 'user-full-auth', 'namespace' => 'FinSphere\Http\Controllers', 'prefix' => 'new-user', 'as' => 'new-user.'],
     static function (): void {
         Route::get('', ['uses' => 'NewUserController@index', 'as' => 'index']);
         Route::post('submit', ['uses' => 'NewUserController@submit', 'as' => 'submit']);
@@ -821,7 +821,7 @@ Route::group(
 
 // Piggy Bank Controller.
 Route::group(
-    ['middleware' => 'user-full-auth', 'namespace' => 'FireflyIII\Http\Controllers', 'prefix' => 'piggy-banks', 'as' => 'piggy-banks.'],
+    ['middleware' => 'user-full-auth', 'namespace' => 'FinSphere\Http\Controllers', 'prefix' => 'piggy-banks', 'as' => 'piggy-banks.'],
     static function (): void {
         Route::get('', ['uses' => 'PiggyBank\IndexController@index', 'as' => 'index']);
         Route::get('add/{piggyBank}', ['uses' => 'PiggyBank\AmountController@add', 'as' => 'add-money']);
@@ -845,7 +845,7 @@ Route::group(
 
 // Preferences Controller.
 Route::group(
-    ['middleware' => 'user-full-auth', 'namespace' => 'FireflyIII\Http\Controllers', 'prefix' => 'preferences', 'as' => 'preferences.'],
+    ['middleware' => 'user-full-auth', 'namespace' => 'FinSphere\Http\Controllers', 'prefix' => 'preferences', 'as' => 'preferences.'],
     static function (): void {
         Route::get('', ['uses' => 'PreferencesController@index', 'as' => 'index']);
         Route::post('', ['uses' => 'PreferencesController@postIndex', 'as' => 'update']);
@@ -855,7 +855,7 @@ Route::group(
 
 // Profile Controller.
 Route::group(
-    ['middleware' => 'user-full-auth', 'namespace' => 'FireflyIII\Http\Controllers', 'prefix' => 'profile', 'as' => 'profile.'],
+    ['middleware' => 'user-full-auth', 'namespace' => 'FinSphere\Http\Controllers', 'prefix' => 'profile', 'as' => 'profile.'],
     static function (): void {
         Route::get('', ['uses' => 'ProfileController@index', 'as' => 'index']);
         Route::get('change-email', ['uses' => 'ProfileController@changeEmail', 'as' => 'change-email']);
@@ -877,7 +877,7 @@ Route::group(
 
 // MFA controller
 Route::group(
-    ['middleware' => 'user-full-auth', 'namespace' => 'FireflyIII\Http\Controllers', 'prefix' => 'mfa', 'as' => 'profile.mfa.'],
+    ['middleware' => 'user-full-auth', 'namespace' => 'FinSphere\Http\Controllers', 'prefix' => 'mfa', 'as' => 'profile.mfa.'],
     static function (): void {
         Route::get('index', ['uses' => 'Profile\MfaController@index', 'as' => 'index']);
 
@@ -901,7 +901,7 @@ Route::group(
 );
 // Recurring Transactions Controller.
 Route::group(
-    ['middleware' => 'user-full-auth', 'namespace' => 'FireflyIII\Http\Controllers', 'prefix' => 'recurring', 'as' => 'recurring.'],
+    ['middleware' => 'user-full-auth', 'namespace' => 'FinSphere\Http\Controllers', 'prefix' => 'recurring', 'as' => 'recurring.'],
     static function (): void {
         Route::get('', ['uses' => 'Recurring\IndexController@index', 'as' => 'index']);
 
@@ -924,7 +924,7 @@ Route::group(
 
 // Report Controller.
 Route::group(
-    ['middleware' => 'user-full-auth', 'namespace' => 'FireflyIII\Http\Controllers', 'prefix' => 'reports', 'as' => 'reports.'],
+    ['middleware' => 'user-full-auth', 'namespace' => 'FinSphere\Http\Controllers', 'prefix' => 'reports', 'as' => 'reports.'],
     static function (): void {
         Route::get('', ['uses' => 'ReportController@index', 'as' => 'index']);
         Route::get('options/{reportType}', ['uses' => 'ReportController@options', 'as' => 'options']);
@@ -944,7 +944,7 @@ Route::group(
 
 // Report Data AccountController.
 Route::group(
-    ['middleware' => 'user-full-auth', 'namespace' => 'FireflyIII\Http\Controllers\Report', 'prefix' => 'report-data/account', 'as' => 'report-data.account.'],
+    ['middleware' => 'user-full-auth', 'namespace' => 'FinSphere\Http\Controllers\Report', 'prefix' => 'report-data/account', 'as' => 'report-data.account.'],
     static function (): void {
         Route::get('general/{accountList}/{start_date}/{end_date}', ['uses' => 'AccountController@general', 'as' => 'general'])->where(
             ['start_date' => DATEFORMAT]
@@ -956,7 +956,7 @@ Route::group(
 
 // Report Data Bill Controller.
 Route::group(
-    ['middleware' => 'user-full-auth', 'namespace' => 'FireflyIII\Http\Controllers\Report', 'prefix' => 'report-data/bill', 'as' => 'report-data.bills.'],
+    ['middleware' => 'user-full-auth', 'namespace' => 'FinSphere\Http\Controllers\Report', 'prefix' => 'report-data/bill', 'as' => 'report-data.bills.'],
     static function (): void {
         Route::get('overview/{accountList}/{start_date}/{end_date}', ['uses' => 'BillController@overview', 'as' => 'overview'])->where(
             ['start_date' => DATEFORMAT]
@@ -968,7 +968,7 @@ Route::group(
 
 // Report Double Data Expense / Revenue Account Controller.
 Route::group(
-    ['middleware' => 'user-full-auth', 'namespace' => 'FireflyIII\Http\Controllers\Report', 'prefix' => 'report-data/double', 'as' => 'report-data.double.'],
+    ['middleware' => 'user-full-auth', 'namespace' => 'FinSphere\Http\Controllers\Report', 'prefix' => 'report-data/double', 'as' => 'report-data.double.'],
     static function (): void {
         // spent + earned per combination.
         Route::get('operations/{accountList}/{doubleList}/{start_date}/{end_date}', ['uses' => 'DoubleController@operations', 'as' => 'operations'])->where(
@@ -1013,7 +1013,7 @@ Route::group(
 Route::group(
     [
         'middleware' => 'user-full-auth',
-        'namespace'  => 'FireflyIII\Http\Controllers\Report',
+        'namespace'  => 'FinSphere\Http\Controllers\Report',
         'prefix'     => 'report-data/operations',
         'as'         => 'report-data.operations.',
     ],
@@ -1040,7 +1040,7 @@ Route::group(
 Route::group(
     [
         'middleware' => 'user-full-auth',
-        'namespace'  => 'FireflyIII\Http\Controllers\Report',
+        'namespace'  => 'FinSphere\Http\Controllers\Report',
         'prefix'     => 'report-data/category',
         'as'         => 'report-data.category.',
     ],
@@ -1109,7 +1109,7 @@ Route::group(
 Route::group(
     [
         'middleware' => 'user-full-auth',
-        'namespace'  => 'FireflyIII\Http\Controllers\Report',
+        'namespace'  => 'FinSphere\Http\Controllers\Report',
         'prefix'     => 'report-data/tag',
         'as'         => 'report-data.tag.',
     ],
@@ -1157,7 +1157,7 @@ Route::group(
 
 // Report Data Balance Controller.
 Route::group(
-    ['middleware' => 'user-full-auth', 'namespace' => 'FireflyIII\Http\Controllers\Report', 'prefix' => 'report-data/balance', 'as' => 'report-data.balance.'],
+    ['middleware' => 'user-full-auth', 'namespace' => 'FinSphere\Http\Controllers\Report', 'prefix' => 'report-data/balance', 'as' => 'report-data.balance.'],
     static function (): void {
         Route::get('general/{accountList}/{start_date}/{end_date}', ['uses' => 'BalanceController@general', 'as' => 'general'])->where(
             ['start_date' => DATEFORMAT]
@@ -1169,7 +1169,7 @@ Route::group(
 
 // Report Data Budget Controller.
 Route::group(
-    ['middleware' => 'user-full-auth', 'namespace' => 'FireflyIII\Http\Controllers\Report', 'prefix' => 'report-data/budget', 'as' => 'report-data.budget.'],
+    ['middleware' => 'user-full-auth', 'namespace' => 'FinSphere\Http\Controllers\Report', 'prefix' => 'report-data/budget', 'as' => 'report-data.budget.'],
     static function (): void {
         Route::get('general/{accountList}/{start_date}/{end_date}/', ['uses' => 'BudgetController@general', 'as' => 'general'])->where(
             ['start_date' => DATEFORMAT]
@@ -1214,7 +1214,7 @@ Route::group(
 
 // Rules Controller.
 Route::group(
-    ['middleware' => 'user-full-auth', 'namespace' => 'FireflyIII\Http\Controllers', 'prefix' => 'rules', 'as' => 'rules.'],
+    ['middleware' => 'user-full-auth', 'namespace' => 'FinSphere\Http\Controllers', 'prefix' => 'rules', 'as' => 'rules.'],
     static function (): void {
         // create controller
         Route::get('create/{ruleGroup?}', ['uses' => 'Rule\CreateController@create', 'as' => 'create']);
@@ -1246,7 +1246,7 @@ Route::group(
 
 // Rule Groups Controller.
 Route::group(
-    ['middleware' => 'user-full-auth', 'namespace' => 'FireflyIII\Http\Controllers', 'prefix' => 'rule-groups', 'as' => 'rule-groups.'],
+    ['middleware' => 'user-full-auth', 'namespace' => 'FinSphere\Http\Controllers', 'prefix' => 'rule-groups', 'as' => 'rule-groups.'],
     static function (): void {
         Route::get('create', ['uses' => 'RuleGroup\CreateController@create', 'as' => 'create']);
         Route::get('edit/{ruleGroup}', ['uses' => 'RuleGroup\EditController@edit', 'as' => 'edit']);
@@ -1265,7 +1265,7 @@ Route::group(
 
 // Search Controller.
 Route::group(
-    ['middleware' => 'user-full-auth', 'namespace' => 'FireflyIII\Http\Controllers', 'prefix' => 'search', 'as' => 'search.'],
+    ['middleware' => 'user-full-auth', 'namespace' => 'FinSphere\Http\Controllers', 'prefix' => 'search', 'as' => 'search.'],
     static function (): void {
         Route::get('', ['uses' => 'SearchController@index', 'as' => 'index']);
         Route::any('search', ['uses' => 'SearchController@search', 'as' => 'search']);
@@ -1274,7 +1274,7 @@ Route::group(
 
 // Tag Controller.
 Route::group(
-    ['middleware' => 'user-full-auth', 'namespace' => 'FireflyIII\Http\Controllers', 'prefix' => 'tags', 'as' => 'tags.'],
+    ['middleware' => 'user-full-auth', 'namespace' => 'FinSphere\Http\Controllers', 'prefix' => 'tags', 'as' => 'tags.'],
     static function (): void {
         Route::get('', ['uses' => 'TagController@index', 'as' => 'index']);
         Route::get('create', ['uses' => 'TagController@create', 'as' => 'create']);
@@ -1296,7 +1296,7 @@ Route::group(
 
 // Transaction Controller.
 Route::group(
-    ['middleware' => 'user-full-auth', 'namespace' => 'FireflyIII\Http\Controllers', 'prefix' => 'transactions', 'as' => 'transactions.'],
+    ['middleware' => 'user-full-auth', 'namespace' => 'FinSphere\Http\Controllers', 'prefix' => 'transactions', 'as' => 'transactions.'],
     static function (): void {
         // show groups:
         // TODO improve these routes
@@ -1336,7 +1336,7 @@ Route::group(
 
 // Transaction Mass Controller.
 Route::group(
-    ['middleware' => 'user-full-auth', 'namespace' => 'FireflyIII\Http\Controllers\Transaction', 'prefix' => 'transactions/mass', 'as' => 'transactions.mass.'],
+    ['middleware' => 'user-full-auth', 'namespace' => 'FinSphere\Http\Controllers\Transaction', 'prefix' => 'transactions/mass', 'as' => 'transactions.mass.'],
     static function (): void {
         Route::get('edit/{journalList?}', ['uses' => 'MassController@edit', 'as' => 'edit']);
         Route::get('delete/{journalList?}', ['uses' => 'MassController@delete', 'as' => 'delete']);
@@ -1347,7 +1347,7 @@ Route::group(
 
 // Transaction Bulk Controller.
 Route::group(
-    ['middleware' => 'user-full-auth', 'namespace' => 'FireflyIII\Http\Controllers\Transaction', 'prefix' => 'transactions/bulk', 'as' => 'transactions.bulk.'],
+    ['middleware' => 'user-full-auth', 'namespace' => 'FinSphere\Http\Controllers\Transaction', 'prefix' => 'transactions/bulk', 'as' => 'transactions.bulk.'],
     static function (): void {
         Route::get('edit/{journalList?}', ['uses' => 'BulkController@edit', 'as' => 'edit']);
         Route::post('update', ['uses' => 'BulkController@update', 'as' => 'update']);
@@ -1358,7 +1358,7 @@ Route::group(
 Route::group(
     [
         'middleware' => 'user-full-auth',
-        'namespace'  => 'FireflyIII\Http\Controllers\Transaction',
+        'namespace'  => 'FinSphere\Http\Controllers\Transaction',
         'prefix'     => 'transactions/convert',
         'as'         => 'transactions.convert.',
     ],
@@ -1370,7 +1370,7 @@ Route::group(
 
 // Transaction Link Controller.
 Route::group(
-    ['middleware' => 'user-full-auth', 'namespace' => 'FireflyIII\Http\Controllers\Transaction', 'prefix' => 'transactions/link', 'as' => 'transactions.link.'],
+    ['middleware' => 'user-full-auth', 'namespace' => 'FinSphere\Http\Controllers\Transaction', 'prefix' => 'transactions/link', 'as' => 'transactions.link.'],
     static function (): void {
         Route::get('modal/{tj}', ['uses' => 'LinkController@modal', 'as' => 'modal']);
 
@@ -1384,7 +1384,7 @@ Route::group(
 
 // Report Popup Controller.
 Route::group(
-    ['middleware' => 'user-full-auth', 'namespace' => 'FireflyIII\Http\Controllers\Popup', 'prefix' => 'popup', 'as' => 'popup.'],
+    ['middleware' => 'user-full-auth', 'namespace' => 'FinSphere\Http\Controllers\Popup', 'prefix' => 'popup', 'as' => 'popup.'],
     static function (): void {
         Route::get('general', ['uses' => 'ReportController@general', 'as' => 'general']);
     }
@@ -1392,7 +1392,7 @@ Route::group(
 
 // Webhooks management
 Route::group(
-    ['middleware' => 'user-full-auth', 'namespace' => 'FireflyIII\Http\Controllers\Webhooks', 'prefix' => 'webhooks', 'as' => 'webhooks.'],
+    ['middleware' => 'user-full-auth', 'namespace' => 'FinSphere\Http\Controllers\Webhooks', 'prefix' => 'webhooks', 'as' => 'webhooks.'],
     static function (): void {
         Route::get('index', ['uses' => 'IndexController@index', 'as' => 'index']);
         Route::get('create', ['uses' => 'CreateController@index', 'as' => 'create']);
@@ -1404,7 +1404,7 @@ Route::group(
 
 // For the admin routes, the user must be logged in and have the role of 'owner'.
 Route::group(
-    ['middleware' => ['user-full-auth', 'admin'], 'namespace' => 'FireflyIII\Http\Controllers\Admin', 'prefix' => 'settings', 'as' => 'settings.'],
+    ['middleware' => ['user-full-auth', 'admin'], 'namespace' => 'FinSphere\Http\Controllers\Admin', 'prefix' => 'settings', 'as' => 'settings.'],
     static function (): void {
         // admin home
         Route::get('', ['uses' => 'HomeController@index', 'as' => 'index']);
@@ -1453,7 +1453,7 @@ Route::group(
 
 // User Group / Administrations Controller.
 Route::group(
-    ['middleware' => 'user-full-auth', 'namespace' => 'FireflyIII\Http\Controllers', 'prefix' => 'administrations', 'as' => 'administrations.'],
+    ['middleware' => 'user-full-auth', 'namespace' => 'FinSphere\Http\Controllers', 'prefix' => 'administrations', 'as' => 'administrations.'],
     static function (): void {
         Route::get('', ['uses' => 'UserGroup\IndexController@index', 'as' => 'index']);
         Route::get('create', ['uses' => 'UserGroup\CreateController@create', 'as' => 'create']);

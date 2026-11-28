@@ -21,11 +21,11 @@
  */
 declare(strict_types=1);
 
-namespace FireflyIII\Rules;
+namespace FinSphere\Rules;
 
 use Closure;
-use FireflyIII\Enums\AccountTypeEnum;
-use FireflyIII\Models\Account;
+use FinSphere\Enums\AccountTypeEnum;
+use FinSphere\Models\Account;
 use Illuminate\Contracts\Validation\ValidationRule;
 
 /**

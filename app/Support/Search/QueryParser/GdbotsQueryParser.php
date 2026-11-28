@@ -22,9 +22,9 @@
 
 declare(strict_types=1);
 
-namespace FireflyIII\Support\Search\QueryParser;
+namespace FinSphere\Support\Search\QueryParser;
 
-use FireflyIII\Exceptions\FireflyException;
+use FinSphere\Exceptions\FinSphereException;
 use Gdbots\QueryParser\Enum\BoolOperator;
 use Gdbots\QueryParser\Node as GdbotsNode;
 use Gdbots\QueryParser\QueryParser as BaseQueryParser;
@@ -45,7 +45,7 @@ class GdbotsQueryParser implements QueryParserInterface
     }
 
     /**
-     * @throws FireflyException
+     * @throws FinSphereException
      * @throws FilesystemException
      */
     public function parse(string $query): NodeGroup
@@ -60,7 +60,7 @@ class GdbotsQueryParser implements QueryParserInterface
             Log::error($e->getMessage());
             Log::error(sprintf('Could not parse search: "%s".', $query));
 
-            throw new FireflyException(sprintf('Invalid search value "%s". See the logs.', e($query)), 0, $e);
+            throw new FinSphereException(sprintf('Invalid search value "%s". See the logs.', e($query)), 0, $e);
         }
     }
 
@@ -89,7 +89,7 @@ class GdbotsQueryParser implements QueryParserInterface
                 return new StringNode((string) $node->getValue(), BoolOperator::PROHIBITED === $node->getBoolOperator());
 
             default:
-                throw new FireflyException(sprintf('Unsupported node type: %s', $node::class));
+                throw new FinSphereException(sprintf('Unsupported node type: %s', $node::class));
         }
     }
 }

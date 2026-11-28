@@ -22,19 +22,19 @@
 
 declare(strict_types=1);
 
-namespace FireflyIII\Api\V1\Controllers\Models\RuleGroup;
+namespace FinSphere\Api\V1\Controllers\Models\RuleGroup;
 
 use Exception;
-use FireflyIII\Api\V1\Controllers\Controller;
-use FireflyIII\Api\V1\Requests\Models\RuleGroup\TestRequest;
-use FireflyIII\Api\V1\Requests\Models\RuleGroup\TriggerRequest;
-use FireflyIII\Exceptions\FireflyException;
-use FireflyIII\Models\RuleGroup;
-use FireflyIII\Repositories\RuleGroup\RuleGroupRepositoryInterface;
-use FireflyIII\Support\JsonApi\Enrichments\TransactionGroupEnrichment;
-use FireflyIII\TransactionRules\Engine\RuleEngineInterface;
-use FireflyIII\Transformers\TransactionGroupTransformer;
-use FireflyIII\User;
+use FinSphere\Api\V1\Controllers\Controller;
+use FinSphere\Api\V1\Requests\Models\RuleGroup\TestRequest;
+use FinSphere\Api\V1\Requests\Models\RuleGroup\TriggerRequest;
+use FinSphere\Exceptions\FinSphereException;
+use FinSphere\Models\RuleGroup;
+use FinSphere\Repositories\RuleGroup\RuleGroupRepositoryInterface;
+use FinSphere\Support\JsonApi\Enrichments\TransactionGroupEnrichment;
+use FinSphere\TransactionRules\Engine\RuleEngineInterface;
+use FinSphere\Transformers\TransactionGroupTransformer;
+use FinSphere\User;
 use Illuminate\Http\JsonResponse;
 use Illuminate\Pagination\LengthAwarePaginator;
 use League\Fractal\Pagination\IlluminatePaginatorAdapter;
@@ -66,13 +66,13 @@ final class TriggerController extends Controller
 
     /**
      *
-     * @throws FireflyException
+     * @throws FinSphereException
      */
     public function testGroup(TestRequest $request, RuleGroup $group): JsonResponse
     {
         $rules        = $this->ruleGroupRepository->getActiveRules($group);
         if (0 === $rules->count()) {
-            throw new FireflyException('200023: No rules in this rule group.');
+            throw new FinSphereException('200023: No rules in this rule group.');
         }
         $parameters   = $request->getTestParameters();
 
@@ -129,7 +129,7 @@ final class TriggerController extends Controller
     {
         $rules      = $this->ruleGroupRepository->getActiveRules($group);
         if (0 === $rules->count()) {
-            throw new FireflyException('200023: No rules in this rule group.');
+            throw new FinSphereException('200023: No rules in this rule group.');
         }
 
         // Get parameters specified by the user

@@ -22,17 +22,17 @@
 
 declare(strict_types=1);
 
-namespace FireflyIII\Support\JsonApi\Enrichments;
+namespace FinSphere\Support\JsonApi\Enrichments;
 
-use FireflyIII\Enums\WebhookDelivery as WebhookDeliveryEnum;
-use FireflyIII\Enums\WebhookResponse as WebhookResponseEnum;
-use FireflyIII\Enums\WebhookTrigger as WebhookTriggerEnum;
-use FireflyIII\Models\UserGroup;
-use FireflyIII\Models\Webhook;
-use FireflyIII\Models\WebhookDelivery;
-use FireflyIII\Models\WebhookResponse;
-use FireflyIII\Models\WebhookTrigger;
-use FireflyIII\User;
+use FinSphere\Enums\WebhookDelivery as WebhookDeliveryEnum;
+use FinSphere\Enums\WebhookResponse as WebhookResponseEnum;
+use FinSphere\Enums\WebhookTrigger as WebhookTriggerEnum;
+use FinSphere\Models\UserGroup;
+use FinSphere\Models\Webhook;
+use FinSphere\Models\WebhookDelivery;
+use FinSphere\Models\WebhookResponse;
+use FinSphere\Models\WebhookTrigger;
+use FinSphere\User;
 use Illuminate\Database\Eloquent\Model;
 use Illuminate\Support\Collection;
 use Illuminate\Support\Facades\DB;

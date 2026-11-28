@@ -22,17 +22,17 @@
 
 declare(strict_types=1);
 
-namespace FireflyIII\Api\V1\Controllers\Models\PiggyBank;
+namespace FinSphere\Api\V1\Controllers\Models\PiggyBank;
 
-use FireflyIII\Api\V1\Controllers\Controller;
-use FireflyIII\Models\PiggyBank;
-use FireflyIII\Repositories\PiggyBank\PiggyBankRepositoryInterface;
-use FireflyIII\Support\JsonApi\Enrichments\AccountEnrichment;
-use FireflyIII\Support\JsonApi\Enrichments\PiggyBankEventEnrichment;
-use FireflyIII\Transformers\AccountTransformer;
-use FireflyIII\Transformers\AttachmentTransformer;
-use FireflyIII\Transformers\PiggyBankEventTransformer;
-use FireflyIII\User;
+use FinSphere\Api\V1\Controllers\Controller;
+use FinSphere\Models\PiggyBank;
+use FinSphere\Repositories\PiggyBank\PiggyBankRepositoryInterface;
+use FinSphere\Support\JsonApi\Enrichments\AccountEnrichment;
+use FinSphere\Support\JsonApi\Enrichments\PiggyBankEventEnrichment;
+use FinSphere\Transformers\AccountTransformer;
+use FinSphere\Transformers\AttachmentTransformer;
+use FinSphere\Transformers\PiggyBankEventTransformer;
+use FinSphere\User;
 use Illuminate\Http\JsonResponse;
 use Illuminate\Pagination\LengthAwarePaginator;
 use League\Fractal\Pagination\IlluminatePaginatorAdapter;

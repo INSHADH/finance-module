@@ -21,30 +21,30 @@
  */
 declare(strict_types=1);
 
-namespace FireflyIII\Http\Controllers\Transaction;
+namespace FinSphere\Http\Controllers\Transaction;
 
 use Exception;
-use FireflyIII\Enums\AccountTypeEnum;
-use FireflyIII\Enums\TransactionTypeEnum;
-use FireflyIII\Events\Model\TransactionGroup\TransactionGroupEventFlags;
-use FireflyIII\Events\Model\TransactionGroup\TransactionGroupEventObjects;
-use FireflyIII\Events\Model\TransactionGroup\UpdatedSingleTransactionGroup;
-use FireflyIII\Events\Model\Webhook\WebhookMessagesRequestSending;
-use FireflyIII\Exceptions\FireflyException;
-use FireflyIII\Http\Controllers\Controller;
-use FireflyIII\Models\Account;
-use FireflyIII\Models\Transaction;
-use FireflyIII\Models\TransactionCurrency;
-use FireflyIII\Models\TransactionGroup;
-use FireflyIII\Models\TransactionJournal;
-use FireflyIII\Models\TransactionType;
-use FireflyIII\Repositories\Account\AccountRepositoryInterface;
-use FireflyIII\Services\Internal\Update\JournalUpdateService;
-use FireflyIII\Support\Facades\Amount;
-use FireflyIII\Support\Facades\Steam;
-use FireflyIII\Support\Http\Controllers\ModelInformation;
-use FireflyIII\Transformers\TransactionGroupTransformer;
-use FireflyIII\Validation\AccountValidator;
+use FinSphere\Enums\AccountTypeEnum;
+use FinSphere\Enums\TransactionTypeEnum;
+use FinSphere\Events\Model\TransactionGroup\TransactionGroupEventFlags;
+use FinSphere\Events\Model\TransactionGroup\TransactionGroupEventObjects;
+use FinSphere\Events\Model\TransactionGroup\UpdatedSingleTransactionGroup;
+use FinSphere\Events\Model\Webhook\WebhookMessagesRequestSending;
+use FinSphere\Exceptions\FinSphereException;
+use FinSphere\Http\Controllers\Controller;
+use FinSphere\Models\Account;
+use FinSphere\Models\Transaction;
+use FinSphere\Models\TransactionCurrency;
+use FinSphere\Models\TransactionGroup;
+use FinSphere\Models\TransactionJournal;
+use FinSphere\Models\TransactionType;
+use FinSphere\Repositories\Account\AccountRepositoryInterface;
+use FinSphere\Services\Internal\Update\JournalUpdateService;
+use FinSphere\Support\Facades\Amount;
+use FinSphere\Support\Facades\Steam;
+use FinSphere\Support\Http\Controllers\ModelInformation;
+use FinSphere\Transformers\TransactionGroupTransformer;
+use FinSphere\Validation\AccountValidator;
 use Illuminate\Contracts\View\Factory;
 use Illuminate\Http\RedirectResponse;
 use Illuminate\Http\Request;
@@ -154,7 +154,7 @@ final class ConvertController extends Controller
             // catch FF exception.
             try {
                 $this->convertJournal($journal, $destinationType, $request->only(['source_id', 'source_name', 'destination_id', 'destination_name']));
-            } catch (FireflyException $e) {
+            } catch (FinSphereException $e) {
                 session()->flash('error', $e->getMessage());
 
                 return redirect()->route('transactions.convert.index', [strtolower($destinationType->type), $group->id])->withInput();
@@ -174,7 +174,7 @@ final class ConvertController extends Controller
     }
 
     /**
-     * @throws FireflyException
+     * @throws FinSphereException
      */
     private function convertJournal(TransactionJournal $journal, TransactionType $transactionType, array $data): TransactionJournal
     {
@@ -197,10 +197,10 @@ final class ConvertController extends Controller
         $validDestination  = $validator->validateDestination(['id' => $destinationId, 'name' => $destinationName]);
 
         if (false === $validSource) {
-            throw new FireflyException(sprintf(trans('firefly.convert_invalid_source'), $journal->id));
+            throw new FinSphereException(sprintf(trans('firefly.convert_invalid_source'), $journal->id));
         }
         if (false === $validDestination) {
-            throw new FireflyException(sprintf(trans('firefly.convert_invalid_destination'), $journal->id));
+            throw new FinSphereException(sprintf(trans('firefly.convert_invalid_destination'), $journal->id));
         }
 
         // TODO typeOverrule: the account validator may have another opinion on the transaction type.

@@ -21,21 +21,21 @@
 
 declare(strict_types=1);
 
-use FireflyIII\Exceptions\Handler;
-use FireflyIII\Http\Middleware\AcceptHeaders;
-use FireflyIII\Http\Middleware\Authenticate;
-use FireflyIII\Http\Middleware\Binder;
-use FireflyIII\Http\Middleware\CatchBlockedUsers;
-use FireflyIII\Http\Middleware\EncryptCookies;
-use FireflyIII\Http\Middleware\Installer;
-use FireflyIII\Http\Middleware\InterestingMessage;
-use FireflyIII\Http\Middleware\IsAdmin;
-use FireflyIII\Http\Middleware\IsAdminApi;
-use FireflyIII\Http\Middleware\Range;
-use FireflyIII\Http\Middleware\RedirectIfAuthenticated;
-use FireflyIII\Http\Middleware\SecureHeaders;
-use FireflyIII\Http\Middleware\StartFireflyIIISession;
-use FireflyIII\Http\Middleware\VerifyCsrfToken;
+use FinSphere\Exceptions\Handler;
+use FinSphere\Http\Middleware\AcceptHeaders;
+use FinSphere\Http\Middleware\Authenticate;
+use FinSphere\Http\Middleware\Binder;
+use FinSphere\Http\Middleware\CatchBlockedUsers;
+use FinSphere\Http\Middleware\EncryptCookies;
+use FinSphere\Http\Middleware\Installer;
+use FinSphere\Http\Middleware\InterestingMessage;
+use FinSphere\Http\Middleware\IsAdmin;
+use FinSphere\Http\Middleware\IsAdminApi;
+use FinSphere\Http\Middleware\Range;
+use FinSphere\Http\Middleware\RedirectIfAuthenticated;
+use FinSphere\Http\Middleware\SecureHeaders;
+use FinSphere\Http\Middleware\StartFinSphereSession;
+use FinSphere\Http\Middleware\VerifyCsrfToken;
 use Illuminate\Contracts\Debug\ExceptionHandler;
 use Illuminate\Cookie\Middleware\AddQueuedCookiesToResponse;
 use Illuminate\Foundation\Application;
@@ -89,14 +89,14 @@ $app = Application::configure(basePath: dirname(__DIR__))
                       );
 
                       // append and extend the default "web" middleware
-                      // to include our own custom "StartFireflyIIISession" class.
+                      // to include our own custom "StartFinSphereSession" class.
                       // this class in turns contains a better "previous URL" feature.
                       // See https://laravel.com/docs/12.x/middleware for the default list.
                       $middleware->group('web',
                                          [
                                              EncryptCookies::class,
                                              AddQueuedCookiesToResponse::class,
-                                             StartFireflyIIISession::class, // this is different.
+                                             StartFinSphereSession::class, // this is different.
                                              ShareErrorsFromSession::class,
                                              VerifyCsrfToken::class,
                                              Binder::class, // this is also different.

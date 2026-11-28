@@ -25,8 +25,8 @@ declare(strict_types=1);
 
 // this is hard coded, which is unfortunate.
 
-use FireflyIII\Enums\WebhookResponse;
-use FireflyIII\Enums\WebhookTrigger;
+use FinSphere\Enums\WebhookResponse;
+use FinSphere\Enums\WebhookTrigger;
 
 return [
     'force_relevant_response' => [

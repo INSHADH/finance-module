@@ -22,11 +22,11 @@
 
 declare(strict_types=1);
 
-namespace FireflyIII\Api\V1\Requests\Models\Attachment;
+namespace FinSphere\Api\V1\Requests\Models\Attachment;
 
-use FireflyIII\Rules\IsValidAttachmentModel;
-use FireflyIII\Support\Request\ChecksLogin;
-use FireflyIII\Support\Request\ConvertsDataTypes;
+use FinSphere\Rules\IsValidAttachmentModel;
+use FinSphere\Support\Request\ChecksLogin;
+use FinSphere\Support\Request\ConvertsDataTypes;
 use Illuminate\Foundation\Http\FormRequest;
 
 /**
@@ -61,7 +61,7 @@ class UpdateRequest extends FormRequest
     public function rules(): array
     {
         $models = config('firefly.valid_attachment_models');
-        $models = array_map(static fn (string $className): string => str_replace('FireflyIII\Models\\', '', $className), $models);
+        $models = array_map(static fn (string $className): string => str_replace('FinSphere\Models\\', '', $className), $models);
         $models = implode(',', $models);
         $model  = $this->convertString('attachable_type');
 

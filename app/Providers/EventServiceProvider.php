@@ -21,7 +21,7 @@
  */
 declare(strict_types=1);
 
-namespace FireflyIII\Providers;
+namespace FinSphere\Providers;
 
 use Illuminate\Foundation\Support\Providers\EventServiceProvider as ServiceProvider;
 use Override;
@@ -35,18 +35,18 @@ class EventServiceProvider extends ServiceProvider
 {
     protected $listen = [
         // is a Transaction Journal related event.
-        // StoredTransactionGroup::class          => ['FireflyIII\Handlers\Events\StoredGroupEventHandler@runAllHandlers'],
-        // TriggeredStoredTransactionGroup::class => ['FireflyIII\Handlers\Events\StoredGroupEventHandler@triggerRulesManually'],
+        // StoredTransactionGroup::class          => ['FinSphere\Handlers\Events\StoredGroupEventHandler@runAllHandlers'],
+        // TriggeredStoredTransactionGroup::class => ['FinSphere\Handlers\Events\StoredGroupEventHandler@triggerRulesManually'],
         // is a Transaction Journal related event.
-        //            UpdatedTransactionGroup::class         => ['FireflyIII\Handlers\Events\UpdatedGroupEventHandler@runAllHandlers'],
-        //            DestroyedTransactionGroup::class       => ['FireflyIII\Handlers\Events\DestroyedGroupEventHandler@runAllHandlers'],
+        //            UpdatedTransactionGroup::class         => ['FinSphere\Handlers\Events\UpdatedGroupEventHandler@runAllHandlers'],
+        //            DestroyedTransactionGroup::class       => ['FinSphere\Handlers\Events\DestroyedGroupEventHandler@runAllHandlers'],
         // API related events:
-        //            AccessTokenCreated::class              => ['FireflyIII\Handlers\Events\APIEventHandler@accessTokenCreated'],
+        //            AccessTokenCreated::class              => ['FinSphere\Handlers\Events\APIEventHandler@accessTokenCreated'],
         // account related events:
-        //            StoredAccount::class                   => ['FireflyIII\Handlers\Events\StoredAccountEventHandler@recalculateCredit'],
-        //            UpdatedAccount::class                  => ['FireflyIII\Handlers\Events\UpdatedAccountEventHandler@recalculateCredit'],
+        //            StoredAccount::class                   => ['FinSphere\Handlers\Events\StoredAccountEventHandler@recalculateCredit'],
+        //            UpdatedAccount::class                  => ['FinSphere\Handlers\Events\UpdatedAccountEventHandler@recalculateCredit'],
         // preferences
-        //            UserGroupChangedPrimaryCurrency::class => ['FireflyIII\Handlers\Events\PreferencesEventHandler@resetPrimaryCurrencyAmounts'],
+        //            UserGroupChangedPrimaryCurrency::class => ['FinSphere\Handlers\Events\PreferencesEventHandler@resetPrimaryCurrencyAmounts'],
     ];
 
     /**

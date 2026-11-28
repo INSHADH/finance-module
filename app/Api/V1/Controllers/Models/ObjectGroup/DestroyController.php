@@ -22,13 +22,13 @@
 
 declare(strict_types=1);
 
-namespace FireflyIII\Api\V1\Controllers\Models\ObjectGroup;
+namespace FinSphere\Api\V1\Controllers\Models\ObjectGroup;
 
-use FireflyIII\Api\V1\Controllers\Controller;
-use FireflyIII\Models\ObjectGroup;
-use FireflyIII\Repositories\ObjectGroup\ObjectGroupRepositoryInterface;
-use FireflyIII\Support\Facades\Preferences;
-use FireflyIII\User;
+use FinSphere\Api\V1\Controllers\Controller;
+use FinSphere\Models\ObjectGroup;
+use FinSphere\Repositories\ObjectGroup\ObjectGroupRepositoryInterface;
+use FinSphere\Support\Facades\Preferences;
+use FinSphere\User;
 use Illuminate\Http\JsonResponse;
 
 /**

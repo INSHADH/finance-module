@@ -22,11 +22,11 @@
 
 declare(strict_types=1);
 
-namespace FireflyIII\Listeners\Security\User;
+namespace FinSphere\Listeners\Security\User;
 
-use FireflyIII\Events\Security\User\UserHasEnabledMFA;
-use FireflyIII\Notifications\NotificationSender;
-use FireflyIII\Notifications\Security\EnabledMFANotification;
+use FinSphere\Events\Security\User\UserHasEnabledMFA;
+use FinSphere\Notifications\NotificationSender;
+use FinSphere\Notifications\Security\EnabledMFANotification;
 use Illuminate\Contracts\Queue\ShouldQueue;
 use Illuminate\Support\Facades\Log;
 

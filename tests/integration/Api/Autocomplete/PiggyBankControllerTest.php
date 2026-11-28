@@ -24,12 +24,12 @@ declare(strict_types=1);
 
 namespace Tests\integration\Api\Autocomplete;
 
-use FireflyIII\Enums\AccountTypeEnum;
-use FireflyIII\Models\Account;
-use FireflyIII\Models\AccountType;
-use FireflyIII\Models\PiggyBank;
-use FireflyIII\Models\TransactionCurrency;
-use FireflyIII\User;
+use FinSphere\Enums\AccountTypeEnum;
+use FinSphere\Models\Account;
+use FinSphere\Models\AccountType;
+use FinSphere\Models\PiggyBank;
+use FinSphere\Models\TransactionCurrency;
+use FinSphere\User;
 use Illuminate\Foundation\Testing\RefreshDatabase;
 use Tests\integration\TestCase;
 
@@ -43,7 +43,7 @@ use Tests\integration\TestCase;
 final class PiggyBankControllerTest extends TestCase
 {
     /**
-     * @covers \FireflyIII\Api\V1\Controllers\Autocomplete\BudgetController
+     * @covers \FinSphere\Api\V1\Controllers\Autocomplete\BudgetController
      */
     use RefreshDatabase;
 

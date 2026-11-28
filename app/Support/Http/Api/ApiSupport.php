@@ -22,9 +22,9 @@
 
 declare(strict_types=1);
 
-namespace FireflyIII\Support\Http\Api;
+namespace FinSphere\Support\Http\Api;
 
-use FireflyIII\Models\Account;
+use FinSphere\Models\Account;
 use Illuminate\Support\Collection;
 
 /**

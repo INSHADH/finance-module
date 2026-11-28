@@ -22,10 +22,10 @@
 
 declare(strict_types=1);
 
-namespace FireflyIII\Rules\TransactionType;
+namespace FinSphere\Rules\TransactionType;
 
 use Closure;
-use FireflyIII\Support\Http\Api\TransactionFilter;
+use FinSphere\Support\Http\Api\TransactionFilter;
 use Illuminate\Contracts\Validation\ValidationRule;
 use Override;
 

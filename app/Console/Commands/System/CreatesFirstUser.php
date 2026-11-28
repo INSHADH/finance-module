@@ -22,12 +22,12 @@
 
 declare(strict_types=1);
 
-namespace FireflyIII\Console\Commands\System;
+namespace FinSphere\Console\Commands\System;
 
-use FireflyIII\Console\Commands\ShowsFriendlyMessages;
-use FireflyIII\Events\Security\System\NewUserRegistered;
-use FireflyIII\Notifications\Notifiables\OwnerNotifiable;
-use FireflyIII\Repositories\User\UserRepositoryInterface;
+use FinSphere\Console\Commands\ShowsFriendlyMessages;
+use FinSphere\Events\Security\System\NewUserRegistered;
+use FinSphere\Notifications\Notifiables\OwnerNotifiable;
+use FinSphere\Repositories\User\UserRepositoryInterface;
 use Illuminate\Console\Command;
 use Illuminate\Support\Facades\Hash;
 use Illuminate\Support\Facades\Log;

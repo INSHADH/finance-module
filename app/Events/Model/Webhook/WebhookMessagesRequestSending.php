@@ -22,9 +22,9 @@
 
 declare(strict_types=1);
 
-namespace FireflyIII\Events\Model\Webhook;
+namespace FinSphere\Events\Model\Webhook;
 
-use FireflyIII\Events\Event;
+use FinSphere\Events\Event;
 use Illuminate\Queue\SerializesModels;
 
 class WebhookMessagesRequestSending extends Event

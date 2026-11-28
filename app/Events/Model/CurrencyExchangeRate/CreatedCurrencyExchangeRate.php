@@ -22,10 +22,10 @@
 
 declare(strict_types=1);
 
-namespace FireflyIII\Events\Model\CurrencyExchangeRate;
+namespace FinSphere\Events\Model\CurrencyExchangeRate;
 
-use FireflyIII\Events\Event;
-use FireflyIII\Models\CurrencyExchangeRate;
+use FinSphere\Events\Event;
+use FinSphere\Models\CurrencyExchangeRate;
 use Illuminate\Queue\SerializesModels;
 use Illuminate\Support\Facades\Log;
 

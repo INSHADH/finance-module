@@ -22,7 +22,7 @@
 
 declare(strict_types=1);
 
-namespace FireflyIII\Console\Commands;
+namespace FinSphere\Console\Commands;
 
 /**
  * Trait ShowsFriendlyMessages

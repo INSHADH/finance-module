@@ -22,10 +22,10 @@
 
 declare(strict_types=1);
 
-namespace FireflyIII\Events\Model\BudgetLimit;
+namespace FinSphere\Events\Model\BudgetLimit;
 
-use FireflyIII\Events\Event;
-use FireflyIII\Models\BudgetLimit;
+use FinSphere\Events\Event;
+use FinSphere\Models\BudgetLimit;
 use Illuminate\Queue\SerializesModels;
 use Illuminate\Support\Facades\Log;
 

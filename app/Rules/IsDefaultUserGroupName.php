@@ -22,12 +22,12 @@
 
 declare(strict_types=1);
 
-namespace FireflyIII\Rules;
+namespace FinSphere\Rules;
 
 use Closure;
-use FireflyIII\Models\UserGroup;
-use FireflyIII\Repositories\User\UserRepositoryInterface;
-use FireflyIII\User;
+use FinSphere\Models\UserGroup;
+use FinSphere\Repositories\User\UserRepositoryInterface;
+use FinSphere\User;
 use Illuminate\Contracts\Validation\ValidationRule;
 use Illuminate\Support\Facades\Log;
 

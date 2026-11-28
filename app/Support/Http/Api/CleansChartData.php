@@ -22,9 +22,9 @@
 
 declare(strict_types=1);
 
-namespace FireflyIII\Support\Http\Api;
+namespace FinSphere\Support\Http\Api;
 
-use FireflyIII\Exceptions\FireflyException;
+use FinSphere\Exceptions\FinSphereException;
 
 /**
  * Trait CleansChartData
@@ -36,7 +36,7 @@ trait CleansChartData
      * "main" entry used in the V2 API chart endpoints. This loop makes sure
      * IDs are strings and other values are present (or missing).
      *
-     * @throws FireflyException
+     * @throws FinSphereException
      */
     private function clean(array $data): array
     {
@@ -65,7 +65,7 @@ trait CleansChartData
         $required = ['start_date', 'end_date', 'period', 'yAxisID', 'type', 'entries', 'pc_entries', 'currency_id', 'primary_currency_id'];
         foreach ($required as $field) {
             if (!array_key_exists($field, $array)) {
-                throw new FireflyException(sprintf('Data-set "%s" is missing the "%s"-variable.', $index, $field));
+                throw new FinSphereException(sprintf('Data-set "%s" is missing the "%s"-variable.', $index, $field));
             }
         }
 

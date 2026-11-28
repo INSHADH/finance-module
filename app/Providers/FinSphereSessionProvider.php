@@ -1,7 +1,7 @@
 <?php
 
 /**
- * FireflySessionProvider.php
+ * FinSphereSessionProvider.php
  * Copyright (c) 2019 james@firefly-iii.org
  *
  * This file is part of Firefly III (https://github.com/firefly-iii).
@@ -21,17 +21,17 @@
  */
 declare(strict_types=1);
 
-namespace FireflyIII\Providers;
+namespace FinSphere\Providers;
 
-use FireflyIII\Http\Middleware\StartFireflyIIISession;
+use FinSphere\Http\Middleware\StartFinSphereSession;
 use Illuminate\Session\SessionManager;
 use Illuminate\Support\ServiceProvider;
 use Override;
 
 /**
- * Class FireflySessionProvider
+ * Class FinSphereSessionProvider
  */
-class FireflySessionProvider extends ServiceProvider
+class FinSphereSessionProvider extends ServiceProvider
 {
     /**
      * Register the service provider.
@@ -43,7 +43,7 @@ class FireflySessionProvider extends ServiceProvider
 
         $this->registerSessionDriver();
 
-        $this->app->singleton(StartFireflyIIISession::class);
+        $this->app->singleton(StartFinSphereSession::class);
     }
 
     /**

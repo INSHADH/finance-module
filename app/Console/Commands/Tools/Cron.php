@@ -22,20 +22,20 @@
 
 declare(strict_types=1);
 
-namespace FireflyIII\Console\Commands\Tools;
+namespace FinSphere\Console\Commands\Tools;
 
 use Carbon\Carbon;
-use FireflyIII\Console\Commands\ShowsFriendlyMessages;
-use FireflyIII\Exceptions\FireflyException;
-use FireflyIII\Repositories\User\UserRepositoryInterface;
-use FireflyIII\Support\Cronjobs\AutoBudgetCronjob;
-use FireflyIII\Support\Cronjobs\BillWarningCronjob;
-use FireflyIII\Support\Cronjobs\ExchangeRatesCronjob;
-use FireflyIII\Support\Cronjobs\RecurringCronjob;
-use FireflyIII\Support\Cronjobs\UpdateCheckCronjob;
-use FireflyIII\Support\Cronjobs\WebhookCronjob;
-use FireflyIII\Support\Facades\AppConfiguration;
-use FireflyIII\User;
+use FinSphere\Console\Commands\ShowsFriendlyMessages;
+use FinSphere\Exceptions\FinSphereException;
+use FinSphere\Repositories\User\UserRepositoryInterface;
+use FinSphere\Support\Cronjobs\AutoBudgetCronjob;
+use FinSphere\Support\Cronjobs\BillWarningCronjob;
+use FinSphere\Support\Cronjobs\ExchangeRatesCronjob;
+use FinSphere\Support\Cronjobs\RecurringCronjob;
+use FinSphere\Support\Cronjobs\UpdateCheckCronjob;
+use FinSphere\Support\Cronjobs\WebhookCronjob;
+use FinSphere\Support\Facades\AppConfiguration;
+use FinSphere\User;
 use Illuminate\Console\Command;
 use Illuminate\Support\Collection;
 use Illuminate\Support\Facades\Log;
@@ -95,7 +95,7 @@ class Cron extends Command
         if (true === AppConfiguration::get('enable_external_rates', config('cer.download_enabled'))->data && ($doAll || $this->option('download-cer'))) {
             try {
                 $this->exchangeRatesCronJob($force, $date);
-            } catch (FireflyException $e) {
+            } catch (FinSphereException $e) {
                 Log::error($e->getMessage());
                 Log::error($e->getTraceAsString());
                 $this->friendlyError($e->getMessage());
@@ -106,7 +106,7 @@ class Cron extends Command
         if ($doAll || $this->option('check-version')) {
             try {
                 $this->checkForUpdates($force);
-            } catch (FireflyException $e) {
+            } catch (FinSphereException $e) {
                 Log::error($e->getMessage());
                 Log::error($e->getTraceAsString());
                 $this->friendlyError($e->getMessage());
@@ -117,7 +117,7 @@ class Cron extends Command
         if ($doAll || $this->option('create-recurring')) {
             try {
                 $this->recurringCronJob($force, $date);
-            } catch (FireflyException $e) {
+            } catch (FinSphereException $e) {
                 Log::error($e->getMessage());
                 Log::error($e->getTraceAsString());
                 $this->friendlyError($e->getMessage());
@@ -128,7 +128,7 @@ class Cron extends Command
         if ($doAll || $this->option('create-auto-budgets')) {
             try {
                 $this->autoBudgetCronJob($force, $date);
-            } catch (FireflyException $e) {
+            } catch (FinSphereException $e) {
                 Log::error($e->getMessage());
                 Log::error($e->getTraceAsString());
                 $this->friendlyError($e->getMessage());
@@ -139,7 +139,7 @@ class Cron extends Command
         if ($doAll || $this->option('send-subscription-warnings')) {
             try {
                 $this->subscriptionWarningCronJob($force, $date);
-            } catch (FireflyException $e) {
+            } catch (FinSphereException $e) {
                 Log::error($e->getMessage());
                 Log::error($e->getTraceAsString());
                 $this->friendlyError($e->getMessage());
@@ -149,7 +149,7 @@ class Cron extends Command
         if ($doAll || $this->option('send-webhook-messages')) {
             try {
                 $this->webhookCronJob($force, $date);
-            } catch (FireflyException $e) {
+            } catch (FinSphereException $e) {
                 Log::error($e->getMessage());
                 Log::error($e->getTraceAsString());
                 $this->friendlyError($e->getMessage());
@@ -227,7 +227,7 @@ class Cron extends Command
     }
 
     /**
-     * @throws FireflyException
+     * @throws FinSphereException
      */
     private function recurringCronJob(bool $force, ?Carbon $date): void
     {
@@ -253,7 +253,7 @@ class Cron extends Command
     }
 
     /**
-     * @throws FireflyException
+     * @throws FinSphereException
      */
     private function subscriptionWarningCronJob(bool $force, ?Carbon $date): void
     {

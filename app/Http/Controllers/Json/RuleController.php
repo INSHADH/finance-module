@@ -22,10 +22,10 @@
 
 declare(strict_types=1);
 
-namespace FireflyIII\Http\Controllers\Json;
+namespace FinSphere\Http\Controllers\Json;
 
-use FireflyIII\Exceptions\FireflyException;
-use FireflyIII\Http\Controllers\Controller;
+use FinSphere\Exceptions\FinSphereException;
+use FinSphere\Http\Controllers\Controller;
 use Illuminate\Http\JsonResponse;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Log;
@@ -39,7 +39,7 @@ final class RuleController extends Controller
     /**
      * Render HTML form for rule action.
      *
-     * @throws FireflyException
+     * @throws FinSphereException
      */
     public function action(Request $request): JsonResponse
     {
@@ -63,7 +63,7 @@ final class RuleController extends Controller
             Log::error($e->getTraceAsString());
             $view = sprintf('Could not render view: %s', $e->getMessage());
 
-            throw new FireflyException($view, 0, $e);
+            throw new FinSphereException($view, 0, $e);
         }
 
         return response()->json(['html' => $view]);
@@ -72,7 +72,7 @@ final class RuleController extends Controller
     /**
      * Render HTML for rule trigger.
      *
-     * @throws FireflyException
+     * @throws FinSphereException
      */
     public function trigger(Request $request): JsonResponse
     {
@@ -100,7 +100,7 @@ final class RuleController extends Controller
             Log::error($e->getTraceAsString());
             $view = sprintf('Could not render view: %s', $e->getMessage());
 
-            throw new FireflyException($view, 0, $e);
+            throw new FinSphereException($view, 0, $e);
         }
 
         return response()->json(['html' => $view]);

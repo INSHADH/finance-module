@@ -22,15 +22,15 @@
 
 declare(strict_types=1);
 
-namespace FireflyIII\Api\V1\Requests\Models\PiggyBank;
+namespace FinSphere\Api\V1\Requests\Models\PiggyBank;
 
-use FireflyIII\Models\PiggyBank;
-use FireflyIII\Rules\IsValidPositiveAmount;
-use FireflyIII\Rules\IsValidZeroOrMoreAmount;
-use FireflyIII\Rules\LessThanPiggyTarget;
-use FireflyIII\Rules\PiggyBank\IsEnoughInAccounts;
-use FireflyIII\Support\Request\ChecksLogin;
-use FireflyIII\Support\Request\ConvertsDataTypes;
+use FinSphere\Models\PiggyBank;
+use FinSphere\Rules\IsValidPositiveAmount;
+use FinSphere\Rules\IsValidZeroOrMoreAmount;
+use FinSphere\Rules\LessThanPiggyTarget;
+use FinSphere\Rules\PiggyBank\IsEnoughInAccounts;
+use FinSphere\Support\Request\ChecksLogin;
+use FinSphere\Support\Request\ConvertsDataTypes;
 use Illuminate\Foundation\Http\FormRequest;
 
 /**

@@ -25,7 +25,7 @@ declare(strict_types=1);
 namespace Tests\unit\Support;
 
 use Carbon\Carbon;
-use FireflyIII\Support\Navigation;
+use FinSphere\Support\Navigation;
 use Illuminate\Support\Facades\Log;
 use Override;
 use PHPUnit\Framework\Attributes\DataProvider;

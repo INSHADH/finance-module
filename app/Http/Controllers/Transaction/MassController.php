@@ -21,27 +21,27 @@
  */
 declare(strict_types=1);
 
-namespace FireflyIII\Http\Controllers\Transaction;
+namespace FinSphere\Http\Controllers\Transaction;
 
 use Carbon\Carbon;
-use FireflyIII\Enums\AccountTypeEnum;
-use FireflyIII\Enums\TransactionTypeEnum;
-use FireflyIII\Events\Model\TransactionGroup\DestroyedSingleTransactionGroup;
-use FireflyIII\Events\Model\TransactionGroup\TransactionGroupEventFlags;
-use FireflyIII\Events\Model\TransactionGroup\TransactionGroupEventObjects;
-use FireflyIII\Events\Model\TransactionGroup\UpdatedSingleTransactionGroup;
-use FireflyIII\Events\Model\Webhook\WebhookMessagesRequestSending;
-use FireflyIII\Exceptions\FireflyException;
-use FireflyIII\Http\Controllers\Controller;
-use FireflyIII\Http\Requests\MassDeleteJournalRequest;
-use FireflyIII\Http\Requests\MassEditJournalRequest;
-use FireflyIII\Models\TransactionJournal;
-use FireflyIII\Repositories\Account\AccountRepositoryInterface;
-use FireflyIII\Repositories\Budget\BudgetRepositoryInterface;
-use FireflyIII\Repositories\Journal\JournalRepositoryInterface;
-use FireflyIII\Services\Internal\Update\JournalUpdateService;
-use FireflyIII\Support\Facades\Preferences;
-use FireflyIII\Support\Facades\Steam;
+use FinSphere\Enums\AccountTypeEnum;
+use FinSphere\Enums\TransactionTypeEnum;
+use FinSphere\Events\Model\TransactionGroup\DestroyedSingleTransactionGroup;
+use FinSphere\Events\Model\TransactionGroup\TransactionGroupEventFlags;
+use FinSphere\Events\Model\TransactionGroup\TransactionGroupEventObjects;
+use FinSphere\Events\Model\TransactionGroup\UpdatedSingleTransactionGroup;
+use FinSphere\Events\Model\Webhook\WebhookMessagesRequestSending;
+use FinSphere\Exceptions\FinSphereException;
+use FinSphere\Http\Controllers\Controller;
+use FinSphere\Http\Requests\MassDeleteJournalRequest;
+use FinSphere\Http\Requests\MassEditJournalRequest;
+use FinSphere\Models\TransactionJournal;
+use FinSphere\Repositories\Account\AccountRepositoryInterface;
+use FinSphere\Repositories\Budget\BudgetRepositoryInterface;
+use FinSphere\Repositories\Journal\JournalRepositoryInterface;
+use FinSphere\Services\Internal\Update\JournalUpdateService;
+use FinSphere\Support\Facades\Preferences;
+use FinSphere\Support\Facades\Steam;
 use Illuminate\Http\RedirectResponse;
 use Illuminate\Support\Facades\Log;
 use Illuminate\View\View as IlluminateView;
@@ -166,14 +166,14 @@ final class MassController extends Controller
     /**
      * Mass update of journals.
      *
-     * @throws FireflyException
+     * @throws FinSphereException
      */
     public function update(MassEditJournalRequest $request): RedirectResponse
     {
         $journalIds = $request->input('journals');
         if (!is_array($journalIds)) {
             // TODO this is a weird error, should be caught.
-            throw new FireflyException('This is not an array.');
+            throw new FinSphereException('This is not an array.');
         }
         $count      = 0;
 
@@ -184,7 +184,7 @@ final class MassController extends Controller
             try {
                 $this->updateJournal($integer, $request);
                 ++$count;
-            } catch (FireflyException $e) {
+            } catch (FinSphereException $e) {
                 Log::debug(sprintf('Could not update journal #%d: %s', $integer, $e->getMessage()));
             }
         }
@@ -245,7 +245,7 @@ final class MassController extends Controller
     }
 
     /**
-     * @throws FireflyException
+     * @throws FinSphereException
      */
     private function updateJournal(int $journalId, MassEditJournalRequest $request): void
     {
@@ -253,7 +253,7 @@ final class MassController extends Controller
         $objects = TransactionGroupEventObjects::collectFromTransactionGroup($journal->transactionGroup);
 
         if (!$journal instanceof TransactionJournal) {
-            throw new FireflyException(sprintf('Trying to edit non-existent or deleted journal #%d', $journalId));
+            throw new FinSphereException(sprintf('Trying to edit non-existent or deleted journal #%d', $journalId));
         }
         $service = app(JournalUpdateService::class);
         // for each field, call the update service.

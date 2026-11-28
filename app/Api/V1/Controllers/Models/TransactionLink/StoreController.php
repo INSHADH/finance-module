@@ -22,17 +22,17 @@
 
 declare(strict_types=1);
 
-namespace FireflyIII\Api\V1\Controllers\Models\TransactionLink;
+namespace FinSphere\Api\V1\Controllers\Models\TransactionLink;
 
-use FireflyIII\Api\V1\Controllers\Controller;
-use FireflyIII\Api\V1\Requests\Models\TransactionLink\StoreRequest;
-use FireflyIII\Exceptions\FireflyException;
-use FireflyIII\Models\TransactionJournal;
-use FireflyIII\Repositories\Journal\JournalRepositoryInterface;
-use FireflyIII\Repositories\LinkType\LinkTypeRepositoryInterface;
-use FireflyIII\Support\Http\Api\TransactionFilter;
-use FireflyIII\Transformers\TransactionLinkTransformer;
-use FireflyIII\User;
+use FinSphere\Api\V1\Controllers\Controller;
+use FinSphere\Api\V1\Requests\Models\TransactionLink\StoreRequest;
+use FinSphere\Exceptions\FinSphereException;
+use FinSphere\Models\TransactionJournal;
+use FinSphere\Repositories\Journal\JournalRepositoryInterface;
+use FinSphere\Repositories\LinkType\LinkTypeRepositoryInterface;
+use FinSphere\Support\Http\Api\TransactionFilter;
+use FinSphere\Transformers\TransactionLinkTransformer;
+use FinSphere\User;
 use Illuminate\Http\JsonResponse;
 use League\Fractal\Resource\Item;
 
@@ -70,7 +70,7 @@ final class StoreController extends Controller
      *
      * Store new object.
      *
-     * @throws FireflyException
+     * @throws FinSphereException
      */
     public function store(StoreRequest $request): JsonResponse
     {
@@ -79,7 +79,7 @@ final class StoreController extends Controller
         $inward            = $this->journalRepository->find($data['inward_id'] ?? 0);
         $outward           = $this->journalRepository->find($data['outward_id'] ?? 0);
         if (!$inward instanceof TransactionJournal || !$outward instanceof TransactionJournal) {
-            throw new FireflyException('200024: Source or destination does not exist.');
+            throw new FinSphereException('200024: Source or destination does not exist.');
         }
         $data['direction'] = 'inward';
 

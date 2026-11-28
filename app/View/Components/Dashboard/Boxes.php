@@ -22,7 +22,7 @@
 
 declare(strict_types=1);
 
-namespace FireflyIII\View\Components\Dashboard;
+namespace FinSphere\View\Components\Dashboard;
 
 use Carbon\Carbon;
 use Closure;

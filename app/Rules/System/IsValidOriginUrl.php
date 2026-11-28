@@ -22,7 +22,7 @@
 
 declare(strict_types=1);
 
-namespace FireflyIII\Rules\System;
+namespace FinSphere\Rules\System;
 
 use Closure;
 use Illuminate\Contracts\Validation\ValidationRule;

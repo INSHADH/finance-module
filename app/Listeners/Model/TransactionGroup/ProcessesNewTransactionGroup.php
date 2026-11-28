@@ -22,13 +22,13 @@
 
 declare(strict_types=1);
 
-namespace FireflyIII\Listeners\Model\TransactionGroup;
+namespace FinSphere\Listeners\Model\TransactionGroup;
 
-use FireflyIII\Enums\WebhookTrigger;
-use FireflyIII\Events\Model\TransactionGroup\CreatedSingleTransactionGroup;
-use FireflyIII\Events\Model\TransactionGroup\UserRequestedBatchProcessing;
-use FireflyIII\Repositories\Journal\JournalRepositoryInterface;
-use FireflyIII\Support\Facades\AppConfiguration;
+use FinSphere\Enums\WebhookTrigger;
+use FinSphere\Events\Model\TransactionGroup\CreatedSingleTransactionGroup;
+use FinSphere\Events\Model\TransactionGroup\UserRequestedBatchProcessing;
+use FinSphere\Repositories\Journal\JournalRepositoryInterface;
+use FinSphere\Support\Facades\AppConfiguration;
 use Illuminate\Contracts\Queue\ShouldQueue;
 use Illuminate\Support\Facades\Log;
 

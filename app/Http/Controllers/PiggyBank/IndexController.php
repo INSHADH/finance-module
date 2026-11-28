@@ -22,19 +22,19 @@
 
 declare(strict_types=1);
 
-namespace FireflyIII\Http\Controllers\PiggyBank;
+namespace FinSphere\Http\Controllers\PiggyBank;
 
 use Carbon\Carbon;
-use FireflyIII\Http\Controllers\Controller;
-use FireflyIII\Models\Account;
-use FireflyIII\Models\PiggyBank;
-use FireflyIII\Repositories\ObjectGroup\OrganisesObjectGroups;
-use FireflyIII\Repositories\PiggyBank\PiggyBankRepositoryInterface;
-use FireflyIII\Support\JsonApi\Enrichments\AccountEnrichment;
-use FireflyIII\Support\JsonApi\Enrichments\PiggyBankEnrichment;
-use FireflyIII\Transformers\AccountTransformer;
-use FireflyIII\Transformers\PiggyBankTransformer;
-use FireflyIII\User;
+use FinSphere\Http\Controllers\Controller;
+use FinSphere\Models\Account;
+use FinSphere\Models\PiggyBank;
+use FinSphere\Repositories\ObjectGroup\OrganisesObjectGroups;
+use FinSphere\Repositories\PiggyBank\PiggyBankRepositoryInterface;
+use FinSphere\Support\JsonApi\Enrichments\AccountEnrichment;
+use FinSphere\Support\JsonApi\Enrichments\PiggyBankEnrichment;
+use FinSphere\Transformers\AccountTransformer;
+use FinSphere\Transformers\PiggyBankTransformer;
+use FinSphere\User;
 use Illuminate\Contracts\View\Factory;
 use Illuminate\Http\JsonResponse;
 use Illuminate\Http\Request;

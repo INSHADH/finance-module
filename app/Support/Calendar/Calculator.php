@@ -22,10 +22,10 @@
 
 declare(strict_types=1);
 
-namespace FireflyIII\Support\Calendar;
+namespace FinSphere\Support\Calendar;
 
 use Carbon\Carbon;
-use FireflyIII\Exceptions\IntervalException;
+use FinSphere\Exceptions\IntervalException;
 use SplObjectStorage;
 
 /**

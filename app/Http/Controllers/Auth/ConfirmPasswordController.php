@@ -22,11 +22,11 @@
 
 declare(strict_types=1);
 
-namespace FireflyIII\Http\Controllers\Auth;
+namespace FinSphere\Http\Controllers\Auth;
 
-use FireflyIII\Exceptions\FireflyException;
-use FireflyIII\Http\Controllers\Controller;
-use FireflyIII\Providers\RouteServiceProvider;
+use FinSphere\Exceptions\FinSphereException;
+use FinSphere\Http\Controllers\Controller;
+use FinSphere\Providers\RouteServiceProvider;
 use Illuminate\Foundation\Auth\ConfirmsPasswords;
 
 /**
@@ -57,7 +57,7 @@ final class ConfirmPasswordController extends Controller
     /**
      * Create a new controller instance.
      *
-     * @throws FireflyException
+     * @throws FinSphereException
      */
     public function __construct()
     {
@@ -65,7 +65,7 @@ final class ConfirmPasswordController extends Controller
         $this->middleware('auth');
 
         if ('web' !== config('firefly.authentication_guard')) {
-            throw new FireflyException('Using external identity provider. Cannot continue.');
+            throw new FinSphereException('Using external identity provider. Cannot continue.');
         }
     }
 }

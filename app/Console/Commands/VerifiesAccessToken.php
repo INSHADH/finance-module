@@ -22,12 +22,12 @@
 
 declare(strict_types=1);
 
-namespace FireflyIII\Console\Commands;
+namespace FinSphere\Console\Commands;
 
-use FireflyIII\Exceptions\FireflyException;
-use FireflyIII\Repositories\User\UserRepositoryInterface;
-use FireflyIII\Support\Facades\Preferences;
-use FireflyIII\User;
+use FinSphere\Exceptions\FinSphereException;
+use FinSphere\Repositories\User\UserRepositoryInterface;
+use FinSphere\Support\Facades\Preferences;
+use FinSphere\User;
 use Illuminate\Support\Facades\Log;
 
 /**
@@ -47,7 +47,7 @@ trait VerifiesAccessToken
     abstract public function option($key = null);
 
     /**
-     * @throws FireflyException
+     * @throws FinSphereException
      */
     public function getUser(): User
     {
@@ -57,7 +57,7 @@ trait VerifiesAccessToken
         $repository = app(UserRepositoryInterface::class);
         $user       = $repository->find($userId);
         if (null === $user) {
-            throw new FireflyException('300000: User is unexpectedly NULL');
+            throw new FinSphereException('300000: User is unexpectedly NULL');
         }
 
         return $user;

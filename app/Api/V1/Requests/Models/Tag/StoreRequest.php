@@ -22,12 +22,12 @@
 
 declare(strict_types=1);
 
-namespace FireflyIII\Api\V1\Requests\Models\Tag;
+namespace FinSphere\Api\V1\Requests\Models\Tag;
 
-use FireflyIII\Models\Location;
-use FireflyIII\Support\Request\AppendsLocationData;
-use FireflyIII\Support\Request\ChecksLogin;
-use FireflyIII\Support\Request\ConvertsDataTypes;
+use FinSphere\Models\Location;
+use FinSphere\Support\Request\AppendsLocationData;
+use FinSphere\Support\Request\ChecksLogin;
+use FinSphere\Support\Request\ConvertsDataTypes;
 use Illuminate\Foundation\Http\FormRequest;
 
 /**

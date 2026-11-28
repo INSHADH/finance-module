@@ -22,19 +22,19 @@
 
 declare(strict_types=1);
 
-namespace FireflyIII\Api\V1\Requests\Models\Account;
+namespace FinSphere\Api\V1\Requests\Models\Account;
 
-use FireflyIII\Models\Account;
-use FireflyIII\Models\Location;
-use FireflyIII\Repositories\Account\AccountRepositoryInterface;
-use FireflyIII\Rules\IsBoolean;
-use FireflyIII\Rules\IsValidPositiveAmount;
-use FireflyIII\Rules\UniqueAccountNumber;
-use FireflyIII\Rules\UniqueIban;
-use FireflyIII\Support\Request\AppendsLocationData;
-use FireflyIII\Support\Request\ChecksLogin;
-use FireflyIII\Support\Request\ConvertsDataTypes;
-use FireflyIII\Validation\FireflyValidator;
+use FinSphere\Models\Account;
+use FinSphere\Models\Location;
+use FinSphere\Repositories\Account\AccountRepositoryInterface;
+use FinSphere\Rules\IsBoolean;
+use FinSphere\Rules\IsValidPositiveAmount;
+use FinSphere\Rules\UniqueAccountNumber;
+use FinSphere\Rules\UniqueIban;
+use FinSphere\Support\Request\AppendsLocationData;
+use FinSphere\Support\Request\ChecksLogin;
+use FinSphere\Support\Request\ConvertsDataTypes;
+use FinSphere\Validation\FinSphereValidator;
 use Illuminate\Foundation\Http\FormRequest;
 use Illuminate\Support\Facades\Log;
 
@@ -126,9 +126,9 @@ class UpdateRequest extends FormRequest
     /**
      * Configure the validator instance with special rules for after the basic validation rules.
      */
-    public function withValidator(FireflyValidator $validator): void
+    public function withValidator(FinSphereValidator $validator): void
     {
-        $validator->after(function (FireflyValidator $validator): void {
+        $validator->after(function (FinSphereValidator $validator): void {
             // validate start before end only if both are there.
             $data       = $validator->getData();
 

@@ -22,13 +22,13 @@
 
 declare(strict_types=1);
 
-namespace FireflyIII\Http\Controllers\RuleGroup;
+namespace FinSphere\Http\Controllers\RuleGroup;
 
-use FireflyIII\Http\Controllers\Controller;
-use FireflyIII\Http\Requests\RuleGroupFormRequest;
-use FireflyIII\Models\RuleGroup;
-use FireflyIII\Repositories\RuleGroup\RuleGroupRepositoryInterface;
-use FireflyIII\Support\Facades\Preferences;
+use FinSphere\Http\Controllers\Controller;
+use FinSphere\Http\Requests\RuleGroupFormRequest;
+use FinSphere\Models\RuleGroup;
+use FinSphere\Repositories\RuleGroup\RuleGroupRepositoryInterface;
+use FinSphere\Support\Facades\Preferences;
 use Illuminate\Contracts\View\Factory;
 use Illuminate\Http\JsonResponse;
 use Illuminate\Http\RedirectResponse;

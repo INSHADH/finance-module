@@ -22,11 +22,11 @@
 
 declare(strict_types=1);
 
-namespace FireflyIII\Services\Internal\Support;
+namespace FinSphere\Services\Internal\Support;
 
-use FireflyIII\Exceptions\FireflyException;
-use FireflyIII\Factory\TransactionTypeFactory;
-use FireflyIII\Models\TransactionType;
+use FinSphere\Exceptions\FinSphereException;
+use FinSphere\Factory\TransactionTypeFactory;
+use FinSphere\Models\TransactionType;
 use Illuminate\Support\Facades\Log;
 
 /**
@@ -38,7 +38,7 @@ trait TransactionTypeTrait
      * Get the transaction type. Since this is mandatory, will throw an exception when nothing comes up. Will always
      * use TransactionType repository.
      *
-     * @throws FireflyException
+     * @throws FinSphereException
      */
     protected function findTransactionType(string $type): TransactionType
     {
@@ -47,7 +47,7 @@ trait TransactionTypeTrait
         if (null === $transactionType) {
             Log::error(sprintf('Could not find transaction type for "%s"', $type));
 
-            throw new FireflyException(sprintf('Could not find transaction type for "%s"', $type));
+            throw new FinSphereException(sprintf('Could not find transaction type for "%s"', $type));
         }
 
         return $transactionType;

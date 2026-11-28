@@ -21,9 +21,9 @@
 
 declare(strict_types=1);
 
-namespace FireflyIII\Api\V1\Requests\Date;
+namespace FinSphere\Api\V1\Requests\Date;
 
-use FireflyIII\Api\V1\Requests\ApiRequest;
+use FinSphere\Api\V1\Requests\ApiRequest;
 use Illuminate\Contracts\Validation\Validator;
 
 class MandatoryDateRangeRequest extends ApiRequest

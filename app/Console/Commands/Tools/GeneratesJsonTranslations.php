@@ -20,9 +20,9 @@
 
 declare(strict_types=1);
 
-namespace FireflyIII\Console\Commands\Tools;
+namespace FinSphere\Console\Commands\Tools;
 
-use FireflyIII\Console\Commands\ShowsFriendlyMessages;
+use FinSphere\Console\Commands\ShowsFriendlyMessages;
 use Illuminate\Console\Command;
 
 /**

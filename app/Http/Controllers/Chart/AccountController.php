@@ -21,27 +21,27 @@
  */
 declare(strict_types=1);
 
-namespace FireflyIII\Http\Controllers\Chart;
+namespace FinSphere\Http\Controllers\Chart;
 
 use Carbon\Carbon;
-use FireflyIII\Enums\AccountTypeEnum;
-use FireflyIII\Enums\TransactionTypeEnum;
-use FireflyIII\Exceptions\FireflyException;
-use FireflyIII\Generator\Chart\Basic\GeneratorInterface;
-use FireflyIII\Helpers\Collector\GroupCollectorInterface;
-use FireflyIII\Http\Controllers\Controller;
-use FireflyIII\Models\Account;
-use FireflyIII\Models\TransactionCurrency;
-use FireflyIII\Repositories\Account\AccountRepositoryInterface;
-use FireflyIII\Repositories\Currency\CurrencyRepositoryInterface;
-use FireflyIII\Support\CacheProperties;
-use FireflyIII\Support\Facades\Navigation;
-use FireflyIII\Support\Facades\Preferences;
-use FireflyIII\Support\Facades\Steam;
-use FireflyIII\Support\Http\Api\ExchangeRateConverter;
-use FireflyIII\Support\Http\Controllers\AugumentData;
-use FireflyIII\Support\Http\Controllers\ChartGeneration;
-use FireflyIII\Support\Http\Controllers\DateCalculation;
+use FinSphere\Enums\AccountTypeEnum;
+use FinSphere\Enums\TransactionTypeEnum;
+use FinSphere\Exceptions\FinSphereException;
+use FinSphere\Generator\Chart\Basic\GeneratorInterface;
+use FinSphere\Helpers\Collector\GroupCollectorInterface;
+use FinSphere\Http\Controllers\Controller;
+use FinSphere\Models\Account;
+use FinSphere\Models\TransactionCurrency;
+use FinSphere\Repositories\Account\AccountRepositoryInterface;
+use FinSphere\Repositories\Currency\CurrencyRepositoryInterface;
+use FinSphere\Support\CacheProperties;
+use FinSphere\Support\Facades\Navigation;
+use FinSphere\Support\Facades\Preferences;
+use FinSphere\Support\Facades\Steam;
+use FinSphere\Support\Http\Api\ExchangeRateConverter;
+use FinSphere\Support\Http\Controllers\AugumentData;
+use FinSphere\Support\Http\Controllers\ChartGeneration;
+use FinSphere\Support\Http\Controllers\DateCalculation;
 use Illuminate\Http\JsonResponse;
 use Illuminate\Support\Collection;
 use Illuminate\Support\Facades\Log;
@@ -378,7 +378,7 @@ final class AccountController extends Controller
     /**
      * Shows the balances for all the user's frontpage accounts.
      *
-     * @throws FireflyException
+     * @throws FinSphereException
      *                                              */
     public function frontpage(AccountRepositoryInterface $repository): JsonResponse
     {
@@ -488,7 +488,7 @@ final class AccountController extends Controller
     /**
      * Shows overview of account during a single period.
      *
-     * @throws FireflyException
+     * @throws FinSphereException
      * @throws JsonException
      */
     public function period(Account $account, Carbon $start, Carbon $end): JsonResponse
@@ -632,7 +632,7 @@ final class AccountController extends Controller
      *
      * TODO this chart is not multi currency aware.
      *
-     * @throws FireflyException
+     * @throws FinSphereException
      */
     public function report(Collection $accounts, Carbon $start, Carbon $end): JsonResponse
     {

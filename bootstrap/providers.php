@@ -21,24 +21,24 @@
 
 declare(strict_types=1);
 
-use FireflyIII\Providers\AccountServiceProvider;
-use FireflyIII\Providers\AdminServiceProvider;
-use FireflyIII\Providers\AppServiceProvider;
-use FireflyIII\Providers\AttachmentServiceProvider;
-use FireflyIII\Providers\AuthServiceProvider;
-use FireflyIII\Providers\BillServiceProvider;
-use FireflyIII\Providers\BudgetServiceProvider;
-use FireflyIII\Providers\CategoryServiceProvider;
-use FireflyIII\Providers\CurrencyServiceProvider;
-use FireflyIII\Providers\FireflyServiceProvider;
-use FireflyIII\Providers\JournalServiceProvider;
-use FireflyIII\Providers\PiggyBankServiceProvider;
-use FireflyIII\Providers\RecurringServiceProvider;
-use FireflyIII\Providers\RouteServiceProvider;
-use FireflyIII\Providers\RuleGroupServiceProvider;
-use FireflyIII\Providers\RuleServiceProvider;
-use FireflyIII\Providers\SearchServiceProvider;
-use FireflyIII\Providers\TagServiceProvider;
+use FinSphere\Providers\AccountServiceProvider;
+use FinSphere\Providers\AdminServiceProvider;
+use FinSphere\Providers\AppServiceProvider;
+use FinSphere\Providers\AttachmentServiceProvider;
+use FinSphere\Providers\AuthServiceProvider;
+use FinSphere\Providers\BillServiceProvider;
+use FinSphere\Providers\BudgetServiceProvider;
+use FinSphere\Providers\CategoryServiceProvider;
+use FinSphere\Providers\CurrencyServiceProvider;
+use FinSphere\Providers\FinSphereServiceProvider;
+use FinSphere\Providers\JournalServiceProvider;
+use FinSphere\Providers\PiggyBankServiceProvider;
+use FinSphere\Providers\RecurringServiceProvider;
+use FinSphere\Providers\RouteServiceProvider;
+use FinSphere\Providers\RuleGroupServiceProvider;
+use FinSphere\Providers\RuleServiceProvider;
+use FinSphere\Providers\SearchServiceProvider;
+use FinSphere\Providers\TagServiceProvider;
 // use TwigBridge\ServiceProvider;
 use PragmaRX\Google2FALaravel\ServiceProvider;
 
@@ -61,7 +61,7 @@ return [
     BudgetServiceProvider::class,
     CategoryServiceProvider::class,
     CurrencyServiceProvider::class,
-    FireflyServiceProvider::class,
+    FinSphereServiceProvider::class,
     JournalServiceProvider::class,
     PiggyBankServiceProvider::class,
     RuleServiceProvider::class,

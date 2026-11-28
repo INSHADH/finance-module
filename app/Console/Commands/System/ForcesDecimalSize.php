@@ -22,21 +22,21 @@
 
 declare(strict_types=1);
 
-namespace FireflyIII\Console\Commands\System;
+namespace FinSphere\Console\Commands\System;
 
-use FireflyIII\Console\Commands\ShowsFriendlyMessages;
-use FireflyIII\Exceptions\FireflyException;
-use FireflyIII\Models\Account;
-use FireflyIII\Models\AutoBudget;
-use FireflyIII\Models\AvailableBudget;
-use FireflyIII\Models\Bill;
-use FireflyIII\Models\BudgetLimit;
-use FireflyIII\Models\PiggyBank;
-use FireflyIII\Models\PiggyBankEvent;
-use FireflyIII\Models\PiggyBankRepetition;
-use FireflyIII\Models\RecurrenceTransaction;
-use FireflyIII\Models\Transaction;
-use FireflyIII\Models\TransactionCurrency;
+use FinSphere\Console\Commands\ShowsFriendlyMessages;
+use FinSphere\Exceptions\FinSphereException;
+use FinSphere\Models\Account;
+use FinSphere\Models\AutoBudget;
+use FinSphere\Models\AvailableBudget;
+use FinSphere\Models\Bill;
+use FinSphere\Models\BudgetLimit;
+use FinSphere\Models\PiggyBank;
+use FinSphere\Models\PiggyBankEvent;
+use FinSphere\Models\PiggyBankRepetition;
+use FinSphere\Models\RecurrenceTransaction;
+use FinSphere\Models\Transaction;
+use FinSphere\Models\TransactionCurrency;
 use Illuminate\Console\Command;
 use Illuminate\Database\Eloquent\Builder;
 use Illuminate\Database\Eloquent\Model;
@@ -191,7 +191,7 @@ class ForcesDecimalSize extends Command
     /**
      * This method loops all enabled currencies and then calls the method that will fix all objects in this currency.
      *
-     * @throws FireflyException
+     * @throws FinSphereException
      */
     private function correctAmountsByCurrency(): void
     {
@@ -206,7 +206,7 @@ class ForcesDecimalSize extends Command
     /**
      * This method loops the available tables that may need fixing, and calls for the right method that can fix them.
      *
-     * @throws FireflyException
+     * @throws FinSphereException
      */
     private function correctByCurrency(TransactionCurrency $currency): void
     {
@@ -220,7 +220,7 @@ class ForcesDecimalSize extends Command
                     $message = sprintf('Cannot handle table "%s"', $name);
                     $this->friendlyError($message);
 
-                    throw new FireflyException($message);
+                    throw new FinSphereException($message);
 
                 case 'accounts':
                     $this->correctAccountAmounts($currency, $fields);

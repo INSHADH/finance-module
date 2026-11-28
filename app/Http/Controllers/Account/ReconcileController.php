@@ -21,23 +21,23 @@
  */
 declare(strict_types=1);
 
-namespace FireflyIII\Http\Controllers\Account;
+namespace FinSphere\Http\Controllers\Account;
 
 use Carbon\Carbon;
-use FireflyIII\Enums\AccountTypeEnum;
-use FireflyIII\Enums\TransactionTypeEnum;
-use FireflyIII\Exceptions\DuplicateTransactionException;
-use FireflyIII\Exceptions\FireflyException;
-use FireflyIII\Factory\TransactionGroupFactory;
-use FireflyIII\Http\Controllers\Controller;
-use FireflyIII\Http\Requests\ReconciliationStoreRequest;
-use FireflyIII\Models\Account;
-use FireflyIII\Repositories\Account\AccountRepositoryInterface;
-use FireflyIII\Repositories\Journal\JournalRepositoryInterface;
-use FireflyIII\Support\Facades\Navigation;
-use FireflyIII\Support\Facades\Preferences;
-use FireflyIII\Support\Facades\Steam;
-use FireflyIII\User;
+use FinSphere\Enums\AccountTypeEnum;
+use FinSphere\Enums\TransactionTypeEnum;
+use FinSphere\Exceptions\DuplicateTransactionException;
+use FinSphere\Exceptions\FinSphereException;
+use FinSphere\Factory\TransactionGroupFactory;
+use FinSphere\Http\Controllers\Controller;
+use FinSphere\Http\Requests\ReconciliationStoreRequest;
+use FinSphere\Models\Account;
+use FinSphere\Repositories\Account\AccountRepositoryInterface;
+use FinSphere\Repositories\Journal\JournalRepositoryInterface;
+use FinSphere\Support\Facades\Navigation;
+use FinSphere\Support\Facades\Preferences;
+use FinSphere\Support\Facades\Steam;
+use FinSphere\User;
 use Illuminate\Contracts\View\Factory;
 use Illuminate\Http\RedirectResponse;
 use Illuminate\Routing\Redirector;
@@ -76,7 +76,7 @@ final class ReconcileController extends Controller
      *
      * @return Factory|RedirectResponse|View
      *
-     * @throws FireflyException
+     * @throws FinSphereException
      *                                              */
     public function reconcile(
         Account $account,
@@ -265,7 +265,7 @@ final class ReconcileController extends Controller
 
         try {
             $factory->create($submission);
-        } catch (FireflyException $e) {
+        } catch (FinSphereException $e) {
             return $e->getMessage();
         }
 

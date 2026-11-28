@@ -22,10 +22,10 @@
 
 declare(strict_types=1);
 
-namespace FireflyIII\Events\Model\Account;
+namespace FinSphere\Events\Model\Account;
 
-use FireflyIII\Events\Event;
-use FireflyIII\Models\Account;
+use FinSphere\Events\Event;
+use FinSphere\Models\Account;
 use Illuminate\Queue\SerializesModels;
 
 class UpdatedExistingAccount extends Event

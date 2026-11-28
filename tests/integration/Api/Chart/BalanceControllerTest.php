@@ -24,7 +24,7 @@ declare(strict_types=1);
 
 namespace Tests\integration\Api\Chart;
 
-use FireflyIII\User;
+use FinSphere\User;
 use Illuminate\Foundation\Testing\RefreshDatabase;
 use Override;
 use Tests\integration\TestCase;

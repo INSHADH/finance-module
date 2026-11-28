@@ -22,35 +22,35 @@
 
 declare(strict_types=1);
 
-namespace FireflyIII\Services\Internal\Update;
+namespace FinSphere\Services\Internal\Update;
 
 use Carbon\Carbon;
 use Carbon\Exceptions\InvalidDateException;
 use Carbon\Exceptions\InvalidFormatException;
-use FireflyIII\Enums\AccountTypeEnum;
-use FireflyIII\Enums\TransactionTypeEnum;
-use FireflyIII\Events\Model\TransactionGroup\TransactionGroupRequestsAuditLogEntry;
-use FireflyIII\Exceptions\FireflyException;
-use FireflyIII\Factory\TagFactory;
-use FireflyIII\Factory\TransactionJournalMetaFactory;
-use FireflyIII\Factory\TransactionTypeFactory;
-use FireflyIII\Models\Account;
-use FireflyIII\Models\Location;
-use FireflyIII\Models\Transaction;
-use FireflyIII\Models\TransactionGroup;
-use FireflyIII\Models\TransactionJournal;
-use FireflyIII\Repositories\Account\AccountRepositoryInterface;
-use FireflyIII\Repositories\Bill\BillRepositoryInterface;
-use FireflyIII\Repositories\Budget\BudgetRepositoryInterface;
-use FireflyIII\Repositories\Category\CategoryRepositoryInterface;
-use FireflyIII\Repositories\Currency\CurrencyRepositoryInterface;
-use FireflyIII\Repositories\TransactionGroup\TransactionGroupRepositoryInterface;
-use FireflyIII\Services\Internal\Support\JournalServiceTrait;
-use FireflyIII\Support\Facades\AppConfiguration;
-use FireflyIII\Support\Facades\Preferences;
-use FireflyIII\Support\Facades\Steam;
-use FireflyIII\Support\NullArrayObject;
-use FireflyIII\Validation\AccountValidator;
+use FinSphere\Enums\AccountTypeEnum;
+use FinSphere\Enums\TransactionTypeEnum;
+use FinSphere\Events\Model\TransactionGroup\TransactionGroupRequestsAuditLogEntry;
+use FinSphere\Exceptions\FinSphereException;
+use FinSphere\Factory\TagFactory;
+use FinSphere\Factory\TransactionJournalMetaFactory;
+use FinSphere\Factory\TransactionTypeFactory;
+use FinSphere\Models\Account;
+use FinSphere\Models\Location;
+use FinSphere\Models\Transaction;
+use FinSphere\Models\TransactionGroup;
+use FinSphere\Models\TransactionJournal;
+use FinSphere\Repositories\Account\AccountRepositoryInterface;
+use FinSphere\Repositories\Bill\BillRepositoryInterface;
+use FinSphere\Repositories\Budget\BudgetRepositoryInterface;
+use FinSphere\Repositories\Category\CategoryRepositoryInterface;
+use FinSphere\Repositories\Currency\CurrencyRepositoryInterface;
+use FinSphere\Repositories\TransactionGroup\TransactionGroupRepositoryInterface;
+use FinSphere\Services\Internal\Support\JournalServiceTrait;
+use FinSphere\Support\Facades\AppConfiguration;
+use FinSphere\Support\Facades\Preferences;
+use FinSphere\Support\Facades\Steam;
+use FinSphere\Support\NullArrayObject;
+use FinSphere\Validation\AccountValidator;
 use Illuminate\Support\Facades\Log;
 
 /**
@@ -206,7 +206,7 @@ class JournalUpdateService
     /**
      * Get destination transaction.
      *
-     * @throws FireflyException
+     * @throws FinSphereException
      */
     private function getDestinationTransaction(): Transaction
     {
@@ -216,7 +216,7 @@ class JournalUpdateService
             $this->destinationTransaction = $result;
         }
         if (null === $this->destinationTransaction) {
-            throw new FireflyException(sprintf(
+            throw new FinSphereException(sprintf(
                 'Destination transaction for transaction group #%d could not be found.',
                 $this->transactionGroup->transaction_group_id ?? 0
             ));
@@ -299,7 +299,7 @@ class JournalUpdateService
 
         try {
             $result = $this->getAccount($expectedType, 'destination', $destInfo);
-        } catch (FireflyException $e) {
+        } catch (FinSphereException $e) {
             Log::error(sprintf('getValidDestinationAccount() threw unexpected error: %s', $e->getMessage()));
             $result = $this->getOriginalDestinationAccount();
         }
@@ -330,7 +330,7 @@ class JournalUpdateService
 
         try {
             $result = $this->getAccount($expectedType, 'source', $sourceInfo);
-        } catch (FireflyException $e) {
+        } catch (FinSphereException $e) {
             Log::error(sprintf('Cant get the valid source account: %s', $e->getMessage()));
 
             $result = $this->getOriginalSourceAccount();
@@ -503,7 +503,7 @@ class JournalUpdateService
 
         try {
             $amount = $this->getAmount($value);
-        } catch (FireflyException $e) {
+        } catch (FinSphereException $e) {
             Log::debug(sprintf('getAmount("%s") returns error: %s', $value, $e->getMessage()));
 
             return;

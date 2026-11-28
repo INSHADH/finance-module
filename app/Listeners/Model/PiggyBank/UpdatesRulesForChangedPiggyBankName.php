@@ -22,12 +22,12 @@
 
 declare(strict_types=1);
 
-namespace FireflyIII\Listeners\Model\PiggyBank;
+namespace FinSphere\Listeners\Model\PiggyBank;
 
-use FireflyIII\Events\Model\PiggyBank\PiggyBankNameIsChanged;
-use FireflyIII\Models\Account;
-use FireflyIII\Models\Rule;
-use FireflyIII\Models\RuleAction;
+use FinSphere\Events\Model\PiggyBank\PiggyBankNameIsChanged;
+use FinSphere\Models\Account;
+use FinSphere\Models\Rule;
+use FinSphere\Models\RuleAction;
 use Illuminate\Contracts\Queue\ShouldQueue;
 
 class UpdatesRulesForChangedPiggyBankName implements ShouldQueue

@@ -21,11 +21,11 @@
  */
 declare(strict_types=1);
 
-namespace FireflyIII\Helpers\Report;
+namespace FinSphere\Helpers\Report;
 
-use FireflyIII\Models\Account;
-use FireflyIII\Models\Budget;
-use FireflyIII\Models\Category;
+use FinSphere\Models\Account;
+use FinSphere\Models\Budget;
+use FinSphere\Models\Category;
 
 /**
  * Interface PopupReportInterface.

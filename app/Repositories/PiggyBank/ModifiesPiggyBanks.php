@@ -22,24 +22,24 @@
 
 declare(strict_types=1);
 
-namespace FireflyIII\Repositories\PiggyBank;
+namespace FinSphere\Repositories\PiggyBank;
 
 use Exception;
-use FireflyIII\Events\Model\PiggyBank\PiggyBankAmountIsChanged;
-use FireflyIII\Events\Model\PiggyBank\PiggyBankNameIsChanged;
-use FireflyIII\Exceptions\FireflyException;
-use FireflyIII\Factory\PiggyBankFactory;
-use FireflyIII\Models\Account;
-use FireflyIII\Models\Attachment;
-use FireflyIII\Models\Note;
-use FireflyIII\Models\PiggyBank;
-use FireflyIII\Models\Transaction;
-use FireflyIII\Models\TransactionJournal;
-use FireflyIII\Repositories\Attachment\AttachmentRepositoryInterface;
-use FireflyIII\Repositories\ObjectGroup\CreatesObjectGroups;
-use FireflyIII\Support\Facades\Amount;
-use FireflyIII\Support\Facades\Steam;
-use FireflyIII\Support\Http\Api\ExchangeRateConverter;
+use FinSphere\Events\Model\PiggyBank\PiggyBankAmountIsChanged;
+use FinSphere\Events\Model\PiggyBank\PiggyBankNameIsChanged;
+use FinSphere\Exceptions\FinSphereException;
+use FinSphere\Factory\PiggyBankFactory;
+use FinSphere\Models\Account;
+use FinSphere\Models\Attachment;
+use FinSphere\Models\Note;
+use FinSphere\Models\PiggyBank;
+use FinSphere\Models\Transaction;
+use FinSphere\Models\TransactionJournal;
+use FinSphere\Repositories\Attachment\AttachmentRepositoryInterface;
+use FinSphere\Repositories\ObjectGroup\CreatesObjectGroups;
+use FinSphere\Support\Facades\Amount;
+use FinSphere\Support\Facades\Steam;
+use FinSphere\Support\Http\Api\ExchangeRateConverter;
 use Illuminate\Support\Facades\Log;
 
 /**
@@ -267,7 +267,7 @@ trait ModifiesPiggyBanks
     }
 
     /**
-     * @throws FireflyException
+     * @throws FinSphereException
      */
     public function store(array $data): PiggyBank
     {

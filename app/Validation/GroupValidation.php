@@ -22,11 +22,11 @@
 
 declare(strict_types=1);
 
-namespace FireflyIII\Validation;
+namespace FinSphere\Validation;
 
-use FireflyIII\Exceptions\FireflyException;
-use FireflyIII\Models\Transaction;
-use FireflyIII\Models\TransactionGroup;
+use FinSphere\Exceptions\FinSphereException;
+use FinSphere\Models\Transaction;
+use FinSphere\Models\TransactionGroup;
 use Illuminate\Contracts\Validation\Validator;
 use Illuminate\Support\Facades\Log;
 
@@ -45,7 +45,7 @@ trait GroupValidation
      * TODO This should prevent errors down the road but I'm not yet sure what I'm validating here
      * TODO so I disabled this on 2023-10-22 to see if it causes any issues.
      *
-     * @throws FireflyException
+     * @throws FinSphereException
      */
     protected function preventNoAccountInfo(Validator $validator): void
     {
@@ -64,7 +64,7 @@ trait GroupValidation
         /** @var null|array $transaction */
         foreach ($transactions as $index => $transaction) {
             if (!is_array($transaction)) {
-                throw new FireflyException('Invalid data submitted: transaction is not array.');
+                throw new FinSphereException('Invalid data submitted: transaction is not array.');
             }
             $hasAccountInfo = false;
             $hasJournalId   = array_key_exists('transaction_journal_id', $transaction);

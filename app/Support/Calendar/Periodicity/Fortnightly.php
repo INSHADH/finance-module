@@ -22,7 +22,7 @@
 
 declare(strict_types=1);
 
-namespace FireflyIII\Support\Calendar\Periodicity;
+namespace FinSphere\Support\Calendar\Periodicity;
 
 /**
  * Class Fortnightly

@@ -22,7 +22,7 @@ declare(strict_types=1);
  * along with this program.  If not, see <https://www.gnu.org/licenses/>.
  */
 
-namespace FireflyIII\Rules;
+namespace FinSphere\Rules;
 
 use Closure;
 use Illuminate\Contracts\Validation\ValidationRule;
@@ -43,7 +43,7 @@ class IsValidFilterInstruction implements ValidationRule
         if (0 === count($value)) {
             return;
         }
-        $shortClass      = str_replace('FireflyIII\Models\\', '', $this->class);
+        $shortClass      = str_replace('FinSphere\Models\\', '', $this->class);
         $validParameters = config(sprintf('firefly.allowed_filter_parameters.%s', $shortClass));
         if (!is_array($validParameters)) {
             $fail('validation.no_filter_instructions')->translate(['object' => $shortClass]);

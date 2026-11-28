@@ -22,10 +22,10 @@
 
 declare(strict_types=1);
 
-namespace FireflyIII\Console\Commands\Correction;
+namespace FinSphere\Console\Commands\Correction;
 
-use FireflyIII\Console\Commands\ShowsFriendlyMessages;
-use FireflyIII\Support\System\OAuthKeys;
+use FinSphere\Console\Commands\ShowsFriendlyMessages;
+use FinSphere\Support\System\OAuthKeys;
 use Illuminate\Console\Command;
 use Illuminate\Support\Facades\Log;
 use Laravel\Passport\Passport;

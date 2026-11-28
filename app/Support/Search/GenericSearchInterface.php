@@ -22,7 +22,7 @@
 
 declare(strict_types=1);
 
-namespace FireflyIII\Support\Search;
+namespace FinSphere\Support\Search;
 
 use Illuminate\Support\Collection;
 

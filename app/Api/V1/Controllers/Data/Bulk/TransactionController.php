@@ -22,13 +22,13 @@
 
 declare(strict_types=1);
 
-namespace FireflyIII\Api\V1\Controllers\Data\Bulk;
+namespace FinSphere\Api\V1\Controllers\Data\Bulk;
 
-use FireflyIII\Api\V1\Controllers\Controller;
-use FireflyIII\Api\V1\Requests\Data\Bulk\TransactionRequest;
-use FireflyIII\Enums\UserRoleEnum;
-use FireflyIII\Repositories\Account\AccountRepositoryInterface;
-use FireflyIII\Services\Internal\Destroy\AccountDestroyService;
+use FinSphere\Api\V1\Controllers\Controller;
+use FinSphere\Api\V1\Requests\Data\Bulk\TransactionRequest;
+use FinSphere\Enums\UserRoleEnum;
+use FinSphere\Repositories\Account\AccountRepositoryInterface;
+use FinSphere\Services\Internal\Destroy\AccountDestroyService;
 use Illuminate\Http\JsonResponse;
 use Illuminate\Http\Request;
 use Override;

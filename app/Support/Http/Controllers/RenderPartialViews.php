@@ -22,22 +22,22 @@
 
 declare(strict_types=1);
 
-namespace FireflyIII\Support\Http\Controllers;
+namespace FinSphere\Support\Http\Controllers;
 
-use FireflyIII\Enums\AccountTypeEnum;
-use FireflyIII\Exceptions\FireflyException;
-use FireflyIII\Helpers\Report\PopupReportInterface;
-use FireflyIII\Models\Account;
-use FireflyIII\Models\Budget;
-use FireflyIII\Models\Rule;
-use FireflyIII\Models\RuleAction;
-use FireflyIII\Models\RuleTrigger;
-use FireflyIII\Models\Tag;
-use FireflyIII\Repositories\Account\AccountRepositoryInterface;
-use FireflyIII\Repositories\Budget\BudgetRepositoryInterface;
-use FireflyIII\Repositories\Category\CategoryRepositoryInterface;
-use FireflyIII\Repositories\Tag\TagRepositoryInterface;
-use FireflyIII\Support\Search\OperatorQuerySearch;
+use FinSphere\Enums\AccountTypeEnum;
+use FinSphere\Exceptions\FinSphereException;
+use FinSphere\Helpers\Report\PopupReportInterface;
+use FinSphere\Models\Account;
+use FinSphere\Models\Budget;
+use FinSphere\Models\Rule;
+use FinSphere\Models\RuleAction;
+use FinSphere\Models\RuleTrigger;
+use FinSphere\Models\Tag;
+use FinSphere\Repositories\Account\AccountRepositoryInterface;
+use FinSphere\Repositories\Budget\BudgetRepositoryInterface;
+use FinSphere\Repositories\Category\CategoryRepositoryInterface;
+use FinSphere\Repositories\Tag\TagRepositoryInterface;
+use FinSphere\Support\Search\OperatorQuerySearch;
 use Illuminate\Support\Facades\Log;
 use Throwable;
 
@@ -49,7 +49,7 @@ trait RenderPartialViews
     /**
      * View for transactions in a budget for an account.
      *
-     * @throws FireflyException
+     * @throws FinSphereException
      */
     protected function budgetEntry(array $attributes): string // generate view for report.
     {
@@ -64,7 +64,7 @@ trait RenderPartialViews
         $account          = $accountRepos->find((int) $attributes['accountId']);
 
         if (null === $budget || null === $account) {
-            throw new FireflyException('Could not render popup.report.balance-amount because budget or account is null.');
+            throw new FinSphereException('Could not render popup.report.balance-amount because budget or account is null.');
         }
 
         $journals         = $popupHelper->balanceForBudget($budget, $account, $attributes);
@@ -75,7 +75,7 @@ trait RenderPartialViews
             Log::error(sprintf('Could not render: %s', $e->getMessage()));
             $view = sprintf('Finance Module could not render the view: %s', $e->getMessage());
 
-            throw new FireflyException($view, 0, $e);
+            throw new FinSphereException($view, 0, $e);
         }
 
         return $view;
@@ -84,7 +84,7 @@ trait RenderPartialViews
     /**
      * Get options for budget report.
      *
-     * @throws FireflyException
+     * @throws FinSphereException
      */
     protected function budgetReportOptions(): string // render a view
     {
@@ -98,7 +98,7 @@ trait RenderPartialViews
             Log::error(sprintf('Cannot render reports.options.tag: %s', $e->getMessage()));
             $result = sprintf('Could not render view: %s', $e->getMessage());
 
-            throw new FireflyException($result, 0, $e);
+            throw new FinSphereException($result, 0, $e);
         }
 
         return $result;
@@ -107,7 +107,7 @@ trait RenderPartialViews
     /**
      * View for spent in a single budget.
      *
-     * @throws FireflyException
+     * @throws FinSphereException
      */
     protected function budgetSpentAmount(array $attributes): string // generate view for report.
     {
@@ -130,7 +130,7 @@ trait RenderPartialViews
             Log::error(sprintf('Could not render: %s', $e->getMessage()));
             $view = sprintf('Finance Module could not render the view: %s', $e->getMessage());
 
-            throw new FireflyException($view, 0, $e);
+            throw new FinSphereException($view, 0, $e);
         }
 
         return $view;
@@ -139,7 +139,7 @@ trait RenderPartialViews
     /**
      * View for transactions in a category.
      *
-     * @throws FireflyException
+     * @throws FinSphereException
      */
     protected function categoryEntry(array $attributes): string // generate view for report.
     {
@@ -157,7 +157,7 @@ trait RenderPartialViews
             Log::error(sprintf('Could not render: %s', $e->getMessage()));
             $view = sprintf('Finance Module could not render the view: %s', $e->getMessage());
 
-            throw new FireflyException($view, 0, $e);
+            throw new FinSphereException($view, 0, $e);
         }
 
         return $view;
@@ -166,7 +166,7 @@ trait RenderPartialViews
     /**
      * Get options for category report.
      *
-     * @throws FireflyException
+     * @throws FinSphereException
      */
     protected function categoryReportOptions(): string // render a view
     {
@@ -180,7 +180,7 @@ trait RenderPartialViews
             Log::error(sprintf('Cannot render reports.options.category: %s', $e->getMessage()));
             $result = sprintf('Could not render view: %s', $e->getMessage());
 
-            throw new FireflyException($result, 0, $e);
+            throw new FinSphereException($result, 0, $e);
         }
 
         return $result;
@@ -189,7 +189,7 @@ trait RenderPartialViews
     /**
      * Get options for double report.
      *
-     * @throws FireflyException
+     * @throws FinSphereException
      */
     protected function doubleReportOptions(): string // render a view
     {
@@ -234,7 +234,7 @@ trait RenderPartialViews
             Log::error(sprintf('Cannot render reports.options.tag: %s', $e->getMessage()));
             $result = sprintf('Could not render view: %s', $e->getMessage());
 
-            throw new FireflyException($result, 0, $e);
+            throw new FinSphereException($result, 0, $e);
         }
 
         return $result;
@@ -243,7 +243,7 @@ trait RenderPartialViews
     /**
      * Returns all the expenses that went to the given expense account.
      *
-     * @throws FireflyException
+     * @throws FinSphereException
      */
     protected function expenseEntry(array $attributes): string // generate view for report.
     {
@@ -266,7 +266,7 @@ trait RenderPartialViews
             Log::error(sprintf('Could not render: %s', $e->getMessage()));
             $view = sprintf('Finance Module could not render the view: %s', $e->getMessage());
 
-            throw new FireflyException($view, 0, $e);
+            throw new FinSphereException($view, 0, $e);
         }
 
         return $view;
@@ -275,7 +275,7 @@ trait RenderPartialViews
     /**
      * Get current (from system) rule actions.
      *
-     * @throws FireflyException
+     * @throws FinSphereException
      */
     protected function getCurrentActions(Rule $rule): array // get info from object and present.
     {
@@ -299,7 +299,7 @@ trait RenderPartialViews
                 Log::debug(sprintf('Throwable was thrown in getCurrentActions(): %s', $e->getMessage()));
                 Log::error($e->getTraceAsString());
 
-                throw new FireflyException(sprintf('Could not render: %s', $e->getMessage()), 0, $e);
+                throw new FinSphereException(sprintf('Could not render: %s', $e->getMessage()), 0, $e);
             }
 
             ++$index;
@@ -311,7 +311,7 @@ trait RenderPartialViews
     /**
      * Get current (from DB) rule triggers.
      *
-     * @throws FireflyException
+     * @throws FinSphereException
      */
     protected function getCurrentTriggers(Rule $rule): array // get info from object and present.
     {
@@ -351,7 +351,7 @@ trait RenderPartialViews
                     Log::debug(sprintf('Throwable was thrown in getCurrentTriggers(): %s', $e->getMessage()));
                     Log::error($e->getTraceAsString());
 
-                    throw new FireflyException(sprintf('Could not render: %s', $e->getMessage()), 0, $e);
+                    throw new FinSphereException(sprintf('Could not render: %s', $e->getMessage()), 0, $e);
                 }
 
                 ++$index;
@@ -364,7 +364,7 @@ trait RenderPartialViews
     /**
      * Returns all the incomes that went to the given asset account.
      *
-     * @throws FireflyException
+     * @throws FinSphereException
      */
     protected function incomeEntry(array $attributes): string // generate view for report.
     {
@@ -387,7 +387,7 @@ trait RenderPartialViews
             Log::error(sprintf('Could not render: %s', $e->getMessage()));
             $view = sprintf('Finance Module could not render the view: %s', $e->getMessage());
 
-            throw new FireflyException($view, 0, $e);
+            throw new FinSphereException($view, 0, $e);
         }
 
         return $view;
@@ -396,7 +396,7 @@ trait RenderPartialViews
     /**
      * Get options for default report.
      *
-     * @throws FireflyException
+     * @throws FinSphereException
      */
     protected function noReportOptions(): string // render a view
     {
@@ -406,7 +406,7 @@ trait RenderPartialViews
             Log::error(sprintf('Cannot render reports.options.no-options: %s', $e->getMessage()));
             $result = sprintf('Could not render view: %s', $e->getMessage());
 
-            throw new FireflyException($result, 0, $e);
+            throw new FinSphereException($result, 0, $e);
         }
 
         return $result;
@@ -415,7 +415,7 @@ trait RenderPartialViews
     /**
      * Get options for tag report.
      *
-     * @throws FireflyException
+     * @throws FinSphereException
      */
     protected function tagReportOptions(): string // render a view
     {
@@ -439,7 +439,7 @@ trait RenderPartialViews
             Log::error(sprintf('Cannot render reports.options.tag: %s', $e->getMessage()));
             $result = sprintf('Could not render view: %s', $e->getMessage());
 
-            throw new FireflyException($result, 0, $e);
+            throw new FinSphereException($result, 0, $e);
         }
 
         return $result;

@@ -22,10 +22,10 @@
 
 declare(strict_types=1);
 
-namespace FireflyIII\Console\Commands\Correction;
+namespace FinSphere\Console\Commands\Correction;
 
-use FireflyIII\Console\Commands\ShowsFriendlyMessages;
-use FireflyIII\Models\LinkType;
+use FinSphere\Console\Commands\ShowsFriendlyMessages;
+use FinSphere\Models\LinkType;
 use Illuminate\Console\Command;
 
 class CreatesLinkTypes extends Command

@@ -22,16 +22,16 @@
 
 declare(strict_types=1);
 
-namespace FireflyIII\Api\V1\Controllers\Models\Attachment;
+namespace FinSphere\Api\V1\Controllers\Models\Attachment;
 
-use FireflyIII\Api\V1\Controllers\Controller;
-use FireflyIII\Api\V1\Middleware\ApiDemoUser;
-use FireflyIII\Api\V1\Requests\PaginationRequest;
-use FireflyIII\Exceptions\FireflyException;
-use FireflyIII\Models\Attachment;
-use FireflyIII\Repositories\Attachment\AttachmentRepositoryInterface;
-use FireflyIII\Transformers\AttachmentTransformer;
-use FireflyIII\User;
+use FinSphere\Api\V1\Controllers\Controller;
+use FinSphere\Api\V1\Middleware\ApiDemoUser;
+use FinSphere\Api\V1\Requests\PaginationRequest;
+use FinSphere\Exceptions\FinSphereException;
+use FinSphere\Models\Attachment;
+use FinSphere\Repositories\Attachment\AttachmentRepositoryInterface;
+use FinSphere\Transformers\AttachmentTransformer;
+use FinSphere\User;
 use Illuminate\Http\JsonResponse;
 use Illuminate\Http\Response as LaravelResponse;
 use Illuminate\Pagination\LengthAwarePaginator;
@@ -69,7 +69,7 @@ final class ShowController extends Controller
      *
      * Download an attachment.
      *
-     * @throws FireflyException
+     * @throws FinSphereException
      */
     public function download(Attachment $attachment): LaravelResponse
     {
@@ -79,15 +79,15 @@ final class ShowController extends Controller
             throw new NotFoundHttpException();
         }
         if (false === $attachment->uploaded) {
-            throw new FireflyException('200000: File has not been uploaded (yet).');
+            throw new FinSphereException('200000: File has not been uploaded (yet).');
         }
         if (0 === $attachment->size) {
-            throw new FireflyException('200000: File has not been uploaded (yet).');
+            throw new FinSphereException('200000: File has not been uploaded (yet).');
         }
         if ($this->repository->exists($attachment)) {
             $content  = $this->repository->getContent($attachment);
             if ('' === $content) {
-                throw new FireflyException('200002: File is empty (zero bytes).');
+                throw new FinSphereException('200002: File is empty (zero bytes).');
             }
             $quoted   = sprintf('"%s"', addcslashes(basename($attachment->filename), '"\\'));
 
@@ -108,7 +108,7 @@ final class ShowController extends Controller
             return $response;
         }
 
-        throw new FireflyException('200003: File does not exist.');
+        throw new FinSphereException('200003: File does not exist.');
     }
 
     /**

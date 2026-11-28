@@ -22,12 +22,12 @@
 
 declare(strict_types=1);
 
-namespace FireflyIII\Support\Http\Controllers;
+namespace FinSphere\Support\Http\Controllers;
 
 use Carbon\Carbon;
-use FireflyIII\Exceptions\FireflyException;
-use FireflyIII\Support\Facades\AppConfiguration;
-use FireflyIII\Support\Facades\Navigation;
+use FinSphere\Exceptions\FinSphereException;
+use FinSphere\Support\Facades\AppConfiguration;
+use FinSphere\Support\Facades\Navigation;
 use Illuminate\Support\Facades\Log;
 
 /**
@@ -79,7 +79,7 @@ trait GetConfigurationData
     /**
      * Get config for date range.
      *
-     * @throws FireflyException
+     * @throws FinSphereException
      */
     protected function getDateRangeConfig(): array // get configuration + get preferences.
     {

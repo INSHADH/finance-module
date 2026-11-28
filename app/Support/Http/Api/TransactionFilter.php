@@ -22,9 +22,9 @@
 
 declare(strict_types=1);
 
-namespace FireflyIII\Support\Http\Api;
+namespace FinSphere\Support\Http\Api;
 
-use FireflyIII\Enums\TransactionTypeEnum;
+use FinSphere\Enums\TransactionTypeEnum;
 
 /**
  * Trait TransactionFilter

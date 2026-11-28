@@ -22,12 +22,12 @@
 
 declare(strict_types=1);
 
-namespace FireflyIII\Rules;
+namespace FinSphere\Rules;
 
 use Closure;
-use FireflyIII\Enums\UserRoleEnum;
-use FireflyIII\Exceptions\FireflyException;
-use FireflyIII\Models\Account;
+use FinSphere\Enums\UserRoleEnum;
+use FinSphere\Exceptions\FinSphereException;
+use FinSphere\Models\Account;
 use Illuminate\Auth\Access\AuthorizationException;
 use Illuminate\Contracts\Validation\ValidationRule;
 use Illuminate\Support\Facades\Log;
@@ -73,8 +73,8 @@ class IsAllowedGroupAction implements ValidationRule
         Log::debug('This method is not yet in use', $this->acceptedRoles);
 
         try {
-            throw new FireflyException('Here we are');
-        } catch (FireflyException $e) {
+            throw new FinSphereException('Here we are');
+        } catch (FinSphereException $e) {
             Log::error($e->getTraceAsString());
         }
 

@@ -24,19 +24,19 @@ declare(strict_types=1);
 
 use Carbon\Carbon;
 use Carbon\CarbonInterface;
-use FireflyIII\Enums\AccountTypeEnum;
-use FireflyIII\Enums\TransactionTypeEnum;
-use FireflyIII\Exceptions\FireflyException;
-use FireflyIII\Models\Account;
-use FireflyIII\Models\Transaction;
-use FireflyIII\Models\TransactionCurrency;
-use FireflyIII\Models\TransactionJournal;
-use FireflyIII\Models\TransactionJournalMeta;
-use FireflyIII\Repositories\Account\AccountRepositoryInterface;
-use FireflyIII\Support\Facades\Amount;
-use FireflyIII\Support\Facades\AppConfiguration;
-use FireflyIII\Support\Facades\Steam;
-use FireflyIII\Support\Search\OperatorQuerySearch;
+use FinSphere\Enums\AccountTypeEnum;
+use FinSphere\Enums\TransactionTypeEnum;
+use FinSphere\Exceptions\FinSphereException;
+use FinSphere\Models\Account;
+use FinSphere\Models\Transaction;
+use FinSphere\Models\TransactionCurrency;
+use FinSphere\Models\TransactionJournal;
+use FinSphere\Models\TransactionJournalMeta;
+use FinSphere\Repositories\Account\AccountRepositoryInterface;
+use FinSphere\Support\Facades\Amount;
+use FinSphere\Support\Facades\AppConfiguration;
+use FinSphere\Support\Facades\Steam;
+use FinSphere\Support\Search\OperatorQuerySearch;
 use Illuminate\Support\Collection;
 use Illuminate\Support\Facades\DB;
 use Illuminate\Support\Facades\Log;
@@ -55,7 +55,7 @@ if (!function_exists('escape_for_js')) {
         // into their \x or \uHHHH representations
 
         if (0 === preg_match('//u', $string)) {
-            throw new FireflyException('The string to escape is not a valid UTF-8 string.');
+            throw new FinSphereException('The string to escape is not a valid UTF-8 string.');
         }
 
         return preg_replace_callback(
@@ -361,7 +361,7 @@ if (!function_exists('get_app_configuration')) {
     {
         try {
             return AppConfiguration::get($name, $default)?->data;
-        } catch (FireflyException) {
+        } catch (FinSphereException) {
             return null;
         }
     }
@@ -512,7 +512,7 @@ if (!function_exists('format_amount_by_code')) {
 
         try {
             $currency = Amount::getTransactionCurrencyByCode($code);
-        } catch (FireflyException) {
+        } catch (FinSphereException) {
             Log::error(sprintf('Could not find currency with code "%s". Fallback to primary currency.', $code));
             $currency = Amount::getPrimaryCurrency();
             Log::error(sprintf('Fallback currency is "%s".', $currency->code));
@@ -600,7 +600,7 @@ if (!function_exists('blade_escape_js')) {
         // escape all non-alphanumeric characters
         // into their \x or \uHHHH representations
         if (0 === preg_match('//u', $string)) {
-            throw new FireflyException('The string to escape is not a valid UTF-8 string.');
+            throw new FinSphereException('The string to escape is not a valid UTF-8 string.');
         }
 
         return preg_replace_callback(

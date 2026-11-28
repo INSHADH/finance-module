@@ -21,11 +21,11 @@
  */
 declare(strict_types=1);
 
-namespace FireflyIII\Support\Binder;
+namespace FinSphere\Support\Binder;
 
-use FireflyIII\Exceptions\FireflyException;
-use FireflyIII\Models\TransactionCurrency;
-use FireflyIII\Support\Facades\Amount;
+use FinSphere\Exceptions\FinSphereException;
+use FinSphere\Models\TransactionCurrency;
+use FinSphere\Support\Facades\Amount;
 use Illuminate\Routing\Route;
 use Symfony\Component\HttpKernel\Exception\NotFoundHttpException;
 
@@ -42,7 +42,7 @@ class CurrencyCode implements BinderInterface
         if (auth()->check()) {
             try {
                 $currency = Amount::getTransactionCurrencyByCode(trim($value));
-            } catch (FireflyException) {
+            } catch (FinSphereException) {
                 throw new NotFoundHttpException();
             }
 

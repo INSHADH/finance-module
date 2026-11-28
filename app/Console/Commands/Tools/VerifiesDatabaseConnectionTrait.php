@@ -22,7 +22,7 @@
 
 declare(strict_types=1);
 
-namespace FireflyIII\Console\Commands\Tools;
+namespace FinSphere\Console\Commands\Tools;
 
 use Exception;
 use Illuminate\Database\QueryException;

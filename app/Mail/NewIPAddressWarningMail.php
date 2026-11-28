@@ -22,10 +22,10 @@
 
 declare(strict_types=1);
 
-namespace FireflyIII\Mail;
+namespace FinSphere\Mail;
 
-use FireflyIII\Exceptions\FireflyException;
-use FireflyIII\Support\Facades\Steam;
+use FinSphere\Exceptions\FinSphereException;
+use FinSphere\Support\Facades\Steam;
 use Illuminate\Bus\Queueable;
 use Illuminate\Mail\Mailable;
 use Illuminate\Queue\SerializesModels;
@@ -61,7 +61,7 @@ class NewIPAddressWarningMail extends Mailable
 
         try {
             $hostName = Steam::getHostName($this->ipAddress);
-        } catch (FireflyException $e) {
+        } catch (FinSphereException $e) {
             Log::error($e->getMessage());
             $hostName = $this->ipAddress;
         }

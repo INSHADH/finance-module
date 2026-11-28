@@ -64,14 +64,14 @@ register-super-globals = true
 
 # deze mag iedereen
 [[guard.perimeter.rules]]
-namespace = "FireflyIII\\"
+namespace = "FinSphere\\"
 permit = ["Carbon\\Carbon"]
 
 # guard rules
 [[guard.perimeter.rules]]
-namespace = "FireflyIII\\Services"
-permit = ["@self", "@native","FireflyIII\\Models"]
+namespace = "FinSphere\\Services"
+permit = ["@self", "@native","FinSphere\\Models"]
 
 [[guard.perimeter.rules]]
-namespace = "FireflyIII\\Transformers"
-permit = ["@self", "@native","FireflyIII\\Models"]
+namespace = "FinSphere\\Transformers"
+permit = ["@self", "@native","FinSphere\\Models"]

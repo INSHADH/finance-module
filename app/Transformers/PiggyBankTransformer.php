@@ -22,11 +22,11 @@
 
 declare(strict_types=1);
 
-namespace FireflyIII\Transformers;
+namespace FinSphere\Transformers;
 
-use FireflyIII\Models\PiggyBank;
-use FireflyIII\Models\TransactionCurrency;
-use FireflyIII\Support\Facades\Amount;
+use FinSphere\Models\PiggyBank;
+use FinSphere\Models\TransactionCurrency;
+use FinSphere\Support\Facades\Amount;
 
 /**
  * Class PiggyBankTransformer

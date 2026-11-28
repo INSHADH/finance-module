@@ -22,11 +22,11 @@
 
 declare(strict_types=1);
 
-namespace FireflyIII\Services\Internal\Support;
+namespace FinSphere\Services\Internal\Support;
 
-use FireflyIII\Models\Bill;
-use FireflyIII\Models\Note;
-use FireflyIII\Models\RuleAction;
+use FinSphere\Models\Bill;
+use FinSphere\Models\Note;
+use FinSphere\Models\RuleAction;
 use Illuminate\Support\Facades\Log;
 
 /**

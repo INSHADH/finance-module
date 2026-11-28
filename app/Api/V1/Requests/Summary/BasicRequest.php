@@ -22,11 +22,11 @@
 
 declare(strict_types=1);
 
-namespace FireflyIII\Api\V1\Requests\Summary;
+namespace FinSphere\Api\V1\Requests\Summary;
 
-use FireflyIII\Api\V1\Requests\AggregateFormRequest;
-use FireflyIII\Api\V1\Requests\Models\TransactionCurrency\CurrencyCodeRequest;
-use FireflyIII\Api\V1\Requests\SameDateRangeRequest;
+use FinSphere\Api\V1\Requests\AggregateFormRequest;
+use FinSphere\Api\V1\Requests\Models\TransactionCurrency\CurrencyCodeRequest;
+use FinSphere\Api\V1\Requests\SameDateRangeRequest;
 
 class BasicRequest extends AggregateFormRequest
 {

@@ -22,10 +22,10 @@
 
 declare(strict_types=1);
 
-namespace FireflyIII\Events\Model\PiggyBank;
+namespace FinSphere\Events\Model\PiggyBank;
 
-use FireflyIII\Events\Event;
-use FireflyIII\Models\PiggyBank;
+use FinSphere\Events\Event;
+use FinSphere\Models\PiggyBank;
 use Illuminate\Queue\SerializesModels;
 
 /**

@@ -130,7 +130,7 @@
                                 </div>
 
                                 {{--  conversion back to primary currency --}}
-                                @if(\FireflyIII\Support\Facades\AppConfiguration::get('enable_exchange_rates', true))
+                                @if(\FinSphere\Support\Facades\AppConfiguration::get('enable_exchange_rates', true))
                                     <div class="card mb-2">
                                         <div class="card-header">
                                             <h3 class="card-title">{{ __('firefly.pref_convert_to_primary') }}</h3>

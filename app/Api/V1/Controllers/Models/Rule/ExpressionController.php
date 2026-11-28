@@ -22,10 +22,10 @@
 
 declare(strict_types=1);
 
-namespace FireflyIII\Api\V1\Controllers\Models\Rule;
+namespace FinSphere\Api\V1\Controllers\Models\Rule;
 
-use FireflyIII\Api\V1\Controllers\Controller;
-use FireflyIII\Api\V1\Requests\Models\Rule\ValidateExpressionRequest;
+use FinSphere\Api\V1\Controllers\Controller;
+use FinSphere\Api\V1\Requests\Models\Rule\ValidateExpressionRequest;
 use Illuminate\Http\JsonResponse;
 
 /**

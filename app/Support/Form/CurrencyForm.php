@@ -22,13 +22,13 @@
 
 declare(strict_types=1);
 
-namespace FireflyIII\Support\Form;
+namespace FinSphere\Support\Form;
 
-use FireflyIII\Exceptions\FireflyException;
-use FireflyIII\Models\TransactionCurrency;
-use FireflyIII\Repositories\Currency\CurrencyRepositoryInterface;
-use FireflyIII\Support\Facades\Amount;
-use FireflyIII\Support\Facades\Steam;
+use FinSphere\Exceptions\FinSphereException;
+use FinSphere\Models\TransactionCurrency;
+use FinSphere\Repositories\Currency\CurrencyRepositoryInterface;
+use FinSphere\Support\Facades\Amount;
+use FinSphere\Support\Facades\Steam;
 use Illuminate\Support\Collection;
 use Illuminate\Support\Facades\Log;
 use Throwable;
@@ -45,7 +45,7 @@ class CurrencyForm
     /**
      * @param mixed $value
      *
-     * @throws FireflyException
+     * @throws FinSphereException
      */
     public function amount(string $name, $value = null, ?array $options = null): string
     {
@@ -57,7 +57,7 @@ class CurrencyForm
      *
      * @param mixed $value
      *
-     * @throws FireflyException
+     * @throws FinSphereException
      */
     public function balanceAll(string $name, $value = null, ?array $options = null): string
     {
@@ -113,7 +113,7 @@ class CurrencyForm
      *
      * @param mixed $value
      *
-     * @throws FireflyException
+     * @throws FinSphereException
      */
     protected function allCurrencyField(string $name, string $view, $value = null, ?array $options = null): string
     {
@@ -167,14 +167,14 @@ class CurrencyForm
             Log::debug(sprintf('Could not render currencyField(): %s', $e->getMessage()));
             $html = 'Could not render currencyField.';
 
-            throw new FireflyException($html, 0, $e);
+            throw new FinSphereException($html, 0, $e);
         }
 
         return $html;
     }
 
     /**
-     * @throws FireflyException
+     * @throws FinSphereException
      */
     protected function currencyField(string $name, string $view, mixed $value = null, ?array $options = null): string
     {
@@ -227,7 +227,7 @@ class CurrencyForm
             Log::debug(sprintf('Could not render currencyField(): %s', $e->getMessage()));
             $html = 'Could not render currencyField.';
 
-            throw new FireflyException($html, 0, $e);
+            throw new FinSphereException($html, 0, $e);
         }
 
         return $html;

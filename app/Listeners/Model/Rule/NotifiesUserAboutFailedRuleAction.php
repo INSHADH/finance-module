@@ -22,13 +22,13 @@
 
 declare(strict_types=1);
 
-namespace FireflyIII\Listeners\Model\Rule;
+namespace FinSphere\Listeners\Model\Rule;
 
-use FireflyIII\Events\Model\Rule\RuleActionFailedOnArray;
-use FireflyIII\Events\Model\Rule\RuleActionFailedOnObject;
-use FireflyIII\Notifications\NotificationSender;
-use FireflyIII\Notifications\User\RuleActionFailed;
-use FireflyIII\Support\Facades\Preferences;
+use FinSphere\Events\Model\Rule\RuleActionFailedOnArray;
+use FinSphere\Events\Model\Rule\RuleActionFailedOnObject;
+use FinSphere\Notifications\NotificationSender;
+use FinSphere\Notifications\User\RuleActionFailed;
+use FinSphere\Support\Facades\Preferences;
 use Illuminate\Contracts\Queue\ShouldQueue;
 use Illuminate\Support\Facades\Log;
 

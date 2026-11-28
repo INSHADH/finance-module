@@ -22,18 +22,18 @@
 
 declare(strict_types=1);
 
-namespace FireflyIII\Console\Commands\Correction;
+namespace FinSphere\Console\Commands\Correction;
 
-use FireflyIII\Console\Commands\ShowsFriendlyMessages;
-use FireflyIII\Enums\AccountTypeEnum;
-use FireflyIII\Enums\TransactionTypeEnum;
-use FireflyIII\Exceptions\FireflyException;
-use FireflyIII\Factory\AccountFactory;
-use FireflyIII\Models\Account;
-use FireflyIII\Models\Transaction;
-use FireflyIII\Models\TransactionJournal;
-use FireflyIII\Models\TransactionType;
-use FireflyIII\Repositories\Account\AccountRepositoryInterface;
+use FinSphere\Console\Commands\ShowsFriendlyMessages;
+use FinSphere\Enums\AccountTypeEnum;
+use FinSphere\Enums\TransactionTypeEnum;
+use FinSphere\Exceptions\FinSphereException;
+use FinSphere\Factory\AccountFactory;
+use FinSphere\Models\Account;
+use FinSphere\Models\Transaction;
+use FinSphere\Models\TransactionJournal;
+use FinSphere\Models\TransactionType;
+use FinSphere\Repositories\Account\AccountRepositoryInterface;
 use Illuminate\Console\Command;
 use Illuminate\Database\Eloquent\Builder;
 use Illuminate\Database\Query\JoinClause;
@@ -53,7 +53,7 @@ class CorrectsAccountTypes extends Command
     /**
      * Execute the console command.
      *
-     * @throws FireflyException
+     * @throws FinSphereException
      */
     public function handle(): int
     {
@@ -232,7 +232,7 @@ class CorrectsAccountTypes extends Command
         /** @var null|Transaction $res */
         $res = $journal->transactions->firstWhere('amount', '>', 0);
         if (null === $res) {
-            throw new FireflyException('Could not find transaction.');
+            throw new FinSphereException('Could not find transaction.');
         }
 
         return $res;
@@ -243,7 +243,7 @@ class CorrectsAccountTypes extends Command
         /** @var null|Transaction $res */
         $res = $journal->transactions->firstWhere('amount', '<', 0);
         if (null === $res) {
-            throw new FireflyException('Could not find transaction.');
+            throw new FinSphereException('Could not find transaction.');
         }
 
         return $res;

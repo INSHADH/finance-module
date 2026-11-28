@@ -22,15 +22,15 @@
 
 declare(strict_types=1);
 
-namespace FireflyIII\Api\V1\Controllers\Webhook;
+namespace FinSphere\Api\V1\Controllers\Webhook;
 
-use FireflyIII\Api\V1\Controllers\Controller;
-use FireflyIII\Exceptions\FireflyException;
-use FireflyIII\Models\Webhook;
-use FireflyIII\Models\WebhookMessage;
-use FireflyIII\Repositories\Webhook\WebhookRepositoryInterface;
-use FireflyIII\Support\Facades\AppConfiguration;
-use FireflyIII\Transformers\WebhookMessageTransformer;
+use FinSphere\Api\V1\Controllers\Controller;
+use FinSphere\Exceptions\FinSphereException;
+use FinSphere\Models\Webhook;
+use FinSphere\Models\WebhookMessage;
+use FinSphere\Repositories\Webhook\WebhookRepositoryInterface;
+use FinSphere\Support\Facades\AppConfiguration;
+use FinSphere\Transformers\WebhookMessageTransformer;
 use Illuminate\Http\JsonResponse;
 use Illuminate\Pagination\LengthAwarePaginator;
 use Illuminate\Support\Facades\Log;
@@ -94,12 +94,12 @@ final class MessageController extends Controller
      *
      * Show single instance.
      *
-     * @throws FireflyException
+     * @throws FinSphereException
      */
     public function show(Webhook $webhook, WebhookMessage $message): JsonResponse
     {
         if ($message->webhook_id !== $webhook->id) {
-            throw new FireflyException('200040: Webhook and webhook message are no match');
+            throw new FinSphereException('200040: Webhook and webhook message are no match');
         }
         if (false === AppConfiguration::get('allow_webhooks', config('firefly.allow_webhooks'))->data) {
             Log::channel('audit')->warning(sprintf('User tries to view message #%d of webhook #%d, but webhooks are DISABLED.', $message->id, $webhook->id));

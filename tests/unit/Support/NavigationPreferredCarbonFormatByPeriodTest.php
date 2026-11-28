@@ -24,7 +24,7 @@ declare(strict_types=1);
 
 namespace Tests\unit\Support;
 
-use FireflyIII\Support\Navigation;
+use FinSphere\Support\Navigation;
 use Override;
 use PHPUnit\Framework\Attributes\DataProvider;
 use Tests\integration\TestCase;

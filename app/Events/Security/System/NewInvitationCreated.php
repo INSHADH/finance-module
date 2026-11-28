@@ -22,10 +22,10 @@
 
 declare(strict_types=1);
 
-namespace FireflyIII\Events\Security\System;
+namespace FinSphere\Events\Security\System;
 
-use FireflyIII\Events\Event;
-use FireflyIII\Models\InvitedUser;
+use FinSphere\Events\Event;
+use FinSphere\Models\InvitedUser;
 use Illuminate\Queue\SerializesModels;
 
 class NewInvitationCreated extends Event

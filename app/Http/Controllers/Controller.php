@@ -21,18 +21,18 @@
  */
 declare(strict_types=1);
 
-namespace FireflyIII\Http\Controllers;
+namespace FinSphere\Http\Controllers;
 
-use FireflyIII\Events\Model\Webhook\WebhookMessagesRequestSending;
-use FireflyIII\Exceptions\FireflyException;
-use FireflyIII\Models\TransactionCurrency;
-use FireflyIII\Rules\System\IsValidOriginUrl;
-use FireflyIII\Support\Facades\Amount;
-use FireflyIII\Support\Facades\AppConfiguration;
-use FireflyIII\Support\Facades\Preferences;
-use FireflyIII\Support\Facades\Steam;
-use FireflyIII\Support\Http\Controllers\RequestInformation;
-use FireflyIII\Support\Http\Controllers\UserNavigation;
+use FinSphere\Events\Model\Webhook\WebhookMessagesRequestSending;
+use FinSphere\Exceptions\FinSphereException;
+use FinSphere\Models\TransactionCurrency;
+use FinSphere\Rules\System\IsValidOriginUrl;
+use FinSphere\Support\Facades\Amount;
+use FinSphere\Support\Facades\AppConfiguration;
+use FinSphere\Support\Facades\Preferences;
+use FinSphere\Support\Facades\Steam;
+use FinSphere\Support\Http\Controllers\RequestInformation;
+use FinSphere\Support\Http\Controllers\UserNavigation;
 use Illuminate\Foundation\Auth\Access\AuthorizesRequests;
 use Illuminate\Foundation\Bus\DispatchesJobs;
 use Illuminate\Foundation\Validation\ValidatesRequests;
@@ -78,7 +78,7 @@ abstract class Controller extends BaseController
         // is site a demo site?
         try {
             $isDemoSiteConfig = AppConfiguration::get('is_demo_site', config('firefly.configuration.is_demo_site', false));
-        } catch (FireflyException $e) {
+        } catch (FinSphereException $e) {
             // if this breaks, just stop right here.
             Log::error($e->getMessage());
 
@@ -200,7 +200,7 @@ abstract class Controller extends BaseController
         // validate query, and give error if invalid.
         $validator = validator(['_from' => $from], ['nullable', 'max:255', new IsValidOriginUrl()]);
         if ($validator->fails()) {
-            throw new FireflyException(trans('validation.bad_url_parts'));
+            throw new FinSphereException(trans('validation.bad_url_parts'));
         }
 
         return $from;
@@ -215,7 +215,7 @@ abstract class Controller extends BaseController
         // validate query, and give error if invalid.
         $validator = validator(['_from' => $from], ['nullable', 'max:255', new IsValidOriginUrl()]);
         if ($validator->fails()) {
-            throw new FireflyException(trans('validation.bad_url_parts'));
+            throw new FinSphereException(trans('validation.bad_url_parts'));
         }
 
         return $from;

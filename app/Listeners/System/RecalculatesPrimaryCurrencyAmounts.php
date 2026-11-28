@@ -22,11 +22,11 @@
 
 declare(strict_types=1);
 
-namespace FireflyIII\Listeners\System;
+namespace FinSphere\Listeners\System;
 
-use FireflyIII\Events\Preferences\UserGroupChangedPrimaryCurrency;
-use FireflyIII\Services\Internal\Recalculate\PrimaryAmountRecalculationService;
-use FireflyIII\Support\Facades\Amount;
+use FinSphere\Events\Preferences\UserGroupChangedPrimaryCurrency;
+use FinSphere\Services\Internal\Recalculate\PrimaryAmountRecalculationService;
+use FinSphere\Support\Facades\Amount;
 use Illuminate\Support\Facades\Log;
 
 class RecalculatesPrimaryCurrencyAmounts

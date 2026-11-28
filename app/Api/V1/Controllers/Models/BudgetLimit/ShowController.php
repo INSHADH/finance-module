@@ -22,19 +22,19 @@
 
 declare(strict_types=1);
 
-namespace FireflyIII\Api\V1\Controllers\Models\BudgetLimit;
+namespace FinSphere\Api\V1\Controllers\Models\BudgetLimit;
 
-use FireflyIII\Api\V1\Controllers\Controller;
-use FireflyIII\Api\V1\Requests\DateRangeRequest;
-use FireflyIII\Exceptions\FireflyException;
-use FireflyIII\Models\Budget;
-use FireflyIII\Models\BudgetLimit;
-use FireflyIII\Repositories\Budget\BudgetLimitRepositoryInterface;
-use FireflyIII\Repositories\Budget\BudgetRepositoryInterface;
-use FireflyIII\Support\JsonApi\Enrichments\BudgetEnrichment;
-use FireflyIII\Support\JsonApi\Enrichments\BudgetLimitEnrichment;
-use FireflyIII\Transformers\BudgetLimitTransformer;
-use FireflyIII\User;
+use FinSphere\Api\V1\Controllers\Controller;
+use FinSphere\Api\V1\Requests\DateRangeRequest;
+use FinSphere\Exceptions\FinSphereException;
+use FinSphere\Models\Budget;
+use FinSphere\Models\BudgetLimit;
+use FinSphere\Repositories\Budget\BudgetLimitRepositoryInterface;
+use FinSphere\Repositories\Budget\BudgetRepositoryInterface;
+use FinSphere\Support\JsonApi\Enrichments\BudgetEnrichment;
+use FinSphere\Support\JsonApi\Enrichments\BudgetLimitEnrichment;
+use FinSphere\Transformers\BudgetLimitTransformer;
+use FinSphere\User;
 use Illuminate\Http\JsonResponse;
 use Illuminate\Pagination\LengthAwarePaginator;
 use League\Fractal\Pagination\IlluminatePaginatorAdapter;
@@ -144,12 +144,12 @@ final class ShowController extends Controller
 
     /**
      *
-     * @throws FireflyException
+     * @throws FinSphereException
      */
     public function show(Budget $budget, BudgetLimit $budgetLimit): JsonResponse
     {
         if ($budget->id !== $budgetLimit->budget_id) {
-            throw new FireflyException('20028: The budget limit does not belong to the budget.');
+            throw new FinSphereException('20028: The budget limit does not belong to the budget.');
         }
         // continue!
         $manager     = $this->getManager();

@@ -22,13 +22,13 @@
 
 declare(strict_types=1);
 
-namespace FireflyIII\Api\V1\Controllers\Models\Rule;
+namespace FinSphere\Api\V1\Controllers\Models\Rule;
 
-use FireflyIII\Api\V1\Controllers\Controller;
-use FireflyIII\Api\V1\Requests\Models\Rule\StoreRequest;
-use FireflyIII\Repositories\Rule\RuleRepositoryInterface;
-use FireflyIII\Transformers\RuleTransformer;
-use FireflyIII\User;
+use FinSphere\Api\V1\Controllers\Controller;
+use FinSphere\Api\V1\Requests\Models\Rule\StoreRequest;
+use FinSphere\Repositories\Rule\RuleRepositoryInterface;
+use FinSphere\Transformers\RuleTransformer;
+use FinSphere\User;
 use Illuminate\Http\JsonResponse;
 use League\Fractal\Resource\Item;
 

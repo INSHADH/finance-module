@@ -21,13 +21,13 @@
  */
 declare(strict_types=1);
 
-namespace FireflyIII\Http\Controllers;
+namespace FinSphere\Http\Controllers;
 
-use FireflyIII\Exceptions\FireflyException;
-use FireflyIII\Http\Requests\AttachmentFormRequest;
-use FireflyIII\Models\Attachment;
-use FireflyIII\Repositories\Attachment\AttachmentRepositoryInterface;
-use FireflyIII\Support\Facades\Preferences;
+use FinSphere\Exceptions\FinSphereException;
+use FinSphere\Http\Requests\AttachmentFormRequest;
+use FinSphere\Models\Attachment;
+use FinSphere\Repositories\Attachment\AttachmentRepositoryInterface;
+use FinSphere\Support\Facades\Preferences;
 use Illuminate\Contracts\View\Factory;
 use Illuminate\Http\RedirectResponse;
 use Illuminate\Http\Request;
@@ -93,7 +93,7 @@ final class AttachmentController extends Controller
      *
      * @return LaravelResponse|View
      *
-     * @throws FireflyException
+     * @throws FinSphereException
      */
     public function download(Attachment $attachment)
     {
@@ -185,7 +185,7 @@ final class AttachmentController extends Controller
     /**
      * View attachment in browser.
      *
-     * @throws FireflyException
+     * @throws FinSphereException
      */
     public function view(Attachment $attachment): LaravelResponse|View
     {

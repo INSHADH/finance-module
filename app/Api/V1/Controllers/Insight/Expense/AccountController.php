@@ -22,13 +22,13 @@
 
 declare(strict_types=1);
 
-namespace FireflyIII\Api\V1\Controllers\Insight\Expense;
+namespace FinSphere\Api\V1\Controllers\Insight\Expense;
 
-use FireflyIII\Api\V1\Controllers\Controller;
-use FireflyIII\Api\V1\Requests\Insight\GenericRequest;
-use FireflyIII\Repositories\Account\AccountRepositoryInterface;
-use FireflyIII\Repositories\Account\OperationsRepositoryInterface;
-use FireflyIII\Support\Http\Api\ApiSupport;
+use FinSphere\Api\V1\Controllers\Controller;
+use FinSphere\Api\V1\Requests\Insight\GenericRequest;
+use FinSphere\Repositories\Account\AccountRepositoryInterface;
+use FinSphere\Repositories\Account\OperationsRepositoryInterface;
+use FinSphere\Support\Http\Api\ApiSupport;
 use Illuminate\Http\JsonResponse;
 
 /**

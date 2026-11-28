@@ -21,7 +21,7 @@
  */
 declare(strict_types=1);
 
-namespace FireflyIII\Generator\Report\Budget;
+namespace FinSphere\Generator\Report\Budget;
 
 /**
  * Class MultiYearReportGenerator.

@@ -22,37 +22,37 @@
 
 declare(strict_types=1);
 
-namespace FireflyIII\Factory;
+namespace FinSphere\Factory;
 
 use Carbon\Carbon;
 use Exception;
-use FireflyIII\Enums\AccountTypeEnum;
-use FireflyIII\Enums\TransactionTypeEnum;
-use FireflyIII\Exceptions\DuplicateTransactionException;
-use FireflyIII\Exceptions\FireflyException;
-use FireflyIII\Models\Account;
-use FireflyIII\Models\Bill;
-use FireflyIII\Models\Location;
-use FireflyIII\Models\PiggyBank;
-use FireflyIII\Models\Transaction;
-use FireflyIII\Models\TransactionCurrency;
-use FireflyIII\Models\TransactionJournal;
-use FireflyIII\Models\TransactionJournalMeta;
-use FireflyIII\Models\UserGroup;
-use FireflyIII\Repositories\Account\AccountRepositoryInterface;
-use FireflyIII\Repositories\Bill\BillRepositoryInterface;
-use FireflyIII\Repositories\Budget\BudgetRepositoryInterface;
-use FireflyIII\Repositories\Category\CategoryRepositoryInterface;
-use FireflyIII\Repositories\Currency\CurrencyRepositoryInterface;
-use FireflyIII\Repositories\PiggyBank\PiggyBankRepositoryInterface;
-use FireflyIII\Repositories\TransactionType\TransactionTypeRepositoryInterface;
-use FireflyIII\Services\Internal\Destroy\JournalDestroyService;
-use FireflyIII\Services\Internal\Support\JournalServiceTrait;
-use FireflyIII\Support\Facades\Amount;
-use FireflyIII\Support\Facades\AppConfiguration;
-use FireflyIII\Support\NullArrayObject;
-use FireflyIII\User;
-use FireflyIII\Validation\AccountValidator;
+use FinSphere\Enums\AccountTypeEnum;
+use FinSphere\Enums\TransactionTypeEnum;
+use FinSphere\Exceptions\DuplicateTransactionException;
+use FinSphere\Exceptions\FinSphereException;
+use FinSphere\Models\Account;
+use FinSphere\Models\Bill;
+use FinSphere\Models\Location;
+use FinSphere\Models\PiggyBank;
+use FinSphere\Models\Transaction;
+use FinSphere\Models\TransactionCurrency;
+use FinSphere\Models\TransactionJournal;
+use FinSphere\Models\TransactionJournalMeta;
+use FinSphere\Models\UserGroup;
+use FinSphere\Repositories\Account\AccountRepositoryInterface;
+use FinSphere\Repositories\Bill\BillRepositoryInterface;
+use FinSphere\Repositories\Budget\BudgetRepositoryInterface;
+use FinSphere\Repositories\Category\CategoryRepositoryInterface;
+use FinSphere\Repositories\Currency\CurrencyRepositoryInterface;
+use FinSphere\Repositories\PiggyBank\PiggyBankRepositoryInterface;
+use FinSphere\Repositories\TransactionType\TransactionTypeRepositoryInterface;
+use FinSphere\Services\Internal\Destroy\JournalDestroyService;
+use FinSphere\Services\Internal\Support\JournalServiceTrait;
+use FinSphere\Support\Facades\Amount;
+use FinSphere\Support\Facades\AppConfiguration;
+use FinSphere\Support\NullArrayObject;
+use FinSphere\User;
+use FinSphere\Validation\AccountValidator;
 use Illuminate\Support\Collection;
 use Illuminate\Support\Facades\Log;
 use JsonException;
@@ -104,7 +104,7 @@ class TransactionJournalFactory
      * Store a new (set of) transaction journals.
      *
      * @throws DuplicateTransactionException
-     * @throws FireflyException
+     * @throws FinSphereException
      */
     public function create(array $data): Collection
     {
@@ -138,13 +138,13 @@ class TransactionJournalFactory
             $this->forceDeleteOnError($collection);
 
             throw new DuplicateTransactionException($e->getMessage(), 0, $e);
-        } catch (FireflyException $e) {
+        } catch (FinSphereException $e) {
             Log::warning('TransactionJournalFactory::create() caught an exception.');
             Log::error($e->getMessage());
             Log::error($e->getTraceAsString());
             $this->forceDeleteOnError($collection);
 
-            throw new FireflyException($e->getMessage(), 0, $e);
+            throw new FinSphereException($e->getMessage(), 0, $e);
         }
 
         return $collection;
@@ -223,7 +223,7 @@ class TransactionJournalFactory
      * with this.
      *
      * @throws DuplicateTransactionException
-     * @throws FireflyException
+     * @throws FinSphereException
      *
      * @SuppressWarnings("PHPMD.ExcessiveMethodLength")
      */
@@ -259,7 +259,7 @@ class TransactionJournalFactory
         try {
             // validate source and destination using a new Validator.
             $this->validateAccounts($row);
-        } catch (FireflyException $e) {
+        } catch (FinSphereException $e) {
             Log::error('Could not validate source or destination.');
             Log::error($e->getMessage());
 
@@ -353,11 +353,11 @@ class TransactionJournalFactory
 
         try {
             $negative = $transactionFactory->createNegative((string) $row['amount'], (string) $row['foreign_amount']);
-        } catch (FireflyException $e) {
+        } catch (FinSphereException $e) {
             Log::error(sprintf('Exception creating negative transaction: %s', $e->getMessage()));
             $this->forceDeleteOnError(new Collection()->push($journal));
 
-            throw new FireflyException($e->getMessage(), 0, $e);
+            throw new FinSphereException($e->getMessage(), 0, $e);
         }
 
         /** @var TransactionFactory $transactionFactory */
@@ -389,12 +389,12 @@ class TransactionJournalFactory
 
         try {
             $transactionFactory->createPositive($amount, $foreignAmount);
-        } catch (FireflyException $e) {
+        } catch (FinSphereException $e) {
             Log::error(sprintf('Exception creating positive transaction: %s', $e->getMessage()));
             $this->forceTrDelete($negative);
             $this->forceDeleteOnError(new Collection()->push($journal));
 
-            throw new FireflyException($e->getMessage(), 0, $e);
+            throw new FinSphereException($e->getMessage(), 0, $e);
         }
         // Log::debug(sprintf('Is part of a batch submission? %s', var_export($row['batch_submission'], true)));
         $journal->save();
@@ -482,7 +482,7 @@ class TransactionJournalFactory
     }
 
     /**
-     * @throws FireflyException
+     * @throws FinSphereException
      */
     private function getCurrencyByAccount(string $type, ?TransactionCurrency $currency, Account $source, Account $destination): TransactionCurrency
     {
@@ -510,7 +510,7 @@ class TransactionJournalFactory
     }
 
     /**
-     * @throws FireflyException
+     * @throws FinSphereException
      */
     private function getForeignByAccount(string $type, ?TransactionCurrency $foreignCurrency, Account $destination): ?TransactionCurrency
     {
@@ -620,7 +620,7 @@ class TransactionJournalFactory
     }
 
     /**
-     * @throws FireflyException
+     * @throws FinSphereException
      */
     private function validateAccounts(NullArrayObject $data): void
     {
@@ -640,7 +640,7 @@ class TransactionJournalFactory
 
         // do something with result:
         if (false === $validSource) {
-            throw new FireflyException(sprintf('Source: %s', $this->accountValidator->sourceError));
+            throw new FinSphereException(sprintf('Source: %s', $this->accountValidator->sourceError));
         }
         Log::debug('Source seems valid.');
 
@@ -655,7 +655,7 @@ class TransactionJournalFactory
         $validDestination = $this->accountValidator->validateDestination($array);
         // do something with result:
         if (false === $validDestination) {
-            throw new FireflyException(sprintf('Destination: %s', $this->accountValidator->destError));
+            throw new FinSphereException(sprintf('Destination: %s', $this->accountValidator->destError));
         }
     }
 }

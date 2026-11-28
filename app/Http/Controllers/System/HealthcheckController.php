@@ -21,10 +21,10 @@
  */
 declare(strict_types=1);
 
-namespace FireflyIII\Http\Controllers\System;
+namespace FinSphere\Http\Controllers\System;
 
-use FireflyIII\Http\Controllers\Controller;
-use FireflyIII\User;
+use FinSphere\Http\Controllers\Controller;
+use FinSphere\User;
 use Illuminate\Http\Response;
 
 /**

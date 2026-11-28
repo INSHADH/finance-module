@@ -22,17 +22,17 @@
 
 declare(strict_types=1);
 
-namespace FireflyIII\Api\V1\Controllers\System;
+namespace FinSphere\Api\V1\Controllers\System;
 
-use FireflyIII\Api\V1\Controllers\Controller;
-use FireflyIII\Exceptions\FireflyException;
+use FinSphere\Api\V1\Controllers\Controller;
+use FinSphere\Exceptions\FinSphereException;
 use Illuminate\Http\JsonResponse;
 use Illuminate\Support\Facades\Storage;
 
 final class ReleaseNotesController extends Controller
 {
     /**
-     * @throws FireflyException
+     * @throws FinSphereException
      */
     public function index(?string $version = null): JsonResponse
     {

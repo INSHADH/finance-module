@@ -22,21 +22,21 @@
 
 declare(strict_types=1);
 
-namespace FireflyIII\Console\Commands\Correction;
+namespace FinSphere\Console\Commands\Correction;
 
-use FireflyIII\Console\Commands\ShowsFriendlyMessages;
-use FireflyIII\Models\AvailableBudget;
-use FireflyIII\Models\Bill;
-use FireflyIII\Models\BudgetLimit;
-use FireflyIII\Models\CurrencyExchangeRate;
-use FireflyIII\Models\InvitedUser;
-use FireflyIII\Models\PiggyBank;
-use FireflyIII\Models\PiggyBankEvent;
-use FireflyIII\Models\PiggyBankRepetition;
-use FireflyIII\Models\Recurrence;
-use FireflyIII\Models\Tag;
-use FireflyIII\Models\TransactionJournal;
-use FireflyIII\Support\Facades\AppConfiguration;
+use FinSphere\Console\Commands\ShowsFriendlyMessages;
+use FinSphere\Models\AvailableBudget;
+use FinSphere\Models\Bill;
+use FinSphere\Models\BudgetLimit;
+use FinSphere\Models\CurrencyExchangeRate;
+use FinSphere\Models\InvitedUser;
+use FinSphere\Models\PiggyBank;
+use FinSphere\Models\PiggyBankEvent;
+use FinSphere\Models\PiggyBankRepetition;
+use FinSphere\Models\Recurrence;
+use FinSphere\Models\Tag;
+use FinSphere\Models\TransactionJournal;
+use FinSphere\Support\Facades\AppConfiguration;
 use Illuminate\Console\Command;
 use Illuminate\Database\QueryException;
 use Illuminate\Support\Facades\Log;
@@ -83,7 +83,7 @@ class CorrectsTimezoneInformation extends Command
 
     private function addTimezoneToModelField(string $model, string $field): void
     {
-        $shortModel    = str_replace('FireflyIII\Models\\', '', $model);
+        $shortModel    = str_replace('FinSphere\Models\\', '', $model);
         $timezoneField = sprintf('%s_tz', $field);
         $count         = 0;
 

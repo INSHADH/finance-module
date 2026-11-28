@@ -21,23 +21,23 @@
  */
 declare(strict_types=1);
 
-namespace FireflyIII\Repositories\Category;
+namespace FinSphere\Repositories\Category;
 
 use Carbon\Carbon;
 use Exception;
-use FireflyIII\Exceptions\FireflyException;
-use FireflyIII\Factory\CategoryFactory;
-use FireflyIII\Models\Attachment;
-use FireflyIII\Models\Category;
-use FireflyIII\Models\Note;
-use FireflyIII\Models\ObjectGroup;
-use FireflyIII\Models\RecurrenceTransactionMeta;
-use FireflyIII\Models\RuleAction;
-use FireflyIII\Repositories\ObjectGroup\CreatesObjectGroups;
-use FireflyIII\Services\Internal\Destroy\CategoryDestroyService;
-use FireflyIII\Services\Internal\Update\CategoryUpdateService;
-use FireflyIII\Support\Repositories\UserGroup\UserGroupInterface;
-use FireflyIII\Support\Repositories\UserGroup\UserGroupTrait;
+use FinSphere\Exceptions\FinSphereException;
+use FinSphere\Factory\CategoryFactory;
+use FinSphere\Models\Attachment;
+use FinSphere\Models\Category;
+use FinSphere\Models\Note;
+use FinSphere\Models\ObjectGroup;
+use FinSphere\Models\RecurrenceTransactionMeta;
+use FinSphere\Models\RuleAction;
+use FinSphere\Repositories\ObjectGroup\CreatesObjectGroups;
+use FinSphere\Services\Internal\Destroy\CategoryDestroyService;
+use FinSphere\Services\Internal\Update\CategoryUpdateService;
+use FinSphere\Support\Repositories\UserGroup\UserGroupInterface;
+use FinSphere\Support\Repositories\UserGroup\UserGroupTrait;
 use Illuminate\Database\Query\JoinClause;
 use Illuminate\Support\Collection;
 use Illuminate\Support\Facades\DB;
@@ -119,7 +119,7 @@ class CategoryRepository implements CategoryRepositoryInterface, UserGroupInterf
     }
 
     /**
-     * @throws FireflyException
+     * @throws FinSphereException
      */
     public function findCategory(?int $categoryId, ?string $categoryName): ?Category
     {
@@ -214,7 +214,7 @@ class CategoryRepository implements CategoryRepositoryInterface, UserGroupInterf
                 if ('object_group_id' === $field) {
                     $query->leftJoin('object_groupables', function (JoinClause $join): void {
                         $join->on('categories.id', '=', 'object_groupables.object_groupable_id');
-                        $join->on('object_groupables.object_groupable_type', '=', DB::raw("'FireflyIII\\\\Models\\\\Category'"));
+                        $join->on('object_groupables.object_groupable_type', '=', DB::raw("'FinSphere\\\\Models\\\\Category'"));
                     });
                     $search = (int) $search;
                     if (0 !== $search) {
@@ -330,7 +330,7 @@ class CategoryRepository implements CategoryRepositoryInterface, UserGroupInterf
     }
 
     /**
-     * @throws FireflyException
+     * @throws FinSphereException
      */
     public function store(array $data): Category
     {
@@ -341,7 +341,7 @@ class CategoryRepository implements CategoryRepositoryInterface, UserGroupInterf
         $category         = $factory->findOrCreate(null, $data['name'], $color);
 
         if (null === $category) {
-            throw new FireflyException(sprintf('400003: Could not store new category with name "%s"', $data['name']));
+            throw new FinSphereException(sprintf('400003: Could not store new category with name "%s"', $data['name']));
         }
 
         if (array_key_exists('notes', $data) && '' === $data['notes']) {

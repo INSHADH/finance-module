@@ -22,7 +22,7 @@
 
 declare(strict_types=1);
 
-namespace FireflyIII\Support\Validation;
+namespace FinSphere\Support\Validation;
 
 trait ValidatesAmountsTrait
 {

@@ -39,7 +39,7 @@ Keep real credentials out of git. Local secrets go in `secrets/` or `.env`, both
 | `UPDATE_ENDPOINT` | empty | Unused; the version check reads this repository's GitHub releases |
 | `COOKIE_NAME` | `finance_module_session` | Session cookie name |
 
-Internal identifiers still carry the upstream name: the `FireflyIII\` PHP namespace, the `firefly-iii:*` console commands and `config/firefly.php`. They change together with the final product name.
+Internal identifiers still carry the upstream name: the `FinSphere\` PHP namespace, the `firefly-iii:*` console commands and `config/firefly.php`. They change together with the final product name.
 
 ## Documentation
 

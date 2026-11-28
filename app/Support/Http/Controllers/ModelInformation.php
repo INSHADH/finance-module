@@ -22,16 +22,16 @@
 
 declare(strict_types=1);
 
-namespace FireflyIII\Support\Http\Controllers;
+namespace FinSphere\Support\Http\Controllers;
 
-use FireflyIII\Enums\AccountTypeEnum;
-use FireflyIII\Exceptions\FireflyException;
-use FireflyIII\Models\AccountType;
-use FireflyIII\Models\Bill;
-use FireflyIII\Models\Tag;
-use FireflyIII\Models\Transaction;
-use FireflyIII\Models\TransactionJournal;
-use FireflyIII\Repositories\Account\AccountRepositoryInterface;
+use FinSphere\Enums\AccountTypeEnum;
+use FinSphere\Exceptions\FinSphereException;
+use FinSphere\Models\AccountType;
+use FinSphere\Models\Bill;
+use FinSphere\Models\Tag;
+use FinSphere\Models\Transaction;
+use FinSphere\Models\TransactionJournal;
+use FinSphere\Repositories\Account\AccountRepositoryInterface;
 use Illuminate\Support\Facades\Log;
 use Throwable;
 
@@ -43,7 +43,7 @@ trait ModelInformation
     /**
      * Get actions based on a bill.
      *
-     * @throws FireflyException
+     * @throws FinSphereException
      */
     protected function getActionsForBill(Bill $bill): array // get info and argument
     {
@@ -59,7 +59,7 @@ trait ModelInformation
             Log::error($e->getTraceAsString());
             $result = 'Could not render view. See log files.';
 
-            throw new FireflyException($result, 0, $e);
+            throw new FinSphereException($result, 0, $e);
         }
 
         return [$result];
@@ -107,7 +107,7 @@ trait ModelInformation
     /**
      * Create fake triggers to match the bill's properties
      *
-     * @throws FireflyException
+     * @throws FinSphereException
      */
     protected function getTriggersForBill(Bill $bill): array // get info and argument
     {
@@ -138,7 +138,7 @@ trait ModelInformation
                 Log::debug(sprintf('Throwable was thrown in getTriggersForBill(): %s', $e->getMessage()));
                 Log::debug($e->getTraceAsString());
 
-                throw new FireflyException(sprintf('Could not render trigger: %s', $e->getMessage()), 0, $e);
+                throw new FinSphereException(sprintf('Could not render trigger: %s', $e->getMessage()), 0, $e);
             }
             if ('' !== $string) {
                 $result[] = $string;
@@ -149,7 +149,7 @@ trait ModelInformation
     }
 
     /**
-     * @throws FireflyException
+     * @throws FinSphereException
      *
      * @SuppressWarnings("PHPMD.ExcessiveMethodLength")
      */
@@ -255,7 +255,7 @@ trait ModelInformation
                 Log::debug(sprintf('Throwable was thrown in getTriggersForJournal(): %s', $e->getMessage()));
                 Log::debug($e->getTraceAsString());
 
-                throw new FireflyException(sprintf('Could not render trigger: %s', $e->getMessage()), 0, $e);
+                throw new FinSphereException(sprintf('Could not render trigger: %s', $e->getMessage()), 0, $e);
             }
             if ('' !== $string) {
                 $result[] = $string;

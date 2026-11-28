@@ -22,7 +22,7 @@
 
 declare(strict_types=1);
 
-namespace FireflyIII\Validation\AutoBudget;
+namespace FinSphere\Validation\AutoBudget;
 
 use Illuminate\Contracts\Validation\Validator;
 

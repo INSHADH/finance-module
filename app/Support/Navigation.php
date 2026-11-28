@@ -21,16 +21,16 @@
  */
 declare(strict_types=1);
 
-namespace FireflyIII\Support;
+namespace FinSphere\Support;
 
 use Carbon\Carbon;
-use FireflyIII\Exceptions\FireflyException;
-use FireflyIII\Exceptions\IntervalException;
-use FireflyIII\Helpers\Fiscal\FiscalHelperInterface;
-use FireflyIII\Support\Calendar\Calculator;
-use FireflyIII\Support\Calendar\Periodicity;
-use FireflyIII\Support\Facades\Preferences;
-use FireflyIII\Support\Facades\Steam;
+use FinSphere\Exceptions\FinSphereException;
+use FinSphere\Exceptions\IntervalException;
+use FinSphere\Helpers\Fiscal\FiscalHelperInterface;
+use FinSphere\Support\Calendar\Calculator;
+use FinSphere\Support\Calendar\Periodicity;
+use FinSphere\Support\Facades\Preferences;
+use FinSphere\Support\Facades\Steam;
 use Illuminate\Support\Facades\Log;
 use Throwable;
 
@@ -245,7 +245,7 @@ class Navigation
 
             // add sanity check.
             if ($currentEnd->lt($end)) {
-                throw new FireflyException(sprintf(
+                throw new FinSphereException(sprintf(
                     '[a] endOfPeriod(%s, %s) failed, because it resulted in %s.',
                     $end->toW3cString(),
                     $repeatFreq,
@@ -261,7 +261,7 @@ class Navigation
                 $res = $today->endOfDay()->milli(0);
                 // add sanity check.
                 if ($res->lt($end)) {
-                    throw new FireflyException(sprintf(
+                    throw new FinSphereException(sprintf(
                         '[b] endOfPeriod(%s, %s) failed, because it resulted in %s.',
                         $end->toW3cString(),
                         $repeatFreq,
@@ -274,7 +274,7 @@ class Navigation
 
             // add sanity check.
             if ($currentEnd->lt($end)) {
-                throw new FireflyException(sprintf(
+                throw new FinSphereException(sprintf(
                     '[c] endOfPeriod(%s, %s) failed, because it resulted in %s.',
                     $end->toW3cString(),
                     $repeatFreq,
@@ -315,7 +315,7 @@ class Navigation
                         break;
                 }
                 if ($currentEnd->lt($end)) {
-                    throw new FireflyException(sprintf(
+                    throw new FinSphereException(sprintf(
                         '[d] endOfPeriod(%s, %s) failed, because it resulted in %s.',
                         $end->toW3cString(),
                         $repeatFreq,
@@ -333,7 +333,7 @@ class Navigation
 
             // add sanity check.
             if ($currentEnd->lt($end)) {
-                throw new FireflyException(sprintf(
+                throw new FinSphereException(sprintf(
                     '[e] endOfPeriod(%s, %s) failed, because it resulted in %s.',
                     $end->toW3cString(),
                     $repeatFreq,
@@ -355,7 +355,7 @@ class Navigation
 
             // add sanity check.
             if ($currentEnd->lt($end)) {
-                throw new FireflyException(sprintf(
+                throw new FinSphereException(sprintf(
                     '[f] endOfPeriod(%s, %s) failed, because it resulted in %s.',
                     $end->toW3cString(),
                     $repeatFreq,
@@ -374,7 +374,7 @@ class Navigation
 
         // add sanity check.
         if ($currentEnd->lt($end)) {
-            throw new FireflyException(sprintf(
+            throw new FinSphereException(sprintf(
                 '[g] endOfPeriod(%s, %s) failed, because it resulted in %s.',
                 $end->toW3cString(),
                 $repeatFreq,
@@ -443,7 +443,7 @@ class Navigation
     }
 
     /**
-     * @throws FireflyException
+     * @throws FinSphereException
      */
     public function listOfPeriods(Carbon $start, Carbon $end): array
     {
@@ -536,7 +536,7 @@ class Navigation
         // special formatter for quarter of year
         Log::error(sprintf('No date formats for frequency "%s"!', $repeatFrequency));
 
-        throw new FireflyException(sprintf('No date formats for frequency "%s"!', $repeatFrequency));
+        throw new FinSphereException(sprintf('No date formats for frequency "%s"!', $repeatFrequency));
     }
 
     /**
@@ -726,7 +726,7 @@ class Navigation
     }
 
     /**
-     * @throws FireflyException
+     * @throws FinSphereException
      */
     public function subtractPeriod(Carbon $theDate, string $repeatFreq, ?int $subtract = null): Carbon
     {
@@ -814,11 +814,11 @@ class Navigation
                 return $date;
         }
 
-        throw new FireflyException(sprintf('Cannot do subtractPeriod for $repeat_freq "%s"', $repeatFreq));
+        throw new FinSphereException(sprintf('Cannot do subtractPeriod for $repeat_freq "%s"', $repeatFreq));
     }
 
     /**
-     * @throws FireflyException
+     * @throws FinSphereException
      */
     public function updateEndDate(string $range, Carbon $start): Carbon
     {
@@ -861,11 +861,11 @@ class Navigation
             return $end;
         }
 
-        throw new FireflyException(sprintf('updateEndDate cannot handle range "%s"', $range));
+        throw new FinSphereException(sprintf('updateEndDate cannot handle range "%s"', $range));
     }
 
     /**
-     * @throws FireflyException
+     * @throws FinSphereException
      */
     public function updateStartDate(string $range, Carbon $start): Carbon
     {
@@ -943,6 +943,6 @@ class Navigation
                 return $start;
         }
 
-        throw new FireflyException(sprintf('updateStartDate cannot handle range "%s"', $range));
+        throw new FinSphereException(sprintf('updateStartDate cannot handle range "%s"', $range));
     }
 }

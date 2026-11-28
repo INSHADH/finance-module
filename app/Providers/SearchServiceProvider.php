@@ -21,12 +21,12 @@
  */
 declare(strict_types=1);
 
-namespace FireflyIII\Providers;
+namespace FinSphere\Providers;
 
-use FireflyIII\Support\Search\OperatorQuerySearch;
-use FireflyIII\Support\Search\QueryParser\QueryParser;
-use FireflyIII\Support\Search\QueryParser\QueryParserInterface;
-use FireflyIII\Support\Search\SearchInterface;
+use FinSphere\Support\Search\OperatorQuerySearch;
+use FinSphere\Support\Search\QueryParser\QueryParser;
+use FinSphere\Support\Search\QueryParser\QueryParserInterface;
+use FinSphere\Support\Search\SearchInterface;
 use Illuminate\Foundation\Application;
 use Illuminate\Support\ServiceProvider;
 use Override;

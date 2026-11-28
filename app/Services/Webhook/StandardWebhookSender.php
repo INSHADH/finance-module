@@ -22,13 +22,13 @@
 
 declare(strict_types=1);
 
-namespace FireflyIII\Services\Webhook;
+namespace FinSphere\Services\Webhook;
 
-use FireflyIII\Exceptions\FireflyException;
-use FireflyIII\Helpers\Webhook\SignatureGeneratorInterface;
-use FireflyIII\Models\WebhookAttempt;
-use FireflyIII\Models\WebhookMessage;
-use FireflyIII\Rules\Webhook\IsValidWebhookUrl;
+use FinSphere\Exceptions\FinSphereException;
+use FinSphere\Helpers\Webhook\SignatureGeneratorInterface;
+use FinSphere\Models\WebhookAttempt;
+use FinSphere\Models\WebhookMessage;
+use FinSphere\Rules\Webhook\IsValidWebhookUrl;
 use GuzzleHttp\Client;
 use GuzzleHttp\Exception\ConnectException;
 use GuzzleHttp\Exception\GuzzleException;
@@ -77,7 +77,7 @@ class StandardWebhookSender implements WebhookSenderInterface
 
         try {
             $signature = $signatureGenerator->generate($this->message);
-        } catch (FireflyException $e) {
+        } catch (FinSphereException $e) {
             Log::error('Did not send message because of a Finance Module Exception.');
             Log::error($e->getMessage());
             Log::error($e->getTraceAsString());

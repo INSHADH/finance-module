@@ -22,24 +22,24 @@
 
 declare(strict_types=1);
 
-namespace FireflyIII\Support\Http\Controllers;
+namespace FinSphere\Support\Http\Controllers;
 
 use Carbon\Carbon;
-use FireflyIII\Enums\TransactionTypeEnum;
-use FireflyIII\Exceptions\FireflyException;
-use FireflyIII\Helpers\Collector\GroupCollectorInterface;
-use FireflyIII\Models\Account;
-use FireflyIII\Models\Category;
-use FireflyIII\Models\PeriodStatistic;
-use FireflyIII\Models\Tag;
-use FireflyIII\Repositories\Account\AccountRepositoryInterface;
-use FireflyIII\Repositories\Category\CategoryRepositoryInterface;
-use FireflyIII\Repositories\Journal\JournalRepositoryInterface;
-use FireflyIII\Repositories\PeriodStatistic\PeriodStatisticRepositoryInterface;
-use FireflyIII\Repositories\Tag\TagRepositoryInterface;
-use FireflyIII\Support\Facades\Amount;
-use FireflyIII\Support\Facades\Navigation;
-use FireflyIII\Support\Facades\Steam;
+use FinSphere\Enums\TransactionTypeEnum;
+use FinSphere\Exceptions\FinSphereException;
+use FinSphere\Helpers\Collector\GroupCollectorInterface;
+use FinSphere\Models\Account;
+use FinSphere\Models\Category;
+use FinSphere\Models\PeriodStatistic;
+use FinSphere\Models\Tag;
+use FinSphere\Repositories\Account\AccountRepositoryInterface;
+use FinSphere\Repositories\Category\CategoryRepositoryInterface;
+use FinSphere\Repositories\Journal\JournalRepositoryInterface;
+use FinSphere\Repositories\PeriodStatistic\PeriodStatisticRepositoryInterface;
+use FinSphere\Repositories\Tag\TagRepositoryInterface;
+use FinSphere\Support\Facades\Amount;
+use FinSphere\Support\Facades\Navigation;
+use FinSphere\Support\Facades\Steam;
 use Illuminate\Database\Eloquent\Model;
 use Illuminate\Support\Collection;
 use Illuminate\Support\Facades\Log;
@@ -87,7 +87,7 @@ trait PeriodOverview
      * and for each period, the amount of money spent and earned. This is a complex operation which is cached for
      * performance reasons.
      *
-     * @throws FireflyException
+     * @throws FinSphereException
      */
     protected function getAccountPeriodOverview(Account $account, Carbon $start, Carbon $end): array
     {
@@ -116,7 +116,7 @@ trait PeriodOverview
     /**
      * Overview for single category. Has been refactored recently.
      *
-     * @throws FireflyException
+     * @throws FinSphereException
      */
     protected function getCategoryPeriodOverview(Category $category, Carbon $start, Carbon $end): array
     {
@@ -158,7 +158,7 @@ trait PeriodOverview
             'all'        => 'all',
         ];
         if (!array_key_exists($type, $setTypes)) {
-            throw new FireflyException(sprintf('[c] Cannot deal with type "%s"', $type));
+            throw new FinSphereException(sprintf('[c] Cannot deal with type "%s"', $type));
         }
         $setType            = $setTypes[$type];
 
@@ -175,7 +175,7 @@ trait PeriodOverview
      *
      * This method has been refactored recently.
      *
-     * @throws FireflyException
+     * @throws FinSphereException
      */
     protected function getNoModelPeriodOverview(string $model, Carbon $start, Carbon $end): array
     {
@@ -225,7 +225,7 @@ trait PeriodOverview
     /**
      * This shows a period overview for a tag. It goes back in time and lists all relevant transactions and sums.
      *
-     * @throws FireflyException
+     * @throws FinSphereException
      */
     protected function getTagPeriodOverview(Tag $tag, Carbon $start, Carbon $end): array
     { // period overview for tags.
@@ -251,7 +251,7 @@ trait PeriodOverview
     }
 
     /**
-     * @throws FireflyException
+     * @throws FinSphereException
      */
     protected function getTransactionPeriodOverview(string $transactionType, Carbon $start, Carbon $end): array
     {
@@ -439,7 +439,7 @@ trait PeriodOverview
             if (0 === count($this->transactions)) {
                 switch ($model::class) {
                     default:
-                        throw new FireflyException(sprintf('Cannot deal with model of type "%s"', $model::class));
+                        throw new FinSphereException(sprintf('Cannot deal with model of type "%s"', $model::class));
 
                     case Category::class:
                         $this->transactions = $this->categoryRepository->periodCollection($model, $start, $end);
@@ -460,7 +460,7 @@ trait PeriodOverview
 
             switch ($type) {
                 default:
-                    throw new FireflyException(sprintf('Cannot deal with type %s', $type));
+                    throw new FinSphereException(sprintf('Cannot deal with type %s', $type));
 
                 case 'spent':
                     $result = $this->filterTransactionsByType(TransactionTypeEnum::WITHDRAWAL, $start, $end);
@@ -522,7 +522,7 @@ trait PeriodOverview
 
             switch ($model) {
                 default:
-                    throw new FireflyException(sprintf('[b] Cannot deal with model of type "%s"', $model));
+                    throw new FinSphereException(sprintf('[b] Cannot deal with model of type "%s"', $model));
 
                 case 'budget':
                     // get all expenses without a budget.

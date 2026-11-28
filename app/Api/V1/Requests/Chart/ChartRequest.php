@@ -22,13 +22,13 @@
 
 declare(strict_types=1);
 
-namespace FireflyIII\Api\V1\Requests\Chart;
+namespace FinSphere\Api\V1\Requests\Chart;
 
-use FireflyIII\Enums\UserRoleEnum;
-use FireflyIII\Support\Http\Api\ValidatesUserGroupTrait;
-use FireflyIII\Support\Request\ChecksLogin;
-use FireflyIII\Support\Request\ConvertsDataTypes;
-use FireflyIII\Validation\FireflyValidator;
+use FinSphere\Enums\UserRoleEnum;
+use FinSphere\Support\Http\Api\ValidatesUserGroupTrait;
+use FinSphere\Support\Request\ChecksLogin;
+use FinSphere\Support\Request\ConvertsDataTypes;
+use FinSphere\Validation\FinSphereValidator;
 use Illuminate\Foundation\Http\FormRequest;
 use Illuminate\Support\Facades\Log;
 
@@ -69,9 +69,9 @@ class ChartRequest extends FormRequest
         ];
     }
 
-    public function withValidator(FireflyValidator $validator): void
+    public function withValidator(FinSphereValidator $validator): void
     {
-        $validator->after(static function (FireflyValidator $validator): void {
+        $validator->after(static function (FinSphereValidator $validator): void {
             // validate transaction query data.
             $data = $validator->getData();
             if (!array_key_exists('accounts', $data)) {

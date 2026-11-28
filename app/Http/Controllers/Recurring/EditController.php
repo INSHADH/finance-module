@@ -22,23 +22,23 @@
 
 declare(strict_types=1);
 
-namespace FireflyIII\Http\Controllers\Recurring;
+namespace FinSphere\Http\Controllers\Recurring;
 
-use FireflyIII\Enums\RecurrenceRepetitionWeekend;
-use FireflyIII\Exceptions\FireflyException;
-use FireflyIII\Helpers\Attachments\AttachmentHelperInterface;
-use FireflyIII\Http\Controllers\Controller;
-use FireflyIII\Http\Requests\RecurrenceFormRequest;
-use FireflyIII\Models\Recurrence;
-use FireflyIII\Models\RecurrenceRepetition;
-use FireflyIII\Repositories\Bill\BillRepositoryInterface;
-use FireflyIII\Repositories\Budget\BudgetRepositoryInterface;
-use FireflyIII\Repositories\Recurring\RecurringRepositoryInterface;
-use FireflyIII\Support\Facades\ExpandedForm;
-use FireflyIII\Support\Facades\Preferences;
-use FireflyIII\Support\JsonApi\Enrichments\RecurringEnrichment;
-use FireflyIII\Transformers\RecurrenceTransformer;
-use FireflyIII\User;
+use FinSphere\Enums\RecurrenceRepetitionWeekend;
+use FinSphere\Exceptions\FinSphereException;
+use FinSphere\Helpers\Attachments\AttachmentHelperInterface;
+use FinSphere\Http\Controllers\Controller;
+use FinSphere\Http\Requests\RecurrenceFormRequest;
+use FinSphere\Models\Recurrence;
+use FinSphere\Models\RecurrenceRepetition;
+use FinSphere\Repositories\Bill\BillRepositoryInterface;
+use FinSphere\Repositories\Budget\BudgetRepositoryInterface;
+use FinSphere\Repositories\Recurring\RecurringRepositoryInterface;
+use FinSphere\Support\Facades\ExpandedForm;
+use FinSphere\Support\Facades\Preferences;
+use FinSphere\Support\JsonApi\Enrichments\RecurringEnrichment;
+use FinSphere\Transformers\RecurrenceTransformer;
+use FinSphere\User;
 use Illuminate\Contracts\View\Factory;
 use Illuminate\Http\RedirectResponse;
 use Illuminate\Http\Request;
@@ -82,14 +82,14 @@ final class EditController extends Controller
      *
      * @return Factory|View
      *
-     * @throws FireflyException
+     * @throws FinSphereException
      */
     public function edit(Request $request, Recurrence $recurrence): Factory|\Illuminate\Contracts\View\View
     {
         // TODO this should be in the repository.
         $count                              = $recurrence->recurrenceTransactions()->count();
         if (0 === $count) {
-            throw new FireflyException('This recurring transaction has no meta-data. You will have to delete it and recreate it. Sorry!');
+            throw new FinSphereException('This recurring transaction has no meta-data. You will have to delete it and recreate it. Sorry!');
         }
 
         // enrich
@@ -181,7 +181,7 @@ final class EditController extends Controller
      *
      * @return RedirectResponse
      *
-     * @throws FireflyException
+     * @throws FinSphereException
      */
     public function update(RecurrenceFormRequest $request, Recurrence $recurrence)
     {

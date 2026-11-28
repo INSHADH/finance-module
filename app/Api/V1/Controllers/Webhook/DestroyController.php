@@ -22,16 +22,16 @@
 
 declare(strict_types=1);
 
-namespace FireflyIII\Api\V1\Controllers\Webhook;
+namespace FinSphere\Api\V1\Controllers\Webhook;
 
-use FireflyIII\Api\V1\Controllers\Controller;
-use FireflyIII\Exceptions\FireflyException;
-use FireflyIII\Models\Webhook;
-use FireflyIII\Models\WebhookAttempt;
-use FireflyIII\Models\WebhookMessage;
-use FireflyIII\Repositories\Webhook\WebhookRepositoryInterface;
-use FireflyIII\Support\Facades\AppConfiguration;
-use FireflyIII\Support\Facades\Preferences;
+use FinSphere\Api\V1\Controllers\Controller;
+use FinSphere\Exceptions\FinSphereException;
+use FinSphere\Models\Webhook;
+use FinSphere\Models\WebhookAttempt;
+use FinSphere\Models\WebhookMessage;
+use FinSphere\Repositories\Webhook\WebhookRepositoryInterface;
+use FinSphere\Support\Facades\AppConfiguration;
+use FinSphere\Support\Facades\Preferences;
 use Illuminate\Http\JsonResponse;
 use Illuminate\Support\Facades\Log;
 use Symfony\Component\HttpKernel\Exception\NotFoundHttpException;
@@ -77,15 +77,15 @@ final class DestroyController extends Controller
      *
      * Remove the specified resource from storage.
      *
-     * @throws FireflyException
+     * @throws FinSphereException
      */
     public function destroyAttempt(Webhook $webhook, WebhookMessage $message, WebhookAttempt $attempt): JsonResponse
     {
         if ($message->webhook_id !== $webhook->id) {
-            throw new FireflyException('200040: Webhook and webhook message are no match');
+            throw new FinSphereException('200040: Webhook and webhook message are no match');
         }
         if ($attempt->webhook_message_id !== $message->id) {
-            throw new FireflyException('200041: Webhook message and webhook attempt are no match');
+            throw new FinSphereException('200041: Webhook message and webhook attempt are no match');
         }
 
         if (false === AppConfiguration::get('allow_webhooks', config('firefly.allow_webhooks'))->data) {
@@ -111,12 +111,12 @@ final class DestroyController extends Controller
      *
      * Remove the specified resource from storage.
      *
-     * @throws FireflyException
+     * @throws FinSphereException
      */
     public function destroyMessage(Webhook $webhook, WebhookMessage $message): JsonResponse
     {
         if ($message->webhook_id !== $webhook->id) {
-            throw new FireflyException('200040: Webhook and webhook message are no match');
+            throw new FinSphereException('200040: Webhook and webhook message are no match');
         }
 
         if (false === AppConfiguration::get('allow_webhooks', config('firefly.allow_webhooks'))->data) {

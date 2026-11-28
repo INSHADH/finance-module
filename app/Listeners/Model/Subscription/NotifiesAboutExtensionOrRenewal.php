@@ -22,12 +22,12 @@
 
 declare(strict_types=1);
 
-namespace FireflyIII\Listeners\Model\Subscription;
+namespace FinSphere\Listeners\Model\Subscription;
 
-use FireflyIII\Events\Model\Subscription\SubscriptionNeedsExtensionOrRenewal;
-use FireflyIII\Notifications\NotificationSender;
-use FireflyIII\Notifications\User\BillReminder;
-use FireflyIII\Support\Facades\Preferences;
+use FinSphere\Events\Model\Subscription\SubscriptionNeedsExtensionOrRenewal;
+use FinSphere\Notifications\NotificationSender;
+use FinSphere\Notifications\User\BillReminder;
+use FinSphere\Support\Facades\Preferences;
 use Illuminate\Contracts\Queue\ShouldQueue;
 use Illuminate\Support\Facades\Log;
 

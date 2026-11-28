@@ -22,13 +22,13 @@
 
 declare(strict_types=1);
 
-namespace FireflyIII\Api\V1\Controllers\Data\Export;
+namespace FinSphere\Api\V1\Controllers\Data\Export;
 
-use FireflyIII\Api\V1\Controllers\Controller;
-use FireflyIII\Api\V1\Requests\Data\Export\ExportRequest;
-use FireflyIII\Enums\UserRoleEnum;
-use FireflyIII\Exceptions\FireflyException;
-use FireflyIII\Support\Export\ExportDataGenerator;
+use FinSphere\Api\V1\Controllers\Controller;
+use FinSphere\Api\V1\Requests\Data\Export\ExportRequest;
+use FinSphere\Enums\UserRoleEnum;
+use FinSphere\Exceptions\FinSphereException;
+use FinSphere\Support\Export\ExportDataGenerator;
 use Illuminate\Http\Request;
 use Illuminate\Http\Response as LaravelResponse;
 use Override;
@@ -63,7 +63,7 @@ final class ExportController extends Controller
 
     /**
      * @throws DatetimeException
-     * @throws FireflyException
+     * @throws FinSphereException
      *
      * @SuppressWarnings("PHPMD.UnusedFormalParameter")
      */
@@ -76,7 +76,7 @@ final class ExportController extends Controller
 
     /**
      * @throws DatetimeException
-     * @throws FireflyException
+     * @throws FinSphereException
      *
      * @SuppressWarnings("PHPMD.UnusedFormalParameter")
      */
@@ -89,7 +89,7 @@ final class ExportController extends Controller
 
     /**
      * @throws DatetimeException
-     * @throws FireflyException
+     * @throws FinSphereException
      *
      * @SuppressWarnings("PHPMD.UnusedFormalParameter")
      */
@@ -102,7 +102,7 @@ final class ExportController extends Controller
 
     /**
      * @throws DatetimeException
-     * @throws FireflyException
+     * @throws FinSphereException
      *
      * @SuppressWarnings("PHPMD.UnusedFormalParameter")
      */
@@ -115,7 +115,7 @@ final class ExportController extends Controller
 
     /**
      * @throws DatetimeException
-     * @throws FireflyException
+     * @throws FinSphereException
      *
      * @SuppressWarnings("PHPMD.UnusedFormalParameter")
      */
@@ -128,7 +128,7 @@ final class ExportController extends Controller
 
     /**
      * @throws DatetimeException
-     * @throws FireflyException
+     * @throws FinSphereException
      *
      * @SuppressWarnings("PHPMD.UnusedFormalParameter")
      */
@@ -141,7 +141,7 @@ final class ExportController extends Controller
 
     /**
      * @throws DatetimeException
-     * @throws FireflyException
+     * @throws FinSphereException
      *
      * @SuppressWarnings("PHPMD.UnusedFormalParameter")
      */
@@ -154,7 +154,7 @@ final class ExportController extends Controller
 
     /**
      * @throws DatetimeException
-     * @throws FireflyException
+     * @throws FinSphereException
      *
      * @SuppressWarnings("PHPMD.UnusedFormalParameter")
      */
@@ -167,7 +167,7 @@ final class ExportController extends Controller
 
     /**
      * @throws DatetimeException
-     * @throws FireflyException
+     * @throws FinSphereException
      */
     public function transactions(ExportRequest $request): LaravelResponse
     {
@@ -181,7 +181,7 @@ final class ExportController extends Controller
     }
 
     /**
-     * @throws FireflyException
+     * @throws FinSphereException
      * @throws DatetimeException
      */
     private function returnExport(string $key): LaravelResponse

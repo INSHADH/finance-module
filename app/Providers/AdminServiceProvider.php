@@ -21,10 +21,10 @@
  */
 declare(strict_types=1);
 
-namespace FireflyIII\Providers;
+namespace FinSphere\Providers;
 
-use FireflyIII\Repositories\LinkType\LinkTypeRepository;
-use FireflyIII\Repositories\LinkType\LinkTypeRepositoryInterface;
+use FinSphere\Repositories\LinkType\LinkTypeRepository;
+use FinSphere\Repositories\LinkType\LinkTypeRepositoryInterface;
 use Illuminate\Foundation\Application;
 use Illuminate\Support\ServiceProvider;
 use Override;

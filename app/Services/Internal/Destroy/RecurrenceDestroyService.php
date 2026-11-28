@@ -22,10 +22,10 @@
 
 declare(strict_types=1);
 
-namespace FireflyIII\Services\Internal\Destroy;
+namespace FinSphere\Services\Internal\Destroy;
 
-use FireflyIII\Models\Recurrence;
-use FireflyIII\Models\RecurrenceTransaction;
+use FinSphere\Models\Recurrence;
+use FinSphere\Models\RecurrenceTransaction;
 
 /**
  * Class RecurrenceDestroyService

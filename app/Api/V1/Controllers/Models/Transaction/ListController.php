@@ -22,17 +22,17 @@
 
 declare(strict_types=1);
 
-namespace FireflyIII\Api\V1\Controllers\Models\Transaction;
+namespace FinSphere\Api\V1\Controllers\Models\Transaction;
 
-use FireflyIII\Api\V1\Controllers\Controller;
-use FireflyIII\Models\TransactionGroup;
-use FireflyIII\Models\TransactionJournal;
-use FireflyIII\Repositories\Journal\JournalAPIRepositoryInterface;
-use FireflyIII\Support\JsonApi\Enrichments\PiggyBankEventEnrichment;
-use FireflyIII\Transformers\AttachmentTransformer;
-use FireflyIII\Transformers\PiggyBankEventTransformer;
-use FireflyIII\Transformers\TransactionLinkTransformer;
-use FireflyIII\User;
+use FinSphere\Api\V1\Controllers\Controller;
+use FinSphere\Models\TransactionGroup;
+use FinSphere\Models\TransactionJournal;
+use FinSphere\Repositories\Journal\JournalAPIRepositoryInterface;
+use FinSphere\Support\JsonApi\Enrichments\PiggyBankEventEnrichment;
+use FinSphere\Transformers\AttachmentTransformer;
+use FinSphere\Transformers\PiggyBankEventTransformer;
+use FinSphere\Transformers\TransactionLinkTransformer;
+use FinSphere\User;
 use Illuminate\Http\JsonResponse;
 use Illuminate\Pagination\LengthAwarePaginator;
 use Illuminate\Support\Collection;

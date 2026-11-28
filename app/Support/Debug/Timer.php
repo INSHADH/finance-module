@@ -22,7 +22,7 @@
 
 declare(strict_types=1);
 
-namespace FireflyIII\Support\Debug;
+namespace FinSphere\Support\Debug;
 
 use Illuminate\Support\Facades\Log;
 

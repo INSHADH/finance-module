@@ -22,11 +22,11 @@
 
 declare(strict_types=1);
 
-namespace FireflyIII\Notifications\User;
+namespace FinSphere\Notifications\User;
 
 use Carbon\Carbon;
-use FireflyIII\Notifications\ReturnsAvailableChannels;
-use FireflyIII\User;
+use FinSphere\Notifications\ReturnsAvailableChannels;
+use FinSphere\User;
 use Illuminate\Bus\Queueable;
 use Illuminate\Notifications\Messages\MailMessage;
 use Illuminate\Notifications\Messages\SlackMessage;
