@@ -36,7 +36,7 @@
                 <p class="text-center">
                     <img src="images/logo-session.png" width="68" height="100" alt="Finance Module Logo" title="Finance Module"/><br>
                 </p>
-                <h1><strong>Firefly</strong> III - @yield('status_code') @yield('status')</h1>
+                <h1><strong>Finance</strong> Module - @yield('status_code') @yield('status')</h1>
                 <h2 class="text-danger">@yield('sub_title')</h2>
                 @yield('content')
             </div>

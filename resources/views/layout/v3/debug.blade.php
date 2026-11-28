@@ -42,12 +42,12 @@
                 @if(str_starts_with($FF_VERSION, 'develop'))
                     <h1 style="font-family: monospace;font-size:14pt;">
                         <em class="bi bi-bug"></em>
-                        <strong>Firefly</strong> III {{ $FF_VERSION }} - Debug information</h1>
+                        <strong>Finance</strong> Module {{ $FF_VERSION }} - Debug information</h1>
                 @endif
                 @if(!str_starts_with($FF_VERSION, 'develop'))
                     <h1>
                         <em class="bi bi-bug"></em>
-                        <strong>Firefly</strong> III v{{ $FF_VERSION }} - Debug information</h1>
+                        <strong>Finance</strong> Module v{{ $FF_VERSION }} - Debug information</h1>
                 @endif
                 <h2 class="text-danger">@yield('sub_title')</h2>
                 @yield('content')

@@ -39,7 +39,7 @@ return [
             '6.1'    => 'This version of Finance Module requires PHP8.3.',
         ],
         'install' => [
-            '4.3'    => 'Welcome to Firefly! Make sure you follow the installation guide. If you need more help, please check Github or the Finance Module website. The installation guide has a FAQ which you should check out as well.',
+            '4.3'    => 'Welcome to Finance Module! Make sure you follow the installation guide. If you need more help, please check Github or the Finance Module website. The installation guide has a FAQ which you should check out as well.',
             '4.6.3'  => 'This will be the last version to require PHP7.0. Future versions will require PHP7.1 minimum.',
             '4.6.4'  => 'This version of Finance Module requires PHP7.1.',
             '4.7.3'  => 'This version of Finance Module handles bills differently. See https://github.com/INSHADH/finance-module/tree/main/docs for more information.',
