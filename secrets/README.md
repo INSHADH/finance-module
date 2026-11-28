@@ -22,4 +22,4 @@ This folder is for **local secret files only**. Git ignores everything in it exc
 
 Never send secrets through git, chat or email. Use a password manager or a secrets manager, and give each environment its own keys.
 
-The full rules and the pre-push checklist are in `.claude/skills/secrets-check/SKILL.md`.
+The full rules and the pre-push checklist are in `docs/SECRETS.md`.

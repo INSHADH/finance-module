@@ -26,7 +26,7 @@ Point the web server's document root at `public/`. `nginx_app.conf` and `public/
 
 Schedule `php artisan finsphere:cron` once a day for recurring transactions, bill reminders and auto-budgets.
 
-Keep real credentials out of git. Local secrets go in `secrets/` or `.env`, both ignored. Run the checklist in `.claude/skills/secrets-check/SKILL.md` before every push.
+Keep real credentials out of git. Local secrets go in `secrets/` or `.env`, both ignored. Run the checklist in [docs/SECRETS.md](docs/SECRETS.md) before every push.
 
 ## Configuration
 

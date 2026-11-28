@@ -1,5 +1,5 @@
 # ------------------------------------------------------------------
-# Secrets — NEVER commit these. See .claude/skills/secrets-check/SKILL.md
+# Secrets — NEVER commit these. See docs/SECRETS.md
 # ------------------------------------------------------------------
 
 # Local secrets folder: everything inside is ignored except its README
@@ -54,9 +54,6 @@ auth.json
 *.sqlite3
 *.db
 
-# Claude Code local settings (may hold personal permissions/tokens or local paths)
-.claude/settings.local.json
-.claude/launch.json
 
 # ------------------------------------------------------------------
 # Build output, dependencies, logs and OS/editor noise
